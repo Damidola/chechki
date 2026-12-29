@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 95
+    .line 113
     iput-object p1, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
 
     iput p2, p0, Lebx/OpdsFind$4;->val$gen:I
@@ -63,7 +63,7 @@
 .method public run()V
     .registers 11
 
-    .line 99
+    .line 117
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
 
@@ -77,7 +77,7 @@
 
     return-void
 
-    .line 100
+    .line 118
     :cond_b
     iget-object v0, p0, Lebx/OpdsFind$4;->val$list:Ljava/util/List;
 
@@ -98,7 +98,7 @@
 
     check-cast v1, Lebx/Opds$Entry;
 
-    .line 101
+    .line 119
     iget-object v2, p0, Lebx/OpdsFind$4;->val$results:Landroid/widget/LinearLayout;
 
     iget-object v3, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
@@ -129,10 +129,10 @@
 
     invoke-virtual {v2, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 102
+    .line 120
     goto :goto_11
 
-    .line 103
+    .line 121
     :cond_38
     iget-object v0, p0, Lebx/OpdsFind$4;->val$list:Ljava/util/List;
 
@@ -154,14 +154,14 @@
 
     if-nez v0, :cond_6a
 
-    .line 104
+    .line 122
     iget-object v0, p0, Lebx/OpdsFind$4;->val$state:Landroid/widget/TextView;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 105
+    .line 123
     if-nez v0, :cond_57
 
     const-string v0, ""
@@ -173,7 +173,7 @@
 
     move-result-object v0
 
-    .line 106
+    .line 124
     :goto_5b
     const-string v1, "\u2026"
 
@@ -191,22 +191,22 @@
     :try_end_6a
     .catchall {:try_start_0 .. :try_end_6a} :catchall_6b
 
-    .line 110
+    .line 128
     :cond_6a
     goto :goto_73
 
-    .line 108
+    .line 126
     :catchall_6b
     move-exception v0
 
-    .line 109
+    .line 127
     const-string v1, "Ebx"
 
     const-string v2, "opds find show"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 111
+    .line 129
     :goto_73
     return-void
 .end method

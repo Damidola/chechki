@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 310
+    .line 359
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Lebx/Opds$Link;Lebx/Opds$Link;)I
     .registers 3
 
-    .line 313
+    .line 362
     invoke-static {p1}, Lebx/Opds;->-$$Nest$smformatRank(Lebx/Opds$Link;)I
 
     move-result p1
@@ -70,7 +70,7 @@
         }
     .end annotation
 
-    .line 310
+    .line 359
     check-cast p1, Lebx/Opds$Link;
 
     check-cast p2, Lebx/Opds$Link;

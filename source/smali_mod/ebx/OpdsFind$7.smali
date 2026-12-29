@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 242
+    .line 260
     iput-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lebx/OpdsFind$7;->val$cat:Lebx/Opds$Catalog;
@@ -55,7 +55,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 6
 
-    .line 246
+    .line 264
     :try_start_0
     iget-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
@@ -79,21 +79,21 @@
     :try_end_15
     .catchall {:try_start_0 .. :try_end_15} :catchall_16
 
-    .line 249
+    .line 267
     goto :goto_1e
 
-    .line 247
+    .line 265
     :catchall_16
     move-exception p1
 
-    .line 248
+    .line 266
     const-string p2, "Ebx"
 
     const-string v0, "opds find pick"
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 250
+    .line 268
     :goto_1e
     return-void
 .end method

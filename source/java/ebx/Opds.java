@@ -149,6 +149,55 @@ public final class Opds {
         return s;
     }
 
+    /** v7: raw document (feed or OpenSearch description) with its final URL after redirects. */
+    public static String[] fetchText(Catalog cat, String urlStr) throws Exception {
+        HttpURLConnection conn = open(cat, urlStr, "application/atom+xml, application/opensearchdescription+xml, application/xml, text/xml, */*");
+        String finalUrl = conn.getURL().toString();
+        try {
+            InputStream in = new BufferedInputStream(conn.getInputStream());
+            try {
+                ByteArrayOutputStream bos = new ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    bos.write(buf, 0, n);
+                    if (bos.size() > 8 * 1048576) break;
+                }
+                String cs = "UTF-8";
+                String ct = conn.getContentType();
+                if (ct != null) {
+                    int i = ct.toLowerCase(Locale.ROOT).indexOf("charset=");
+                    if (i >= 0) {
+                        String c = ct.substring(i + 8).trim().replace("\"", "");
+                        int semi = c.indexOf(';');
+                        if (semi >= 0) c = c.substring(0, semi).trim();
+                        if (!c.isEmpty()) cs = c;
+                    }
+                }
+                byte[] data = bos.toByteArray();
+                String head = new String(data, 0, Math.min(data.length, 200), "ISO-8859-1");
+                java.util.regex.Matcher m = Pattern.compile("encoding=[\"']([A-Za-z0-9_\\-]+)").matcher(head);
+                if (m.find()) cs = m.group(1);
+                String text;
+                try {
+                    text = new String(data, cs);
+                } catch (Throwable th) {
+                    text = new String(data, "UTF-8");
+                }
+                return new String[]{finalUrl, text};
+            } finally {
+                in.close();
+            }
+        } finally {
+            conn.disconnect();
+        }
+    }
+
+    /** v7: resolve a possibly relative href against a base URL. */
+    public static String absolute(String baseUrl, String href) {
+        return resolve(baseUrl, href);
+    }
+
     private static HttpURLConnection open(Catalog cat, String urlStr, String accept) throws IOException {
         String cur = urlStr;
         for (int hops = 0; hops < 6; hops++) {

@@ -1,3 +1,6 @@
+# 7
+Пошук у OPDS-каталогах сам шукає і за книгами, і за авторами, навіть якщо каталог пропонує кілька варіантів пошуку; якщо каталог недоступний, показується причина|Поиск в OPDS-каталогах сам ищет и по книгам, и по авторам, даже если каталог предлагает несколько вариантов поиска; если каталог недоступен, показывается причина|OPDS catalog search automatically searches both books and authors, even when a catalog offers several search options; if a catalog is unavailable, the reason is shown
+
 # 6
 Пошук у «Книзі онлайн» також шукає в підключених OPDS-каталогах і показує їхні книги в тому ж списку|Поиск в «Книге онлайн» также ищет в подключённых OPDS-каталогах и показывает их книги в том же списке|Search in "Online book" also searches your connected OPDS catalogs and shows their books in the same list
 Джерела пошуку можна вмикати й вимикати: Project Gutenberg, Вікіджерела та кожен OPDS-каталог окремо|Источники поиска можно включать и выключать: Project Gutenberg, Викитека и каждый OPDS-каталог отдельно|Search sources can be switched on and off: Project Gutenberg, Wikisource and each OPDS catalog separately

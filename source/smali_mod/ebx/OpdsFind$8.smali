@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 258
+    .line 276
     iput-object p1, p0, Lebx/OpdsFind$8;->val$app:Landroid/content/Context;
 
     iput-object p2, p0, Lebx/OpdsFind$8;->val$cat:Lebx/Opds$Catalog;
@@ -63,7 +63,7 @@
 .method public run()V
     .registers 5
 
-    .line 262
+    .line 280
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$8;->val$app:Landroid/content/Context;
 
@@ -77,7 +77,7 @@
 
     move-result-object v0
 
-    .line 263
+    .line 281
     sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lebx/OpdsFind$8$1;
@@ -88,21 +88,21 @@
     :try_end_16
     .catchall {:try_start_0 .. :try_end_16} :catchall_17
 
-    .line 292
+    .line 310
     goto :goto_29
 
-    .line 278
+    .line 296
     :catchall_17
     move-exception v0
 
-    .line 279
+    .line 297
     const-string v1, "Ebx"
 
     const-string v2, "opds find download"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 280
+    .line 298
     sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lebx/OpdsFind$8$2;
@@ -111,7 +111,7 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 293
+    .line 311
     :goto_29
     return-void
 .end method

@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 280
+    .line 298
     iput-object p1, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
 
     iput-object p2, p0, Lebx/OpdsFind$8$2;->val$th:Ljava/lang/Throwable;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 6
 
-    .line 284
+    .line 302
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
 
@@ -80,7 +80,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 285
+    .line 303
     iget-object v0, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
 
     iget-object v0, v0, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
@@ -99,7 +99,7 @@
 
     move-result-object v1
 
-    .line 286
+    .line 304
     iget-object v2, p0, Lebx/OpdsFind$8$2;->val$th:Ljava/lang/Throwable;
 
     invoke-virtual {v2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
@@ -154,26 +154,26 @@
 
     move-result-object v1
 
-    .line 285
+    .line 303
     invoke-static {v0, v1}, Lebx/Links;->say(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_5f
     .catchall {:try_start_0 .. :try_end_5f} :catchall_60
 
-    .line 289
+    .line 307
     goto :goto_68
 
-    .line 287
+    .line 305
     :catchall_60
     move-exception v0
 
-    .line 288
+    .line 306
     const-string v1, "Ebx"
 
     const-string v2, "opds find fail"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 290
+    .line 308
     :goto_68
     return-void
 .end method

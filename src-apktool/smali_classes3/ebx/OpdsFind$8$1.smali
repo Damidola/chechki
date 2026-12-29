@@ -43,7 +43,7 @@
         }
     .end annotation
 
-    .line 263
+    .line 281
     iput-object p1, p0, Lebx/OpdsFind$8$1;->this$0:Lebx/OpdsFind$8;
 
     iput-object p2, p0, Lebx/OpdsFind$8$1;->val$file:Ljava/io/File;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 6
 
-    .line 267
+    .line 285
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$8$1;->this$0:Lebx/OpdsFind$8;
 
@@ -74,7 +74,7 @@
 
     invoke-static {v0, v1, v2}, Lebx/Finder;->add(Landroid/content/Context;Ljava/util/Collection;Ljava/lang/Runnable;)V
 
-    .line 268
+    .line 286
     iget-object v0, p0, Lebx/OpdsFind$8$1;->this$0:Lebx/OpdsFind$8;
 
     iget-object v0, v0, Lebx/OpdsFind$8;->val$button:Landroid/widget/TextView;
@@ -83,7 +83,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 269
+    .line 287
     iget-object v0, p0, Lebx/OpdsFind$8$1;->this$0:Lebx/OpdsFind$8;
 
     iget-object v0, v0, Lebx/OpdsFind$8;->val$button:Landroid/widget/TextView;
@@ -92,7 +92,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 270
+    .line 288
     iget-object v0, p0, Lebx/OpdsFind$8$1;->this$0:Lebx/OpdsFind$8;
 
     iget-object v0, v0, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
@@ -115,21 +115,21 @@
     :try_end_34
     .catchall {:try_start_0 .. :try_end_34} :catchall_35
 
-    .line 275
+    .line 293
     goto :goto_7e
 
-    .line 271
+    .line 289
     :catchall_35
     move-exception v0
 
-    .line 272
+    .line 290
     const-string v1, "Ebx"
 
     const-string v2, "opds find add"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 273
+    .line 291
     iget-object v0, p0, Lebx/OpdsFind$8$1;->this$0:Lebx/OpdsFind$8;
 
     iget-object v0, v0, Lebx/OpdsFind$8;->val$button:Landroid/widget/TextView;
@@ -150,7 +150,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 274
+    .line 292
     iget-object v0, p0, Lebx/OpdsFind$8$1;->this$0:Lebx/OpdsFind$8;
 
     iget-object v0, v0, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
@@ -193,7 +193,7 @@
 
     invoke-static {v0, v1}, Lebx/Links;->say(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 276
+    .line 294
     :goto_7e
     return-void
 .end method

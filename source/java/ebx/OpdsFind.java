@@ -64,18 +64,36 @@ public final class OpdsFind {
                             final Opds.Catalog cat, final String query, final int gen) {
         Future<List<Opds.Entry>> f = null;
         List<Opds.Entry> found;
+        String why = "";
         try {
             f = POOL.submit(new Callable<List<Opds.Entry>>() {
                 @Override
                 public List<Opds.Entry> call() throws Exception {
-                    return search(app, cat, query);
+                    try {
+                        return OpdsSearch.search(app, cat, query);
+                    } catch (OpdsSearch.NoSearch ns) {
+                        return null;
+                    } catch (Throwable t7) {
+                        // Fall back to the v6 single-template search.
+                        Log.w("Ebx", "opds find v7 " + cat.name, t7);
+                        try {
+                            return search(app, cat, query);
+                        } catch (Throwable e6) {
+                            if (t7 instanceof Exception) throw (Exception) t7;
+                            throw new Exception(t7);
+                        }
+                    }
                 }
             });
-            found = f.get(TIMEOUT_S, TimeUnit.SECONDS);
+            found = f.get(28, TimeUnit.SECONDS);
         } catch (Throwable th) {
             if (f != null) f.cancel(true);
             Log.w("Ebx", "opds find " + cat.name, th);
-            final String line = cat.name + L.t(a, ": недоступний", ": недоступен", ": unavailable");
+            try {
+                why = OpdsSearch.reason(a, th);
+            } catch (Throwable ignored) {
+            }
+            final String line = cat.name + L.t(a, ": недоступний", ": недоступен", ": unavailable") + (why.isEmpty() ? "" : " (" + why + ")");
             Screen.MAIN.post(new Runnable() {
                 @Override
                 public void run() {

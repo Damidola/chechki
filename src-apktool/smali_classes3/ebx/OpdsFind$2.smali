@@ -44,7 +44,7 @@
         }
     .end annotation
 
-    .line 68
+    .line 69
     iput-object p1, p0, Lebx/OpdsFind$2;->val$app:Landroid/content/Context;
 
     iput-object p2, p0, Lebx/OpdsFind$2;->val$cat:Lebx/Opds$Catalog;
@@ -66,7 +66,7 @@
         }
     .end annotation
 
-    .line 68
+    .line 69
     invoke-virtual {p0}, Lebx/OpdsFind$2;->call()Ljava/util/List;
 
     move-result-object v0
@@ -75,7 +75,7 @@
 .end method
 
 .method public call()Ljava/util/List;
-    .registers 4
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()",
@@ -91,16 +91,97 @@
         }
     .end annotation
 
-    .line 71
+    .line 73
+    :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$2;->val$app:Landroid/content/Context;
 
     iget-object v1, p0, Lebx/OpdsFind$2;->val$cat:Lebx/Opds$Catalog;
 
     iget-object v2, p0, Lebx/OpdsFind$2;->val$query:Ljava/lang/String;
 
-    invoke-static {v0, v1, v2}, Lebx/OpdsFind;->-$$Nest$smsearch(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;)Ljava/util/List;
+    invoke-static {v0, v1, v2}, Lebx/OpdsSearch;->search(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v0
+    :try_end_a
+    .catch Lebx/OpdsSearch$NoSearch; {:try_start_0 .. :try_end_a} :catch_41
+    .catchall {:try_start_0 .. :try_end_a} :catchall_b
+
+    return-object v0
+
+    .line 76
+    :catchall_b
+    move-exception v0
+
+    .line 78
+    iget-object v1, p0, Lebx/OpdsFind$2;->val$cat:Lebx/Opds$Catalog;
+
+    iget-object v1, v1, Lebx/Opds$Catalog;->name:Ljava/lang/String;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "opds find v7 "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "Ebx"
+
+    invoke-static {v2, v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 80
+    :try_start_28
+    iget-object v1, p0, Lebx/OpdsFind$2;->val$app:Landroid/content/Context;
+
+    iget-object v2, p0, Lebx/OpdsFind$2;->val$cat:Lebx/Opds$Catalog;
+
+    iget-object v3, p0, Lebx/OpdsFind$2;->val$query:Ljava/lang/String;
+
+    invoke-static {v1, v2, v3}, Lebx/OpdsFind;->-$$Nest$smsearch(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;)Ljava/util/List;
+
+    move-result-object v0
+    :try_end_32
+    .catchall {:try_start_28 .. :try_end_32} :catchall_33
+
+    return-object v0
+
+    .line 81
+    :catchall_33
+    move-exception v1
+
+    .line 82
+    instance-of v1, v0, Ljava/lang/Exception;
+
+    if-eqz v1, :cond_3b
+
+    check-cast v0, Ljava/lang/Exception;
+
+    throw v0
+
+    .line 83
+    :cond_3b
+    new-instance v1, Ljava/lang/Exception;
+
+    invoke-direct {v1, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
+
+    throw v1
+
+    .line 74
+    :catch_41
+    move-exception v0
+
+    .line 75
+    const/4 v0, 0x0
 
     return-object v0
 .end method
