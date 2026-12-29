@@ -1896,7 +1896,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-static {p0, p1}, Lebx/OpdsScreen;->button(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+    invoke-static {p0, p1}, Lebx/OpdsInline;->button(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 
     invoke-static {p0, p1}, Lebx/Sources;->attach(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 

@@ -1,3 +1,6 @@
+# 8
+Кнопка «OPDS-каталоги» на екрані «Книга онлайн» розгортає список каталогів прямо під собою|Кнопка «OPDS-каталоги» на экране «Книга онлайн» раскрывает список каталогов прямо под собой|The OPDS catalogs button on the Online book screen expands the catalog list right below it
+
 # 7
 Пошук у OPDS-каталогах сам шукає і за книгами, і за авторами, навіть якщо каталог пропонує кілька варіантів пошуку; якщо каталог недоступний, показується причина|Поиск в OPDS-каталогах сам ищет и по книгам, и по авторам, даже если каталог предлагает несколько вариантов поиска; если каталог недоступен, показывается причина|OPDS catalog search automatically searches both books and authors, even when a catalog offers several search options; if a catalog is unavailable, the reason is shown
 

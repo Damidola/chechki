@@ -2530,6 +2530,34 @@
 .method public onBackPressed()V
     .registers 4
 
+    :inline_back_start
+    invoke-virtual {p0}, Lebx/OpdsScreen;->getIntent()Landroid/content/Intent;
+
+    move-result-object v0
+
+    if-eqz v0, :inline_normal_back
+
+    const-string v1, "ebx.opds.inline_catalog"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->hasExtra(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :inline_normal_back
+
+    invoke-static {p0}, Lebx/OpdsScreen;->inlineAtCatalogRoot(Lebx/OpdsScreen;)Z
+
+    move-result v0
+
+    if-eqz v0, :inline_normal_back
+
+    invoke-virtual {p0}, Lebx/OpdsScreen;->finish()V
+
+    :inline_back_end
+    return-void
+
+    :inline_normal_back
+
     .line 77
     iget-object v0, p0, Lebx/OpdsScreen;->activeCatalog:Lebx/Opds$Catalog;
 
@@ -2606,6 +2634,13 @@
 
     .line 93
     return-void
+.catchall {:inline_back_start .. :inline_back_end} :inline_back_catch
+
+    :inline_back_catch
+    move-exception v0
+
+    goto :inline_normal_back
+
 .end method
 
 .method protected onCreate(Landroid/os/Bundle;)V
@@ -2694,8 +2729,22 @@
     .line 72
     invoke-direct {p0}, Lebx/OpdsScreen;->showCatalogs()V
 
-    .line 73
+    :inline_start
+    invoke-static {p0}, Lebx/OpdsInline;->requested(Lebx/OpdsScreen;)Lebx/Opds$Catalog;
+
+    move-result-object v0
+
+    if-eqz v0, :inline_end
+
+    invoke-direct {p0, v0}, Lebx/OpdsScreen;->openCatalog(Lebx/Opds$Catalog;)V
+    :inline_end
+
     return-void
+
+    :inline_catch
+    move-exception v0
+    return-void
+.catch Ljava/lang/Throwable; {:inline_start .. :inline_end} :inline_catch
 .end method
 
 .method public bridge synthetic onRetainNonConfigurationInstance()Ljava/lang/Object;
@@ -2725,3 +2774,29 @@
 
     return-void
 .end method
+
+.method static inlineAtCatalogRoot(Lebx/OpdsScreen;)Z
+    .registers 3
+
+    iget-object v0, p0, Lebx/OpdsScreen;->activeCatalog:Lebx/Opds$Catalog;
+
+    if-eqz v0, :no
+
+    iget-object v0, p0, Lebx/OpdsScreen;->stack:Ljava/util/ArrayDeque;
+
+    invoke-virtual {v0}, Ljava/util/ArrayDeque;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-gt v0, v1, :no
+
+    return v1
+
+    :no
+    const/4 v0, 0x0
+
+    return v0
+.end method
+

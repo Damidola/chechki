@@ -70,10 +70,20 @@ public final class OpdsScreen extends Screen {
         this.content = Ui.column(this);
         scroller.addView(this.content, Ui.lp(this, -1, -2, 0, 0, 0, 24));
         showCatalogs();
+        Opds.Catalog requested = OpdsInline.requested(this);
+        if (requested != null) openCatalog(requested);
     }
 
     @Override
     public void onBackPressed() {
+        try {
+            if (getIntent() != null && getIntent().hasExtra("ebx.opds.inline_catalog") && inlineAtCatalogRoot(this)) {
+                finish();
+                return;
+            }
+        } catch (Throwable th) {
+            Log.w("Ebx", "opds inline back", th);
+        }
         if (this.activeCatalog != null) {
             if (this.stack.size() > 1) {
                 this.stack.pop();
@@ -580,6 +590,10 @@ public final class OpdsScreen extends Screen {
                 }
             }
         });
+    }
+
+    static boolean inlineAtCatalogRoot(OpdsScreen screen) {
+        return screen.activeCatalog != null && screen.stack.size() <= 1;
     }
 
     public static void button(final Activity activity, LinearLayout scroller) {
