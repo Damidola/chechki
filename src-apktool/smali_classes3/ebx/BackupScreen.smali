@@ -1709,6 +1709,8 @@
 
     invoke-virtual {p1, v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    invoke-static {p0, p1}, Lebx/AutoBackup;->attach(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+
     .line 72
     new-instance v0, Landroid/widget/ProgressBar;
 

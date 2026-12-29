@@ -573,6 +573,8 @@
         <service android:exported="false" android:foregroundServiceType="dataSync" android:name="ebx.Fetch"/>
         <activity android:exported="false" android:name="ebx.LinksScreen" android:theme="@style/EbxScreen" android:windowSoftInputMode="adjustResize"/>
         <service android:exported="false" android:name="ebx.Night" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:exported="false" android:name="ebx.ChargeCount" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <activity android:exported="false" android:name="ebx.OpdsScreen" android:theme="@style/EbxScreen" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="false" android:name="ebx.MergeScreen" android:theme="@style/EbxScreen" android:windowSoftInputMode="adjustResize"/>
         <activity android:exported="false" android:name="ebx.BookStatsScreen" android:theme="@style/EbxScreen"/>
         <activity android:exported="false" android:name="ebx.NotesScreen" android:theme="@style/EbxScreen"/>

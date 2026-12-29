@@ -690,6 +690,10 @@
     .line 92
     invoke-static {p0}, Lebx/Repair;->atStart(Landroid/content/Context;)V
 
+    invoke-static {p0}, Lebx/CrashShare;->atStart(Landroid/app/Activity;)V
+
+    invoke-static {p0}, Lebx/ChargeCount;->plan(Landroid/content/Context;)V
+
     .line 93
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 

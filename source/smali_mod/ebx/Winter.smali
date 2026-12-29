@@ -123,6 +123,8 @@
     :goto_0
     invoke-static {p0}, Lebx/Weekly;->init(Landroid/content/Context;)V
 
+    invoke-static {p0}, Lebx/AutoBackup;->init(Landroid/content/Context;)V
+
     .line 28
     invoke-static {p0}, Lebx/AudioWork;->init(Landroid/content/Context;)V
 

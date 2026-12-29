@@ -41,3 +41,11 @@
 ## Что осталось до 100% компиляции из `java/` (без правки smali)
 
 В `java/` уже исправлены и компилируются через `javac` 166+ из 172 файлов (включая все 13 `Ebx*.java`, `ebx/Slider.java`, `ebx/Epub.java`, `ebx/Updates.java`, `ebx/Links.java`, `ebx/Facts.java`, `ebx/Rename.java`, `ebx/Stats.java`, `ebx/Repair.java`). Осталось дочистить несколько мелких ошибок потока управления `javac` (вроде `BooksScreen.java:320`) и подключить в `build.sh` шаг `javac -> D8 -> baksmali` вместо копирования `smali_mod/`.
+
+## Компиляция новых Java-классов в `smali_mod/`
+
+Новые классы (как в v5: `EbxChargeCount`, `ebx/ChargeCount`, `ebx/AutoBackup`, `ebx/CrashShare`, `ebx/Opds`, `ebx/OpdsScreen`) компилируются через `javac --release 11` → `d8` → `baksmali` скриптом `tools/compile-java.sh`:
+
+```bash
+./tools/compile-java.sh java/EbxChargeCount.java java/ebx/ChargeCount.java java/ebx/AutoBackup.java java/ebx/CrashShare.java java/ebx/Opds.java java/ebx/OpdsScreen.java
+```

@@ -96,3 +96,14 @@
 | `smali/y92.smali` | `EbxBridge` |
 | `smali/yp.smali` | `EbxPaper` |
 | `smali/yv.smali` | `EbxPages` |
+
+## v5 Mod Hooks & Manifest Entries
+
+| File | Added Hook |
+|---|---|
+| `smali_mod/ebx/Winter.smali` | `init(Context)` calls `ebx.AutoBackup.init(Context)` |
+| `smali_mod/ebx/Menu.smali` | `started(Activity)` calls `ebx.CrashShare.atStart(Activity)` and `ebx.ChargeCount.plan(Context)` |
+| `smali_mod/ebx/BackupScreen.smali` | `onCreate(Bundle)` calls `ebx.AutoBackup.attach(Activity, LinearLayout)` |
+| `smali_mod/ebx/Side.smali` | `build()` calls `ebx.OpdsScreen.sideRow(Activity, Context, LinearLayout)` |
+| `smali_mod/ebx/LinksScreen.smali` | `onCreate(Bundle)` calls `ebx.OpdsScreen.button(Activity, LinearLayout)` |
+| `base-hooks/AndroidManifest.xml` | Registers `ebx.ChargeCount` (`BIND_JOB_SERVICE`) and `ebx.OpdsScreen` |

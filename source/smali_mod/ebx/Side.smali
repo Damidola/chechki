@@ -452,6 +452,14 @@
     goto :goto_1
 
     :cond_2
+    iget-object v0, p0, Lebx/Side;->a:Landroid/app/Activity;
+
+    iget-object v1, p0, Lebx/Side;->c:Landroid/content/Context;
+
+    iget-object v2, p0, Lebx/Side;->all:Landroid/widget/LinearLayout;
+
+    invoke-static {v0, v1, v2}, Lebx/OpdsScreen;->sideRow(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;)V
+
     return-void
 .end method
 
