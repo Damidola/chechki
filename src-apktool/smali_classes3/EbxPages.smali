@@ -17,7 +17,6 @@
 
 .field private static volatile asked:Ljava/lang/String;
 
-.field private static volatile failed:Ljava/lang/String;
 
 .field private static name:J
 
@@ -401,9 +400,6 @@
 
     invoke-static {v0, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    move-object/from16 v1, p2
-
-    sput-object v1, LEbxPages;->failed:Ljava/lang/String;
 
     monitor-exit p0
 
@@ -635,9 +631,6 @@
     :catchall_2
     move-exception v0
 
-    move-object/from16 v1, p2
-
-    sput-object v1, LEbxPages;->failed:Ljava/lang/String;
 
     .line 389
     const-string v1, "Ebx"
@@ -1506,6 +1499,8 @@
     :try_start_ebx_lbl
     if-eqz p1, :cond_ebx_ok
 
+    if-eqz p0, :cond_ebx_ok
+
     const-string v0, " / "
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1532,25 +1527,40 @@
 
     if-eqz v1, :cond_ebx_ok
 
-    iget v1, v1, Lyc;->n:I
+    iget v2, v1, Lyc;->n:I
 
-    const/4 v2, 0x1
+    const/4 v3, 0x1
 
-    if-ne v1, v2, :cond_ebx_ok
+    if-ne v2, v3, :cond_ebx_ok
+
+    iget-boolean v1, v1, Lyc;->f:Z
+
+    if-nez v1, :cond_ebx_ok
 
     invoke-static {v0}, LEbxPages;->known(Lm6;)LEbxPages$Table;
 
     move-result-object v1
 
-    if-nez v1, :cond_ebx_ok
+    if-nez v1, :cond_ebx_have
 
     invoke-static {v0}, LEbxPages;->now(Lm6;)LEbxPages$Table;
 
     move-result-object v1
 
-    if-eqz v1, :cond_ebx_building
+    if-eqz v1, :cond_ebx_ok
 
-    if-eqz p0, :cond_ebx_ok
+    :cond_ebx_have
+    iget-object v1, v1, LEbxPages$Table;->starts:[I
+
+    if-eqz v1, :cond_ebx_ok
+
+    array-length v1, v1
+
+    invoke-virtual {p0}, Lls;->h()I
+
+    move-result v2
+
+    if-eq v2, v1, :cond_ebx_ok
 
     invoke-virtual {p0}, Lls;->M()Z
 
@@ -1577,76 +1587,14 @@
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p1
-
-    goto :cond_ebx_ok
-
-    :cond_ebx_building
-    sget-object v1, LEbxPages;->failed:Ljava/lang/String;
-
-    if-eqz v1, :cond_ebx_pct
-
-    invoke-static {v0}, LEbxPages;->sign(Lm6;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_ebx_pct
-
-    goto :cond_ebx_ok
-
-    :cond_ebx_pct
-    if-eqz p0, :cond_ebx_ok
-
-    invoke-virtual {p0}, Lls;->o()F
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    cmpl-float v1, v0, v1
-
-    if-lez v1, :cond_ebx_pct0
-
-    const/high16 v1, 0x41200000    # 10.0f
-
-    cmpg-float v1, v0, v1
-
-    if-gez v1, :cond_ebx_pct0
-
-    const-string v1, "%.1f %%"
-
-    goto :goto_ebx_fmt
-
-    :cond_ebx_pct0
-    const-string v1, "%.0f %%"
-
-    :goto_ebx_fmt
-    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
-
-    move-result-object v2
-
-    const/4 v3, 0x1
-
-    new-array v3, v3, [Ljava/lang/Object;
-
-    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
-
-    move-result-object v0
-
-    const/4 v4, 0x0
-
-    aput-object v0, v3, v4
-
-    invoke-static {v2, v1, v3}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p1
     :try_end_ebx_lbl
     .catchall {:try_start_ebx_lbl .. :try_end_ebx_lbl} :catchall_ebx_lbl
 
+    goto :cond_ebx_ok
+
     :catchall_ebx_lbl
+    move-exception v0
+
     :cond_ebx_ok
     if-eqz p1, :cond_2
 

@@ -1,3 +1,6 @@
+# 4
+Повернуто номери сторінок унизу читалки (прибрано підміну на відсотки): точні сторінки з кешу миттєво, на першому відкритті приблизні з одноразовим оновленням до точних|Возвращены номера страниц внизу читалки (убрана подмена на проценты): точные страницы из кэша мгновенно, при первом открытии примерные с однократным обновлением до точных|Restored page numbers at the bottom of the reader (removed percent fallback): instant exact pages from cache, estimate updating once to exact on first open
+
 # 3
 Повернуто лічильник сторінок унизу читалки (поки рахуються точні сторінки, показуються відсотки без стрибків)|Возвращён счётчик страниц внизу читалки (пока считаются точные страницы, показываются проценты без скачков)|Restored the bottom page counter in the reader (shows percentage without jumping while exact pages are computed)
 Повернуто швидке відкриття книг без зайвого навантаження на рушій|Возвращено быстрое открытие книг без лишней нагрузки на движок|Restored fast book opening without background lock contention
