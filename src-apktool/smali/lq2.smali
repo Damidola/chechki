@@ -722,8 +722,15 @@
 
     if-eqz v3, :cond_1
 
+    invoke-virtual {v5}, Landroid/view/View;->getVisibility()I
+
+    move-result v0
+
+    if-eq v0, v4, :cond_ebx_bm_h
+
     invoke-virtual {v5, v4}, Landroid/widget/ImageView;->setVisibility(I)V
 
+    :cond_ebx_bm_h
     iget-object v0, p0, Llq2;->m:Landroid/widget/CheckBox;
 
     invoke-virtual {v0, v1}, Landroid/widget/CompoundButton;->setChecked(Z)V
@@ -741,7 +748,15 @@
     const/16 v2, 0x8
 
     :goto_1
+    invoke-virtual {v5}, Landroid/view/View;->getVisibility()I
+
+    move-result v0
+
+    if-eq v0, v2, :cond_ebx_bm_s
+
     invoke-virtual {v5, v2}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    :cond_ebx_bm_s
 
     return-void
 .end method

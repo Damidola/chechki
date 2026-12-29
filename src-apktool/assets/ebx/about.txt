@@ -1,3 +1,8 @@
+# 3
+Повернуто лічильник сторінок унизу читалки (поки рахуються точні сторінки, показуються відсотки без стрибків)|Возвращён счётчик страниц внизу читалки (пока считаются точные страницы, показываются проценты без скачков)|Restored the bottom page counter in the reader (shows percentage without jumping while exact pages are computed)
+Повернуто швидке відкриття книг без зайвого навантаження на рушій|Возвращено быстрое открытие книг без лишней нагрузки на движок|Restored fast book opening without background lock contention
+Прибрано миготіння міні-іконки закладки внизу читалки|Убрано мигание мини-иконки закладки внизу читалки|Fixed blinking of the mini bookmark icon at the bottom of the reader
+
 # 2
 Виправлено виліт при відкритті книг через панель розмиття повзунка (BlurView)|Исправлен вылет при открытии книг из-за панели размытия ползунка (BlurView)|Fixed crash on opening books caused by the slider BlurView panel
 

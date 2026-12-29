@@ -380,6 +380,25 @@
 
     if-eqz p2, :cond_8
 
+    iget-object p2, p0, Lcom/reader/books/gui/views/PageInfoView;->A:Landroid/widget/TextView;
+
+    invoke-virtual {p2}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object p2
+
+    if-eqz p2, :cond_ebx_set
+
+    invoke-interface {p2}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_8
+
+    :cond_ebx_set
     sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v0, 0x18
@@ -424,7 +443,15 @@
     :goto_4
     iget-object p1, p0, Lcom/reader/books/gui/views/PageInfoView;->A:Landroid/widget/TextView;
 
+    invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
+
+    move-result v0
+
+    if-eq v0, p2, :cond_ebx_vis
+
     invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V
+
+    :cond_ebx_vis
 
     return-void
 .end method
