@@ -2216,6 +2216,8 @@
 
     invoke-virtual {v12, v4}, Landroid/widget/LinearLayout;->setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V
 
+    invoke-static {p0, v12, v2}, Lebx/Sources;->catalogSwitch(Landroid/app/Activity;Landroid/widget/LinearLayout;Lebx/Opds$Catalog;)V
+
     .line 149
     iget-object v2, v5, Lebx/OpdsScreen;->content:Landroid/widget/LinearLayout;
 

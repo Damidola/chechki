@@ -390,6 +390,12 @@
 
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->removeAllViews()V
 
+    iget-object v1, p0, Lebx/LinksScreen;->results:Landroid/widget/LinearLayout;
+
+    iget-object v2, p0, Lebx/LinksScreen;->state:Landroid/widget/TextView;
+
+    invoke-static {p0, v1, v2, v0}, Lebx/OpdsFind;->start(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/widget/TextView;Ljava/lang/String;)V
+
     .line 80
     const-string p1, "\u0418\u0449\u0443\u2026"
 
@@ -1372,7 +1378,15 @@
 
     const-string v1, "https://www.google.com/search?q="
 
-    invoke-direct {p0, v1, p1, v0}, Lebx/LinksScreen;->web(Ljava/lang/String;Landroid/widget/EditText;Ljava/lang/String;)V
+    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lebx/InBrowser;->openFromLinks(Landroid/app/Activity;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -1884,6 +1898,8 @@
 
     invoke-static {p0, p1}, Lebx/OpdsScreen;->button(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 
+    invoke-static {p0, p1}, Lebx/Sources;->attach(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+
     .line 50
     invoke-static {p0}, Lebx/Ui;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
@@ -1932,6 +1948,16 @@
 
     .line 13
     invoke-super {p0, p1}, Lebx/Screen;->startActivity(Landroid/content/Intent;)V
+
+    return-void
+.end method
+
+.method protected onResume()V
+    .locals 0
+
+    invoke-super {p0}, Lebx/Screen;->onResume()V
+
+    invoke-static {}, Lebx/Sources;->refreshHint()V
 
     return-void
 .end method

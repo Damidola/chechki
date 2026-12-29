@@ -107,3 +107,15 @@
 | `smali_mod/ebx/Side.smali` | `build()` calls `ebx.OpdsScreen.sideRow(Activity, Context, LinearLayout)` |
 | `smali_mod/ebx/LinksScreen.smali` | `onCreate(Bundle)` calls `ebx.OpdsScreen.button(Activity, LinearLayout)` |
 | `base-hooks/AndroidManifest.xml` | Registers `ebx.ChargeCount` (`BIND_JOB_SERVICE`) and `ebx.OpdsScreen` |
+
+## v6 Mod Hooks & Manifest Entries
+
+| File | Added Hook |
+|---|---|
+| `smali_mod/ebx/LinksScreen.smali` | `find(EditText)` calls `ebx.OpdsFind.start(Activity, results, state, query)` after clearing results |
+| `smali_mod/ebx/LinksScreen.smali` | `onCreate` calls `ebx.Sources.attach(Activity, scroller)` after the OPDS button (Sources row, start-page pencil, hint text) |
+| `smali_mod/ebx/LinksScreen.smali` | "Search in the browser" calls `ebx.InBrowser.openFromLinks(Activity, text)` instead of `web(...)` |
+| `smali_mod/ebx/LinksScreen.smali` | new `onResume()` calls `ebx.Sources.refreshHint()` |
+| `smali_mod/ebx/Free.smali` | `lambda$find$0/1/3` check `ebx.Sources.wikiOn()`, `lambda$find$2` checks `ebx.Sources.gutenbergOn()` |
+| `smali_mod/ebx/OpdsScreen.smali` | `showCatalogs()` calls `ebx.Sources.catalogSwitch(Activity, card, catalog)` for each catalog |
+| `base-hooks/AndroidManifest.xml` | Registers `ebx.InBrowser` |

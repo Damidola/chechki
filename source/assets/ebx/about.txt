@@ -1,3 +1,8 @@
+# 6
+Пошук у «Книзі онлайн» також шукає в підключених OPDS-каталогах і показує їхні книги в тому ж списку|Поиск в «Книге онлайн» также ищет в подключённых OPDS-каталогах и показывает их книги в том же списке|Search in "Online book" also searches your connected OPDS catalogs and shows their books in the same list
+Джерела пошуку можна вмикати й вимикати: Project Gutenberg, Вікіджерела та кожен OPDS-каталог окремо|Источники поиска можно включать и выключать: Project Gutenberg, Викитека и каждый OPDS-каталог отдельно|Search sources can be switched on and off: Project Gutenberg, Wikisource and each OPDS catalog separately
+«Шукати в браузері» відкриває вбудований браузер; стартову сторінку можна задати олівцем біля кнопки, завантажені книги додаються в бібліотеку|«Искать в браузере» открывает встроенный браузер; стартовую страницу можно задать карандашом рядом с кнопкой, скачанные книги добавляются в библиотеку|"Search in the browser" opens a built-in browser; set its start page with the pencil next to the button, downloaded books are added to the library
+
 # 5
 Підрахунок точних сторінок усіх книг на зарядці — при відкритті книги «X / N» з'являється одразу|Подсчёт точных страниц всех книг на зарядке — при открытии книги «X / N» появляется сразу|Pre-count exact pages for all books while charging so "X / N" appears immediately
 Повний автобекап із книгами раз на тиждень у «Документи», старі автокопії видаляються|Полный автобэкап с книгами раз в неделю в «Документы», старые автокопии удаляются|Weekly full auto-backup with books to Documents, deleting older auto copies

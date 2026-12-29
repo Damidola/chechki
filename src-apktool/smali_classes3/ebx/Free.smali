@@ -437,7 +437,22 @@
 .end method
 
 .method static synthetic lambda$find$0(ZLjava/lang/String;)Ljava/util/List;
-    .locals 0
+    .locals 1
+
+    invoke-static {}, Lebx/Sources;->wikiOn()Z
+
+    move-result v0
+
+    if-nez v0, :ebx_src_on
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    return-object v0
+
+    :ebx_src_on
+
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -463,7 +478,22 @@
 .end method
 
 .method static synthetic lambda$find$1(ZLjava/lang/String;)Ljava/util/List;
-    .locals 0
+    .locals 1
+
+    invoke-static {}, Lebx/Sources;->wikiOn()Z
+
+    move-result v0
+
+    if-nez v0, :ebx_src_on
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    return-object v0
+
+    :ebx_src_on
+
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -489,7 +519,22 @@
 .end method
 
 .method static synthetic lambda$find$2(Ljava/lang/String;)Ljava/util/List;
-    .locals 0
+    .locals 1
+
+    invoke-static {}, Lebx/Sources;->gutenbergOn()Z
+
+    move-result v0
+
+    if-nez v0, :ebx_src_on
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    return-object v0
+
+    :ebx_src_on
+
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -506,6 +551,21 @@
 
 .method static synthetic lambda$find$3(Ljava/lang/String;)Ljava/util/List;
     .locals 1
+
+    invoke-static {}, Lebx/Sources;->wikiOn()Z
+
+    move-result v0
+
+    if-nez v0, :ebx_src_on
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    return-object v0
+
+    :ebx_src_on
+
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
