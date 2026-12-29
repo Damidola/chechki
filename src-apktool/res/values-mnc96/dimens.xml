@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="book_container_corner_radius">28.0dip</dimen>
+</resources>

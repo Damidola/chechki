@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:name="vector" android:height="105.0dip" android:width="360.0dip" android:viewportWidth="360.0" android:viewportHeight="105.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <group android:name="group">
+        <path android:fillColor="@drawable/$ic_mountain_with_gradient__0" android:pathData="M0,-79h360v296L0,105z" android:fillType="evenOdd" />
+        <path android:name="path" android:fillColor="@color/background_main_color" android:pathData="M 0 100.41 L 51.793 66.63 L 101.669 78.212 L 143.871 43.466 L 187.032 53.118 L 241.703 20.303 L 291.578 34.78 L 360 1 L 360 105 L 0 105 Z" android:strokeWidth="1.0" />
+        <path android:name="path_1" android:fillColor="@color/ebx_ridge" android:pathData="M 0 93.971 L 54.72 46.017 L 97.92 58.74 L 141.12 35.252 L 172.8 42.103 L 235.2 14.701 L 288.96 24.487 L 360 1 L 291.84 35.252 L 241.92 20.573 L 187.2 53.847 L 144 44.06 L 101.76 79.291 L 51.84 67.548 L 0 101.8 Z" android:strokeWidth="1.0" />
+    </group>
+</vector>

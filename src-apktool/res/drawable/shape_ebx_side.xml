@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple android:color="@color/ebx_tint"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/mask">
+        <inset android:insetLeft="10.0dip" android:insetRight="10.0dip" android:insetTop="3.0dip" android:insetBottom="3.0dip">
+            <shape>
+                <solid android:color="#ffffffff" />
+                <corners android:radius="24.0dip" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

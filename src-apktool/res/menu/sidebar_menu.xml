@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@id/group_1" android:checkableBehavior="single">
+        <item android:icon="@drawable/ic_sidebar_library" android:id="@id/menu_item_library" android:title="@string/menu_item_library" />
+        <item android:icon="@drawable/ic_sidebar_sync" android:id="@id/menu_item_synchronization" android:title="@string/msg_sync" />
+    </group>
+    <group android:id="@id/group_ebx">
+        <item android:icon="@drawable/ic_ebx_books" android:id="@id/menu_ebx_books" android:title="@string/menu_ebx_books" />
+        <item android:icon="@drawable/ic_ebx_words" android:id="@id/menu_ebx_words" android:title="@string/menu_ebx_words" />
+        <item android:icon="@drawable/ic_ebx_stats" android:id="@id/menu_ebx_stats" android:title="@string/menu_ebx_stats" />
+        <item android:icon="@drawable/ic_ebx_backup" android:id="@id/menu_ebx_backup" android:title="@string/menu_ebx_backup" />
+        <item android:icon="@drawable/ic_ebx_voices" android:id="@id/menu_ebx_voices" android:title="@string/menu_ebx_voices" />
+        <item android:icon="@drawable/ic_ebx_design" android:id="@id/menu_ebx_design" android:title="@string/menu_ebx_design" />
+        <item android:icon="@drawable/ic_ebx_about" android:id="@id/menu_ebx_about" android:title="@string/menu_ebx_about" />
+    </group>
+</menu>

@@ -1,0 +1,21 @@
+Pokka Mini - Apache License 2.0 - https://huggingface.co/bgub/pokka
+Tiny Vanya - OpenRAIL - https://huggingface.co/region23/tiny-vanya
+Supertonic 3 - OpenRAIL-M - https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11
+Piper voices Dmitri (ru), ukrainian_tts (uk) - trained on CC0 data; Irina (ru) - RHVoice data - https://huggingface.co/rhasspy/piper-voices
+Piper voices (all under https://huggingface.co/rhasspy/piper-voices, MODEL_CARD of each):
+ Denis (ru), Joe (en) - CC0; Natasha (ru, SOVA dataset), Alba (en) - CC BY 4.0; Northern English male - CC BY-SA 4.0
+ Lada, Mykyta, Oleksa, Tetiana (uk) - Apache License 2.0
+ LJSpeech, Cori (en) - public domain
+ Ruslan (ru), Ryan, HFC male, HFC female (en) - CC BY-NC-SA 4.0, NON-COMMERCIAL use only
+ Lessac (en) - Blizzard Challenge 2013 licence, research and NON-COMMERCIAL use: https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html
+ Amy, Alan (en) - see https://github.com/MycroftAI/mimic3-voices; Jenny (en) - see https://github.com/dioco-group/jenny-tts-dataset
+Kokoro 82M v1.0 (en) - Apache License 2.0 - https://huggingface.co/hexgrad/Kokoro-82M (int8 by csukuangfj)
+Shtorm RU v2 fast and slow - CC BY 4.0 - ArtShtorm, https://huggingface.co/ArtShtorm/Shtorm-PocketTTS-RU, based on Kyutai Pocket TTS (CC BY 4.0); ONNX files by TTSBard, https://huggingface.co/TTSBard/shtorm-ru-v2-fast-onnx and shtorm-ru-v2-slow-onnx, changed here: memory kept as float32. Its voices are made from recordings of FLEURS (ru_ru, Google, CC BY 4.0) and Russian LibriSpeech (OpenSLR 96, LibriVox, public domain)
+Stress list for Shtorm - from Tiny Vanya (OpenRAIL) and ruaccent (MIT)
+sherpa-onnx - Apache License 2.0; ONNX Runtime - MIT; CPython - PSF License 2; eSpeak NG - GPL 3.0 or later (source: https://github.com/espeak-ng/espeak-ng, version 1.52.0)
+
+Real-ESRGAN general x4v3 - BSD 3-Clause - https://huggingface.co/CoderViking/realesr-general-x4v3-onnx
+More Pokka voices - made here with Pokka's own voice encoder from a few seconds of speech each: FLEURS-R (ru, pl, cs, bg) - CC BY 4.0, Google - https://huggingface.co/datasets/google/fleurs-r ; Russian LibriSpeech (LibriVox) - public domain, https://huggingface.co/datasets/istupakov/russian_librispeech ; OpenTTS Ukrainian - https://huggingface.co/datasets/Yehor/opentts-uk
+Pokka's own voices de (Thorsten) and cs (Audiobooks) - CC BY 4.0 - https://github.com/bgub/pokka/blob/main/docs/voice-attribution.md
+
+Russian words with ё - MIT - https://github.com/e2yo/eyo-kernel (Denis Seleznev), https://huggingface.co/ruaccent/accentuator (RUAccent)

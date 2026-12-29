@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <stroke android:width="@dimen/line_width_background_theme_button_border_selected" android:color="@color/gray_waikawa" />
+                    <solid android:color="@color/background_black_theme" />
+                    <size android:height="@dimen/size_background_theme_button_active" android:width="@dimen/size_background_theme_button_active" />
+                </shape>
+            </item>
+            <item android:drawable="@drawable/ic_done_dark_gray_2" android:left="10.0dip" android:top="10.0dip" android:right="10.0dip" android:bottom="10.0dip" />
+        </layer-list>
+    </item>
+    <item android:state_checked="false">
+        <layer-list>
+            <item android:left="3.0dip">
+                <shape android:shape="oval">
+                    <stroke android:width="@dimen/line_width_background_theme_button_border" android:color="@color/gray_waterloo" />
+                    <solid android:color="@color/background_black_theme" />
+                    <size android:height="@dimen/size_background_theme_button_inactive" android:width="@dimen/size_background_theme_button_inactive" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

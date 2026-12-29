@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_book_corner_radius">4.0dip</dimen>
+    <dimen name="widget_height">210.0dip</dimen>
+    <dimen name="widget_item_height">111.0dip</dimen>
+    <dimen name="widget_item_width">67.0dip</dimen>
+    <dimen name="widget_width">250.0dip</dimen>
+</resources>

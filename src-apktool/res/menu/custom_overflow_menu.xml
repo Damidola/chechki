@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/custom_overflow_menu_icon" android:id="@id/menu_item_overflow_menu" android:title="" app:showAsAction="ifRoom" />
+    <item android:icon="@drawable/custom_overflow_menu_icon" android:id="@id/menu_item_single_action_mode" android:visible="false" android:title="" app:showAsAction="ifRoom" />
+</menu>

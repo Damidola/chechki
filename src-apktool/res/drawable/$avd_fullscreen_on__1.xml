@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <objectAnimator android:duration="500" android:valueFrom="M30,30l-6,-6M30,24v6h-6M20,20l-6,-6M14,20v-6h6" android:valueTo="M20,20l-6,-6M20,14v6h-6M30,30l-6,-6M24,30v-6h6" android:valueType="pathType" android:propertyName="pathData" />
+</set>

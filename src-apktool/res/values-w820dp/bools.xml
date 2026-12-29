@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="align_arrow_title_empty_books">true</bool>
+    <bool name="allow_two_columns_mode">true</bool>
+    <bool name="expand_title_hidden_empty_books">false</bool>
+    <bool name="hide_last_read_book_block">false</bool>
+    <bool name="is_landscape">true</bool>
+    <bool name="place_finished_snackbar_to_start">true</bool>
+    <bool name="use_two_columns_mode_as_default">true</bool>
+</resources>

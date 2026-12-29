@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/rootView" android:background="@android:color/white" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.reader.books.gui.views.ZoomableImageView android:layout_gravity="center" android:id="@id/imgBookImage" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="matrix" android:contentDescription="@string/imgBookImage" />
+    <ImageView android:layout_gravity="end|center|top" android:id="@id/imgClose" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dip" android:layout_marginRight="12.0dip" android:scaleType="centerCrop" android:contentDescription="@string/imgClose" android:layout_marginEnd="12.0dip" app:srcCompat="@drawable/ic_close_round_pink_imageviewer" />
+    <ImageView android:layout_gravity="start|center|top" android:id="@id/imgShare" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginTop="24.0dip" android:scaleType="center" android:contentDescription="@string/imgShare" android:layout_marginStart="12.0dip" app:srcCompat="@drawable/ic_btn_share_round_black" />
+</FrameLayout>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="book_list_sort_modes">
+        <item>По дате</item>
+        <item>По названию</item>
+        <item>По автору</item>
+        <item>По страницам</item>
+        <item>По оценке</item>
+        <item>По жанру</item>
+        <item>По языку</item>
+        <item>Авторы А–Я</item>
+    </string-array>
+    <string-array name="book_navigation_pages_empty_state_titles">
+        <item>В этом файле нет оглавления</item>
+        <item>Здесь будут ваши закладки</item>
+        <item>Здесь будут ваши заметки и цитаты</item>
+        <item>Ничего не найдено</item>
+    </string-array>
+    <string-array name="book_navigation_pages_titles">
+        <item>Оглавление</item>
+        <item>Закладки</item>
+        <item>Сохранено</item>
+    </string-array>
+    <string-array name="settings_pages_titles">
+        <item>Чтение</item>
+        <item>Управление</item>
+    </string-array>
+    <string-array name="shelf_list_sort_modes">
+        <item>По дате</item>
+        <item>По названию</item>
+    </string-array>
+    <string-array name="tabs_library">
+        <item>Книги</item>
+        <item>Полки</item>
+    </string-array>
+</resources>

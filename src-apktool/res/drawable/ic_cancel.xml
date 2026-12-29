@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/cancel_download_icon" android:pathData="M12,22c5.523,0 10,-4.477 10,-10S17.523,2 12,2 2,6.477 2,12s4.477,10 10,10zM12,21.048a9.048,9.048 0,1 1,0 -18.096,9.048 9.048,0 0,1 0,18.096z" android:fillType="nonZero" />
+    <path android:fillColor="@color/cancel_download_icon" android:pathData="M16.272,7l0.728,0.728L12.728,12 17,16.272l-0.728,0.728L12,12.728 7.728,17 7,16.272 11.271,12 7,7.728 7.728,7 12,11.271 16.272,7z" android:strokeColor="@color/cancel_download_icon" android:strokeWidth="0.4" android:fillType="nonZero" />
+</vector>

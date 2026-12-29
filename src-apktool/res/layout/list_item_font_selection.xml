@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center_horizontal" android:id="@id/layoutFontSelectionItem" android:padding="@dimen/padding_layoutFontSelectionItem" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_weight="1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/text_tvFontLetterExample" android:textColor="@color/text_reader_bottom_panels" android:gravity="top" android:id="@id/tvFontLetterExample" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tvFontLetterExample" android:lines="1" android:layout_centerHorizontal="true" />
+    <TextView android:textSize="@dimen/text_tvFontNameTitle" android:textColor="@color/text_reader_bottom_panels" android:gravity="center" android:id="@id/tvFontNameTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:lines="1" android:layout_below="@id/tvFontLetterExample" android:layout_centerHorizontal="true" />
+</RelativeLayout>

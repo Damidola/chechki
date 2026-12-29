@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="28.0dip" android:width="42.0dip" android:viewportWidth="42.0" android:viewportHeight="28.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/reader_settings_menu_background" android:pathData="M36,0L6,0A6,6 0,0 0,0 6L0,22A6,6 0,0 0,6 28L36,28A6,6 0,0 0,42 22L42,6A6,6 0,0 0,36 0z" android:fillAlpha="0.15" android:fillType="nonZero" />
+    <path android:fillColor="#ffffffff" android:pathData="M12.796,23.336l-1.132,-1.132 5.605,-5.603L12,16.6V15h8v8h-1.6l0.001,-5.268 -5.605,5.604zM22,13V5h1.6v5.269l5.604,-5.605 1.132,1.132 -5.603,5.604H30V13h-8z" android:strokeColor="#ffffffff" android:strokeWidth="0.4" android:fillType="evenOdd" />
+</vector>

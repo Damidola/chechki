@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:aapt="http://schemas.android.com/aapt"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="500" android:valueFrom="@color/background_rate_us_star" android:valueTo="@color/background_rate_us_star_gradient_end_color" android:valueType="colorType" android:propertyName="fillColor" />
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="500" android:startOffset="500" android:valueFrom="@color/background_rate_us_star_gradient_end_color" android:valueTo="@color/background_rate_us_star" android:valueType="colorType" android:propertyName="fillColor" />
+</set>

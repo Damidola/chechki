@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@drawable/$avd_sidebar_header__0" xmlns:aapt="http://schemas.android.com/aapt"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <target android:name="fill_109" android:animation="@drawable/$avd_sidebar_header__1" />
+    <target android:name="cloud_1" android:animation="@drawable/$avd_sidebar_header__2" />
+    <target android:name="cloud_2" android:animation="@drawable/$avd_sidebar_header__3" />
+    <target android:name="fill_108" android:animation="@drawable/$avd_sidebar_header__4" />
+</animated-vector>

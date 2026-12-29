@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="264.0dip" android:width="344.0dip" android:viewportWidth="344.0" android:viewportHeight="264.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$mountain_library_white_widget__0" android:pathData="M0,10C0,4.477 4.477,0 10,0H334C339.523,0 344,4.477 344,10V152H0V10Z" />
+    <path android:fillColor="#ffffffff" android:pathData="M0,143.922L52.288,94.447L93.568,107.573L134.848,83.34L165.12,90.408L224.747,62.136L276.117,72.233L344,48L278.619,83.013L230.96,68.007L178.719,102.019L137.476,92.016L97.15,128.029L49.492,116.024L0,152V143.922Z" android:strokeAlpha="0.35" android:fillAlpha="0.35" android:fillType="evenOdd" />
+    <path android:fillColor="#ffffffff" android:pathData="M97.15,128.029L49.492,116.024L0,152V254C0,259.523 4.477,264 10,264H334C339.523,264 344,259.523 344,254V152V48L278.619,83.013L230.96,68.007L178.719,102.019L137.476,92.016L97.15,128.029Z" android:fillType="evenOdd" />
+</vector>

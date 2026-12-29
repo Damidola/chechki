@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="abc_action_bar_default_height_material">48.0dip</dimen>
+    <dimen name="height_book_list_item_cover_image">180.0dip</dimen>
+    <dimen name="height_bottom_panel_page_info_label">45.0dip</dimen>
+    <dimen name="height_imgBookCover_AboutBook">350.0dip</dimen>
+    <dimen name="height_layout_finish_book">264.0dip</dimen>
+    <dimen name="height_reader_page_info_label">30.0dip</dimen>
+    <item type="dimen" name="height_settings_tab">@integer/match_parent</item>
+    <dimen name="height_slider_advice_height">190.0dip</dimen>
+    <dimen name="height_top_layout_finish_book">112.0dip</dimen>
+    <dimen name="marginTop_promo_app_name">10.0dip</dimen>
+    <dimen name="marginTop_promo_cancel_button">10.0dip</dimen>
+    <dimen name="marginTop_promo_title">64.0dip</dimen>
+    <dimen name="marginTop_rateUsForeground">40.0dip</dimen>
+    <dimen name="margin_bottom_layout_pager_menu">0.0dip</dimen>
+    <dimen name="margin_color_rb_reader_settings">30.0dip</dimen>
+    <dimen name="margin_end_container_reader_settings">0.0dip</dimen>
+    <dimen name="margin_paging_reader_button">0.0dip</dimen>
+    <dimen name="margin_rateUsForegroundSides">70.0dip</dimen>
+    <dimen name="margin_reader_settings_pager_button">24.0dip</dimen>
+    <dimen name="margin_reader_splash_screen_placeholder_left">32.0dip</dimen>
+    <dimen name="margin_reader_splash_screen_placeholder_right">32.0dip</dimen>
+    <dimen name="material_time_picker_minimum_screen_height">450.0dip</dimen>
+    <dimen name="material_time_picker_minimum_screen_width">600.0dip</dimen>
+    <dimen name="max_width_imgBookCover_AboutBook">250.0dip</dimen>
+    <dimen name="mtrl_alert_dialog_background_inset_bottom">24.0dip</dimen>
+    <dimen name="mtrl_alert_dialog_background_inset_top">24.0dip</dimen>
+    <dimen name="mtrl_calendar_days_of_week_height">20.0dip</dimen>
+    <dimen name="mtrl_calendar_header_content_padding">4.0dip</dimen>
+    <dimen name="mtrl_calendar_header_height_fullscreen">96.0dip</dimen>
+    <dimen name="mtrl_calendar_header_toggle_margin_bottom">0.0dip</dimen>
+    <dimen name="mtrl_calendar_header_toggle_margin_top">0.0dip</dimen>
+    <dimen name="mtrl_calendar_landscape_header_width">104.0dip</dimen>
+    <dimen name="mtrl_calendar_selection_baseline_to_top_fullscreen">68.0dip</dimen>
+    <dimen name="mtrl_calendar_selection_text_baseline_to_top">64.0dip</dimen>
+    <dimen name="mtrl_calendar_title_baseline_to_top">24.0dip</dimen>
+    <dimen name="mtrl_calendar_title_baseline_to_top_fullscreen">32.0dip</dimen>
+    <item type="dimen" name="page_margin_bottom">5.0</item>
+    <dimen name="setting_tab_adapter_text_size">14.0sp</dimen>
+    <dimen name="size_settings_control">45.0dip</dimen>
+    <dimen name="size_settings_control_large">65.0dip</dimen>
+    <dimen name="spacing_horizontal_filter_list">3.0dip</dimen>
+    <item type="dimen" name="top_percent_step_cover_AboutBook">0.0</item>
+    <dimen name="width_cross_promo_dialog">320.0dip</dimen>
+    <dimen name="width_settings_panel">400.0dip</dimen>
+</resources>

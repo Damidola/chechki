@@ -1,0 +1,217 @@
+.class public abstract Lk71;
+.super Lxk1;
+.source "SourceFile"
+
+
+# instance fields
+.field public b:I
+
+.field public c:Z
+
+.field public d:Lpl1;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 1
+    sget-object v0, Lwk1;->h:Lwk1;
+
+    .line 2
+    .line 3
+    iget v0, v0, Lwk1;->b:I
+
+    .line 4
+    .line 5
+    sget-object v0, Lwk1;->j:Lwk1;
+
+    .line 6
+    .line 7
+    iget v0, v0, Lwk1;->b:I
+
+    .line 8
+    .line 9
+    sget-object v0, Lwk1;->k:Lwk1;
+
+    .line 10
+    .line 11
+    iget v0, v0, Lwk1;->b:I
+
+    .line 12
+    .line 13
+    return-void
+.end method
+
+
+# virtual methods
+.method public final R(Ljava/math/BigDecimal;)Ljava/lang/String;
+    .locals 4
+
+    .line 1
+    const/16 v0, 0x270f
+
+    .line 2
+    .line 3
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v1
+
+    .line 7
+    sget-object v2, Lwk1;->i:Lwk1;
+
+    .line 8
+    .line 9
+    iget v3, p0, Lk71;->b:I
+
+    .line 10
+    .line 11
+    invoke-virtual {v2, v3}, Lwk1;->a(I)Z
+
+    .line 12
+    .line 13
+    .line 14
+    move-result v2
+
+    .line 15
+    if-eqz v2, :cond_1
+
+    .line 16
+    .line 17
+    invoke-virtual {p1}, Ljava/math/BigDecimal;->scale()I
+
+    .line 18
+    .line 19
+    .line 20
+    move-result v2
+
+    .line 21
+    const/16 v3, -0x270f
+
+    .line 22
+    .line 23
+    if-lt v2, v3, :cond_0
+
+    .line 24
+    .line 25
+    if-gt v2, v0, :cond_0
+
+    .line 26
+    .line 27
+    invoke-virtual {p1}, Ljava/math/BigDecimal;->toPlainString()Ljava/lang/String;
+
+    .line 28
+    .line 29
+    .line 30
+    move-result-object p1
+
+    .line 31
+    return-object p1
+
+    .line 32
+    :cond_0
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object p1
+
+    .line 36
+    const/4 v0, 0x3
+
+    .line 37
+    new-array v0, v0, [Ljava/lang/Object;
+
+    .line 38
+    .line 39
+    const/4 v2, 0x0
+
+    .line 40
+    aput-object p1, v0, v2
+
+    .line 41
+    .line 42
+    const/4 p1, 0x1
+
+    .line 43
+    aput-object v1, v0, p1
+
+    .line 44
+    .line 45
+    const/4 p1, 0x2
+
+    .line 46
+    aput-object v1, v0, p1
+
+    .line 47
+    .line 48
+    const-string p1, "Attempt to write plain `java.math.BigDecimal` (see JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN) with illegal scale (%d): needs to be between [-%d, %d]"
+
+    .line 49
+    .line 50
+    invoke-static {p1, v0}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    .line 51
+    .line 52
+    .line 53
+    move-result-object p1
+
+    .line 54
+    invoke-static {p1}, Lxk1;->a(Ljava/lang/String;)V
+
+    .line 55
+    .line 56
+    .line 57
+    const/4 p1, 0x0
+
+    .line 58
+    throw p1
+
+    .line 59
+    :cond_1
+    invoke-virtual {p1}, Ljava/math/BigDecimal;->toString()Ljava/lang/String;
+
+    .line 60
+    .line 61
+    .line 62
+    move-result-object p1
+
+    .line 63
+    return-object p1
+.end method
+
+.method public final S(Lwk1;)Z
+    .locals 1
+
+    .line 1
+    iget v0, p0, Lk71;->b:I
+
+    .line 2
+    .line 3
+    iget p1, p1, Lwk1;->b:I
+
+    .line 4
+    .line 5
+    and-int/2addr p1, v0
+
+    .line 6
+    if-eqz p1, :cond_0
+
+    .line 7
+    .line 8
+    const/4 p1, 0x1
+
+    .line 9
+    return p1
+
+    .line 10
+    :cond_0
+    const/4 p1, 0x0
+
+    .line 11
+    return p1
+.end method

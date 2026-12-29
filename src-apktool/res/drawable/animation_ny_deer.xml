@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list android:oneshot="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:duration="100" android:drawable="@drawable/deer_1_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_2_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_3_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_4_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_5_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_6_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_7_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_8_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_9_frame" />
+    <item android:duration="100" android:drawable="@drawable/deer_10_frame" />
+</animation-list>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="4.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ProgressBar android:id="@id/prgLeftProgress" android:layout_width="0.0dip" android:layout_height="0.0dip" android:progress="0" android:progressDrawable="@drawable/shape_vertical_progress_tap_indicator" android:scaleX="-1.0" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toLeftOf="@id/prgRightProgress" app:layout_constraintTop_toTopOf="parent" style="@android:style/Widget.ProgressBar.Horizontal" />
+    <ProgressBar android:id="@id/prgRightProgress" android:layout_width="0.0dip" android:layout_height="0.0dip" android:progress="0" android:progressDrawable="@drawable/shape_vertical_progress_tap_indicator" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toRightOf="@id/prgLeftProgress" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" style="@android:style/Widget.ProgressBar.Horizontal" />
+</androidx.constraintlayout.widget.ConstraintLayout>

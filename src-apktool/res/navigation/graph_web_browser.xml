@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation android:id="@id/graph_opds"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <fragment android:label="OpdsListFragment" android:name="com.reader.books.gui.fragments.OpdsListFragment" android:id="@id/opdsListFragment">
+        <action android:id="@id/action_opdsListFragment_to_opdsPublicationFragment" app:destination="@id/opdsPublicationFragment" />
+        <action android:id="@id/action_opdsListFragment_self" app:destination="@id/opdsListFragment" />
+        <argument android:name="url" app:argType="string" />
+        <argument android:name="title" app:argType="string" />
+        <argument android:name="canGoBackToWebView" app:argType="boolean" />
+    </fragment>
+    <fragment android:label="OpdsPublicationFragment" android:name="com.reader.books.gui.fragments.OpdsPublicationFragment" android:id="@id/opdsPublicationFragment">
+        <action android:id="@id/action_opdsPublicationFragment_to_opdsListFragment" app:destination="@id/opdsListFragment" />
+        <argument android:name="publicationInfo" app:argType="com.reader.books.interactors.opdsnav.PublicationInfo" />
+    </fragment>
+    <fragment android:label="WebBrowserFragment" android:name="com.reader.books.gui.fragments.WebBrowserFragment" android:id="@id/webBrowserFragment">
+        <action android:id="@id/action_webBrowserFragment_to_opdsListFragment" app:destination="@id/opdsListFragment" />
+        <argument android:name="startUrl" app:argType="string" />
+    </fragment>
+    <fragment android:label="FindOnWebFragment" android:name="com.reader.books.gui.fragments.FindOnWebFragment" android:id="@id/findOnWebFragment">
+        <action android:id="@id/action_findOnWebFragment_to_webBrowserFragment" app:destination="@id/webBrowserFragment" />
+    </fragment>
+</navigation>

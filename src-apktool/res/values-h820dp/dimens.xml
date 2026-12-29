@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="bias_imgHidden">0.3</item>
+    <dimen name="height_book_list_item_cover_image">170.0dip</dimen>
+    <dimen name="padding_layoutFontSelectionItem">0.0dip</dimen>
+    <dimen name="text_tab_settings_sections">16.0sp</dimen>
+    <dimen name="text_tvFontLetterExample">35.0sp</dimen>
+    <dimen name="text_tvFontNameTitle">26.0sp</dimen>
+</resources>

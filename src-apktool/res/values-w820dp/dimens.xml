@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="bias_imgHidden">0.3</item>
+    <dimen name="height_book_list_item_cover_image">230.0dip</dimen>
+    <item type="dimen" name="top_percent_step_cover_AboutBook">0.2</item>
+</resources>

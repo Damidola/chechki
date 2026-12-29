@@ -1,0 +1,119 @@
+.class final Lcom/google/api/client/http/apache/ContentEntity;
+.super Lorg/apache/http/entity/AbstractHttpEntity;
+.source "SourceFile"
+
+
+# instance fields
+.field private final contentLength:J
+
+.field private final streamingContent:Lub3;
+
+
+# direct methods
+.method public constructor <init>(JLub3;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lorg/apache/http/entity/AbstractHttpEntity;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-wide p1, p0, Lcom/google/api/client/http/apache/ContentEntity;->contentLength:J
+
+    .line 5
+    .line 6
+    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 7
+    .line 8
+    .line 9
+    iput-object p3, p0, Lcom/google/api/client/http/apache/ContentEntity;->streamingContent:Lub3;
+
+    .line 10
+    .line 11
+    return-void
+.end method
+
+
+# virtual methods
+.method public getContent()Ljava/io/InputStream;
+    .locals 1
+
+    .line 1
+    new-instance v0, Ljava/lang/UnsupportedOperationException;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    throw v0
+.end method
+
+.method public getContentLength()J
+    .locals 2
+
+    .line 1
+    iget-wide v0, p0, Lcom/google/api/client/http/apache/ContentEntity;->contentLength:J
+
+    .line 2
+    .line 3
+    return-wide v0
+.end method
+
+.method public isRepeatable()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public isStreaming()Z
+    .locals 1
+
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public writeTo(Ljava/io/OutputStream;)V
+    .locals 5
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .line 1
+    iget-wide v0, p0, Lcom/google/api/client/http/apache/ContentEntity;->contentLength:J
+
+    .line 2
+    .line 3
+    const-wide/16 v2, 0x0
+
+    .line 4
+    .line 5
+    cmp-long v4, v0, v2
+
+    .line 6
+    .line 7
+    if-eqz v4, :cond_0
+
+    .line 8
+    .line 9
+    iget-object v0, p0, Lcom/google/api/client/http/apache/ContentEntity;->streamingContent:Lub3;
+
+    .line 10
+    .line 11
+    invoke-interface {v0, p1}, Lub3;->writeTo(Ljava/io/OutputStream;)V
+
+    .line 12
+    .line 13
+    .line 14
+    :cond_0
+    return-void
+.end method

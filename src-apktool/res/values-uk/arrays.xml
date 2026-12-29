@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="book_list_sort_modes">
+        <item>За датою</item>
+        <item>За назвою</item>
+        <item>За автором</item>
+        <item>За сторінками</item>
+        <item>За оцінкою</item>
+        <item>За жанром</item>
+        <item>За мовою</item>
+        <item>Автори А–Я</item>
+    </string-array>
+    <string-array name="book_navigation_pages_empty_state_titles">
+        <item>У цьому файлі немає змісту</item>
+        <item>Тут будуть ваші закладки</item>
+        <item>Тут будуть ваші нотатки й цитати</item>
+        <item>Нічого не знайдено</item>
+    </string-array>
+    <string-array name="book_navigation_pages_titles">
+        <item>Зміст</item>
+        <item>Закладки</item>
+        <item>Збережено</item>
+    </string-array>
+    <string-array name="settings_pages_titles">
+        <item>Читання</item>
+        <item>Керування</item>
+    </string-array>
+    <string-array name="shelf_list_sort_modes">
+        <item>За датою</item>
+        <item>За назвою</item>
+    </string-array>
+    <string-array name="tabs_library">
+        <item>Книжки</item>
+        <item>Полиці</item>
+    </string-array>
+</resources>

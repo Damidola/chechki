@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:background="@color/background_white_black" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.reader.books.gui.views.viewcontroller.PaginatorRecyclerView android:id="@id/rvCatalog" android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fadeScrollbars="false" />
+    <RelativeLayout android:id="@id/vgErrorMessage" android:background="@color/black_70_opacity" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingBottom="@dimen/height_actionBar_no_top_offset" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="22.0sp" android:textColor="@android:color/white" android:gravity="center" android:id="@id/tvErrorMessage" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/err_failed_to_get_data" />
+            <TextView android:textSize="22.0sp" android:textColor="@android:color/white" android:id="@id/tvRefresh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="@string/tvRefresh" />
+        </LinearLayout>
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/vgNoDataMessage" android:background="@color/black_70_opacity" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingBottom="@dimen/height_actionBar_no_top_offset" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="22.0sp" android:textColor="@android:color/white" android:gravity="center" android:id="@id/tvNoDataMessage" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/msg_no_data_found" />
+        </LinearLayout>
+    </RelativeLayout>
+    <com.reader.books.gui.views.FootnoteProgressBar android:layout_gravity="bottom" android:id="@id/prgLoadingFooter" android:layout_width="fill_parent" android:layout_height="@dimen/height_footnote_progress_bar" android:src="@color/gray_manatee" />
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_height">260.0dip</dimen>
+    <dimen name="widget_item_height">158.0dip</dimen>
+    <dimen name="widget_item_width">96.0dip</dimen>
+    <dimen name="widget_list_item_inner_margin">12.0dip</dimen>
+    <dimen name="widget_list_item_out_margin">16.0dip</dimen>
+    <dimen name="widget_width">360.0dip</dimen>
+</resources>

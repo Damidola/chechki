@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/blue_vert_seekbar_progress" />
+                    <size android:height="@dimen/size_auto_bright_button" android:width="@dimen/size_auto_bright_button" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_checked="false">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="@color/blue_settings_medium_bright_45_opacity" />
+                    <size android:height="@dimen/size_auto_bright_button" android:width="@dimen/size_auto_bright_button" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

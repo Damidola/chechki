@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="77.0dip" android:width="97.0dip" android:viewportWidth="97.0" android:viewportHeight="77.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/background_sync_cloud" android:pathData="M0,52.494c0,13.422 10.687,24.284 23.893,24.284h64.711c12.932,0 23.395,-10.862 23.395,-24.284 0.07,-11.252 -5.162,-19.225 -11.946,-22.767C100.053,13.786 89.6,1.902 76.657,0.89 62.72,-0.122 55.253,5.949 52.267,11.514 39.821,9.996 28.87,17.079 26.88,27.197 12.02,27.197 0,38.51 0,52.494" android:fillType="evenOdd" />
+</vector>

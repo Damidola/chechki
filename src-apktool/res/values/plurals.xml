@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="booksCount">
+        <item quantity="other">%1$d books</item>
+        <item quantity="one">%1$d book</item>
+    </plurals>
+    <plurals name="days_elapsed">
+        <item quantity="other">days ago</item>
+        <item quantity="one">day ago</item>
+    </plurals>
+    <plurals name="days_passed">
+        <item quantity="other">days</item>
+        <item quantity="one">day</item>
+    </plurals>
+    <plurals name="files_count">
+        <item quantity="other">%1$d files</item>
+        <item quantity="one">%1$d file</item>
+    </plurals>
+    <plurals name="hours_elapsed">
+        <item quantity="other">hours ago</item>
+        <item quantity="one">hour ago</item>
+    </plurals>
+    <plurals name="hours_passed">
+        <item quantity="other">hours</item>
+        <item quantity="one">hour</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_days">
+        <item quantity="other">in %d days</item>
+        <item quantity="one">tomorrow</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_hours">
+        <item quantity="other">in %d hours</item>
+        <item quantity="one">in 1 hour</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_minutes">
+        <item quantity="other">in %d mins</item>
+        <item quantity="one">in 1 min</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_seconds">
+        <item quantity="other">in %d secs</item>
+        <item quantity="one">in 1 sec</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_days_ago">
+        <item quantity="other">%d days ago</item>
+        <item quantity="one">yesterday</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_hours_ago">
+        <item quantity="other">%d hours ago</item>
+        <item quantity="one">1 hour ago</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_minutes_ago">
+        <item quantity="other">%d mins ago</item>
+        <item quantity="one">1 min ago</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_seconds_ago">
+        <item quantity="other">%d secs ago</item>
+        <item quantity="one">1 sec ago</item>
+    </plurals>
+    <plurals name="joda_time_android_duration_hours">
+        <item quantity="other">%d hours</item>
+        <item quantity="one">1 hour</item>
+    </plurals>
+    <plurals name="joda_time_android_duration_minutes">
+        <item quantity="other">%d minutes</item>
+        <item quantity="one">1 minute</item>
+    </plurals>
+    <plurals name="joda_time_android_duration_seconds">
+        <item quantity="other">%d seconds</item>
+        <item quantity="one">1 second</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_days">
+        <item quantity="other">in %d days</item>
+        <item quantity="one">tomorrow</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_hours">
+        <item quantity="other">in %d hours</item>
+        <item quantity="one">in 1 hour</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_minutes">
+        <item quantity="other">in %d minutes</item>
+        <item quantity="one">in 1 minute</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_seconds">
+        <item quantity="other">in %d seconds</item>
+        <item quantity="one">in 1 second</item>
+    </plurals>
+    <plurals name="joda_time_android_num_days_ago">
+        <item quantity="other">%d days ago</item>
+        <item quantity="one">yesterday</item>
+    </plurals>
+    <plurals name="joda_time_android_num_hours_ago">
+        <item quantity="other">%d hours ago</item>
+        <item quantity="one">1 hour ago</item>
+    </plurals>
+    <plurals name="joda_time_android_num_minutes_ago">
+        <item quantity="other">%d minutes ago</item>
+        <item quantity="one">1 minute ago</item>
+    </plurals>
+    <plurals name="joda_time_android_num_seconds_ago">
+        <item quantity="other">%d seconds ago</item>
+        <item quantity="one">1 second ago</item>
+    </plurals>
+    <plurals name="minutes_elapsed">
+        <item quantity="other">minutes ago</item>
+        <item quantity="one">minute ago</item>
+    </plurals>
+    <plurals name="minutes_passed">
+        <item quantity="other">minutes</item>
+        <item quantity="one">minute</item>
+    </plurals>
+    <plurals name="msg_books_took_off_the_shelf">
+        <item quantity="other">%1$d books are off the shelf, but they are still in your library.</item>
+        <item quantity="one">The book is off the shelf, but it is still in your library.</item>
+    </plurals>
+    <plurals name="msg_download_of_some_books_have_been_started">
+        <item quantity="other">Downloading %1$d books</item>
+        <item quantity="one">Downloading %1$d book</item>
+    </plurals>
+    <plurals name="msg_remove_books_confirmation">
+        <item quantity="other">Remove %1$d books from the app? They will remain on the phone, but they will not be in the app</item>
+        <item quantity="one">Remove %1$d book from the app? It will remain on the phone, but it will not be in the app</item>
+    </plurals>
+    <plurals name="msg_remove_cloud_books_confirmation">
+        <item quantity="other">Remove %1$d books from the app?</item>
+        <item quantity="one">Remove %1$d book from the app?</item>
+    </plurals>
+    <plurals name="msg_some_audio">
+        <item quantity="other">%1$d audio</item>
+        <item quantity="one">%1$d audio</item>
+    </plurals>
+    <plurals name="msg_some_books">
+        <item quantity="other">%1$d books</item>
+        <item quantity="one">%1$d book</item>
+    </plurals>
+    <plurals name="msg_some_books_added_on_finished_shelf">
+        <item quantity="other">Books added to Finished</item>
+        <item quantity="one">Book added to Finished</item>
+    </plurals>
+    <plurals name="msg_some_books_added_on_shelf">
+        <item quantity="other">Books added to the shelf</item>
+        <item quantity="one">Book added to the shelf</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_added">
+        <item quantity="other">%1$d books added</item>
+        <item quantity="one">%1$d book added</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_added_from_cloud">
+        <item quantity="other">%1$d books added from the cloud</item>
+        <item quantity="one">%1$d book added from the cloud</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_added_from_downloads">
+        <item quantity="other">%1$d books added from Downloads</item>
+        <item quantity="one">%1$d book added from Downloads</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_deleted_from_cloud">
+        <item quantity="other">You deleted %1$d books from the cloud. Do you want to remove these books from this device?</item>
+        <item quantity="one">You deleted %1$d book from the cloud. Do you want to remove the book from this device?</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_removed">
+        <item quantity="other">%1$d books removed</item>
+        <item quantity="one">%1$d book removed</item>
+    </plurals>
+    <plurals name="msg_some_books_removed_from_finished_shelf">
+        <item quantity="other">Books taken out of Finished</item>
+        <item quantity="one">Book taken out of Finished</item>
+    </plurals>
+    <plurals name="msg_some_files_have_been_added">
+        <item quantity="other">%1$d files added</item>
+        <item quantity="one">%1$d file added</item>
+    </plurals>
+    <plurals name="msg_some_folders_have_been_added">
+        <item quantity="other">%1$d shelves</item>
+        <item quantity="one">%1$d shelf</item>
+    </plurals>
+    <plurals name="msg_some_folders_have_been_removed">
+        <item quantity="other">%1$d shelves removed</item>
+        <item quantity="one">%1$d shelf removed</item>
+    </plurals>
+    <plurals name="msg_some_fonts">
+        <item quantity="other">%1$d fonts</item>
+        <item quantity="one">%1$d font</item>
+    </plurals>
+    <plurals name="msg_some_fonts_have_been_added">
+        <item quantity="other">%1$d fonts added</item>
+        <item quantity="one">%1$d font added</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d new notifications</item>
+        <item quantity="one">%d new notification</item>
+    </plurals>
+    <plurals name="search_result_match">
+        <item quantity="other">%1$d matches FOUND</item>
+        <item quantity="one">%1$d match FOUND</item>
+    </plurals>
+    <plurals name="tvBookWaitingDownload">
+        <item quantity="other">%1$d books are waiting to be downloaded</item>
+        <item quantity="one">%1$d book is waiting to be downloaded</item>
+    </plurals>
+    <plurals name="tvBooksCountTitle">
+        <item quantity="other">books</item>
+        <item quantity="one">book</item>
+    </plurals>
+    <plurals name="tvBooksCountTitleNumber">
+        <item quantity="other">%1$d books</item>
+        <item quantity="one">%1$d book</item>
+    </plurals>
+    <plurals name="tvBooksFound">
+        <item quantity="other">%1$d books found</item>
+        <item quantity="one">%1$d book found</item>
+    </plurals>
+    <plurals name="tvMissingBannerEditModeText">
+        <item quantity="other">You have %1$d books without a file</item>
+        <item quantity="one">You have %1$d book without a file</item>
+    </plurals>
+    <plurals name="tvMissingBooksMessage">
+        <item quantity="other">"You've deleted %1$d books from your device. They are no longer available in eBoox"</item>
+        <item quantity="one">"You've deleted %1$d book from your device. It is no longer available in eBoox"</item>
+    </plurals>
+</resources>

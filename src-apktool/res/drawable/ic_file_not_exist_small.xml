@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/file_not_exist_icon" android:pathData="M12.331,5.2H20c1.542,0 2.8,1.258 2.8,2.8v10c0,1.542 -1.258,2.8 -2.8,2.8H4c-1.542,0 -2.8,-1.258 -2.8,-2.8l0.01,-12c0,-1.543 1.249,-2.8 2.79,-2.8h6.331l2,2zM9.67,4.8H4c-0.655,0 -1.19,0.539 -1.19,1.2L2.8,18c0,0.658 0.542,1.2 1.2,1.2h16c0.658,0 1.2,-0.542 1.2,-1.2V8c0,-0.658 -0.542,-1.2 -1.2,-1.2h-8.331l-2,-2z" android:fillType="nonZero" />
+    <path android:fillColor="@color/file_not_exist_icon" android:pathData="M13,18h-2v-2h2v2zM13,14h-2L11,8h2v6z" android:fillType="evenOdd" />
+</vector>

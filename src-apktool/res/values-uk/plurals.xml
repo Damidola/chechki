@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="booksCount">
+        <item quantity="other">%1$d книг</item>
+        <item quantity="one">%1$d книга</item>
+        <item quantity="few">%1$d книжки</item>
+        <item quantity="many">%1$d книг</item>
+    </plurals>
+    <plurals name="days_elapsed">
+        <item quantity="other">днів тому</item>
+        <item quantity="one">день тому</item>
+        <item quantity="few">дні тому</item>
+        <item quantity="many">днів тому</item>
+    </plurals>
+    <plurals name="days_passed">
+        <item quantity="other">днів</item>
+        <item quantity="one">день</item>
+        <item quantity="few">дні</item>
+        <item quantity="many">днів</item>
+    </plurals>
+    <plurals name="files_count">
+        <item quantity="other">%1$d файлів</item>
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файли</item>
+        <item quantity="many">%1$d файлів</item>
+    </plurals>
+    <plurals name="hours_elapsed">
+        <item quantity="other">годин тому</item>
+        <item quantity="one">годину тому</item>
+        <item quantity="few">години тому</item>
+        <item quantity="many">годин тому</item>
+    </plurals>
+    <plurals name="hours_passed">
+        <item quantity="other">годин</item>
+        <item quantity="one">година</item>
+        <item quantity="few">години</item>
+        <item quantity="many">годин</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_days">
+        <item quantity="other">через %d дн.</item>
+        <item quantity="one">завтра</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_hours">
+        <item quantity="other">через %d год.</item>
+        <item quantity="one">через 1 год.</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_minutes">
+        <item quantity="other">через %d хв.</item>
+        <item quantity="one">через 1 хв.</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_in_num_seconds">
+        <item quantity="other">через %d сек.</item>
+        <item quantity="one">через 1 с.</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_days_ago">
+        <item quantity="other">%d дн. тому</item>
+        <item quantity="one">учора</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_hours_ago">
+        <item quantity="other">%d год. тому</item>
+        <item quantity="one">1 годину тому</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_minutes_ago">
+        <item quantity="other">%d хв. тому</item>
+        <item quantity="one">1 хв. тому</item>
+    </plurals>
+    <plurals name="joda_time_android_abbrev_num_seconds_ago">
+        <item quantity="other">%d сек. тому</item>
+        <item quantity="one">1 сек. тому</item>
+    </plurals>
+    <plurals name="joda_time_android_duration_hours">
+        <item quantity="other">%d год</item>
+        <item quantity="one">1 год</item>
+    </plurals>
+    <plurals name="joda_time_android_duration_minutes">
+        <item quantity="other">%d хв</item>
+        <item quantity="one">1 хв</item>
+    </plurals>
+    <plurals name="joda_time_android_duration_seconds">
+        <item quantity="other">%d с</item>
+        <item quantity="one">1 с</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_days">
+        <item quantity="other">через %d дн.</item>
+        <item quantity="one">завтра</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_hours">
+        <item quantity="other">через %d год.</item>
+        <item quantity="one">через 1 год.</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_minutes">
+        <item quantity="other">через %d хв.</item>
+        <item quantity="one">через 1 хв.</item>
+    </plurals>
+    <plurals name="joda_time_android_in_num_seconds">
+        <item quantity="other">через %d сек.</item>
+        <item quantity="one">через 1 сек.</item>
+    </plurals>
+    <plurals name="joda_time_android_num_days_ago">
+        <item quantity="other">%d дн. тому</item>
+        <item quantity="one">учора</item>
+    </plurals>
+    <plurals name="joda_time_android_num_hours_ago">
+        <item quantity="other">%d год. тому</item>
+        <item quantity="one">1 год. тому</item>
+    </plurals>
+    <plurals name="joda_time_android_num_minutes_ago">
+        <item quantity="other">%d хв. тому</item>
+        <item quantity="one">1 хвилину тому</item>
+    </plurals>
+    <plurals name="joda_time_android_num_seconds_ago">
+        <item quantity="other">%d сек. тому</item>
+        <item quantity="one">1 сек. тому</item>
+    </plurals>
+    <plurals name="minutes_elapsed">
+        <item quantity="other">хвилин тому</item>
+        <item quantity="one">хвилину тому</item>
+        <item quantity="few">хвилини тому</item>
+        <item quantity="many">хвилин тому</item>
+    </plurals>
+    <plurals name="minutes_passed">
+        <item quantity="other">хвилин</item>
+        <item quantity="one">хвилина</item>
+        <item quantity="few">хвилини</item>
+        <item quantity="many">хвилин</item>
+    </plurals>
+    <plurals name="msg_books_took_off_the_shelf">
+        <item quantity="other">%1$d книг знято з полиці, але вони залишилися у вашій бібліотеці.</item>
+        <item quantity="one">%1$d книгу знято з полиці, але вона залишилася у вашій бібліотеці.</item>
+        <item quantity="few">%1$d книжки знято з полиці, але вони залишилися у вашій бібліотеці.</item>
+        <item quantity="many">%1$d книг знято з полиці, але вони залишилися у вашій бібліотеці.</item>
+    </plurals>
+    <plurals name="msg_download_of_some_books_have_been_started">
+        <item quantity="other">Завантажується %1$d книг</item>
+        <item quantity="one">Завантажується %1$d книга</item>
+        <item quantity="few">Завантажуються %1$d книжки</item>
+        <item quantity="many">Завантажується %1$d книг</item>
+    </plurals>
+    <plurals name="msg_remove_books_confirmation">
+        <item quantity="other">Видалити %1$d книг з додатка? Вони залишаться на телефоні, але в додатку їх не буде</item>
+        <item quantity="one">Видалити %1$d книгу з додатка? Вона залишиться на телефоні, але в додатку її не буде</item>
+        <item quantity="few">Видалити %1$d книжки з додатка? Вони залишаться на телефоні, але в додатку їх не буде</item>
+        <item quantity="many">Видалити %1$d книг з додатка? Вони залишаться на телефоні, але в додатку їх не буде</item>
+    </plurals>
+    <plurals name="msg_remove_cloud_books_confirmation">
+        <item quantity="other">Видалити %1$d книг з додатка?</item>
+        <item quantity="one">Видалити %1$d книгу з додатка?</item>
+        <item quantity="few">Видалити %1$d книжки з додатка?</item>
+        <item quantity="many">Видалити %1$d книг з додатка?</item>
+    </plurals>
+    <plurals name="msg_some_audio">
+        <item quantity="other">%1$d аудіо</item>
+        <item quantity="one">%1$d аудіо</item>
+        <item quantity="few">%1$d аудіо</item>
+        <item quantity="many">%1$d аудіо</item>
+    </plurals>
+    <plurals name="msg_some_books">
+        <item quantity="other">%1$d книг</item>
+        <item quantity="one">%1$d книга</item>
+        <item quantity="few">%1$d книжки</item>
+        <item quantity="many">%1$d книг</item>
+    </plurals>
+    <plurals name="msg_some_books_added_on_finished_shelf">
+        <item quantity="other">Книги додано в «Прочитане»</item>
+        <item quantity="one">Книгу додано в «Прочитане»</item>
+        <item quantity="few">Книжки додано в «Прочитане»</item>
+        <item quantity="many">Книги додано в «Прочитане»</item>
+    </plurals>
+    <plurals name="msg_some_books_added_on_shelf">
+        <item quantity="other">Книги додано на полицю</item>
+        <item quantity="one">Книгу додано на полицю</item>
+        <item quantity="few">Книжки додано на полицю</item>
+        <item quantity="many">Книги додано на полицю</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_added">
+        <item quantity="other">Додано %1$d книг</item>
+        <item quantity="one">Додано %1$d книгу</item>
+        <item quantity="few">Додано %1$d книжки</item>
+        <item quantity="many">Додано %1$d книг</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_added_from_cloud">
+        <item quantity="other">Додано %1$d книг із хмари</item>
+        <item quantity="one">Додано %1$d книгу з хмари</item>
+        <item quantity="few">Додано %1$d книжки з хмари</item>
+        <item quantity="many">Додано %1$d книг із хмари</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_added_from_downloads">
+        <item quantity="other">Додано %1$d книг із завантажень</item>
+        <item quantity="one">Додано %1$d книгу із завантажень</item>
+        <item quantity="few">Додано %1$d книжки із завантажень</item>
+        <item quantity="many">Додано %1$d книг із завантажень</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_deleted_from_cloud">
+        <item quantity="other">Ви видалили %1$d книг у хмарі. Видалити ці книги з пристрою?</item>
+        <item quantity="one">Ви видалили %1$d книгу у хмарі. Видалити її також із пристрою?</item>
+        <item quantity="few">Ви видалили %1$d книжки у хмарі. Видалити ці книжки з пристрою?</item>
+        <item quantity="many">Ви видалили %1$d книг у хмарі. Видалити ці книги з пристрою?</item>
+    </plurals>
+    <plurals name="msg_some_books_have_been_removed">
+        <item quantity="other">Видалено %1$d книг</item>
+        <item quantity="one">Видалено %1$d книгу</item>
+        <item quantity="few">Видалено %1$d книжки</item>
+        <item quantity="many">Видалено %1$d книг</item>
+    </plurals>
+    <plurals name="msg_some_books_removed_from_finished_shelf">
+        <item quantity="other">Книги прибрано з «Прочитаного»</item>
+        <item quantity="one">Книгу прибрано з «Прочитаного»</item>
+        <item quantity="few">Книжки прибрано з «Прочитаного»</item>
+        <item quantity="many">Книги прибрано з «Прочитаного»</item>
+    </plurals>
+    <plurals name="msg_some_files_have_been_added">
+        <item quantity="other">%1$d файлів додано</item>
+        <item quantity="one">%1$d файл додано</item>
+        <item quantity="few">%1$d файли додано</item>
+        <item quantity="many">%1$d файлів додано</item>
+    </plurals>
+    <plurals name="msg_some_folders_have_been_added">
+        <item quantity="other">%1$d полиць</item>
+        <item quantity="one">%1$d полиця</item>
+        <item quantity="few">%1$d полиці</item>
+        <item quantity="many">%1$d полиць</item>
+    </plurals>
+    <plurals name="msg_some_folders_have_been_removed">
+        <item quantity="other">Видалено %1$d полиць</item>
+        <item quantity="one">Видалено %1$d полицю</item>
+        <item quantity="few">Видалено %1$d полиці</item>
+        <item quantity="many">Видалено %1$d полиць</item>
+    </plurals>
+    <plurals name="msg_some_fonts">
+        <item quantity="other">%1$d шрифтів</item>
+        <item quantity="one">%1$d шрифт</item>
+        <item quantity="few">%1$d шрифти</item>
+        <item quantity="many">%1$d шрифтів</item>
+    </plurals>
+    <plurals name="msg_some_fonts_have_been_added">
+        <item quantity="other">Додано %1$d шрифтів</item>
+        <item quantity="one">Додано %1$d шрифт</item>
+        <item quantity="few">Додано %1$d шрифти</item>
+        <item quantity="many">Додано %1$d шрифтів</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d нового сповіщення</item>
+        <item quantity="one">%d нове сповіщення</item>
+        <item quantity="few">%d нові сповіщення</item>
+        <item quantity="many">%d нових сповіщень</item>
+    </plurals>
+    <plurals name="search_result_match">
+        <item quantity="other">ЗНАЙДЕНО %1$d збігів</item>
+        <item quantity="one">ЗНАЙДЕНО %1$d збіг</item>
+        <item quantity="few">ЗНАЙДЕНО %1$d збіги</item>
+        <item quantity="many">ЗНАЙДЕНО %1$d збігів</item>
+    </plurals>
+    <plurals name="tvBookWaitingDownload">
+        <item quantity="other">%1$d книг чекають завантаження</item>
+        <item quantity="one">%1$d книга чекає завантаження</item>
+        <item quantity="few">%1$d книжки чекають завантаження</item>
+        <item quantity="many">%1$d книг чекають завантаження</item>
+    </plurals>
+    <plurals name="tvBooksCountTitle">
+        <item quantity="other">книг</item>
+        <item quantity="one">книга</item>
+        <item quantity="few">книжки</item>
+        <item quantity="many">книг</item>
+    </plurals>
+    <plurals name="tvBooksCountTitleNumber">
+        <item quantity="other">%1$d книг</item>
+        <item quantity="one">%1$d книга</item>
+        <item quantity="few">%1$d книжки</item>
+        <item quantity="many">%1$d книг</item>
+    </plurals>
+    <plurals name="tvBooksFound">
+        <item quantity="other">Знайдено %1$d книг</item>
+        <item quantity="one">Знайдено %1$d книгу</item>
+        <item quantity="few">Знайдено %1$d книжки</item>
+        <item quantity="many">Знайдено %1$d книг</item>
+    </plurals>
+    <plurals name="tvMissingBannerEditModeText">
+        <item quantity="other">У вас є %1$d книг без файлу</item>
+        <item quantity="one">У вас є %1$d книга без файлу</item>
+        <item quantity="few">У вас є %1$d книжки без файлу</item>
+        <item quantity="many">У вас є %1$d книг без файлу</item>
+    </plurals>
+    <plurals name="tvMissingBooksMessage">
+        <item quantity="other">Ви видалили %1$d книг із пристрою. Вони більше недоступні в eBoox</item>
+        <item quantity="one">Ви видалили %1$d книгу з пристрою. Вона більше недоступна в eBoox</item>
+        <item quantity="few">Ви видалили %1$d книжки з пристрою. Вони більше недоступні в eBoox</item>
+        <item quantity="many">Ви видалили %1$d книг із пристрою. Вони більше недоступні в eBoox</item>
+    </plurals>
+</resources>

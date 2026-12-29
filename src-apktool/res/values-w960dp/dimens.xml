@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="height_top_layout_finish_book">112.0dip</dimen>
+    <dimen name="margin_layout_finish_book">24.0dip</dimen>
+</resources>

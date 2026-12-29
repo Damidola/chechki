@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="height_imgBookCover_AboutBook">250.0dip</dimen>
+    <dimen name="max_width_imgBookCover_AboutBook">170.0dip</dimen>
+</resources>

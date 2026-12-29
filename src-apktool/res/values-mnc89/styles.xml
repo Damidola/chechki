@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="EbxPlus">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0.0dip</item>
+    </style>
+    <style name="EbxSide" parent="@style/TextAppearance.AppCompat.Body2">
+        <item name="android:textSize">23.0sp</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="fontFamily">monospace</item>
+    </style>
+</resources>

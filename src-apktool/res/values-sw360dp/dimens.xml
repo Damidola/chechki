@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="height_imgCloud">120.0dip</dimen>
+    <dimen name="height_tvWaitBottom">96.0dip</dimen>
+    <dimen name="marginBottom_imgCatWatching">60.0dip</dimen>
+    <dimen name="marginTop_layoutRateStars">6.0dip</dimen>
+    <dimen name="paddingBottom_tvWaitBottom">20.0dip</dimen>
+    <dimen name="paddingTop_tvDataImportTitle">30.0dip</dimen>
+    <dimen name="size_imgCatWatching">200.0dip</dimen>
+    <dimen name="size_imgLightning">160.0dip</dimen>
+    <dimen name="width_imgCloud">150.0dip</dimen>
+</resources>

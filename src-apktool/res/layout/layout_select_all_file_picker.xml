@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/blue_main_background" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="18.0sp" android:textStyle="normal" android:textColor="#ffffffff" android:id="@id/tvSelectAll" android:paddingBottom="12.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:layout_marginRight="8.0dip" android:text="@string/tvSelectAll" android:lineSpacingExtra="2.0sp" android:layout_marginEnd="8.0dip" app:fontFamily="sans-serif" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintRight_toLeftOf="@id/cbSelectAll" app:layout_constraintTop_toTopOf="parent" />
+    <CheckBox android:id="@id/cbSelectAll" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="20.0dip" android:layout_marginBottom="12.0dip" android:layout_marginEnd="20.0dip" app:layout_constraintBottom_toBottomOf="@id/tvSelectAll" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="@id/tvSelectAll" style="@style/chkSelectAllFilePicker" />
+</androidx.constraintlayout.widget.ConstraintLayout>

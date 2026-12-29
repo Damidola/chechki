@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="mtrl_calendar_header_orientation">0</integer>
+    <integer name="mtrl_calendar_selection_text_lines">6</integer>
+    <integer name="reader_expanding_edit_text_max_lines">3</integer>
+    <integer name="visibility_empty_book_list_image">2</integer>
+    <integer name="visibility_imgBookCoverBlurred">0</integer>
+    <integer name="visibility_imgRateUsCat_dialog">2</integer>
+    <integer name="visibility_sidebar_menu_header">2</integer>
+    <integer name="visibility_tvRateUsTitle">2</integer>
+</resources>

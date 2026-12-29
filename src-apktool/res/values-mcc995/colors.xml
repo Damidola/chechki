@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ebx_accent">#ff475569</color>
+    <color name="background_book_list">#fff5f6f7</color>
+    <color name="background_file_import_info">#fff5f6f7</color>
+    <color name="background_file_import_info_items">#ffffffff</color>
+    <color name="background_fragment_book_shop">#fff5f6f7</color>
+    <color name="background_main_black_white">#ffffffff</color>
+    <color name="background_main_color">#ffffffff</color>
+    <color name="background_missing_books_banner">#fff5f6f7</color>
+    <color name="background_missing_books_banner_edit_mode">#fff5f6f7</color>
+    <color name="background_shelf_details">#fff5f6f7</color>
+    <color name="background_shelf_list">#fff5f6f7</color>
+    <color name="background_shop_book_card">#ffffffff</color>
+    <color name="background_sync_cards">#ffffffff</color>
+    <color name="background_sync_screen">#fff5f6f7</color>
+    <color name="background_web_browser_toolbar">#fff5f6f7</color>
+    <color name="background_white_black">#fff5f6f7</color>
+    <color name="ebx_ridge">#ffcbcfd5</color>
+    <color name="ebx_star">#ff394454</color>
+    <color name="orange_losos">#ff5d697b</color>
+    <color name="orange_losos_80_opacity">#cc5d697b</color>
+    <color name="orange_losos_bleached">#ff7e8896</color>
+    <color name="orange_losos_darker">#ff475569</color>
+    <color name="orange_pinkish">#ff596678</color>
+    <color name="pink_carnation">#ff475569</color>
+    <color name="pink_dark">#ff3e4b5c</color>
+    <color name="pink_light">#ffdadde1</color>
+    <color name="pink_light2">#ff7e8896</color>
+    <color name="pink_losos">#ff475569</color>
+    <color name="pink_sweet">#ff9aa2ac</color>
+    <color name="red_cerise">#ff475569</color>
+    <color name="splash_gradient_center_color">#ff343f50</color>
+    <color name="splash_gradient_start_color">#ff717d8f</color>
+</resources>

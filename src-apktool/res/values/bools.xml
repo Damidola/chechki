@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="abc_action_bar_embed_tabs">true</bool>
+    <bool name="abc_config_actionMenuItemAllCaps">true</bool>
+    <bool name="align_arrow_title_empty_books">false</bool>
+    <bool name="allow_two_columns_mode">false</bool>
+    <bool name="expand_title_hidden_empty_books">false</bool>
+    <bool name="hide_last_read_book_block">false</bool>
+    <bool name="is_landscape">false</bool>
+    <bool name="is_tablet">false</bool>
+    <bool name="place_finished_snackbar_to_start">false</bool>
+    <bool name="show_search_bar_in_empty_book_list_screen">true</bool>
+    <bool name="use_compact_fonts_selector">true</bool>
+    <bool name="use_cover_as_background_in_contents_screen">true</bool>
+    <bool name="use_dark_text_for_status_bar">false</bool>
+    <bool name="use_two_columns_mode_as_default">false</bool>
+</resources>

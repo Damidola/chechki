@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="3.0dip" android:top="3.0dip" android:right="1.0dip" android:bottom="1.0dip">
+        <shape>
+            <solid android:color="@color/ebx_soft_light" />
+            <corners android:radius="26.0dip" />
+        </shape>
+    </item>
+    <item android:left="5.0dip" android:top="5.0dip" android:right="3.0dip" android:bottom="3.0dip">
+        <shape>
+            <solid android:color="@color/ebx_soft_dark" />
+            <corners android:radius="26.0dip" />
+        </shape>
+    </item>
+    <item android:left="2.0dip" android:top="2.0dip" android:right="2.0dip" android:bottom="2.0dip">
+        <shape>
+            <solid android:color="@color/ebx_soft_light" />
+            <corners android:radius="26.0dip" />
+        </shape>
+    </item>
+    <item android:left="6.0dip" android:top="6.0dip" android:right="2.0dip" android:bottom="2.0dip">
+        <shape>
+            <solid android:color="@color/ebx_soft_dark" />
+            <corners android:radius="26.0dip" />
+        </shape>
+    </item>
+    <item android:left="1.0dip" android:top="1.0dip" android:right="3.0dip" android:bottom="3.0dip">
+        <shape>
+            <solid android:color="@color/ebx_soft_light" />
+            <corners android:radius="26.0dip" />
+        </shape>
+    </item>
+    <item android:left="7.0dip" android:top="7.0dip" android:right="1.0dip" android:bottom="1.0dip">
+        <shape>
+            <solid android:color="@color/ebx_soft_dark" />
+            <corners android:radius="26.0dip" />
+        </shape>
+    </item>
+    <item android:left="4.0dip" android:top="4.0dip" android:right="4.0dip" android:bottom="4.0dip">
+        <shape>
+            <solid android:color="@color/background_book_list" />
+            <corners android:radius="26.0dip" />
+        </shape>
+    </item>
+</layer-list>

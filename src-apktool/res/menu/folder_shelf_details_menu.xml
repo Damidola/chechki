@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_show" android:id="@id/menu_item_show_shelf_books" android:visible="false" android:title="@string/menu_item_show_shelf_books" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_hide" android:id="@id/menu_item_hide_shelf_books" android:visible="true" android:title="@string/menu_item_hide_shelf_books" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_ebx_refresh_menu" android:id="@id/menu_ebx_refresh" android:visible="true" android:title="@string/menu_ebx_refresh" app:showAsAction="never" />
+    <item android:icon="@drawable/ic_delete_book" android:id="@id/menu_item_delete_shelf" android:visible="true" android:title="@string/menu_item_delete_shelf" app:showAsAction="never" />
+</menu>

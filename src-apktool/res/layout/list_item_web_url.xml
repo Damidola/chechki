@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.reader.books.gui.views.swipereveallayout.SwipeRevealLayout android:id="@id/swipeRootLayout" android:background="@color/white_15_opacity" android:layout_width="fill_parent" android:layout_height="@dimen/height_favorite_url_view_holder"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/lStubLeftMenuLayout" android:layout_width="0.0dip" android:layout_height="fill_parent" />
+    <FrameLayout android:id="@id/lDeleteLayout" android:layout_width="wrap_content" android:layout_height="fill_parent">
+        <TextView android:textSize="12.0sp" android:textStyle="normal" android:textColor="@color/white_75_opacity" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginLeft="6.0dip" android:layout_marginTop="22.0dip" android:layout_marginRight="6.0dip" android:text="@string/btnDelete" android:textAllCaps="true" app:fontFamily="sans-serif-medium" />
+    </FrameLayout>
+    <RelativeLayout android:id="@id/lWebUrlCard" android:background="@color/blue_main_background" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <TextView android:textSize="14.0sp" android:textStyle="normal" android:textColor="@color/white_40_opacity" android:ellipsize="end" android:gravity="start|center" android:id="@id/tvWebUrl" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" android:maxLines="2" android:singleLine="false" android:layout_centerVertical="true" app:fontFamily="sans-serif" />
+        <View android:id="@id/vBottomDivider" android:background="@color/white_15_opacity" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="16.0dip" android:layout_alignParentBottom="true" android:layout_marginStart="16.0dip" />
+    </RelativeLayout>
+</com.reader.books.gui.views.swipereveallayout.SwipeRevealLayout>

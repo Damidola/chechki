@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:aapt="http://schemas.android.com/aapt"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <objectAnimator android:interpolator="@android:interpolator/linear_out_slow_in" android:duration="5500" android:valueFrom="0" android:valueTo="120" android:valueType="floatType" android:propertyName="translateX" />
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="999" android:valueFrom="1" android:valueTo="3" android:valueType="floatType" android:propertyName="translateY" />
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="996" android:startOffset="999" android:valueFrom="3" android:valueTo="1" android:valueType="floatType" android:propertyName="translateY" />
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="1488" android:startOffset="2508" android:valueFrom="1" android:valueTo="3" android:valueType="floatType" android:propertyName="translateY" />
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="1008" android:startOffset="3996" android:valueFrom="3" android:valueTo="2" android:valueType="floatType" android:propertyName="translateY" />
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="1238" android:startOffset="5500" android:valueFrom="2" android:valueTo="5" android:valueType="floatType" android:propertyName="translateY" />
+    <objectAnimator android:interpolator="@android:anim/linear_interpolator" android:duration="10000" android:startOffset="5500" android:valueFrom="120" android:valueTo="130" android:valueType="floatType" android:propertyName="translateX" />
+</set>

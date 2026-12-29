@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_dark_black_rock">#ff111114</color>
+    <color name="blue_indigo">#ffffffff</color>
+    <color name="blue_indigo_opacity_55_percent">#40ffffff</color>
+    <color name="blue_port_gore_dark">#ff111114</color>
+    <color name="blue_settings_bright">#fff5f5f5</color>
+    <color name="blue_settings_btn_inactive">#ff2c2c33</color>
+    <color name="blue_settings_btn_inactive_dark">#ff1b1b20</color>
+    <color name="blue_settings_dark">#ff111114</color>
+    <color name="blue_settings_dark_bright">#ff1b1b20</color>
+    <color name="blue_settings_medium_bright">#ff2c2c33</color>
+    <color name="blue_settings_medium_bright_45_opacity">#732c2c33</color>
+    <color name="blue_settings_medium_bright_50_opacity">#802c2c33</color>
+    <color name="blue_settings_medium_bright_60_opacity">#992c2c33</color>
+    <color name="blue_settings_scrollbar_background">#ff1b1b20</color>
+    <color name="blue_vert_seekbar_background">#ff1b1b20</color>
+    <color name="blue_vert_seekbar_mark">#ff3d3d46</color>
+    <color name="blue_vert_seekbar_progress">@color/ebx_accent</color>
+    <color name="gray_outer_space">#ff111114</color>
+    <color name="reader_settings_menu_background">#ff1b1b20</color>
+</resources>

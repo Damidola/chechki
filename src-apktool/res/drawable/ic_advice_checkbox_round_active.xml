@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dip" android:width="24.0dip" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/advice_read_progress_checkbox_fill" android:pathData="M12,0.7L12,0.7A11.3,11.3 0,0 1,23.3 12L23.3,12A11.3,11.3 0,0 1,12 23.3L12,23.3A11.3,11.3 0,0 1,0.7 12L0.7,12A11.3,11.3 0,0 1,12 0.7z" android:strokeColor="@color/advice_read_progress_checkbox_border" android:strokeWidth="1.4" android:fillType="evenOdd" />
+    <path android:fillColor="@color/advice_read_progress_checkbox_checkmark" android:pathData="M10.2857,16l-4.2857,-4.3186l1.2086,-1.2179l3.0771,3.0921l6.5057,-6.5557l1.2086,1.2265z" android:strokeColor="#00000000" android:strokeWidth="1.0" android:fillType="nonZero" />
+</vector>

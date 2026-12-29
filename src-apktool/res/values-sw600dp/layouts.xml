@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="layout" name="layout_top_settings">@layout/layout_top_settings_reader_horiz</item>
+</resources>

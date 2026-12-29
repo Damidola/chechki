@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/background_main_color" />
+        </shape>
+    </item>
+    <item android:gravity="fill_horizontal|bottom|center" android:height="1.0dip" android:left="20.0dip" android:right="20.0dip">
+        <shape>
+            <solid android:color="@color/ebx_accent" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="blue_dark_black_rock">#ff191636</color>
+    <color name="blue_port_gore_dark">#ff191636</color>
+    <color name="blue_settings_btn_inactive">#ff261d5a</color>
+    <color name="blue_settings_btn_inactive_dark">#ff201a49</color>
+    <color name="blue_settings_dark">#ff191636</color>
+    <color name="blue_settings_dark_bright">#ff201a49</color>
+    <color name="blue_settings_medium_bright">#ff261d5a</color>
+    <color name="blue_settings_medium_bright_45_opacity">#73261d5a</color>
+    <color name="blue_settings_medium_bright_50_opacity">#80261d5a</color>
+    <color name="blue_settings_medium_bright_60_opacity">#99261d5a</color>
+    <color name="blue_settings_scrollbar_background">#ff201a49</color>
+    <color name="blue_vert_seekbar_background">#ff201a49</color>
+    <color name="blue_vert_seekbar_mark">#ff40386e</color>
+    <color name="gray_outer_space">#ff191636</color>
+    <color name="reader_settings_menu_background">#ff201a49</color>
+</resources>

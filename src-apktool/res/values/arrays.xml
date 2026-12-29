@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="book_list_sort_modes">
+        <item>By date</item>
+        <item>By name</item>
+        <item>By author</item>
+        <item>By pages</item>
+        <item>By rating</item>
+        <item>By genre</item>
+        <item>By language</item>
+        <item>Authors A–Z</item>
+    </string-array>
+    <string-array name="book_navigation_pages_empty_state_titles">
+        <item>"This file doesn't have a table of contents"</item>
+        <item>Your bookmarks will be here</item>
+        <item>Your notes and quotes will be here</item>
+        <item>Nothing found</item>
+    </string-array>
+    <string-array name="book_navigation_pages_titles">
+        <item>Chapters</item>
+        <item>Bookmarks</item>
+        <item>Saved</item>
+    </string-array>
+    <array name="colors_theme_background">
+        <item>@color/background_white_theme</item>
+        <item>@color/background_book_theme</item>
+        <item>@color/background_dark_theme</item>
+        <item>@color/background_black_theme</item>
+        <item>#ffe4e6ea</item>
+        <item>#ffd9e8d0</item>
+        <item>#ff2b2118</item>
+        <item>#ff101a2e</item>
+        <item>#fffff2b2</item>
+        <item>#ffffffff</item>
+    </array>
+    <array name="colors_theme_background_old">
+        <item>@color/background_white_theme_old</item>
+        <item>@color/background_book_theme_old</item>
+        <item>@color/background_dark_theme_old</item>
+        <item>@color/background_black_theme_old</item>
+    </array>
+    <array name="colors_theme_quote_highlight_blue">
+        <item>@color/bright_theme_highlight_blue</item>
+        <item>@color/bright_theme_highlight_blue</item>
+        <item>@color/dark_theme_highlight_blue</item>
+        <item>@color/dark_theme_highlight_blue</item>
+        <item>#ffa3e2a0</item>
+        <item>#ff8fd48c</item>
+        <item>#ff2f6b4a</item>
+        <item>#ff2a644a</item>
+        <item>#ff9bdc8f</item>
+        <item>#ffa3e2a0</item>
+    </array>
+    <array name="colors_theme_quote_highlight_purple">
+        <item>@color/bright_theme_highlight_purple</item>
+        <item>@color/bright_theme_highlight_purple</item>
+        <item>@color/dark_theme_highlight_purple</item>
+        <item>@color/dark_theme_highlight_purple</item>
+        <item>#ffd3c0f5</item>
+        <item>#ffd3c4f2</item>
+        <item>#ff65508b</item>
+        <item>#ff5a4a8c</item>
+        <item>#ffd9c3f0</item>
+        <item>#ffd3c0f5</item>
+    </array>
+    <array name="colors_theme_quote_highlight_yellow">
+        <item>@color/bright_theme_highlight_yellow</item>
+        <item>@color/bright_theme_highlight_yellow</item>
+        <item>@color/dark_theme_highlight_yellow</item>
+        <item>@color/dark_theme_highlight_yellow</item>
+        <item>#fff7e08c</item>
+        <item>#fff5e38f</item>
+        <item>#ff6a5a28</item>
+        <item>#ff625a30</item>
+        <item>#ffffc163</item>
+        <item>#fff7e08c</item>
+    </array>
+    <array name="colors_theme_search_result_color">
+        <item>@color/text_search_result_selection_bright_theme</item>
+        <item>@color/text_search_result_selection_bright_theme</item>
+        <item>@color/text_search_result_selection_dark_theme</item>
+        <item>@color/text_search_result_selection_dark_theme</item>
+        <item>#ffb4b9ea</item>
+        <item>#ffb2bde6</item>
+        <item>#ff6b5678</item>
+        <item>#ff4c5a92</item>
+        <item>#ffb4b9ea</item>
+        <item>#ffb4b9ea</item>
+    </array>
+    <array name="colors_theme_selection_color">
+        <item>@color/bright_theme_selection</item>
+        <item>@color/bright_theme_selection</item>
+        <item>@color/dark_theme_selection</item>
+        <item>@color/dark_theme_selection</item>
+        <item>#ff82b1ff</item>
+        <item>#ff82b1ff</item>
+        <item>#ff5a49a8</item>
+        <item>#ff2f48b8</item>
+        <item>#ff82b1ff</item>
+        <item>#ff82b1ff</item>
+    </array>
+    <array name="colors_theme_text">
+        <item>@color/text_white_theme</item>
+        <item>@color/text_book_theme</item>
+        <item>@color/text_dark_theme</item>
+        <item>@color/text_black_theme</item>
+        <item>#ff1f2126</item>
+        <item>#ff20281c</item>
+        <item>#ffe6d5b8</item>
+        <item>#ffd5def0</item>
+        <item>#ff201f1a</item>
+        <item>#ff000000</item>
+    </array>
+    <string-array name="deleted_fonts">
+        <item>Times New Roman</item>
+        <item>Arial</item>
+        <item>Literata</item>
+        <item>PT Serif</item>
+        <item>Lora</item>
+        <item>EB Garamond</item>
+        <item>Bitter</item>
+        <item>Nunito</item>
+    </string-array>
+    <string-array name="deleted_fonts_replacements">
+        <item>Tinos</item>
+        <item>Roboto Default</item>
+        <item>Roboto Default</item>
+        <item>Roboto Default</item>
+        <item>Roboto Default</item>
+        <item>Roboto Default</item>
+        <item>Roboto Default</item>
+        <item>Roboto Default</item>
+    </string-array>
+    <string-array name="embedded_browser_download_file_extension_filter">
+        <item>azw</item>
+        <item>azw3</item>
+        <item>epub</item>
+        <item>fb2</item>
+        <item>fb3</item>
+        <item>mobi</item>
+        <item>prc</item>
+        <item>txt</item>
+        <item>doc</item>
+        <item>docx</item>
+        <item>rtf</item>
+        <item>odt</item>
+        <item>zip</item>
+        <item>rar</item>
+        <item>pdf</item>
+        <item>cbz</item>
+        <item>cbr</item>
+        <item>otf</item>
+        <item>ttf</item>
+    </string-array>
+    <string-array name="embedded_browser_download_file_mimetype_filter">
+        <item>application/azw</item>
+        <item>application/azw3</item>
+        <item>application/epub</item>
+        <item>application/fb2</item>
+        <item>application/fb3</item>
+        <item>application/mobi</item>
+        <item>application/txt</item>
+        <item>application/doc</item>
+        <item>application/docx</item>
+        <item>application/rtf</item>
+        <item>text/rtf</item>
+        <item>application/odt</item>
+        <item>application/zip</item>
+        <item>application/x-rar</item>
+        <item>application/x-rar-compressed</item>
+        <item>application/epub+zip</item>
+        <item>application/fb2+zip</item>
+        <item>application/mobi+zip</item>
+        <item>application/epub+rar</item>
+        <item>application/fb2+rar</item>
+        <item>application/mobi+rar</item>
+        <item>application/x-mobipocket-ebook</item>
+        <item>application/pdf</item>
+        <item>application/x-cbz</item>
+        <item>application/x-cbr</item>
+        <item>application/x-font-ttf</item>
+        <item>application/x-font-truetype</item>
+        <item>application/x-font-opentype</item>
+    </string-array>
+    <string-array name="file_formats_choose_filter">
+        <item>azw</item>
+        <item>azw3</item>
+        <item>epub</item>
+        <item>fb2</item>
+        <item>fb3</item>
+        <item>mobi</item>
+        <item>prc</item>
+        <item>txt</item>
+        <item>doc</item>
+        <item>docx</item>
+        <item>rtf</item>
+        <item>odt</item>
+        <item>htm</item>
+        <item>html</item>
+        <item>zip</item>
+        <item>rar</item>
+        <item>pdf</item>
+        <item>cbz</item>
+        <item>cbr</item>
+    </string-array>
+    <string-array name="file_formats_search_filter">
+        <item>azw</item>
+        <item>azw3</item>
+        <item>epub</item>
+        <item>fb2</item>
+        <item>fb3</item>
+        <item>mobi</item>
+        <item>prc</item>
+        <item>txt</item>
+        <item>doc</item>
+        <item>docx</item>
+        <item>rtf</item>
+        <item>odt</item>
+        <item>htm</item>
+        <item>html</item>
+        <item>pdf</item>
+        <item>cbz</item>
+        <item>cbr</item>
+    </string-array>
+    <string-array name="file_formats_search_filter_folder_shelf">
+        <item>azw</item>
+        <item>azw3</item>
+        <item>epub</item>
+        <item>fb2</item>
+        <item>fb3</item>
+        <item>mobi</item>
+        <item>prc</item>
+        <item>txt</item>
+        <item>doc</item>
+        <item>docx</item>
+        <item>rtf</item>
+        <item>odt</item>
+        <item>htm</item>
+        <item>html</item>
+        <item>pdf</item>
+        <item>cbz</item>
+        <item>cbr</item>
+        <item>zip</item>
+        <item>rar</item>
+    </string-array>
+    <string-array name="font_extensions">
+        <item>.ttf</item>
+        <item>.otf</item>
+        <item>.ttc</item>
+    </string-array>
+    <string-array name="font_file_names">
+        <item>fonts/Roboto Default.ttf</item>
+        <item>fonts/DroidSerif.ttf</item>
+        <item>fonts/OpenSans.ttf</item>
+        <item>fonts/Tinos.ttf</item>
+        <item>fonts/Inter.ttf</item>
+        <item>fonts/Source Sans.ttf</item>
+        <item>fonts/PT Sans.ttf</item>
+        <item>fonts/Akzidenz Grotesk Pro Bold.ttf</item>
+        <item>fonts/Gilroy Extra Bold.ttf</item>
+        <item>fonts/NewYorkLarge-Black.otf</item>
+        <item>fonts/Rockwell MT Bold.ttf</item>
+        <item>fonts/SF-Pro-Text-Heavy.otf</item>
+    </string-array>
+    <string-array name="font_names">
+        <item>ROBOTO</item>
+        <item>DROID SERIF</item>
+        <item>OPEN SANS</item>
+        <item>TINOS</item>
+        <item>INTER</item>
+        <item>SOURCE SANS</item>
+        <item>PT SANS</item>
+    </string-array>
+    <integer-array name="int_height_interline">
+        <item>8</item>
+        <item>13</item>
+        <item>18</item>
+        <item>23</item>
+        <item>28</item>
+        <item>33</item>
+        <item>38</item>
+    </integer-array>
+    <array name="int_margin_page_horizontal">
+        <item>4.0</item>
+        <item>5.3</item>
+        <item>6.6</item>
+        <item>8.0</item>
+        <item>9.3</item>
+        <item>10.6</item>
+        <item>12.0</item>
+    </array>
+    <array name="locales_for_liters_shop" />
+    <array name="pdf_reader_app_dialog_open_extensions" />
+    <array name="pdf_reader_app_dialog_open_mime_types" />
+    <string-array name="pdf_reader_app_mime_types">
+        <item>application/pdf</item>
+    </string-array>
+    <string-array name="preloaded_book_file_name_for_auto_update">
+        <item>Sobaka Baskierviliei - Artur Konan Doil.fb2</item>
+    </string-array>
+    <string-array name="settings_pages_titles">
+        <item>Reading</item>
+        <item>Control</item>
+    </string-array>
+    <string-array name="shelf_list_sort_modes">
+        <item>By date</item>
+        <item>By name</item>
+    </string-array>
+    <string-array name="tabs_library">
+        <item>Books</item>
+        <item>Shelves</item>
+    </string-array>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:name="ic_page_change_5" android:height="128.0dip" android:width="128.0dip" android:viewportWidth="128.0" android:viewportHeight="128.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:name="path_1" android:fillColor="#ffffffff" android:pathData="M 72 88 L 72 96 L 40 96 L 40 88 L 72 88 Z M 88 68 L 88 76 L 40 76 L 40 68 L 88 68 Z M 72 48 L 72 56 L 40 56 L 40 48 L 72 48 Z M 88 28 L 88 36 L 40 36 L 40 28 L 88 28 Z" android:strokeWidth="1.0" />
+    <path android:name="path_3" android:fillColor="#ffffffff" android:pathData="M 88 88 L 88 96 L 40 96 L 40 88 L 88 88 Z M 72 68 L 72 76 L 40 76 L 40 68 L 72 68 Z M 88 48 L 88 56 L 40 56 L 40 48 L 88 48 Z M 72 28 L 72 36 L 40 36 L 40 28 L 72 28 Z" android:strokeWidth="1.0" />
+    <path android:name="path_2" android:fillColor="#ffffffff" android:pathData="M 96 0 C 102.627 0 108 5.373 108 12 L 108 116 C 108 122.627 102.627 128 96 128 L 32 128 C 25.373 128 20 122.627 20 116 L 20 12 C 20 5.373 25.373 0 32 0 L 96 0 Z M 94 8 L 34 8 C 30.686 8 28 10.686 28 14 L 28 114 C 28 117.314 30.686 120 34 120 L 94 120 C 97.314 120 100 117.314 100 114 L 100 14 C 100 10.686 97.314 8 94 8 Z" android:strokeWidth="1.0" />
+</vector>

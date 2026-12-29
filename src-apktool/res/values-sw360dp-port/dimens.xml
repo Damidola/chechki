@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="marginTop_layoutRateStars">22.0dip</dimen>
+    <dimen name="marginTop_rateUsForeground">75.0dip</dimen>
+    <dimen name="margin_rateUsForegroundSides">60.0dip</dimen>
+    <dimen name="size_imgRateUsCat">165.0dip</dimen>
+    <dimen name="size_imgRateUsTreeHeight">210.0dip</dimen>
+    <dimen name="size_imgRateUsTreeWidth">150.0dip</dimen>
+</resources>

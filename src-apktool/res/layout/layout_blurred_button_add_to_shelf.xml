@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:id="@id/cvAddToShelfButton" android:layout_width="160.0dip" android:layout_height="40.0dip" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="18.0dip" app:cardElevation="0.0dip" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintTop_toTopOf="parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <eightbitlab.com.blurview.BlurView android:id="@id/bvAddToShelfBlur" android:background="@drawable/shape_ebx_chip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:outlineProvider="bounds">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:id="@id/ivAddToShelfIcon" android:layout_width="17.0dip" android:layout_height="17.0dip" android:scaleType="fitCenter" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHorizontal_chainStyle="packed" app:layout_constraintLeft_toLeftOf="parent" app:layout_constraintRight_toLeftOf="@id/tvAddToShelfText" app:layout_constraintTop_toTopOf="parent" app:srcCompat="@drawable/ic_add_to_shelf_white" />
+            <TextView android:textSize="13.0sp" android:textStyle="normal" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/tvAddToShelfText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:text="@string/tvAddBookToShelf" android:maxLines="1" android:layout_marginStart="5.0dip" app:fontFamily="sans-serif-medium" app:layout_constrainedWidth="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintLeft_toRightOf="@id/ivAddToShelfIcon" app:layout_constraintRight_toRightOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </eightbitlab.com.blurview.BlurView>
+</androidx.cardview.widget.CardView>

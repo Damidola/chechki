@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="drawable" name="background_imgClose">@drawable/shape_black_circle</item>
+    <item type="drawable" name="custom_overflow_menu_icon">@drawable/ic_kebab_white</item>
+    <item type="drawable" name="ic_back_action_bar">@drawable/ic_ebx_back</item>
+    <item type="drawable" name="material_ic_keyboard_arrow_next_black_24dp">@drawable/material_ic_keyboard_arrow_right_black_24dp</item>
+    <item type="drawable" name="material_ic_keyboard_arrow_previous_black_24dp">@drawable/material_ic_keyboard_arrow_left_black_24dp</item>
+    <item type="drawable" name="notification_template_icon_bg">#3333b5e5</item>
+    <item type="drawable" name="notification_template_icon_low_bg">#0cffffff</item>
+    <item type="drawable" name="progressDrawable_prgReadProgress">@drawable/shape_read_progress_bar_progress_last_read_book_block</item>
+    <item type="drawable" name="progressDrawable_prgReadProgress_pink">@drawable/shape_read_progress_bar_progress_full_pink</item>
+</resources>

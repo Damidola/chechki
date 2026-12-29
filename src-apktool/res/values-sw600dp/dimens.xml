@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="abc_action_bar_content_inset_material">24.0dip</dimen>
+    <dimen name="abc_action_bar_content_inset_with_nav">80.0dip</dimen>
+    <dimen name="abc_action_bar_default_height_material">64.0dip</dimen>
+    <dimen name="abc_action_bar_default_padding_end_material">8.0dip</dimen>
+    <dimen name="abc_action_bar_default_padding_start_material">8.0dip</dimen>
+    <dimen name="ebx_last_title">23.0sp</dimen>
+    <dimen name="abc_config_prefDialogWidth">580.0dip</dimen>
+    <dimen name="design_navigation_max_width">320.0dip</dimen>
+    <dimen name="design_snackbar_action_inline_max_width">0.0dip</dimen>
+    <dimen name="design_snackbar_background_corner_radius">2.0dip</dimen>
+    <dimen name="design_snackbar_extra_spacing_horizontal">24.0dip</dimen>
+    <dimen name="design_snackbar_max_width">576.0dip</dimen>
+    <dimen name="design_snackbar_min_width">320.0dip</dimen>
+    <item type="dimen" name="design_snackbar_padding_vertical_2lines">@dimen/design_snackbar_padding_vertical</item>
+    <dimen name="design_tab_scrollable_min_width">160.0dip</dimen>
+    <dimen name="font_size_default">33.0sp</dimen>
+    <dimen name="font_size_max">46.0sp</dimen>
+    <dimen name="font_size_min">12.0sp</dimen>
+    <item type="dimen" name="footnote_max_height_percent">0.5</item>
+    <item type="dimen" name="glLeft">0.13</item>
+    <item type="dimen" name="glRight">0.72</item>
+    <item type="dimen" name="glRightForTitle">0.85</item>
+    <dimen name="height_actionBar_no_top_offset">64.0dip</dimen>
+    <dimen name="height_actionBar_reader_no_top_offset">64.0dip</dimen>
+    <dimen name="height_action_bar_AboutBook">60.0dip</dimen>
+    <item type="dimen" name="height_bottom_panel_page_info_label">@dimen/height_reader_page_info_label</item>
+    <dimen name="height_container_reader_settings">580.0dip</dimen>
+    <item type="dimen" name="height_cvBackgroundEmptyShelfItemCard">@dimen/height_cvBackgroundShelfItemCard</item>
+    <item type="dimen" name="height_image_viewer_top_bar">@dimen/height_actionBar_no_top_offset</item>
+    <dimen name="height_imgBookCover_AboutBook">650.0dip</dimen>
+    <dimen name="height_imgCloud">180.0dip</dimen>
+    <dimen name="height_imgLoading_animated">225.0dip</dimen>
+    <dimen name="height_imgSpeechBubble">195.0dip</dimen>
+    <dimen name="height_last_read_book_block">190.0dip</dimen>
+    <dimen name="height_layoutBottomBar">64.0dip</dimen>
+    <dimen name="height_layoutReadProgress_about_book">6.0dip</dimen>
+    <dimen name="height_layoutReadProgress_last_read_book_block">6.0dip</dimen>
+    <dimen name="height_max_imgAddBook">200.0dip</dimen>
+    <dimen name="height_opening_book_cover_image">250.0dip</dimen>
+    <dimen name="height_reader_page_info_label">56.0dip</dimen>
+    <dimen name="height_tvWaitBottom">144.0dip</dimen>
+    <dimen name="list_item_bookmarks_bookmark_name_text_size">15.0sp</dimen>
+    <dimen name="list_item_bookmarks_chapter_name_text_size">13.0sp</dimen>
+    <dimen name="list_item_min_contents_height">56.0dip</dimen>
+    <dimen name="list_item_top_margin">24.0dip</dimen>
+    <dimen name="marginBottom_imgBookCover">17.0dip</dimen>
+    <dimen name="marginBottom_imgCatWatching">90.0dip</dimen>
+    <dimen name="marginLeft_last_read_book_textViews">32.0dip</dimen>
+    <dimen name="marginTop_imgBookCover">17.0dip</dimen>
+    <dimen name="marginTop_layoutRateStars">22.0dip</dimen>
+    <dimen name="marginTop_rateUsForeground">100.0dip</dimen>
+    <dimen name="marginTop_tvAppName">60.0dip</dimen>
+    <dimen name="marginTop_tvTitle_rate_us">60.0dip</dimen>
+    <dimen name="margin_bottom_bookmark_indicator">0.0dip</dimen>
+    <dimen name="margin_end_container_reader_settings">16.0dip</dimen>
+    <dimen name="margin_horizontal_shelf_item">9.0dip</dimen>
+    <dimen name="margin_paging_reader_button">2.0dip</dimen>
+    <dimen name="margin_rateUsForegroundSides">120.0dip</dimen>
+    <dimen name="margin_reader_settings_pager_button">22.0dip</dimen>
+    <dimen name="margin_reader_splash_screen_placeholder_bottom">58.0dip</dimen>
+    <dimen name="margin_reader_splash_screen_placeholder_left">31.0dip</dimen>
+    <dimen name="margin_reader_splash_screen_placeholder_right">31.0dip</dimen>
+    <dimen name="margin_reader_splash_screen_placeholder_top">58.0dip</dimen>
+    <dimen name="margin_right_continue_read_btn">0.0dip</dimen>
+    <dimen name="margin_top_bookmark_indicator">7.0dip</dimen>
+    <dimen name="maxWidth_select_shelves_for_books_dialog">520.0dip</dimen>
+    <dimen name="max_width_imgBookCover_AboutBook">500.0dip</dimen>
+    <dimen name="mtrl_bottomappbar_height">64.0dip</dimen>
+    <dimen name="mtrl_toolbar_default_height">64.0dip</dimen>
+    <dimen name="paddingBottom_tvWaitBottom">30.0dip</dimen>
+    <dimen name="paddingTop_tvDataImportTitle">50.0dip</dimen>
+    <dimen name="padding_book_search_list_item">24.0dip</dimen>
+    <dimen name="padding_imgClearText">23.0dip</dimen>
+    <dimen name="padding_side_reader_page_info_label">20.0dip</dimen>
+    <dimen name="padding_top_reader_page_info_label">20.0dip</dimen>
+    <item type="dimen" name="screen_width_percent_tap_to_switch_page_zone">0.2</item>
+    <dimen name="size_imgCatWatching">300.0dip</dimen>
+    <dimen name="size_imgLightning">240.0dip</dimen>
+    <dimen name="size_imgQuestionMark">150.0dip</dimen>
+    <dimen name="size_imgRateUsCat">250.0dip</dimen>
+    <dimen name="size_imgRateUsTreeHeight">310.0dip</dimen>
+    <dimen name="size_imgRateUsTreeWidth">220.0dip</dimen>
+    <dimen name="text_chapter_name_indicator">16.0sp</dimen>
+    <dimen name="text_lastReadBookLabel">15.0sp</dimen>
+    <dimen name="text_tvActionBarTitle">24.0sp</dimen>
+    <dimen name="text_tvContinueReading">14.0sp</dimen>
+    <dimen name="text_tvDataImportTitle">31.0sp</dimen>
+    <dimen name="text_tvProgressPercent">14.0sp</dimen>
+    <dimen name="text_tvRateTitle">30.0sp</dimen>
+    <dimen name="text_tvReadProgress">17.0sp</dimen>
+    <dimen name="text_tvReadProgress_panel">15.0sp</dimen>
+    <dimen name="text_tvTitle_rate_us">30.0sp</dimen>
+    <dimen name="text_tvWaitBottom">25.0sp</dimen>
+    <dimen name="widget_book_corner_radius">8.0dip</dimen>
+    <dimen name="widget_height">330.0dip</dimen>
+    <dimen name="widget_item_height">221.0dip</dimen>
+    <dimen name="widget_item_width">134.0dip</dimen>
+    <dimen name="widget_list_item_inner_margin">28.0dip</dimen>
+    <dimen name="widget_text_size">18.0sp</dimen>
+    <dimen name="widget_title_text_size">20.0sp</dimen>
+    <dimen name="widget_width">380.0dip</dimen>
+    <dimen name="width_finished_title">272.0dip</dimen>
+    <dimen name="width_imgCloud">225.0dip</dimen>
+    <dimen name="width_imgLoading_animated">225.0dip</dimen>
+    <dimen name="width_imgRateUsFiveStars">50.0dip</dimen>
+    <dimen name="width_imgSpeechBubble">225.0dip</dimen>
+    <dimen name="width_layoutStars">250.0dip</dimen>
+    <dimen name="width_max_shelf_item">0.0dip</dimen>
+</resources>

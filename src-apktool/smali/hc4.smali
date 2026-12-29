@@ -1,0 +1,21 @@
+.class public Lhc4;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lic4;
+
+
+# static fields
+.field public static a:Lq34;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 2
+
+    move-object/from16 v0, p0
+
+    invoke-direct/range {v0 .. v0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method

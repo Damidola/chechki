@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="48.0dip" android:width="48.0dip" android:viewportWidth="48.0" android:viewportHeight="48.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="#ff9091aa" android:pathData="M24,24m-24,0a24,24 0,1 1,48 0a24,24 0,1 1,-48 0" android:fillAlpha="@dimen/alpha_missing_book_icon_edit_mode" android:fillType="evenOdd" />
+    <path android:fillColor="#ff74758a" android:pathData="M24.331,17.2L32,17.2c1.542,0 2.8,1.258 2.8,2.8v10c0,1.542 -1.258,2.8 -2.8,2.8L16,32.8c-1.542,0 -2.8,-1.258 -2.8,-2.8l0.01,-12c0,-1.543 1.249,-2.8 2.79,-2.8h6.331l2,2zM21.669,16.8L16,16.8c-0.655,0 -1.19,0.539 -1.19,1.2l-0.01,12c0,0.658 0.542,1.2 1.2,1.2h16c0.658,0 1.2,-0.542 1.2,-1.2L33.2,20c0,-0.658 -0.542,-1.2 -1.2,-1.2h-8.331l-2,-2z" android:fillType="nonZero" />
+    <path android:fillColor="#ff74758a" android:pathData="M25,30h-2v-2h2v2zM25,26h-2v-6h2v6z" android:fillType="evenOdd" />
+</vector>

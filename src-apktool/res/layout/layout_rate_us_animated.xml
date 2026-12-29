@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/imgAnimatedStars" android:layout_width="fill_parent" android:layout_height="fill_parent" android:contentDescription="@string/imgAnimatedRateStars" app:srcCompat="@drawable/avd_rate_us_stars" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/layoutRateStars" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/imgRateUsStar1" android:tag="1" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/imgRateUsStar1" />
+        <ImageView android:id="@id/imgRateUsStar2" android:tag="2" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/imgRateUsStar2" />
+        <ImageView android:id="@id/imgRateUsStar3" android:tag="3" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/imgRateUsStar3" />
+        <ImageView android:id="@id/imgRateUsStar4" android:tag="4" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/imgRateUsStar4" />
+        <ImageView android:id="@id/imgRateUsStar5" android:tag="5" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:contentDescription="@string/imgRateUsStar5" />
+    </LinearLayout>
+</FrameLayout>

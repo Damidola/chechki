@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="alpha_card_frame">1.0</item>
+    <item type="dimen" name="alpha_context_menu_book_card">0.75</item>
+    <item type="dimen" name="alpha_missing_book_icon_edit_mode">0.25</item>
+    <item type="dimen" name="alpha_sync_advice_cat">0.7</item>
+    <item type="dimen" name="alpha_sync_cloud_icon">0.1</item>
+    <item type="dimen" name="alpha_sync_icons">0.09</item>
+    <dimen name="book_card_bottom_margin">12.0dip</dimen>
+</resources>

@@ -1,0 +1,23 @@
+.class public Lhb4;
+.super Ljava/lang/Object;
+
+# interfaces
+.implements Lib4;
+
+
+# static fields
+.field public static a:Lq34;
+
+.field public static b:Lq34;
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 2
+
+    move-object/from16 v0, p0
+
+    invoke-direct/range {v0 .. v0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
