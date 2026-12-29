@@ -1,0 +1,102 @@
+package ebx;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Log;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+final class Own {
+    private static final String[] KEYS = {"roles", "voice", "voice_ru", "voice_uk", "voice_en", "role_author_ru", "role_man_ru", "role_woman_ru", "role_author_uk", "role_man_uk", "role_woman_uk", "role_author_en", "role_man_en", "role_woman_en"};
+
+    private Own() {
+    }
+
+    static String book() {
+        String reads = Voice.state == 0 ? null : Voice.reads();
+        if (reads != null && !reads.isEmpty()) {
+            return reads;
+        }
+        Bridge bridge = Bridge.IMPL[0];
+        String reading = bridge == null ? null : bridge.reading();
+        if (reading == null || reading.isEmpty()) {
+            return null;
+        }
+        return reading;
+    }
+
+    private static JSONObject of(Context context, String str) {
+        String string;
+        if (str == null) {
+            string = null;
+        } else {
+            string = Voice.prefs(context).getString("own " + str, null);
+        }
+        if (string == null) {
+            return null;
+        }
+        try {
+            return new JSONObject(string);
+        } catch (JSONException unused) {
+            return null;
+        }
+    }
+
+    static String get(Context context, String str, String str2) {
+        JSONObject of = of(context, str);
+        if (of != null) {
+            if (of.has(str2)) {
+                return of.optString(str2);
+            }
+            return null;
+        }
+        return usual(Voice.prefs(context), str2);
+    }
+
+    private static String usual(SharedPreferences sharedPreferences, String str) {
+        if (str.equals("roles")) {
+            if (sharedPreferences.getBoolean("roles", false)) {
+                return "1";
+            }
+            return null;
+        }
+        return sharedPreferences.getString(str, null);
+    }
+
+    static void set(Context context, String... strArr) {
+        SharedPreferences prefs = Voice.prefs(context);
+        SharedPreferences.Editor edit = prefs.edit();
+        String book = book();
+        if (book == null) {
+            for (int i = 0; i < strArr.length; i += 2) {
+                if (strArr[i].equals("roles")) {
+                    edit.putBoolean("roles", strArr[i + 1] != null);
+                } else {
+                    String str = strArr[i + 1];
+                    if (str == null) {
+                        edit.remove(strArr[i]);
+                    } else {
+                        edit.putString(strArr[i], str);
+                    }
+                }
+            }
+            edit.apply();
+            return;
+        }
+        try {
+            JSONObject of = of(context, book);
+            if (of == null) {
+                of = new JSONObject();
+                for (String str2 : KEYS) {
+                    of.put(str2, usual(prefs, str2));
+                }
+            }
+            for (int i2 = 0; i2 < strArr.length; i2 += 2) {
+                of.put(strArr[i2], strArr[i2 + 1]);
+            }
+            edit.putString("own " + book, of.toString()).apply();
+        } catch (JSONException e) {
+            Log.w("Ebx", "voice of a book", e);
+        }
+    }
+}

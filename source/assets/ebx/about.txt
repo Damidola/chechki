@@ -1,0 +1,531 @@
+# 4
+Повернуто номери сторінок унизу читалки (прибрано підміну на відсотки): точні сторінки з кешу миттєво, на першому відкритті приблизні з одноразовим оновленням до точних|Возвращены номера страниц внизу читалки (убрана подмена на проценты): точные страницы из кэша мгновенно, при первом открытии примерные с однократным обновлением до точных|Restored page numbers at the bottom of the reader (removed percent fallback): instant exact pages from cache, estimate updating once to exact on first open
+
+# 3
+Повернуто лічильник сторінок унизу читалки (поки рахуються точні сторінки, показуються відсотки без стрибків)|Возвращён счётчик страниц внизу читалки (пока считаются точные страницы, показываются проценты без скачков)|Restored the bottom page counter in the reader (shows percentage without jumping while exact pages are computed)
+Повернуто швидке відкриття книг без зайвого навантаження на рушій|Возвращено быстрое открытие книг без лишней нагрузки на движок|Restored fast book opening without background lock contention
+Прибрано миготіння міні-іконки закладки внизу читалки|Убрано мигание мини-иконки закладки внизу читалки|Fixed blinking of the mini bookmark icon at the bottom of the reader
+
+# 2
+Виправлено виліт при відкритті книг через панель розмиття повзунка (BlurView)|Исправлен вылет при открытии книг из-за панели размытия ползунка (BlurView)|Fixed crash on opening books caused by the slider BlurView panel
+
+# 1
+Повернуто стандартну панель повзунка (як у v86) і додано повзунок прозорості панелі в налаштуваннях читання (0–80%)|Возвращена стандартная панель ползунка (как в v86) и добавлен ползунок прозрачности панели в настройках чтения (0–80%)|Restored the standard page slider panel (v86 look) and added a panel transparency slider in reading settings (0–80%)
+Один точний лічильник сторінок у бібліотеці та читалці без стрибків між приблизним і точним числом|Один точный счётчик страниц в библиотеке и читалке без скачков между примерным и точным числом|Single exact page counter in both library and reader with no jumping between approximate and exact counts
+Новий пакет com.reader.books.pages2 із власним ключем підпису; при імпорті резервної копії шляхи до обкладинок і книг автоматично оновлюються|Новый пакет com.reader.books.pages2 со своим ключом подписи; при импорте резервной копии пути к обложкам и книгам автоматически обновляются|New package com.reader.books.pages2 with a new signing key; backup import automatically rewrites cover and book paths
+Оновлення в один клік переведено на гілку eboox-new (починаючи з v1)|Обновления в один клик переведены на ветку eboox-new (начиная с v1)|One-tap updates switched to branch eboox-new (starting at v1)
+
+# 87
+Панель повзунка сторінок у читалці напівпрозоріша|Панель ползунка страниц в читалке более полупрозрачная|The page slider of the reader is more see-through
+
+# 86
+Смуга прокрутки в бібліотеці напівпрозоріша|Полоса прокрутки в библиотеке более полупрозрачная|The scroll bar of the library is more see-through
+
+# 85
+Після оновлення бібліотека відкривається вже з книжками, а не порожня|После обновления библиотека открывается уже с книгами, а не пустая|After an update the library opens with its books already there, not empty
+
+# 84
+Смуга прокрутки в бібліотеці з’являється лише коли гортаєш|Полоса прокрутки в библиотеке появляется только когда листаешь|The scroll bar of the library is seen only while you scroll
+Кількість сторінок у бібліотеці така сама, як у читалці: її більше не перераховують по-своєму|Число страниц в библиотеке такое же, как в читалке: его больше не пересчитывают по-своему|The number of pages in the library is the one of the reader: it is no longer counted over in another way
+Місце в розділі (гл. 8/9) під сторінкою вимкнене, увімкнути можна в налаштуваннях читання|Место в главе (гл. 8/9) под страницей выключено, включить можно в настройках чтения|The place in the chapter (ch. 8/9) under the page is off, it is switched on in the reading settings
+
+# 83
+Значок «~» біля кількості сторінок прибрано|Значок «~» возле количества страниц убран|The "~" sign by the number of pages is gone
+
+# 82
+Кількість сторінок на картках видно завжди: поки книга рахується, стоїть приблизне число з «~», потім точне|Количество страниц на карточках видно всегда: пока книга считается, стоит примерное число с «~», потом точное|The number of pages is always on the cards: while a book is being counted it is a close one with "~", then the exact one
+
+# 81
+Кількість сторінок на картках точна: книги рахуються у фоні так само, як у читалці, а до того числа немає|Количество страниц на карточках точное: книги считаются в фоне так же, как в читалке, а до этого числа нет|The number of pages on the cards is exact: books are counted in the background the way the reader does it, and until then there is no number
+Під сторінкою видно місце в розділі: 18/30. Вимикається в налаштуваннях читання|Под страницей видно место в главе: 18/30. Выключается в настройках чтения|The place in the chapter is seen under the page: 18/30. A switch is in the reading settings
+Список книг кольоровими картками з трьома крапками. Старий список повертає перемикач у налаштуваннях|Список книг цветными карточками с тремя точками. Старый список возвращает переключатель в настройках|The list of books is made of coloured cards with three dots. A switch in Settings brings the old list back
+У меню порядку можна показати лише те, що читаю, або ще не почате|В меню порядка можно показать только то, что читаю, или ещё не начатое|The order menu can show only what is being read or not started yet
+Книга онлайн: одне поле для назви і для посилання|Книга онлайн: одно поле для названия и для ссылки|Online book: one field for a title and for a link
+Меню читання може бути в кольорах теми: пробний перемикач у налаштуваннях|Меню чтения может быть в цветах темы: пробный переключатель в настройках|The reader menu can have the colours of the theme: a trial switch in Settings
+
+# 80
+На полицях своя кнопка вигляду: картки, компактно або плитка по дві|На полках своя кнопка вида: карточки, компактно или плитка по две|Shelves have their own view button: cards, compact, or tiles in twos
+Полиці, що всі вміщаються на екран, більше не рухаються під пальцем|Полки, которые все помещаются на экран, больше не двигаются под пальцем|Shelves that all fit on the screen no longer move under the finger
+Пошук і кнопка праворуч не блимають, коли виходите з полиці|Поиск и кнопка справа не мигают при выходе из полки|The search and the button on the right no longer blink when you leave a shelf
+Вкладки голосів гортаються пальцем, «Завантажити» тепер третя|Вкладки голосов листаются пальцем, «Скачать» теперь третья|The tabs of Voices turn with a swipe, Download is now the third
+
+# 79
+Застосунок знову маленький, 40 МБ: перекладач телефону і словник голосів завантажуються один раз окремо, а вже завантажені лишаються|Приложение снова маленькое, 40 МБ: переводчик телефона и словарь голосов скачиваются один раз отдельно, а уже скачанные остаются|The app is small again, 40 MB: the translator of the phone and the dictionary of the voices are downloaded once, those already there stay
+
+# 78
+Бібліотека більше не показується порожньою під час запуску: чекає на книги або на сторінку останньої книги|Библиотека больше не показывается пустой при запуске: ждёт книги или страницу последней книги|The library is no longer shown empty at the start: it waits for its books or for the page of the last book
+Книги за посиланням, об’єднані та з папки eboox_books тепер лежать у Download/eBoox|Книги по ссылке, объединённые и из папки eboox_books теперь лежат в Download/eBoox|Books from links, merged ones and those of the folder eboox_books are now in Download/eBoox
+Вкладка «Рекомендації» спочатку вимкнена, вмикається в налаштуваннях|Вкладка «Рекомендации» по умолчанию выключена, включается в настройках|The tab “For you” is off until switched on in Settings
+У меню книги коротко «Прибрати», другий білий колір сторінки прибрано|В меню книги коротко «Убрать», второй белый цвет страницы убран|The menu of a book says just “Remove”; the second white page colour is gone
+
+# 77
+Упаковку файлу оновлення повернуто такою, як була у v74: перекладач телефону і словник голосів знову всередині застосунку|Упаковка файла обновления возвращена такой, как была в v74: переводчик телефона и словарь голосов снова внутри приложения|The update file is packed again as it was in v74: the translator of the phone and the dictionary of the voices are inside the app
+Кнопка оновлення більше не показує внизу написи про пошук і завантаження: усе видно на самій кнопці, словами лише про помилку|Кнопка обновления больше не показывает внизу надписи про поиск и загрузку: всё видно на самой кнопке, словами только об ошибке|The update button no longer shows words about searching and downloading at the bottom: the button itself shows it, words come only when something fails
+
+# 76
+Меню читання: «Зміст» і «Налаштування» знову просто підкреслені, без плями|Меню чтения: «Содержание» и «Настройки» снова просто подчёркнуты, без пятна|Reading menu: Contents and Settings are simply underlined again, no patch behind them
+Кольорові рамки навколо обкладинок прибрано. Замість них маленька точка в кутку: художня книга чи нон-фікшн. Вона вимкнена, вмикається в налаштуваннях, розділ «Бібліотека»|Цветные рамки вокруг обложек убраны. Вместо них маленькая точка в углу: художественная книга или нон-фикшн. Она выключена, включается в настройках, раздел «Библиотека»|The coloured frames around covers are gone. Instead there is a small dot in the corner: fiction or non-fiction. It is off; switch it on in Settings, Library
+Меню читання: час і заряд у кутку сторінки тепер вмикаються окремо, двома галочками в одному рядку|Меню чтения: время и заряд в углу страницы теперь включаются отдельно, двумя галочками в одной строке|Reading menu: the time and the battery in the corner of the page now have a switch each, side by side in one line
+
+# 75
+Додаток став у 2,5 раза меншим: 40 МБ замість 104. Перекладач телефону й дані голосів, які вже є, лишаються на місці; кому їх бракує, завантажаться один раз|Приложение стало в 2,5 раза меньше: 40 МБ вместо 104. Переводчик телефона и данные голосов, которые уже есть, остаются на месте; у кого их нет, скачаются один раз|The app is 2.5 times smaller: 40 MB instead of 104. The phone's translator and the voice data you already have stay; whoever lacks them gets them once
+Розмір шрифту меню та лівого меню змінюється по 5 %|Размер шрифта меню и левого меню меняется по 5 %|The size of the menu font and of the side menu changes by 5 %
+Компактний вигляд: автор більше не залазить на смужку прогресу, а довгі слова переносяться за складами|Компактный вид: автор больше не налезает на полоску прогресса, а длинные слова переносятся по слогам|The compact view: the author no longer runs into the progress line, and long words are divided by syllables
+Пошук у тексті всіх книг: напишіть слово в пошуку й натисніть «У тексті» — видно, у яких книгах воно є, дотик відкриває це місце|Поиск в тексте всех книг: напишите слово в поиске и нажмите «В тексте» — видно, в каких книгах оно есть, касание открывает это место|Search in the text of all books: write a word in the search and tap "In text" to see which books have it; a tap opens that place
+Нова пробна вкладка «Рекомендації» біля «Книги» і «Полиці»: що читати далі з твоєї бібліотеки та безкоштовні книги тих самих авторів і жанрів. Сховати можна в налаштуваннях|Новая пробная вкладка «Рекомендации» рядом с «Книги» и «Полки»: что читать дальше из твоей библиотеки и бесплатные книги тех же авторов и жанров. Скрыть можно в настройках|A new trial tab “For you” beside Books and Shelves: what to read next from your library, and free books by the same authors and genres. It can be hidden in the settings
+Тиждень у статистиці завжди починається з понеділка|Неделя в статистике всегда начинается с понедельника|The week in the statistics always starts on Monday
+Статистика: денної мети більше немає, підписи на плитках не обрізаються, швидкість показано як «Сторінок/год»|Статистика: дневной цели больше нет, подписи на плитках не обрезаются, скорость показана как «Страниц в час»|Statistics: no daily goal any more, the words on the tiles are not cut off, the speed is shown as “Pages per hour”
+Стрілки вперед і назад у статистиці видно завжди: можна глянути минулий тиждень, місяць або рік|Стрелки вперёд и назад в статистике видны всегда: можно глянуть прошлую неделю, месяц или год|The arrows back and forward in the statistics are always there: see the last week, month or year
+Смуга прокрутки більше не з’являється, коли список майже весь на екрані|Полоса прокрутки больше не появляется, когда список почти весь на экране|No scroll bar where nearly the whole list is on the screen
+Меню вигляду: «Список» тепер останній|Меню вида: «Список» теперь последний|The menu of views: List stands last now
+Голоса: усі групи згорнуті, і Tiny Vanya теж; кнопка «Розгорнути всі / Згорнути всі» вгорі|Голоса: все группы свёрнуты, и Tiny Vanya тоже; кнопка «Развернуть все / Свернуть все» вверху|Voices: all groups are folded, Tiny Vanya too; a button above unfolds or folds all of them
+Ліве меню: «Пошук книг» тепер першим, «Мої слова» сховано (повернути: Налаштування → «Ліве меню»)|Левое меню: «Поиск книг» теперь первым, «Мои слова» скрыты (вернуть: Настройки → «Левое меню»)|Side menu: Find books stands first, My words are hidden (to bring them back: Settings → Side menu)
+Налаштування читання: стрілка й пошук стоять рівно, а не в кутках панелі|Настройки чтения: стрелка и поиск стоят ровно, а не в углах панели|Reading settings: the arrow and the search stand in line, not in the corners of the panel
+Колір сторінки: замість темно-синього знову жовтий, з чорними літерами|Цвет страницы: вместо тёмно-синего снова жёлтый, с чёрными буквами|Page colour: yellow with black letters is back in the place of dark blue
+
+# 74
+DeepL працює без ключа й перекладає речення першим; якщо він перестане відповідати, перекладе Google|DeepL работает без ключа и переводит предложения первым; если он перестанет отвечать, переведёт Google|DeepL works without a key and translates sentences first; when it stops answering, Google takes over
+Оновлення завантажуються в кілька разів швидше: лише те, що змінилося, решта береться з установленого додатка|Обновления скачиваются в несколько раз быстрее: только то, что изменилось, остальное берётся из установленного приложения|Updates download several times faster: only what has changed, the rest is taken from the installed app
+Текст у «Що нового» можна виділити й скопіювати|Текст в «Что нового» можно выделить и скопировать|The text in "What is new" can be selected and copied
+Книги: жанри, рік написання й перекладу, мова — беруться з файлу самі, а в «Про книгу» кожне можна змінити дотиком|Книги: жанры, год написания и перевода, язык — берутся из файла сами, а в «О книге» каждое можно изменить касанием|Books: genres, year written and translated, language are read from the file, and each can be changed with a tap in "About book"
+«Про книгу»: назву й автора змінюєш прямо на місці, без вікна; утримай назву, щоб скопіювати; там же перейменовується файл і видно, скільки ще читати|«О книге»: название и автора меняешь прямо на месте, без окна; удержи название, чтобы скопировать; там же переименовывается файл и видно, сколько ещё читать|"About book": title and author are edited right in place, without a window; hold the title to copy it; the file can be renamed there, and it says how long there is left to read
+Сортування за жанром, за мовою й за авторами А–Я; зворотне «за автором» показує спершу авторів з найменшою кількістю книг|Сортировка по жанру, по языку и по авторам А–Я; обратная «по автору» показывает сначала авторов с наименьшим количеством книг|Sorting by genre, by language and by authors A–Z; reversed "by author" shows the authors with the fewest books first
+Тонка рамка обкладинки: фіолетова — художня, бірюзова — нон-фікшн (вимикається в налаштуваннях)|Тонкая рамка обложки: фиолетовая — художественная, бирюзовая — нон-фикшн (отключается в настройках)|A thin frame on covers: violet for fiction, teal for non-fiction (can be switched off in the settings)
+Про книгу: кнопка «Краща обкладинка» для однієї книги, її можна скасувати і порівняти обкладинки до і після|О книге: кнопка «Улучшить обложку» для одной книги, её можно отменить и сравнить обложки до и после|About book: an "Upgrade cover" button for one book, with undo and a comparison of the cover before and after
+Дрібні літери на покращених обкладинках більше не перетворюються на закарлючки, кольори лишаються як були|Мелкие буквы на улучшенных обложках больше не превращаются в закорючки, цвета остаются как были|Small letters on improved covers no longer turn into scribbles, and the colours stay as they were
+Після повернення обкладинок готові результати зберігаються і беруться одразу, а не рахуються з нуля|После возврата обложек готовые результаты сохраняются и берутся сразу, а не считаются с нуля|After undoing covers the finished ones are kept and used again at once
+Полагоджена книга: кнопка «Що полагоджено» показує словами, що і скільки змінено|Починенная книга: кнопка «Что починено» показывает словами, что и сколько изменено|A repaired book: "What was repaired" tells in words what was changed and how much
+Об'єднання книг: окремий екран з пошуком, порядком, назвою і авторами|Объединение книг: отдельный экран с поиском, порядком, названием и авторами|Merging books: a screen of its own with search, order, title and authors
+Об'єднана книга починається зі сторінки, де видно, що в ній є і де що починається|Объединённая книга начинается со страницы, где видно, что в ней есть и где что начинается|A merged book begins with a page that shows what is in it and where each book starts
+Жовтий колір сторінки прибрано|Жёлтый цвет страницы убран|The yellow page is gone
+У налаштуваннях читання менше рядків: перекладачі й «лише на телефоні» тепер у Налаштування → «Перекладачі»|В настройках чтения меньше строк: переводчики и «только на телефоне» теперь в Настройки → «Переводчики»|Fewer rows in the reading settings: the translators and "on the phone only" are now in Settings, Translators
+
+# 73
+Бібліотека відкривається одразу з книжками, без порожнього екрана і значка завантаження|Библиотека открывается сразу с книгами, без пустого экрана и значка загрузки|The library opens with its books at once, with no empty screen and no loading mark
+Якщо програма відкриває останню книгу, одразу видно сторінку з текстом|Если приложение открывает последнюю книгу, сразу видна страница с текстом|When the app opens the last book, the page with its text is the first thing you see
+Книга, яку телефон закрив у фоні, відкривається знову, а не показує сірий екран|Книга, которую телефон закрыл в фоне, открывается снова, а не показывает серый экран|A book the phone closed in the background opens again instead of a grey screen
+Внизу бібліотеки більше не блимає біла смужка|Внизу библиотеки больше не мигает белая полоска|No white strip flashes at the bottom of the library any more
+Переноси слів більше не зникають: рядки без великих пропусків|Переносы слов больше не пропадают: строки без больших пропусков|Hyphens no longer vanish, so lines have no huge gaps
+Номер сторінки у змісті той самий, що й у книзі|Номер страницы в содержании тот же, что и в книге|Page numbers in the contents are the ones you land on
+Жовта сторінка і сторінка у своїх кольорах; на чорній літери біліші|Жёлтая страница и страница в своих цветах; на чёрной буквы белее|A yellow page and a page in your own colours; whiter letters on black
+Відсоток батареї поруч із годинником|Процент батареи рядом с часами|Battery percentage beside the clock
+Яскравість на вибір: своя, як у телефону або авто|Яркость на выбор: своя, как у телефона или авто|Brightness: your own, the phone's or automatic
+Шрифт двома пальцями більше не збивається (вмикається в налаштуваннях читання)|Шрифт двумя пальцами больше не сбивается (включается в настройках чтения)|Two fingers no longer change the font by accident (can be turned on in the reading settings)
+Рух угору з самого низу екрана не відкриває меню|Движение вверх с самого низа экрана не открывает меню|A swipe up from the very bottom no longer opens the menu
+Російські голоси правильно читають слова з ё, навіть якщо в книзі стоїть е|Слова вроде «небоскреб» теперь читаются с ё: «небоскрёб», «ещё», «всё»|Russian voices read ё where the book has only е
+Дати, роки, століття, відсотки та скорочення читаються повністю: «7 липня» — «сьомого липня»|Даты, годы, века, проценты и сокращения читаются полностью: «7 июля» — «седьмого июля»|Dates, years, centuries, percents and shortened words are read in full
+Наголос, поставлений вручну, тепер справді чути; видно, який голос перевіряє слово, і його можна змінити|Ударение, поставленное вручную, теперь правда слышно; видно, какой голос проверяет слово, и его можно сменить|A stress you set is now really heard; you see which voice tests the word and can change it
+Озвучення за ролями: на панелі видно швидкість голосу автора|Озвучка по ролям: на панели видна скорость голоса автора|Reading by roles: the bar shows the speed of the author's voice
+Голоси: усі голоси однієї групи вмикаються й вимикаються однією кнопкою|Голоса: все голоса одной группы включаются и выключаются одной кнопкой|Voices: all voices of a group are switched on or off with one button
+Голоси: хто читає, вибирається лише вгорі та в самій книзі, а в списках нижче голоси тільки слухають, завантажують, налаштовують і вимикають|Голоса: кто читает, выбирается только вверху и в самой книге, а в списках ниже голоса только слушают, скачивают, настраивают и выключают|Voices: who reads is chosen only at the top and in the book itself; in the lists below voices are only listened to, downloaded, tuned and switched off
+Кожна книга пам’ятає свій вибір: один голос чи за ролями і які саме|Каждая книга помнит свой выбор: один голос или по ролям и какие именно|Every book remembers its own choice: one voice or by roles, and which ones
+Голос читає, а ви відгорнули на дві сторінки чи далі: внизу з’являється кнопка повернення до сторінки, де він читає|Голос читает, а вы отлистали на две страницы или дальше: внизу появляется кнопка возврата к странице, где он читает|While the voice reads and you are two or more pages away, a button at the bottom takes you back to its page
+Обкладинка книги у шторці та на екрані блокування під час озвучення|Обложка книги в шторке и на экране блокировки во время озвучки|The cover of the book in the notification and on the lock screen while it is read aloud
+Книга, яку озвучували, відкривається без нижнього меню: лише сторінка й кольорове слово|Книга, которую озвучивали, открывается без нижнего меню: только страница и цветное слово|A book that was read aloud opens without the menu: only the page and the coloured word
+Панель голосу опускається разом із нижнім меню, а не зникає в повітрі|Панель голоса опускается вместе с нижним меню, а не исчезает в воздухе|The voice bar goes down together with the menu instead of vanishing in mid-air
+У виділеному тексті знову кнопка нотатки; кнопка вимови вмикається у «Голоси» → «Налаштування»|В выделенном тексте снова кнопка заметки; кнопка произношения включается в «Голоса» → «Настройки»|Selected text has the note button again; the pronunciation button is switched on in Voices → Options
+У меню книги в бібліотеці є «Прибрати з «Книжок»»: книга лишається на полицях, її знайде пошук і там же можна повернути|В меню книги в библиотеке есть «Убрать из «Книг»»: книга остаётся на полках, её найдёт поиск, и там же можно вернуть|The menu of a book has "Remove from Books": the book stays on its shelves, the search finds it and can bring it back
+Пошук: числа змінюються одразу після видалення, а якщо в бібліотеці нічого нема, одразу видно знайдене на полицях|Поиск: числа меняются сразу после удаления, а если в библиотеке ничего нет, сразу видно найденное на полках|Search: the numbers change at once after a deletion, and when the library has nothing, what is on the shelves is shown
+Око на полиці натискається: одразу показує або ховає її книжки в бібліотеці|Глаз на полке нажимается: сразу показывает или прячет её книги в библиотеке|The eye on a shelf is a button: it shows or hides the books of the shelf in the library
+Смужку прокрутки збоку можна взяти пальцем і тягнути|Полоску прокрутки сбоку можно взять пальцем и тянуть|The scroll bar at the side can be taken with a finger and dragged
+Компактний вигляд тепер у кольорах обкладинок, автор видно у два рядки|Компактный вид теперь в цветах обложек, автор виден в две строки|Compact view has the colours of the covers, and two lines for the author
+На вкладці «Полиці» остання книга вгорі не ховається під час гортання|На вкладке «Полки» последняя книга сверху не прячется при листании|On the Shelves tab the last book on top stays while you scroll
+Якщо книга вже є, програма спокійно про це каже, без червоного|Если книга уже есть, приложение спокойно об этом говорит, без красного|When a book is already there, the app says so calmly, without red
+На полиці після видалення книги автори не міняються місцями, і немає червоної плашки|На полке после удаления книги авторы не меняются местами, и нет красной плашки|On a shelf authors keep their places after a book is removed, and there is no red bar
+Статистика наново: день, тиждень, місяць, рік або свої дати, і всі цифри внизу належать саме до них|Статистика заново: день, неделя, месяц, год или свои даты, и все цифры внизу относятся именно к ним|New statistics: a day, a week, a month, a year or your own dates, and every figure below belongs to them
+У кожної книги своя статистика: час, швидкість, дні, дати й прогноз, коли дочитаєте|У каждой книги своя статистика: время, скорость, дни, даты и прогноз, когда дочитаете|Every book has its own statistics: time, speed, days, dates and when you will finish it
+Нотатки в налаштуваннях: думки й плани з пошуком, закріпленням і книгою|Заметки в настройках: мысли и планы с поиском, закреплением и книгой|Notes in the settings: thoughts and plans with search, pins and a book
+Google знову перекладає: він відмовляв додатку, тепер ні|Google снова переводит: он отказывал приложению, теперь нет|Google translates again: it was turning the app away
+Налаштування, «Перекладачі»: видно, хто працює, порядок можна змінити, можна додати свій ключ DeepL або Proton|Настройки, «Переводчики»: видно, кто работает, порядок можно менять, можно добавить свой ключ DeepL или Proton|Settings, Translators: see which ones work, change their order, add your own DeepL or Proton key
+Виправлено переклад самого додатка: великі літери, відмінки, дивні слова|Исправлен перевод самого приложения: большие буквы, падежи, странные слова|The app's own texts are put right in all three languages
+У бібліотеці й на полицях замість «стор.» коротке «с.»|В библиотеке и на полках вместо «стр.» короткое «с.»|Pages in the library and on shelves are now a short "p."
+Читання й бібліотека завжди однією мовою|Чтение и библиотека всегда на одном языке|Reading and the library always speak the same language
+Дизайн «Обкладинка» прибрано: кольори більше ніколи не змінюються самі, повернувся твій дизайн|Дизайн «Обложка» убран: цвета больше никогда не меняются сами, вернулся твой дизайн|The "Cover" design is gone: colours never change by themselves any more, your own design is back
+Прибрано 5 виглядів: 3D-книги, Закладка, Комікс, Кільця, Хвиля|Убраны 5 видов: 3D-книги, Закладка, Комикс, Кольца, Волна|5 looks are gone: 3D books, Bookmark, Comic, Rings, Wave
+Вибір полиці для книги став низьким і зручним: нова полиця першим рядком, круглі позначки, одна головна кнопка|Выбор полки для книги стал низким и удобным: новая полка первой строкой, круглые отметки, одна главная кнопка|Choosing a shelf for a book is compact now: new shelf in the first row, round marks, one main button
+Вікна з питаннями в кольорах твого дизайну, з однією помітною кнопкою|Окна с вопросами в цветах твоего дизайна, с одной заметной кнопкой|Question windows take the colours of your design and have one clear main button
+
+# 72
+Ліве меню під час зміни мови більше не блимає і не сповзає: слова міняються на місці|Левое меню при смене языка больше не мигает и не сползает: слова меняются на месте|The side menu no longer blinks or slides when the language changes: its words change where they stand
+Закладка в книзі завжди в правому верхньому куті і більше не літає|Закладка в книге всегда в правом верхнем углу и больше не летает|The bookmark in a book always stands in the upper right corner and no longer flies there
+
+# 71
+Повернення з виноски відкриває ту саму сторінку: рядок зі знаком виноски більше не стрибає вгору|Возврат со сноски открывает ту же страницу: строка со знаком сноски больше не прыгает наверх|Coming back from a note opens the same page: the line with the mark no longer jumps to the top
+Натискання в меню: білу пляму можна замінити, п’ять варіантів на вибір (Налаштування): відблиск, прозорий колір, рамка, смужка, кольорові літери|Нажатие в меню: белое пятно можно заменить, пять вариантов на выбор (Настройки): отблеск, прозрачный цвет, рамка, полоска, цветные буквы|Touch in menus: the white spot can be replaced, five kinds to choose from (Settings): glow, soft colour, outline, stripe, coloured letters
+Меню внизу книги рухається за пальцем угору і вниз з будь-якого місця сторінки|Меню внизу книги двигается за пальцем вверх и вниз с любого места страницы|The menu below the book follows the finger up and down from anywhere on the page
+Після «Застосувати» за «Дизайном» справді видно бібліотеку, а не чорний екран|После «Применить» за «Дизайном» действительно видна библиотека, а не чёрный экран|After Apply the library is really seen behind Design, not a black screen
+
+# 70
+П’ять нових виглядів: «3D-книги», «Закладка», «Комікс», «Кільця», «Хвиля»|Пять новых видов: «3D-книги», «Закладка», «Комикс», «Кольца», «Волна»|Five new looks: 3D books, Bookmark, Comic, Rings, Wave
+Меню внизу сторінки відкривається рухом угору будь-де в нижній половині|Меню внизу страницы открывается движением вверх в любом месте нижней половины|The menu below the page opens when you swipe up anywhere in the lower half
+Після «Застосувати» позаду «Дизайну» більше немає чорного екрана|После «Применить» позади «Дизайна» больше нет чёрного экрана|No black screen behind Design after Apply any more
+Оновлення завантажується в кілька потоків, швидше|Обновление скачивается в несколько потоков, быстрее|Updates download over several connections, faster
+У меню більше немає білої плями під пальцем: пункт стискається або нічого не відбувається (Налаштування)|В меню больше нет белого пятна под пальцем: пункт сжимается или ничего не происходит (Настройки)|No white spot under the finger in the menus: an entry shrinks or nothing happens (Settings)
+Шапка в «Дизайні» тепер третя|Шапка в «Дизайне» теперь третья|The header is the third part in Design
+Годинник на сторінці книги тепер у лівому куті|Часы на странице книги теперь в левом углу|The clock on the page is in the left corner now
+«Голоси» в меню тепер над «Дизайном»|«Голоса» в меню теперь над «Дизайном»|Voices stand above Design in the menu
+
+# 69
+Замість «Об’єм», «Сяйво» і «Квитки» три нові вигляди: «Нахил», «Чистий», «Неон»|Вместо «Объём», «Сияние» и «Билеты» три новых вида: «Наклон», «Чистый», «Неон»|Three new looks in place of Pop-up, Glow and Tickets: Tilt, Clean, Neon
+«Кіно»: обкладинка тепер ліворуч|«Кино»: обложка теперь слева|Cinema: the cover is at the left now
+«Дизайн»: шапку бібліотеки можна вибрати окремо, а меню й читання тепер разом у «Інше»|«Дизайн»: шапку библиотеки можно выбрать отдельно, а меню и чтение теперь вместе в «Другое»|Design: the header of the library can be chosen by itself, the menu and reading are together in Other
+Бокове меню вужче: 70 % екрана|Боковое меню уже: 70 % экрана|The side menu is narrower: 70 % of the screen
+«Перенести» на іншу полицю: у меню книги і для кількох вибраних|«Перенести» на другую полку: в меню книги и для нескольких выбранных|"Move" to another shelf: in the menu of a book and for several chosen ones
+Меню трьох крапок компактніші, на полиці теж нове|Меню трёх точек компактнее, на полке тоже новое|The menus of the three dots take less room, the one of a shelf is new
+Голоси Shtorm знову працюють, також разом з іншими за ролями|Голоса Shtorm теперь работают, в том числе вместе с другими по ролям|The Shtorm voices work now, also beside others by roles
+Поки не вибрано інший голос, читає Pokka; сценка 2 нова|Пока не выбран другой голос, читает Pokka; сценка 2 новая|Pokka reads until another voice is chosen; scene 2 is new
+
+# 68
+«Про книгу»: на жовтій кнопці «Читати» літери тепер темні|«О книге»: на жёлтой кнопке «Читать» буквы теперь тёмные|About book: letters on the yellow button Read are dark now
+Вибір мови компактний: прапорець і дві літери|Выбор языка компактный: флажок и две буквы|Choosing the language takes little room: a flag and two letters
+«Перевірити оновлення» в «Налаштуваннях» тепер ліворуч|«Проверить обновления» в «Настройках» теперь слева|"Check for updates" in Settings is now on the left
+Меню трьох крапок: «Про книгу» синя, булавка помаранчева|Меню трёх точек: «О книге» синяя, булавка оранжевая|Menu of the three dots: About is blue, the pin is orange
+Shtorm, швидкий і повільний: російські голоси, 6 чоловічих і 6 жіночих. Завантажуються в «Голосах»|Shtorm, быстрый и медленный: русские голоса, 6 мужских и 6 женских. Скачиваются в «Голосах»|Shtorm, fast and slow: Russian voices, 6 male and 6 female. They are downloaded in Voices
+Pokka Mini: 25 нових голосів, 20 читають російською, 5 українською. Нове завантаження не потрібне|Pokka Mini: 25 новых голосов, 20 читают на русском, 5 на украинском. Новая загрузка не нужна|Pokka Mini: 25 new voices, 20 read Russian and 5 Ukrainian. No new download is needed
+Нові голоси в «Завантажити»: Piper російською, українською й англійською, а також англійський Kokoro|Новые голоса в «Скачать»: Piper на русском, украинском и английском, а также английский Kokoro|New voices in Download: Piper in Russian, Ukrainian and English, and the English Kokoro
+
+# 67
+Piper не запускався на телефоні взагалі, тому й за ролями мовчав. Тепер має читати|Piper не запускался на телефоне вообще, поэтому и по ролям молчал. Теперь должен читать|Piper did not start on phones at all, so it was silent by roles too. It should read now
+Перевірка голосу внизу «Налаштувати» звучить із вибраними налаштуваннями: окремо російською, англійською, українською|Проверка голоса внизу «Настроить» звучит с выбранными настройками: отдельно на русском, английском, украинском|The check at the bottom of Tune speaks with the chosen settings: in Russian, English or Ukrainian
+За ролями: три сценки для кожної мови|По ролям: три сценки для каждого языка|By roles: three scenes for every language
+Російські голоси читають і українською, а українські російською (з акцентом)|Русские голоса читают и на украинском, а украинские на русском (с акцентом)|Russian voices read Ukrainian too, and Ukrainian ones Russian (with an accent)
+Голоси зібрано в групи, довгі списки згорнуті й запам’ятовують, що ти розгорнув|Голоса собраны в группы, длинные списки свёрнуты и помнят, что ты развернул|Voices are in groups; long lists are folded and remember what you have unfolded
+Мова знову перемикається, а частини екрана з окремим дизайном більше не говорять мовою телефона|Язык снова переключается, а части экрана со своим дизайном больше не говорят на языке телефона|The language can be changed again, and parts with a design of their own no longer speak the language of the phone
+Після «Застосувати» в дизайні під екраном видно бібліотеку, а не чорне|После «Применить» в дизайне под экраном видна библиотека, а не чёрное|After Apply in Design the library is seen below the screen instead of black
+Ліве меню: розмір літер разом зі значками в «Налаштуваннях»; пункт «Бібліотека» прибрано|Левое меню: размер букв вместе со значками в «Настройках»; пункт «Библиотека» убран|Side menu: the size of letters and icons together is in Settings; the entry Library is gone
+Меню трьох крапок компактніше, з кольоровими значками, без вібрації. На полиці довге натискання на «Прибрати» переносить книгу|Меню трёх точек компактнее, с цветными значками, без вибрации. На полке долгое нажатие на «Убрать» переносит книгу|The menu of the three dots is smaller, with coloured icons and no vibration. On a shelf a long press on Remove moves the book
+Заголовки екранів по центру; в «Про книгу» кнопки «На полицю» і «Прочитана» в рядку «Читати»|Заголовки экранов по центру; в «О книге» кнопки «На полку» и «Прочитана» в строке «Читать»|Titles of screens are in the middle; in About book the buttons To shelf and Finished are in the line of Read
+Панель у книзі можна потягнути вниз: лишається нижня смужка|Панель в книге можно потянуть вниз: остаётся нижняя полоска|The panel in a book can be pulled down: its lowest strip stays
+
+# 66
+Вигляд «Плакат» зроблено заново, тепер це «Кіно»: обкладинка праворуч плавно переходить у колір картки|Вид «Плакат» сделан заново, теперь это «Кино»: обложка справа плавно переходит в цвет карточки|The look "Poster" is new and called "Cinema": the cover at the right melts into the colour of its card
+«Квитки» зроблено заново: корінець квитка тепер сама обкладинка|«Билеты» сделаны заново: корешок билета теперь сама обложка|"Tickets" are new: the stub of a ticket is the cover itself
+Новий вигляд «Сяйво»: без карток, за обкладинкою світло в її кольорі|Новый вид «Сияние»: без карточек, за обложкой свет в её цвете|New look "Glow": no cards, light behind each cover in its own colour
+Новий вигляд «Об’єм»: обкладинки вищі за картки й виступають над ними|Новый вид «Объём»: обложки выше карточек и выступают над ними|New look "Pop-up": covers are taller than their cards and rise above them
+Новий готовий колір «Аврора»|Новый готовый цвет «Аврора»|New colours "Aurora"
+Готові кольори теж можна змінювати: вибери, натисни «Змінити», «Як було» повертає початкові|Готовые цвета тоже можно менять: выбери, нажми «Изменить», «Как было» вернёт исходные|The colours of the app can be changed too: choose, press "Edit"; "Reset" brings the first ones back
+Книга після озвучення відкривається одразу з меню й кнопками голосу, без руху|Книга после озвучки открывается сразу с меню и кнопками голоса, без движения|After listening a book opens with the menu and the voice buttons in place, without a motion
+Кнопки й вкладки більше не жовті на жовтому: літери завжди видно на їхньому тлі|Кнопки и вкладки больше не жёлтые на жёлтом: буквы всегда видны на своём фоне|No more yellow on yellow: letters of buttons and tabs are always seen on what is behind them
+
+# 65
+Дизайн: для книг, полиць, меню й читання можна вибрати окремі кольори та вигляд. Угорі вибери частину, нижче її стиль|Дизайн: для книг, полок, меню и чтения можно выбрать свои цвета и вид. Вверху выбери часть, ниже её стиль|Design: books, shelves, menu and reading may each have colours and a look of their own. Choose the part above and its style below
+Голоси: три вкладки. «Мої голоси», «Завантажити» з прикладами й мовами, «Налаштування»|Голоса: три вкладки. «Мои голоса», «Скачать» с примерами и языками, «Настройки»|Voices: three tabs. My voices, Download with samples and languages, Options
+Пам’ять у «Налаштуваннях»: скільки займає кожна частина, і очищення вибраного|Память в «Настройках»: сколько занимает каждая часть, и очистка выбранного|Storage in Settings: how much every part takes, and clearing what you choose
+Якщо в книзі зупинено озвучення, вона відкривається одразу з кнопками голосу, а голоси ролей і перші речення готуються заздалегідь|Если в книге остановлена озвучка, она открывается сразу с кнопками голоса, а голоса ролей и первые фразы готовятся заранее|A book where the voice was stopped opens with the voice buttons, and the voices of the roles and the first sentences are made ready
+За ролями: Piper і Tiny Vanya тепер можна поставити на будь-яку роль на будь-якому телефоні|По ролям: Piper и Tiny Vanya теперь можно поставить на любую роль на любом телефоне|By roles: Piper and Tiny Vanya can now be given to any role on any phone
+Дизайн без прокрутки: усі кольори, 5 своїх наборів і вигляд на одному екрані; свій набір змінюється одразу під пальцем|Дизайн без прокрутки: все цвета, 5 своих наборов и вид на одном экране; свой набор меняется сразу под пальцем|Design without scrolling: all colours, 5 sets of your own and the look on one screen; a set changes at once under the finger
+Виправлено вильоти: після «Застосувати» в дизайні та від дотику до сторінки, якщо раніше працював голос Supertonic|Исправлены вылеты: после «Применить» в дизайне и от касания страницы, если раньше работал голос Supertonic|Fixed crashes: after Apply in the design, and on a touch of the page when a Supertonic voice had been used
+Ліве меню: сонце прибрано, воно є в «Дизайні»; мова на його місці. Перемикачі меню мають свій екран у «Налаштуваннях»|Левое меню: солнце убрано, оно есть в «Дизайне»; язык на его месте. Переключатели меню на отдельном экране в «Настройках»|Side menu: the sun is gone, it is in Design; the language is in its place. The switches of the menu have a screen of their own in Settings
+«Без полів і навігації» знову в налаштуваннях читання|«Без полей и навигации» снова в настройках чтения|"No fields and navigation" is back in the reader settings
+«Налаштування» компактніші: оновлення поруч із версією, шрифт і розмір в одному рядку, статистика знову в лівому меню|«Настройки» компактнее: обновление рядом с версией, шрифт и размер в одной строке, статистика снова в левом меню|Settings take less room: the update is beside the version, font and size are in one line, statistics are back in the side menu
+Захист від вильотів: збій у фоновій роботі не закриває книгу, а після збою на екрані застосунок сам відкривається знову|Защита от вылетов: сбой в фоновой работе не закрывает книгу, а после сбоя на экране приложение само открывается снова|Protection from crashes: a fault in background work does not close the book, and after one on the screen the app opens again by itself
+
+# 64
+За ролями: репліка після слів автора («прошепотів: — …») тепер звучить голосом героя|По ролям: реплика после слов автора («прошептал: — …») теперь звучит голосом героя|By roles: speech after the author's words ("he whispered: – …") now has the voice of the character
+Кнопка складних слів унизу читалки працює і показує літеру з наголосом|Кнопка сложных слов внизу читалки работает и показывает букву с ударением|The button for difficult words in the reader works and shows its letter
+Дизайн: окремий екран із переглядом того, що зміниться|Дизайн: отдельный экран с предпросмотром того, что изменится|Design: a screen of its own with a preview of what changes
+Три крапки біля книги: більша зона, відгук на дотик, зручніше меню|Три точки у книги: больше зона, отклик на касание, удобнее меню|Three dots of a book: a larger area, a reaction to the touch, a better menu
+Мої слова: після всіх слів — підсумок і «Повторити все»|Мои слова: после всех слов итог и «Повторить всё»|My words: after the last word a summary and "Repeat all"
+Нотатки: зелений колір замість синього, синій лишається голосу|Заметки: зелёный цвет вместо синего, синий остаётся голосу|Notes: green instead of blue, blue belongs to the voice
+Маленький годинник угорі праворуч під час читання, вимикається в меню читання. «Без полів і кнопок» тепер у «Налаштуваннях»|Маленькие часы справа сверху во время чтения, выключаются в меню чтения. «Без полей и кнопок» теперь в «Настройках»|Small clock at the top right while reading, switched in the reading menu. "Without fields and buttons" is now in Settings
+Озвучення: кнопки «назад» і «вперед» приховані, повернути можна в «Голосах»|Озвучка: кнопки «назад» и «вперёд» скрыты, вернуть можно в «Голосах»|Reading aloud: the back and forward buttons are hidden, Voices brings them back
+Прибрано голоси: британські, австралійський і Piper Денис|Убраны голоса: британские, австралийский и Piper Денис|Voices taken out: British, Australian and Piper Denis
+Плюс завжди напівпрозорий, «Книга з інтернету» тепер «Книга онлайн»|Плюс всегда полупрозрачный, «Книга из интернета» теперь «Книга онлайн»|The plus button is always see-through, "Book from the internet" is now "Online book"
+Вигляд і сортування: однакові компактні меню з плавною появою|Вид и сортировка: одинаковые компактные меню с плавным появлением|View and order: alike compact menus that open smoothly
+Пошук книг: минулий список одразу, нове додається саме, галочки зберігаються, найчастіші формати й папки вгорі|Поиск книг: прошлый список сразу, новое добавляется само, галочки сохраняются, самые частые форматы и папки сверху|Find books: the last list at once, new books join it, ticks are kept, the most frequent formats and folders come first
+Пошук один для бібліотеки й полиць: дві вкладки з відповідями й кількістю|Поиск один для библиотеки и полок: две вкладки с ответами и количеством|One search for the library and shelves: two tabs with their answers and counts
+День/ніч перемикається швидко, ліве меню не стрибає під час зміни мови|День/ночь переключается быстро, левое меню не прыгает при смене языка|Day and night change fast, the side menu does not jump when the language is changed
+З «Налаштувань» прибрано зайве: перемикачі великого лівого меню, плюса та відкриття книг і полиць; словник вимови тепер у «Голосах»|Из «Настроек» убрано лишнее: переключатели большого левого меню, плюса и открытия книг и полок; словарь произношения теперь в «Голосах»|Settings lost what nobody needs: the large side menu, the plus button and the opening of books and shelves; the pronunciation dictionary is in Voices
+«Уже остання версія» показує повідомлення внизу екрана, а номер версії тепер кнопка вгорі «Налаштувань»|«Уже последняя версия» показывает сообщение внизу экрана, а номер версии теперь кнопка вверху «Настроек»|"This is the newest version" is a message at the bottom of the screen, and the version number is a button on top of Settings
+
+# 63
+Слово, на якому зупинився голос, виділене, щойно відкрито книгу: продовжуйте з нього|Слово, на котором остановился голос, выделено сразу при открытии книги: продолжайте с него|The word where the voice stopped is marked as soon as the book opens: go on from there
+За ролями: у кожного голосу своя швидкість. Загальна швидкість працює, коли читає один голос|По ролям: у каждого голоса своя скорость. Общая скорость работает, когда читает один голос|By roles: every voice has its own speed. The common speed counts when one voice reads
+Таймер сну: 5, 10, 15 або 30 хвилин|Таймер сна: 5, 10, 15 или 30 минут|Sleep timer: 5, 10, 15 or 30 minutes
+Складні слова: виділіть слово, натисніть літеру з наголосом унизу, і слово потрапить у «Голоси». Там поставте наголос, і всі голоси читатимуть правильно|Сложные слова: выделите слово, нажмите букву с ударением внизу, и слово попадёт в «Голоса». Там поставьте ударение, и все голоса прочитают верно|Difficult words: select a word, tap the letter with a stress mark below, and it goes to Voices. Set the stress there and every voice reads it right
+Глави в аудіо: «Про книгу», кнопка з навушниками. Файли в Music/eBoox+|Главы в аудио: «О книге», кнопка с наушниками. Файлы в Music/eBoox+|Chapters as audio: "About book", the headphones button. The files are in Music/eBoox+
+
+# 62
+Цитату видалено одразу, без напису, і саме ту, яку вибрано|Цитата удаляется сразу, без надписи, и именно та, которую выбрали|A quote is removed at once, without a message, and exactly the one you chose
+Озвучення пам’ятає місце в кожній книзі: відкрийте нижнє меню й продовжуйте. Хрестик це скидає|Озвучка помнит место в каждой книге: откройте нижнее меню и продолжайте. Крестик это сбрасывает|Reading aloud remembers its place in every book: open the bottom menu and go on. The cross clears it
+Нові голоси Piper: три російських і три українських, дуже швидкі|Новые голоса Piper: три русских и три украинских, очень быстрые|New Piper voices: three Russian and three Ukrainian, very fast
+Кожен завантажений голос можна налаштувати. Обидва голоси Tiny Vanya працюють разом|Каждый скачанный голос можно настроить. Оба голоса Tiny Vanya работают вместе|Every downloaded voice can be tuned. Both Tiny Vanya voices work together
+За ролями: автор повертається й тоді, коли в тексті після репліки немає тире|По ролям: автор возвращается и тогда, когда в тексте после реплики нет тире|By roles: the author comes back even when there is no dash after the talk
+Кнопка оновлення: одна лінія заповнює коло|Кнопка обновления: одна линия заполняет круг|Update button: one line fills the ring
+Виправлено 20 помилок: зависання під час пошуку книг, витік пам’яті, сірі обкладинки, вильоти після повороту екрана, ремонт книг, резервні копії|Исправлены 20 ошибок: зависания при поиске книг, утечка памяти, серые обложки, вылеты после поворота экрана, починка книг, резервные копии|20 bugs fixed: hangs while looking for books, a memory leak, grey covers, crashes after turning the phone, book repair, backups
+
+# 61
+Голоси: вибір «Один голос» або «За ролями»|Голоса: выбор «Один голос» или «По ролям»|Voices: choose "One voice" or "By roles"
+За ролями: голоси готуються заздалегідь, між репліками немає довгих пауз|По ролям: голоса готовятся заранее, между репликами нет долгих пауз|By roles: the voices are prepared in advance, no long gaps between the lines
+Звіт про проблему тепер записує й короткі підвисання та кроки перед помилкою. Усе лише в телефоні|Отчёт о проблеме теперь записывает и короткие подвисания, и шаги перед ошибкой. Всё только в телефоне|The problem report now also keeps short freezes and the steps before a fault. It stays on the phone
+
+# 60
+Усі екрани з лівого меню (Голоси, Мої слова, Пошук книг та інші) йдуть за пальцем, і під ними видно попередній екран, а не чорноту|Все экраны из левого меню (Голоса, Мои слова, Поиск книг и другие) идут за пальцем, и под ними виден прошлый экран, а не чернота|Every screen from the side menu (Voices, My words, Find books and the rest) follows the finger with the previous screen below, not black
+
+# 59
+Сонце, місяць і прапорець мови більше не зникають у меню після зміни теми|Солнце, месяц и флажок языка больше не пропадают в меню после смены темы|The sun, the moon and the flag stay in the menu after the theme is changed
+Налаштування плавно йдуть за пальцем, під ними одразу видно попередній екран|Настройки плавно идут за пальцем, под ними сразу виден прошлый экран|Settings follow the finger smoothly with the previous screen below
+Додавання полиці відкривається без анімації|Добавление полки открывается без анимации|"Add shelf" opens without an animation
+# 58
+Озвучення за ролями: автора, чоловічі й жіночі репліки читають різні голоси. Увімкнути: Голоси, там же вибір голосу для кожного|Озвучка по ролям: автора, мужские и женские реплики читают разные голоса. Включить: Голоса, там же выбор голоса для каждого|Reading by roles: the author, men and women get different voices. Switch it on in Voices, where each voice can be chosen
+Колір застосунку від обкладинки книги, яку читаєш: Налаштування|Цвет приложения от обложки книги, которую читаешь: Настройки|App colours from the cover of the book you are reading: Settings
+Налаштування та інші екрани закриваються пальцем управо|Настройки и другие экраны закрываются пальцем вправо|Settings and the other screens go away with a finger to the right
+Ліве меню: день і ніч одним дотиком, новий список мов, трохи менші слова, статистика тепер у налаштуваннях|Левое меню: день и ночь одним касанием, новый список языков, слова чуть меньше, статистика теперь в настройках|Side menu: day and night with one touch, a new list of languages, slightly smaller words, statistics moved to the settings
+Меню не закривається, коли міняєш оформлення; полицю можна відкрити одразу після повернення|Меню не закрывается, когда меняешь оформление; полку можно открыть сразу после возврата|The menu stays open while you change the design; a shelf can be opened right after going back
+Закладки показують ту саму сторінку, що й книга|Закладки показывают ту же страницу, что и книга|Bookmarks show the same page number as the book
+Шрифти для читання: перші чотири і три нові, схожі на Roboto (Inter, Source Sans, PT Sans). Зелений колір сторінки прибрано|Шрифты для чтения: первые четыре и три новых, похожих на Roboto (Inter, Source Sans, PT Sans). Зелёный цвет страницы убран|Reading fonts: the first four and three new ones like Roboto (Inter, Source Sans, PT Sans). The green page colour is gone
+# 57
+Ліве меню йде за пальцем: його можна зупинити, повернути назад або закрити рухом звідусіль|Левое меню идёт за пальцем: его можно остановить, вернуть назад или закрыть движением откуда угодно|The side menu goes with the finger: stop it, turn it back or push it away from anywhere
+Нове велике ліве меню: великі слова й кольорові значки, вгорі гори із зорями та час читання за сьогодні (вимикається в налаштуваннях)|Новое большое левое меню: крупные слова и цветные значки, сверху горы со звёздами и время чтения за сегодня (выключается в настройках)|A new large side menu: large words and coloured marks, mountains, stars and today's reading time on top (can be switched off in the settings)
+Полиця закривається за пальцем: її можна зупинити або повернути|Полка закрывается за пальцем: её можно остановить или вернуть|A shelf goes away with the finger: stop it or bring it back
+Кнопка оновлення одразу показує, що робить: перевіряє, відсотки, встановлює, готово; повторні натискання не заважають|Кнопка обновления сразу показывает, что делает: проверяет, проценты, ставит, готово; повторные нажатия не мешают|The update button shows at once what it does: looks, per cent, installs, done; more touches do no harm
+Назва полиці з прочитаним більше не роз’їжджається, а «Про книгу» в меню трьох крапок стоїть під «Оцінити»|Название полки с прочитанным больше не съезжает, а «О книге» в меню трёх точек стоит под «Оценить»|The name of the finished shelf keeps its place, and "About book" stands below "Rate" in the menu of a book
+# 56
+Ще 4 вигляди застосунку: 4 плакат, 5 термінал, 6 рельєф, 7 квитки|Ещё 4 вида приложения: 4 плакат, 5 терминал, 6 рельеф, 7 билеты|Four more looks: 4 poster, 5 terminal, 6 relief, 7 tickets
+Своє ліве меню у виглядах 2–7|Своё левое меню в видах 2–7|A side menu of its own in the looks 2 to 7
+Смужка під «Книги» і «Полиці» та колір слів рухаються точно разом зі сторінкою|Полоска под «Книги» и «Полки» и цвет слов двигаются точно вместе со страницей|The strip under Books and Shelves and the colour of the words move exactly with the page
+Повзунок на полиці одразу має правильний розмір|Ползунок на полке сразу правильного размера|The scroll bar of a shelf has its right size at once
+# 55
+Голоси: «Налаштувати» біля вибраного голосу. Висота, тембр, гучність, паузи, чистота звуку, варіант вимови|Голоса: «Настроить» возле выбранного голоса. Высота, тембр, громкость, паузы, чистота звука, вариант произношения|Voices: Tune beside the chosen voice. Pitch, tone, loudness, pauses, clearness, way of speaking
+Швидкість голосу слайдером від 0.5 до 2|Скорость голоса слайдером от 0.5 до 2|Speed of the voice with a slider from 0.5 to 2
+Пошук на вкладці полиць шукає книги на полицях, а в бібліотеці, як і раніше, у бібліотеці|Поиск на вкладке полок ищет книги на полках, а в библиотеке, как и раньше, в библиотеке|A search on the shelves tab looks for books on the shelves, in the library for those of the library
+Перехід між книгами й полицями пальцем плавніший, назви вкладок не блимають|Переход между книгами и полками пальцем плавнее, названия вкладок не мигают|Turning between books and shelves with a finger is smoother, the names of the tabs do not flash
+Свайп вправо всередині полиці повертає до полиць (вимикається в налаштуваннях)|Свайп вправо внутри полки возвращает к полкам (выключается в настройках)|Swipe right inside a shelf to go back to the shelves (can be turned off in the settings)
+Міні-копія без книг сама раз на тиждень, у «Документи»|Мини-копия без книг сама раз в неделю, в «Документы»|A mini backup without books by itself once a week, in Documents
+Більші слова в лівому меню|Крупнее слова в левом меню|Larger words in the side menu
+Галочки вибору книг рівно по центру|Галочки выбора книг ровно по центру|The boxes to choose books are centred
+# 54
+Пошук у книзі виїжджає так само, як закривається|Поиск в книге выезжает так же, как закрывается|The search in a book comes in the way it goes out
+Один перемикач вигляду: 0 звичайний, 1 картки, 2 журнал, 3 скло; екран читання змінюється разом із ним|Один переключатель вида: 0 обычный, 1 карточки, 2 журнал, 3 стекло; экран чтения меняется вместе с ним|One switch for the look: 0 usual, 1 cards, 2 magazine, 3 glass; the reading screen changes with it
+Пальцем убік: книги, полиці й меню (крім вигляду списку)|Пальцем вбок: книги, полки и меню (кроме вида списком)|Swipe sideways: books, shelves and the menu (not in the list view)
+Оформлення «Північ 2» замість «Дощу»|Оформление «Полночь 2» вместо «Дождя»|Design "Midnight 2" in place of "Rain"
+# 53
+У Voices увімкнено всі 10 голосів Supertonic 3|В Voices включены все 10 голосов Supertonic 3|All 10 voices of Supertonic 3 are on in Voices
+Полиця: ще п'ять легких варіантів відкриття (6–10) у налаштуваннях|Полка: ещё пять лёгких вариантов открытия (6–10) в настройках|Shelves: five more light ways of opening (6–10) in the settings
+Пошук у книзі: клавіатура стоїть одразу, а не виїжджає|Поиск в книге: клавиатура стоит сразу, а не выезжает|Search in a book: the keyboard is there at once and does not slide in
+# 52
+Кнопка вгорі біля меню: одне натискання перевіряє, завантажує і встановлює оновлення (можна вимкнути в налаштуваннях)|Кнопка сверху возле меню: одно нажатие проверяет, скачивает и устанавливает обновление (можно выключить в настройках)|A button on top beside the menu: one touch checks for an update, downloads and installs it (can be switched off in the settings)
+Новий дизайн «Дощ»: краплі на вікні та вогні вечірнього міста|Новый дизайн «Дождь»: капли на окне и огни вечернего города|A new design, Rain: drops on the window and the lamps of the evening town
+Пошук у книзі: довге натискання на минулий пошук видаляє його або всю історію|Поиск в книге: долгое нажатие на прошлый поиск удаляет его или всю историю|Search in a book: hold an earlier search to delete it or the whole history
+Пошук у книзі: система більше не малює свою світлу смугу вгорі, коли відкривається клавіатура|Поиск в книге: система больше не рисует свою светлую полосу сверху, когда открывается клавиатура|Search in a book: the system no longer draws its pale strip at the top when the keyboard opens
+Рядок із годинником зникає одразу від дотику до книги, а не їде вгору|Строка с часами пропадает сразу от касания книги, а не едет вверх|The strip with the clock goes at once when a book is tapped and does not slide up
+# 51
+Пошук у книзі: рядок, клавіатура і список з'являються одразу разом, без білої смуги вгорі|Поиск в книге: строка, клавиатура и список появляются сразу вместе, без белой полосы сверху|Search in a book: the field, the keyboard and the list come at once, with no white strip at the top
+# 50
+П'ять варіантів відкриття книги й полиці на вибір: рух починається одразу від дотику. Налаштування, розділ «Відкриття книги й полиці»|Пять вариантов открытия книги и полки на выбор: движение начинается сразу от касания. Настройки, раздел «Открытие книги и полки»|Five ways for a book and a shelf to open: the motion begins with the tap. Settings, section Opening of books and shelves
+Там же видно, скільки часу зайняло останнє відкриття|Там же видно, сколько времени заняло последнее открытие|The time of the last opening is shown there too
+Сортування за оцінкою прибрано із загального списку книг, на полицях лишилося|Сортировка по оценке убрана из общего списка книг, на полках осталась|Sorting by rating is gone from the list of all books and stays on shelves
+Пошук у книзі: новий вигляд, видно скільки знайдено, біла смуга вгорі зникла|Поиск в книге: новый вид, видно сколько найдено, белая полоса сверху пропала|Search in a book: a new look, the number of places found, the white strip at the top is gone
+# 49
+«Про книгу» в експериментальному вигляді: картка із заокругленими кутами, кнопки-мітки|«О книге» в экспериментальном виде: карточка со скруглёнными углами, кнопки-метки|About book in the experimental look: a card with round corners, pill buttons
+Окремий перемикач: експериментальний екран читання. Налаштування, розділ «Бібліотека»|Отдельный переключатель: экспериментальный экран чтения. Настройки, раздел «Библиотека»|A switch of its own for the experimental reading screen. Settings, section Library
+Ліве меню: одна підсвітка натискання замість двох|Левое меню: одна подсветка нажатия вместо двух|Side menu: one highlight on a tap instead of two
+# 48
+Експериментальний вигляд тепер у всьому додатку: стиль Material 3. Вмикається в налаштуваннях, розділ «Бібліотека»|Экспериментальный вид теперь во всём приложении: стиль Material 3. Включается в настройках, раздел «Библиотека»|The experimental look is now all over the app: Material 3. It is turned on in the settings, section Library
+Відсоток більше не налазить на автора в блоці останньої книги|Процент больше не налезает на автора в блоке последней книги|The percent no longer lies over the author in the block of the last book
+Покращення розмитих обкладинок нейромережею на телефоні, є кнопка повернути старі|Улучшение размытых обложек нейросетью на телефоне, есть кнопка вернуть старые|A neural network on the phone improves blurred covers, and the old ones can be brought back
+# 47
+Експериментальний вигляд: новий блок останньої книги і компактні полиці. Вмикається в налаштуваннях, розділ «Бібліотека»|Экспериментальный вид: новый блок последней книги и компактные полки. Включается в настройках, раздел «Библиотека»|Experimental look: a new block of the last book and compact shelves. It is turned on in the settings, section Library
+# 46
+Оновлення додаток встановлює сам: на Android 12 і новіших після першого разу зазвичай без запитання|Обновление приложение ставит само: на Android 12 и новее после первого раза обычно без вопроса|The app installs its update by itself: on Android 12 and newer usually without a question after the first time
+Вигляди за порядком: Вітрина, Обкладинки, Список, Компактні картки; для нових встановлень одразу Вітрина|Виды по порядку: Витрина, Обложки, Список, Компактные карточки; для новых установок сразу Витрина|Views in order: Showcase, Covers, List, Compact cards; new installs start with Showcase
+Книга відкривається одразу з текстом, без порожньої сторінки|Книга открывается сразу с текстом, без пустой страницы|A book opens with its text at once, without an empty page
+Вітрина є і в дизайні «Полиця»; два нові дизайни: Космос і Зошит|Витрина есть и в дизайне «Полка»; два новых дизайна: Космос и Тетрадь|Showcase works in the design Bookshelf too; two new designs: Space and Notebook
+Лагодження книг: дві маленькі кнопки замість трьох, сірі, коли робити нічого|Починка книг: две маленькие кнопки вместо трёх, серые, когда делать нечего|Repairing books: two small buttons instead of three, grey when there is nothing to do
+Сортування за оцінкою, і на полицях теж|Сортировка по оценке, и на полках тоже|Sorting by rating, on shelves too
+Книга з інтернету: поля й кнопки зверху, клавіатура їх не закриває|Книга из интернета: поля и кнопки сверху, клавиатура их не закрывает|Book from the internet: the fields and buttons are on top, the keyboard does not cover them
+Меню плюса закривається так само швидко, як відкривається|Меню плюса закрывается так же быстро, как открывается|The menu of the plus closes as fast as it opens
+Повзунок на полиці одразу потрібного розміру, вікно з полицями виїжджає м'яко|Ползунок на полке сразу нужного размера, окно с полками выезжает мягко|The scroll bar of a shelf has its right size at once, the window with shelves comes up softly
+# 45
+Полиця відкривається одразу, без руху екрана, так само, як закривається|Полка открывается сразу, без движения экрана, так же, как закрывается|A shelf opens at once, without the screen moving, the same way it closes
+Книга відкривається без кружка й без плавного проявлення сторінки|Книга открывается без кружка и без плавного проявления страницы|A book opens without a wheel and without the page fading in
+# 44
+Нова версія знаходиться одразу після виходу, без очікування до п'яти хвилин|Новая версия находится сразу после выхода, без ожидания до пяти минут|A new version is found as soon as it is out, without waiting up to five minutes
+Оновлення завантажується до кінця, навіть якщо вийти з додатка|Обновление скачивается до конца, даже если выйти из приложения|An update is downloaded to its end, even when you leave the app
+У дизайнах одна кнопка «Створити своє», випадкові кольори всередині неї|В дизайнах одна кнопка «Создать своё», случайные цвета внутри неё|One button "Make my own" in the designs, random colours are inside it
+Книга відкривається одразу на потрібній сторінці, полиця одразу з книгами, без порожнього екрана|Книга открывается сразу на нужной странице, полка сразу с книгами, без пустого экрана|A book opens right on its page and a shelf with its books, without an empty screen
+Пошук на вкладці полиць знаходить книги за назвою й автором|Поиск на вкладке полок находит книги по названию и автору|The search on the tab with shelves finds books by title and author
+Книга переходить на полицю лише після кнопки «ОК»|Книга переходит на полку только после кнопки «ОК»|A book goes to a shelf only after "OK"
+# 43
+Книги прямо в додатку: плюс – «Книга з інтернету», напиши назву або автора й натисни «Скачати». Безкоштовна класика українською, російською й англійською|Книги прямо в приложении: плюс – «Книга из интернета», напиши название или автора и нажми «Скачать». Бесплатная классика на украинском, русском и английском|Books right in the app: plus – "Book from the internet", type a title or an author and press "Download". Free classics in English, Ukrainian and Russian
+Четвертий вигляд бібліотеки – «Вітрина»: широкі картки в кольорах обкладинок|Четвёртый вид библиотеки – «Витрина»: широкие карточки в цветах обложек|A fourth look of the library, the showcase: wide cards in the colours of the covers
+Книга відкривається без порожньої сірої сторінки|Книга открывается без пустой серой страницы|A book opens without an empty grey page
+Обкладинки завантажуються наперед і не сіріють під час гортання|Обложки загружаются заранее и не сереют при прокрутке|Covers are loaded ahead and are not grey while scrolling
+Полиці для книги вибираються у вікні знизу: одне натискання на полицю – і готово. Полиця відкривається без «привида» старої сторінки|Полки для книги выбираются в окне снизу: одно нажатие на полку – и готово. Полка открывается без «призрака» старой страницы|Shelves for a book are chosen at the bottom of the screen: one tap on a shelf and it is done. A shelf opens without a ghost of the old page
+Пошук у книзі: справжні номери сторінок, немає білої смуги, клавіатура не зсуває сторінку|Поиск в книге: настоящие номера страниц, нет белой полосы, клавиатура не сдвигает страницу|Search in a book: real page numbers, no white strip, and the keyboard does not push the page
+Ще три кольори сторінки: світло-сірий, зелений і нічний синій|Ещё три цвета страницы: светло-серый, зелёный и ночной синий|Three more page colours: light grey, green and night blue
+# 42
+Свої оформлення: збережені стоять плитками, їх може бути скільки завгодно. «Випадкове» підбирає приємне поєднання кольорів, «Створити своє» дає вибрати кожен колір. Утримуй плитку, щоб змінити або видалити|Свои оформления: сохранённые стоят плитками, их может быть сколько угодно. «Случайное» подбирает приятное сочетание цветов, «Создать своё» даёт выбрать каждый цвет. Удерживай плитку, чтобы изменить или удалить|Your own designs: the saved ones stand as tiles, as many as you like. "Random" finds colours that go well together, "Make my own" lets you pick each colour. Hold a tile to change or delete it
+Після вибору оформлення бокове меню закривається й видно бібліотеку|После выбора оформления боковое меню закрывается и видна библиотека|When a design is chosen, the side menu closes and the library is seen
+Резервна копія переїхала з бокового меню в налаштування|Резервная копия переехала из бокового меню в настройки|Backup has moved from the side menu to the settings
+Літери в додатку: у налаштуваннях можна вибрати їхній розмір і шрифт. У боковому меню вони більші|Буквы в приложении: в настройках можно выбрать их размер и шрифт. В боковом меню они крупнее|Letters of the app: their size and font can be chosen in the settings. They are larger in the side menu
+Замість порожнього «Додати з мережі» – «Книга з інтернету»: встав посилання або знайди книгу за назвою|Вместо пустого «Добавить из сети» – «Книга из интернета»: вставь ссылку или найди книгу по названию|Instead of the empty "Add from network" there is "Book from the internet": paste a link or find a book by its title
+«Повідомити про проблему» тепер у самому низу налаштувань|«Сообщить о проблеме» теперь в самом низу настроек|"Report a problem" is now at the very bottom of the settings
+# 41
+Виправлено «додаток не відповідає» при поверненні в бібліотеку: екран чекав, доки долагодиться книга|Исправлено «приложение не отвечает» при возврате в библиотеку: экран ждал, пока дочинится книга|Fixed the app not responding on the way back to the library: the screen waited until a book had been repaired
+Книги більше не лагодяться самі. У налаштуваннях три кнопки: полагодити всі швидко, полагодити повільно без гальм і повернути всі книги як були|Книги больше не чинятся сами. В настройках три кнопки: починить все быстро, починить медленно без тормозов и вернуть все книги как были|Books are no longer repaired by themselves. Settings have three buttons: repair all fast, repair slowly so that nothing slows down, and bring all books back
+Під час запуску більше не блимають кількість книг і повзунок прокручування: число стоїть одразу, а повзунок одразу правильного розміру|При запуске больше не мигают количество книг и ползунок прокрутки: число стоит сразу, а ползунок сразу правильного размера|The number of books and the scroll bar no longer flicker at the start: the number is there at once, and the bar has its right size at once
+Пункт «Знайти нові книги» тепер зветься «Пошук книг»|Пункт «Найти новые книги» теперь называется «Поиск книг»|"Find new books" is now called "Find books"
+Дизайн «Книжкова полиця»: дошка більше не перекреслює ім'я автора|Дизайн «Книжная полка»: доска больше не перечёркивает имя автора|Design "Bookshelf": a board no longer runs across the name of an author
+# 40
+Книги знову лагодяться і при відкритому додатку: по одній, з паузами, щоб нічого не гальмувало. Під час читання лагодження чекає, а великі книги беруться, коли додаток не на екрані|Книги снова чинятся и при открытом приложении: по одной, с паузами, чтобы ничего не тормозило. Во время чтения починка ждёт, а большие книги берутся, когда приложение не на экране|Books are repaired while the app is open again: one at a time with rests, so that nothing slows down. It waits while you read, and large books come while the app is not on the screen
+# 39
+Справні книги EPUB 3 більше не чіпаються: додаток один раз перевіряє книгу, запам'ятовує це й не повертається до неї після оновлень|Исправные книги EPUB 3 больше не трогаются: приложение один раз проверяет книгу, запоминает это и не возвращается к ней после обновлений|Sound EPUB 3 books are left alone: the app checks a book once, remembers it and does not come back to it after updates
+# 38
+Додаток більше не гальмує й не пише «не відповідає» через лагодження книг: воно йде лише тоді, коли додаток закритий, і найкраще на зарядці|Приложение больше не тормозит и не пишет «не отвечает» из-за починки книг: она идёт только когда приложение закрыто, лучше всего на зарядке|Repairing books no longer slows the app down or makes it stop responding: it goes on only while the app is closed, best of all on the charger
+Відкриті налаштування більше не перевіряють усі книги щосекунди, і звіт про проблему можна спокійно надіслати|Открытые настройки больше не перебирают все книги каждую секунду, и отчёт о проблеме можно спокойно отправить|Open settings no longer look through all books every second, so a problem report can be sent in peace
+# 37
+Полагоджено зависання: додаток міг застигнути на сірих рядках або довго не відкриватися, доки не зупиниш його в налаштуваннях телефону|Исправлено зависание: приложение могло застыть на серых полосках или долго не открываться, пока не остановишь его в настройках телефона|Hanging is fixed: the app could stand still on the grey lines or take very long to open until it was stopped in the phone's settings
+Книги лагодяться у фоні пізніше після запуску й обережніше з пам'яттю, щоб не гальмувати|Книги чинятся в фоне позже после запуска и бережнее к памяти, чтобы не тормозить|Books are repaired in the background later after the start and with more care for the memory, so that nothing slows down
+У налаштуваннях є кнопка «Повідомити про проблему»: додаток сам записує, де завис або впав, а звіт надсилаєш ти|В настройках есть кнопка «Сообщить о проблеме»: приложение само записывает, где зависло или упало, а отчёт отправляешь ты|The settings have a button “Report a problem”: the app writes down by itself where it hung or crashed, and you send the report
+# 36
+Оновлення завантажується у фоні й нічого не блокує: у налаштуваннях видно відсотки, а потім там же з'являється кнопка «Встановити»|Обновление скачивается в фоне и ничего не блокирует: в настройках видно проценты, а потом там же появляется кнопка «Установить»|An update is downloaded in the background and blocks nothing: the settings show how far it is, and then the button “Install”
+Якщо зв'язок обірвався, завантаження саме продовжиться з того ж місця. Сторінка GitHub більше не відкривається|Если связь оборвалась, скачивание само продолжится с того же места. Страница GitHub больше не открывается|After a cut connection the download goes on by itself from the same place. The GitHub page does not open any more
+Полагоджені книги більше не лагодяться повторно після оновлення чи перезапуску|Починенные книги больше не чинятся повторно после обновления или перезапуска|Repaired books are not repaired again after an update or a restart
+Додаток легший на 41 МБ: голос Tiny Vanya тепер завантажується в «Голосах», як інші. Якщо він уже є на телефоні, він там і залишиться|Приложение легче на 41 МБ: голос Tiny Vanya теперь скачивается в «Голосах», как другие. Если он уже есть на телефоне, он там и останется|The app is 41 MB smaller: the Tiny Vanya voice is now downloaded in “Voices” like the others. If it is on the phone already, it stays there
+# 35
+Номер сторінки в книзі тепер справжній: рахуються реальні сторінки, без повторів і стрибків. Повзунок, відсоток і пошук за номером сторінки показують те саме число|Номер страницы в книге теперь настоящий: считаются реальные страницы, без повторов и скачков. Ползунок, процент и переход по номеру страницы показывают то же число|The page number in a book is real now: actual pages are counted, with no repeats or jumps. The slider, the percentage and going to a page agree with it
+Усі книги EPUB лагодяться самі, у фоні. Кнопка в налаштуваннях повертає всі книги, як були, і лагодить усі знову|Все книги EPUB чинятся сами, в фоне. Кнопка в настройках возвращает все книги, как были, и чинит все снова|All EPUB books are repaired by themselves in the background. A button in the settings brings them all back as they were and repairs them all again
+# 34
+Оновлення беруться прямо з файлів репозиторію на GitHub, релізи не потрібні|Обновления берутся прямо из файлов репозитория на GitHub, релизы не нужны|Updates come straight from the files of the GitHub repository, no releases are needed
+# 33
+«Полагодити книгу» в «Про книгу» (EPUB): виноски відкриваються поверх сторінки, зміст лагодиться або складається заново, розірвані розділи склеюються, рекламу бібліотек прибрано|«Починить книгу» в «О книге» (EPUB): сноски открываются поверх страницы, содержание чинится или собирается заново, разорванные главы склеиваются, реклама библиотек убрана|“Repair book” in “About book” (EPUB): notes open over the page, the contents are repaired or made anew, chapters cut in two are joined, library adverts are gone
+Та сама кнопка після ремонту повертає книгу, як була|Та же кнопка после починки возвращает книгу, как была|After a repair the same button brings the old book back
+«Об'єднати книги» в «Про книгу»: кілька EPUB в одній книзі зі спільним змістом|«Объединить книги» в «О книге»: несколько EPUB в одной книге с общим содержанием|“Merge books” in “About book” makes one book with common contents out of several EPUBs
+У трьох крапках обкладинок більше немає «Прибрати»: видалити книгу назавжди можна в «Про книгу», у списку кнопка залишилась|В трёх точках обложек больше нет «Удалить»: удалить книгу навсегда можно в «О книге», в списке кнопка осталась|The three dots of a cover have no “Remove” any more: a book is deleted for good in “About book”; the list keeps its button
+Оновлення з GitHub: встав посилання один раз, раз на день додаток сам перевірить нову версію, завантажить її й запропонує встановити|Обновление с GitHub: вставь ссылку один раз, раз в день приложение само проверит новую версию, скачает её и предложит установить|Updates from GitHub: put the link in once, and the app looks for a new version every day, downloads it and offers to install it
+# 32
+Блок останньої книги стоїть на місці: з'являється одразу цілим, нічого не виїжджає і не довантажується|Блок последней книги стоит на месте: появляется сразу целиком, ничего не выезжает и не догружается|The block of the last book stays still: it is there at once and whole, nothing slides in or loads later
+Якщо блок вимкнено в налаштуваннях, його немає зовсім, у дизайні «Книжкова полиця» теж|Если блок выключен в настройках, его нет совсем, в дизайне «Книжная полка» тоже|When the block is turned off in the settings it is gone completely, in the Bookshelf design too
+# 31
+Повертаєшся з полиці — список полиць стоїть, як стояв, і нічого не блимає|Возвращаешься с полки — список полок стоит как стоял, и ничего не мигает|Going back from a shelf leaves the list of shelves as it was, and nothing blinks
+Блок останньої книги більше не рухається сам|Блок последней книги больше не двигается сам|The block of the last book does not move by itself any more
+У вікні вибору полиці позначено полиці, де книга вже є: зніми позначку й натисни OK — книгу буде знято з полиці|В окне выбора полки отмечены полки, где книга уже есть: сними галочку и нажми OK — книга уберётся с полки|The window for choosing a shelf ticks the shelves the book is already on: take a tick off and press OK to take the book off that shelf
+Кнопку оновлення над бібліотекою прибрано, «Оновити» тепер у трьох крапках на полиці|Кнопка обновления над библиотекой убрана, «Обновить» теперь в трёх точках на полке|The refresh button above the library is gone, “Refresh” is now in the three dots of a shelf
+Дизайн «Книжкова полиця»: знову є блок останньої книги і три вигляди — по одній, по дві й по три книги на полиці|Дизайн «Книжная полка»: снова есть блок последней книги и три вида — по одной, по две и по три книги на полке|The Bookshelf design has the block of the last book again and three views: one, two or three books on a shelf
+Поруч із «Прибрати з полиці» у меню книги є «Перенести на іншу полицю»|Рядом с «Убрать с полки» в меню книги есть «Перенести на другую полку»|“Move to another shelf” stands beside “Remove from shelf” in the menu of a book
+Книги з полиці «Дропнув» теж можна оцінювати зірочками|Книги с полки «Дропнул» тоже можно оценивать звёздочками|Books on a shelf named “Dropped” can be rated too
+Смужку прочитаного на картках і в сітці краще видно|Полоску прочитанного на карточках и в сетке лучше видно|The reading progress on cards and in the grid is easier to see
+«Про додаток» у меню зліва тепер «Налаштування»|«О приложении» в меню слева теперь «Настройки»|“About” in the side menu is now “Settings”
+# 30
+Полиця більше не блимає внизу, і повзунок справа не стрибає: книги завантажуються одразу всі|Полка больше не мигает внизу, и ползунок справа не прыгает: книги загружаются сразу все|A shelf does not blink at the bottom any more and the scroll bar does not jump: all books are loaded at once
+Кнопка «Перевірити оновлення» у «Про додаток»: запрацює, коли вставиш посилання на GitHub|Кнопка «Проверить обновления» в «О приложении»: заработает, когда вставишь ссылку на GitHub|“Check for updates” in “About”: works once a GitHub link is put in
+Кнопку з плюсом можна зробити напівпрозорою («Про додаток»)|Кнопку с плюсом можно сделать полупрозрачной («О приложении»)|The plus button can be made see-through (“About”)
+Блок останньої книги трохи більший, під другим рядом лишається небагато місця|Блок последней книги чуть больше, под вторым рядом остаётся немного места|The block of the last book is a little bigger, with some room left under the second row
+Повернувся відступ над книгами й місце під останнім рядом|Вернулся отступ над книгами и место под последним рядом|The space above the books and under the last row is back
+# 29
+Більше немає сірих смужок під картками|Больше нет серых полосок под карточками|No more grey strips under the cards
+Книги одного автора завжди під одним заголовком, навіть якщо ім’я записано по-різному|Книги одного автора всегда под одним заголовком, даже если имя записано по-разному|Books of one author always stand under one heading, even if the name is written differently
+Книги, файли яких видалено з телефону, самі зникають з бібліотеки й полиць|Книги, файлы которых удалены с телефона, сами исчезают из библиотеки и с полок|Books whose files were deleted from the phone leave the library and shelves by themselves
+Нова назва й обкладинка книги одразу видні на полиці, коли повертаєшся|Новое название и обложка книги сразу видны на полке, когда возвращаешься|A new title or cover is seen on the shelf as soon as you come back
+Кнопка оновлення вгорі бібліотеки: прибирає книги, файлів яких уже немає, і додає нові з папки eboox|Кнопка обновления вверху библиотеки: убирает книги, файлов которых уже нет, и добавляет новые из папки eboox|A refresh button above the library: takes out books whose files are gone and adds new ones from the eboox folder
+Оцінка з половинками: торкніться лівої половини зірки або проведіть пальцем по зірках|Оценка с половинками: нажмите на левую половину звезды или проведите пальцем по звёздам|Half stars: tap the left half of a star or slide a finger over the stars
+Блок останньої книги трохи нижчий, другий ряд обкладинок видно повністю|Блок последней книги чуть ниже, второй ряд обложек виден целиком|The block of the last book is a little smaller, so the second row of covers is seen whole
+У «Про додаток» цей блок можна зовсім вимкнути|В «О приложении» этот блок можно совсем выключить|“About” can turn this block off
+# 28
+У «Про додаток» можна вимкнути відкриття останньої книги під час запуску|В «О приложении» можно выключить открытие последней книги при запуске|“About” can turn off opening the last book at the start
+Книгам без обкладинки застосунок сам малює постійну: 16 малюнків, 24 набори кольорів, різні шрифти|Книгам без обложки приложение само рисует постоянную: 16 рисунков, 24 набора цветов, разные шрифты|Books without a cover get a permanent one drawn by the app: 16 pictures, 24 sets of colours, several fonts
+Сортування за автором: спочатку автори, у яких більше книг; другий дотик — за абеткою|Сортировка по автору: сначала авторы, у которых больше книг; второе нажатие — по алфавиту|Sorting by author puts authors with more books first; a second tap sorts by name
+Сортування книг не збивається після видалення та коли виходиш із полиці й повертаєшся|Сортировка книг не сбивается после удаления и когда выходишь из полки и возвращаешься|The order of books no longer changes after a deletion or when you leave a shelf and come back
+Полиці не стрибають, коли переносиш книги|Полки не прыгают, когда переносишь книги|Shelves keep their places when books are moved
+Намальовані обкладинки на вибір: кругла кнопка на обкладинці в «Про книгу»|Нарисованные обложки на выбор: круглая кнопка на обложке в «О книге»|Drawn covers to choose from: the round button on the cover in “About book”
+Своє оформлення: кольори кнопок, шапки, фону й карток обираєте самі (замість «Лісу», останнє в списку)|Своё оформление: цвета кнопок, шапки, фона и карточек выбираете сами (вместо «Леса», последнее в списке)|Your own design: pick the colours of buttons, header, background and cards (last in the list, instead of Forest)
+Прибрано голос «Ваня, нижчий»|Убран голос «Ваня, ниже»|The voice “Vanya, deeper” is gone
+# 27
+«Про книгу» вміщується на екран без гортання, обидві кнопки зверху стоять на місці|«О книге» помещается на экран без прокрутки, обе кнопки сверху стоят на месте|“About book” fits the screen without scrolling, and both buttons at the top stay in place
+Кнопка надсилання — маленька, поруч з олівцем|Кнопка отправки — маленькая, рядом с карандашом|The button that sends a book is small and stands beside the pencil
+Список усіх книг текстом (для нейромережі) — у «Резервній копії»: прочитані, оцінки, полиці, автори, сторінки|Список всех книг текстом (для нейросети) — в «Резервной копии»: прочитанные, оценки, полки, авторы, страницы|A list of all books as text (for a chat bot) is in “Backup”: finished, ratings, shelves, authors, pages
+Остання книга вгорі займає рівно стільки, щоб два ряди обкладинок було видно повністю|Последняя книга вверху занимает ровно столько, чтобы два ряда обложек было видно целиком|The last read book on top takes just enough room for two whole rows of covers
+Плюс у бібліотеці не зникає, коли гортаєш книги|Плюс в библиотеке не пропадает, когда листаешь книги|The plus in the library stays while you scroll the books
+Прапорець прочитаної книги не заходить на кількість сторінок|Флажок прочитанной книги не заходит на число страниц|The flag of a finished book no longer covers the number of pages
+# 26
+Оцінка книги з’являється на обкладинці одразу, на полицях теж|Оценка книги появляется на обложке сразу, на полках тоже|The mark of a book shows on its cover at once, on shelves too
+# 25
+«Нові книги» більше не показує те, що вже є в бібліотеці: книгу впізнає за вмістом, навіть якщо вона в іншій папці, з іншою назвою чи в zip. Копії показує один раз|«Новые книги» больше не показывает то, что уже есть в библиотеке: книга узнаётся по содержимому, даже если лежит в другой папке, с другим именем или в zip. Копии показываются один раз|“New books” no longer shows what the library already has: a book is known by its contents, even in another folder, under another name or in a zip. Copies are shown once
+Вибір форматів, папок і порядку в «Нових книгах»|Выбор форматов, папок и порядка в «Новых книгах»|Formats, folders and order can be chosen in “New books”
+Пункти лівого меню вмикаються й вимикаються в «Про додаток». Синхронізацію спочатку вимкнено|Пункты левого меню включаются и выключаются в «О приложении». Синхронизация изначально выключена|Entries of the side menu are switched on and off in “About”. Synchronization is off at first
+Кнопку снігу в лівому меню теж можна ввімкнути в «Про додаток», спочатку вона вимкнена|Кнопка снега в левом меню тоже включается в «О приложении», изначально она выключена|The snow button of the side menu is switched on in “About” too; it is off at first
+«Герой нашого часу» з оригінального eBoox більше не з’являється: книга і її тека прибираються під час запуску|«Герой нашего времени» из оригинального eBoox больше не появляется: книга и её папка убираются при запуске|“A Hero of Our Time” from the original eBoox no longer comes back: the book and its folder are removed at start
+Панель озвучення не з’являється сама, коли вмикається голос: лише разом із нижнім меню|Панель озвучки не появляется сама при включении голоса: только вместе с нижним меню|The reading bar no longer shows up when the voice starts: only with the bottom menu
+«Мої слова»: практикуватися можна завжди, три способи — картки, вибір з чотирьох, написати слово; видно, що вже знаєте|«Мои слова»: практиковаться можно всегда, три способа — карточки, выбор из четырёх, написать слово; видно, что уже знаете|“My words”: there is always something to practise, in three ways — cards, one of four, writing the word; the list shows what you know
+Усі зміни версій — одним списком|Все изменения версий — одним списком|The changes of all versions are one list
+# 24
+Панель озвучення з’являється і ховається разом із нижнім меню й більше не закриває текст|Панель озвучки появляется и прячется вместе с нижним меню и больше не закрывает текст|The reading bar comes and goes with the bottom menu and no longer covers the text
+Кнопка «Надіслати» в «Про книгу»: файл книги можна надіслати в Telegram, поштою тощо|Кнопка «Отправить» в «О книге»: файл книги можно отправить в Telegram, почтой и так далее|“Send” in “About book”: the file of the book goes to Telegram, mail or any other app
+Три нові шрифти: EB Garamond, Bitter, Nunito|Три новых шрифта: EB Garamond, Bitter, Nunito|Three new fonts: EB Garamond, Bitter, Nunito
+# 23
+Замість великих обкладинок компактні картки: удвічі більше книг на екрані|Вместо крупных обложек компактные карточки: вдвое больше книг на экране|Compact cards instead of large covers: twice as many books on the screen
+Блок з останньою книгою трохи більший|Блок с последней книгой чуть больше|The block with the last book is a little larger
+Оцінку видно зіркою на обкладинці|Оценка видна звездой на обложке|The mark is seen as a star on the cover
+Статистика за весь час поруч із тижнем, місяцем і роком, швидкість читання для кожного періоду|Статистика за всё время рядом с неделей, месяцем и годом, скорость чтения для каждого периода|All-time statistics next to the week, month and year, reading speed for each of them
+Нове оформлення «Полиця» замість «Кави»: книги стоять на дерев’яних полицях|Новое оформление «Полка» вместо «Кофе»: книги стоят на деревянных полках|New design “Bookshelf” instead of “Coffee”: books stand on wooden shelves
+Після повного видалення книги список більше не збивається|После полного удаления книги список больше не сбивается|The list stays in order after a book is deleted completely
+# 22
+Блок з останньою книгою нижчий: другий ряд обкладинок видно разом із назвами|Блок с последней книгой ниже: второй ряд обложек виден вместе с названиями|The block with the last book is lower: the second row of covers is seen with its titles
+Статистика за тиждень, місяць і рік|Статистика за неделю, месяц и год|Statistics for a week, a month and a year
+Прочитаній книзі можна поставити від 1 до 5 зірок|Прочитанной книге можно поставить от 1 до 5 звёзд|A finished book can be given 1 to 5 stars
+# 21
+Книга за посиланням: додай файл або репозиторій GitHub через «+», далі нова версія береться кнопкою «Оновити»|Книга по ссылке: добавь файл или репозиторий GitHub через «+», дальше новая версия берётся кнопкой «Обновить»|Book from a link: add a file or a GitHub repository with "+", then a new version is taken with the button "Update"
+Місце читання, цитати й закладки переходять у нову версію книги|Место чтения, цитаты и закладки переходят в новую версию книги|Your place, quotes and bookmarks move to the new version of the book
+У «Про книгу» знизу кнопка повністю видаляє книгу разом із файлом|В «О книге» снизу кнопка полностью удаляет книгу вместе с файлом|In "About book" the button at the bottom deletes the book together with its file
+Два нових оформлення: «Вино» та «Північ»|Два новых оформления: «Вино» и «Полночь»|Two new designs: Wine and Midnight
+# 20
+«Про додаток» у меню зліва: версія та що нового в кожній|«О приложении» в меню слева: версия и что нового в каждой|About in the side menu: the version and what is new in each one
+# 19
+Шпилька спрацьовує лише від короткого дотику, а не від змаху чи утримання|Булавка срабатывает только от короткого тапа, а не от свайпа или удержания|The pin reacts only to a short tap, not to a swipe or a hold
+Швидкий змах не відкриває книгу|Быстрый свайп не открывает книгу|A quick swipe does not open the book
+# 18
+Кількість книг на вкладці «Книги»|Количество книг на вкладке «Книги»|The number of books on the Books tab
+# 17
+Голос більше не завантажується разом із книгою|Голос больше не загружается вместе с книгой|The voice no longer loads together with the book
+У списку книг немає трьох крапок, ті самі дії відкриває змах|В списке книг нет трёх точек, те же действия открывает свайп|No three dots in the list of books, a swipe has the same actions
+# 16
+Виправлено виліт під час запуску|Исправлен вылет при запуске|Fixed the crash at launch
+Голос Tiny Vanya вже всередині додатка|Голос Tiny Vanya уже внутри приложения|The Tiny Vanya voice comes with the app
+# 15
+Екран «Голоси»: слухати, завантажувати, вимикати й видаляти|Экран «Голоса»: слушать, скачивать, отключать и удалять|Voices screen: listen, download, switch off and delete
+Нові голоси Pokka Mini та Tiny Vanya, довші паузи|Новые голоса Pokka Mini и Tiny Vanya, паузы длиннее|New voices Pokka Mini and Tiny Vanya, longer pauses
+Прибрано аналітику й магазин книг|Убраны аналитика и магазин книг|Analytics and the book shop removed
+Прибрано секундну затримку перед бібліотекою|Убрана секундная задержка перед библиотекой|No more one-second wait before the library
+Можна перекладати лише на телефоні, без інтернету|Можно переводить только на телефоне, без интернета|Translation can stay on the phone, without the internet
+# 14
+Запасні перекладачі, якщо Google не відповідає|Запасные переводчики, если Google не отвечает|Other translators step in when Google does not answer
+Виділений текст не фарбується сам|Выделенный текст не красится сам|Selected text is no longer coloured by itself
+Панель озвучення не стрибає|Панель озвучки не прыгает|The voice bar stays in place
+# 13
+Прибрано «Поділитися» та навушники в кутку|Убраны «Поделиться» и наушники в углу|Share and the corner headphones removed
+Компактні меню швидкості, таймера й голосів|Компактные меню скорости, таймера и голосов|Compact speed, timer and voice menus
+# 12
+Панель озвучення не закриває номер сторінки|Панель озвучки не закрывает номер страницы|The voice bar does not cover the page number
+# 11
+Озвучення з виділеного слова|Чтение вслух с выделенного слова|Reading aloud from a selected word
+Голос починає швидше|Голос начинает быстрее|The voice starts sooner
+# 10
+Озвучення книг: автогортання, швидкість, таймер сну, робота з вимкненим екраном|Озвучка книг: автолистание, скорость, таймер сна, работа с выключенным экраном|Reading aloud: pages turn by themselves, speed, sleep timer, works with the screen off
+# 9
+Три крапки під обкладинкою: на полицю, про книгу, видалити|Три точки под обложкой: на полку, о книге, удалить|Three dots under a cover: to a shelf, about the book, delete
+Без вібрації|Без вибрации|No vibration
+# 8
+Переклад слова за змістом речення, також без інтернету|Перевод слова по смыслу предложения, в том числе без интернета|Words are translated by the sense of the sentence, offline too
+Пошук відкриває потрібну сторінку й виділяє слово|Поиск открывает нужную страницу и выделяет слово|Search opens the right page and highlights the word
+Книга відкривається без білого спалаху|Книга открывается без белой вспышки|A book opens without a white flash
+# 7
+Свої кнопки вигляду й сортування на полицях|Свои кнопки вида и сортировки на полках|Shelves have their own view and sort buttons
+# 6
+Мінімальний переклад над словом і офлайн-словник|Минимальный перевод над словом и офлайн-словарь|A small translation above the word and an offline dictionary
+Стрілка назад і відсотки на повзунку сторінок|Стрелка назад и проценты на слайдере страниц|A way back and percentage on the page slider
+Прибрано дозвіл на контакти|Убрано разрешение на контакты|The contacts permission removed
+# 5
+Оформлення: Ocean, Forest, Lavender, Coffee, Graphite, AMOLED|Оформление: Ocean, Forest, Lavender, Coffee, Graphite, AMOLED|Designs: Ocean, Forest, Lavender, Coffee, Graphite, AMOLED
+Плавний перехід між днем і ніччю|Плавный переход между днём и ночью|A smooth change between day and night
+Кольоровий зміст увімкнено одразу|Цветное содержание включено сразу|Coloured contents on from the start
+# 4
+Переклад слів, «Мої слова» та статистика|Перевод слов, «Мои слова» и статистика|Word translation, My words and statistics
+Пошук нових книг і резервна копія|Поиск новых книг и резервная копия|Finding new books and backup
+Вигляд обкладинками, закріплення книг, сортування за сторінками|Вид обложками, закрепление книг, сортировка по страницам|Cover views, pinned books, sorting by pages
+# 3
+Прибрано прохання оцінити додаток, зимові прикраси вмикає сніжинка|Убраны просьбы оценить приложение, зимние украшения включает снежинка|No requests to rate the app, a snowflake button for winter decorations
+# 2
+Без навчальних підказок; українська, російська й англійська мови|Без обучающих подсказок; украинский, русский и английский языки|No tutorial tips; Ukrainian, Russian and English
+# 1
+Кількість сторінок видно ще до відкриття книги|Количество страниц видно ещё до открытия книги|The number of pages is shown before a book is opened

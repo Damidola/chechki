@@ -1,0 +1,9 @@
+keystore.properties
+*.jks
+*.keystore
+*.apk
+*.idsig
+base/
+build/
+.gradle/
+*.class
