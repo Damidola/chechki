@@ -264,10 +264,16 @@
     goto :goto_1
 
     :cond_2
+    if-eqz p0, :cond_3
+
+    :try_start_ebx_sql
     const-string v0, "UPDATE files SET location = REPLACE(location, '/com.reader.books.pages/', '/com.reader.books.pages2/') WHERE location LIKE '%/com.reader.books.pages/%'"
 
     invoke-virtual {p0, v0}, Landroid/database/sqlite/SQLiteDatabase;->execSQL(Ljava/lang/String;)V
+    :try_end_ebx_sql
+    .catch Ljava/lang/Exception; {:try_start_ebx_sql .. :try_end_ebx_sql} :catch_ebx_sql
 
+    :catch_ebx_sql
     if-eqz p0, :cond_3
 
     .line 246

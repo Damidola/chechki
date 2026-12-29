@@ -35,6 +35,8 @@
 
 .field public n:Z
 
+.field public ebxOff:Z
+
 .field public final o:Landroid/graphics/Paint;
 
 
@@ -683,6 +685,13 @@
 .method public final d()V
     .locals 3
 
+    iget-boolean v0, p0, Lbs;->ebxOff:Z
+
+    if-eqz v0, :cond_ebx_on
+
+    return-void
+
+    :cond_ebx_on
     .line 1
     iget-boolean v0, p0, Lbs;->m:Z
 
@@ -698,6 +707,18 @@
     :cond_0
     iget-object v0, p0, Lbs;->f:Landroid/graphics/Bitmap;
 
+    if-nez v0, :cond_ebx_bmp
+
+    return-void
+
+    :cond_ebx_bmp
+    iget-object v1, p0, Lbs;->e:Landroid/graphics/Canvas;
+
+    if-nez v1, :cond_ebx_cvs
+
+    return-void
+
+    :cond_ebx_cvs
     .line 7
     .line 8
     const/4 v1, 0x0
@@ -894,19 +915,32 @@
 .method public final j(Landroid/graphics/Canvas;)Z
     .locals 4
 
+    const/4 v1, 0x1
+
+    iget-boolean v0, p0, Lbs;->ebxOff:Z
+
+    if-eqz v0, :cond_ebx_j_on
+
+    return v1
+
+    :cond_ebx_j_on
     .line 1
     iget-boolean v0, p0, Lbs;->m:Z
 
     .line 2
     .line 3
-    const/4 v1, 0x1
-
-    .line 4
-    if-nez v0, :cond_0
+    if-nez v0, :cond_ebx_j_bmp
 
     .line 5
     .line 6
     goto :goto_0
+
+    :cond_ebx_j_bmp
+    iget-object v0, p0, Lbs;->f:Landroid/graphics/Bitmap;
+
+    if-nez v0, :cond_0
+
+    return v1
 
     .line 7
     :cond_0

@@ -15,6 +15,7 @@
 
     invoke-direct {p0, p1, p2}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
+    :try_start_0
     const/4 p2, 0x1
 
     invoke-virtual {p0, p2}, Lebx/SliderTransparency;->setOrientation(I)V
@@ -118,13 +119,19 @@
     invoke-direct {p1, v4, p2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {p0, v0, p1}, Lebx/SliderTransparency;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
+    :catchall_0
     return-void
 .end method
 
 .method public static level()I
     .locals 3
 
+    const/4 v1, 0x0
+
+    :try_start_0
     invoke-static {}, Lebx/Library;->context()Landroid/content/Context;
 
     move-result-object v0
@@ -155,6 +162,13 @@
     invoke-static {v1, v0}, Ljava/lang/Math;->min(II)I
 
     move-result v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return v0
+
+    :catchall_0
+    const/4 v0, 0x0
 
     return v0
 .end method

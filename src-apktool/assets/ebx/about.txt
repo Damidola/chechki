@@ -1,3 +1,6 @@
+# 2
+Виправлено виліт при відкритті книг через панель розмиття повзунка (BlurView)|Исправлен вылет при открытии книг из-за панели размытия ползунка (BlurView)|Fixed crash on opening books caused by the slider BlurView panel
+
 # 1
 Повернуто стандартну панель повзунка (як у v86) і додано повзунок прозорості панелі в налаштуваннях читання (0–80%)|Возвращена стандартная панель ползунка (как в v86) и добавлен ползунок прозрачности панели в настройках чтения (0–80%)|Restored the standard page slider panel (v86 look) and added a panel transparency slider in reading settings (0–80%)
 Один точний лічильник сторінок у бібліотеці та читалці без стрибків між приблизним і точним числом|Один точный счётчик страниц в библиотеке и читалке без скачков между примерным и точным числом|Single exact page counter in both library and reader with no jumping between approximate and exact counts

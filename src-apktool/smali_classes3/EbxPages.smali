@@ -1493,6 +1493,7 @@
 .method public static label(Lls;Ljava/lang/String;)Ljava/lang/String;
     .locals 5
 
+    :try_start_ebx_lbl
     invoke-static {}, LEbxPages;->text()Lm6;
 
     move-result-object v0
@@ -1509,6 +1510,8 @@
 
     iget-object v1, v0, Lm6;->v:Lyc;
 
+    if-eqz v1, :cond_ebx_ok
+
     iget v1, v1, Lyc;->n:I
 
     const/4 v2, 0x1
@@ -1524,7 +1527,10 @@
     const-string p1, ""
 
     return-object p1
+    :try_end_ebx_lbl
+    .catchall {:try_start_ebx_lbl .. :try_end_ebx_lbl} :catchall_ebx_lbl
 
+    :catchall_ebx_lbl
     :cond_ebx_ok
     if-eqz p1, :cond_2
 
@@ -2424,7 +2430,7 @@
 
     invoke-direct {v4, p0, v0, v2}, LEbxPages$$ExternalSyntheticLambda2;-><init>(Lm6;Lx9;Ljava/lang/String;)V
 
-    const-wide/16 v5, 0x0
+    const-wide/16 v5, 0x32
 
     sget-object p0, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
 
