@@ -526,10 +526,6 @@
 
     move-result-object v2
 
-    const/high16 v3, 0x41500000    # 13.0f
-
-    const v4, -0x6f6e56
-
     iget-object v3, p1, Lebx/Free$Found;->author:Ljava/lang/String;
 
     iget-object v4, p1, Lebx/Free$Found;->where:Ljava/lang/String;
@@ -537,6 +533,10 @@
     invoke-static {p0, v3, v4}, Lebx/OnlineUi;->subFree(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
+
+    const/high16 v3, 0x41500000    # 13.0f
+
+    const v4, -0x6f6e56
 
     invoke-static {p0, v2, v3, v4}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
 

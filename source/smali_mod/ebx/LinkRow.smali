@@ -146,6 +146,7 @@
 
     invoke-virtual {p0, p2}, Lebx/LinkRow;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+
     return-void
 .end method
 
@@ -198,5 +199,15 @@
     invoke-virtual {p0, p2, v0, v1}, Lebx/LinkRow;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :cond_0
+    return-void
+.end method
+
+.method protected onAttachedToWindow()V
+    .locals 0
+
+    invoke-super {p0}, Landroid/widget/LinearLayout;->onAttachedToWindow()V
+
+    invoke-static {p0}, Lebx/FabMenu;->apply(Landroid/view/View;)V
+
     return-void
 .end method
