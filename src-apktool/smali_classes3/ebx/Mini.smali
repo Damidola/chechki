@@ -229,7 +229,15 @@
     iput-object v1, p0, Lebx/Mini;->pane:Landroid/widget/ScrollView;
 
     .line 59
-    invoke-virtual {v1, v5}, Landroid/widget/ScrollView;->addView(Landroid/view/View;)V
+    new-instance v7, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v8, -0x2
+
+    const/4 v9, -0x2
+
+    invoke-direct {v7, v8, v9}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v1, v5, v7}, Landroid/widget/ScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 60
     invoke-virtual {v1, v6}, Landroid/widget/ScrollView;->setBackground(Landroid/graphics/drawable/Drawable;)V
@@ -1461,7 +1469,7 @@
 
     iget-object v2, v0, Lebx/Mini;->c:Landroid/content/Context;
 
-    const/high16 v3, 0x42200000    # 40.0f
+    const/high16 v3, 0x42080000    # 34.0f
 
     invoke-static {v2, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 

@@ -314,7 +314,7 @@ public final class Library {
     }
 
     static int kind(Context context) {
-        return prefs(context).getInt("books_only", 0);
+        return 0; // v11: the Reading / Not started filter was removed; always show all books
     }
 
     public static String only() {

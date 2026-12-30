@@ -26,17 +26,6 @@
 # direct methods
 .method constructor <init>(Lebx/OpdsInline;Lebx/Opds$Catalog;)V
     .registers 3
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
@@ -94,10 +83,8 @@
     :try_end_20
     .catchall {:try_start_0 .. :try_end_20} :catchall_21
 
-    .line 201
-    goto :goto_32
+    return-void
 
-    .line 198
     :catchall_21
     move-exception p1
 
@@ -117,7 +104,5 @@
 
     invoke-static {p1}, Lebx/OpdsInline;->fallback(Landroid/app/Activity;)V
 
-    .line 202
-    :goto_32
     return-void
 .end method

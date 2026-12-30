@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 322
+    .line 323
     iput-object p1, p0, Lebx/OpdsInline$9;->val$urlEd:Landroid/widget/EditText;
 
     iput-object p2, p0, Lebx/OpdsInline$9;->val$activity:Landroid/app/Activity;
@@ -67,7 +67,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 10
 
-    .line 325
+    .line 326
     iget-object p1, p0, Lebx/OpdsInline$9;->val$urlEd:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -82,44 +82,41 @@
 
     move-result-object v3
 
-    .line 326
+    .line 327
     invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
     move-result p1
 
-    if-eqz p1, :cond_2b
-
-    .line 327
-    iget-object p1, p0, Lebx/OpdsInline$9;->val$activity:Landroid/app/Activity;
-
-    iget-object p2, p0, Lebx/OpdsInline$9;->val$activity:Landroid/app/Activity;
+    if-eqz p1, :cond_29
 
     .line 328
-    const-string v0, "\u0412\u043a\u0430\u0436\u0456\u0442\u044c \u0430\u0434\u0440\u0435\u0441\u0443"
+    iget-object p1, p0, Lebx/OpdsInline$9;->val$activity:Landroid/app/Activity;
 
-    const-string v1, "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0430\u0434\u0440\u0435\u0441"
+    const-string p2, "\u0423\u043a\u0430\u0436\u0438\u0442\u0435 \u0430\u0434\u0440\u0435\u0441"
 
-    const-string v2, "Enter a URL"
+    const-string v0, "Enter a URL"
 
-    invoke-static {p2, v0, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .line 329
+    const-string v1, "\u0412\u043a\u0430\u0436\u0456\u0442\u044c \u0430\u0434\u0440\u0435\u0441\u0443"
+
+    invoke-static {p1, v1, p2, v0}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 327
     const/4 v0, 0x0
 
+    .line 328
     invoke-static {p1, p2, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object p1
 
-    .line 329
+    .line 330
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 330
     return-void
 
-    .line 332
-    :cond_2b
+    .line 333
+    :cond_29
     iget-object p1, p0, Lebx/OpdsInline$9;->val$nameEd:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -134,22 +131,22 @@
 
     move-result-object p1
 
-    .line 333
+    .line 334
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result p2
 
-    if-eqz p2, :cond_41
+    if-eqz p2, :cond_3f
 
     move-object v2, v3
 
-    goto :goto_42
+    goto :goto_40
 
-    :cond_41
+    :cond_3f
     move-object v2, p1
 
-    .line 334
-    :goto_42
+    .line 335
+    :goto_40
     iget-object p1, p0, Lebx/OpdsInline$9;->val$userEd:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -164,7 +161,7 @@
 
     move-result-object v4
 
-    .line 335
+    .line 336
     iget-object p1, p0, Lebx/OpdsInline$9;->val$passEd:Landroid/widget/EditText;
 
     invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -175,19 +172,19 @@
 
     move-result-object v5
 
-    .line 336
+    .line 337
     iget-object p1, p0, Lebx/OpdsInline$9;->val$activity:Landroid/app/Activity;
 
     invoke-static {p1}, Lebx/Opds;->list(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object p1
 
-    .line 337
+    .line 338
     iget-object p2, p0, Lebx/OpdsInline$9;->val$existing:Lebx/Opds$Catalog;
 
-    if-nez p2, :cond_75
+    if-nez p2, :cond_73
 
-    .line 338
+    .line 339
     new-instance v0, Lebx/Opds$Catalog;
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
@@ -202,20 +199,20 @@
 
     invoke-interface {p1, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_9b
+    goto :goto_97
 
-    .line 340
-    :cond_75
+    .line 341
+    :cond_73
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p2
 
-    :goto_79
+    :cond_77
     invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_9b
+    if-eqz v0, :cond_97
 
     invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -223,7 +220,7 @@
 
     check-cast v0, Lebx/Opds$Catalog;
 
-    .line 341
+    .line 342
     iget-object v1, v0, Lebx/Opds$Catalog;->id:Ljava/lang/String;
 
     iget-object v6, p0, Lebx/OpdsInline$9;->val$existing:Lebx/Opds$Catalog;
@@ -234,39 +231,31 @@
 
     move-result v1
 
-    if-eqz v1, :cond_9a
-
-    .line 342
-    iput-object v2, v0, Lebx/Opds$Catalog;->name:Ljava/lang/String;
+    if-eqz v1, :cond_77
 
     .line 343
-    iput-object v3, v0, Lebx/Opds$Catalog;->url:Ljava/lang/String;
+    iput-object v2, v0, Lebx/Opds$Catalog;->name:Ljava/lang/String;
 
     .line 344
-    iput-object v4, v0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
+    iput-object v3, v0, Lebx/Opds$Catalog;->url:Ljava/lang/String;
 
     .line 345
-    iput-object v5, v0, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
+    iput-object v4, v0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
     .line 346
-    goto :goto_9b
+    iput-object v5, v0, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
 
-    .line 348
-    :cond_9a
-    goto :goto_79
-
-    .line 350
-    :cond_9b
-    :goto_9b
+    .line 351
+    :cond_97
+    :goto_97
     iget-object p2, p0, Lebx/OpdsInline$9;->val$activity:Landroid/app/Activity;
 
     invoke-static {p2, p1}, Lebx/Opds;->save(Landroid/content/Context;Ljava/util/List;)V
 
-    .line 351
+    .line 352
     iget-object p1, p0, Lebx/OpdsInline$9;->val$changed:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 352
     return-void
 .end method

@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 201
+    .line 198
     iput-object p1, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
 
     iput p2, p0, Lebx/OpdsFind$4;->val$gen:I
@@ -55,7 +55,7 @@
 .method public run()V
     .registers 10
 
-    .line 205
+    .line 202
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
 
@@ -67,9 +67,9 @@
 
     if-nez v0, :cond_b
 
-    return-void
+    goto :goto_33
 
-    .line 206
+    .line 203
     :cond_b
     iget-object v0, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
 
@@ -83,7 +83,7 @@
 
     move-result-object v0
 
-    .line 207
+    .line 204
     iget-object v1, p0, Lebx/OpdsFind$4;->val$results:Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
@@ -108,21 +108,18 @@
     :try_end_2a
     .catchall {:try_start_0 .. :try_end_2a} :catchall_2b
 
-    .line 210
-    goto :goto_33
+    return-void
 
-    .line 208
     :catchall_2b
     move-exception v0
 
-    .line 209
+    .line 206
     const-string v1, "Ebx"
 
     const-string v2, "opds find status line"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 211
     :goto_33
     return-void
 .end method

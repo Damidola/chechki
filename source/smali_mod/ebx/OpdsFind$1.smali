@@ -82,6 +82,5 @@
 
     invoke-static/range {v0 .. v5}, Lebx/OpdsFind;->-$$Nest$smone(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Lebx/Opds$Catalog;Ljava/lang/String;I)V
 
-    .line 76
     return-void
 .end method

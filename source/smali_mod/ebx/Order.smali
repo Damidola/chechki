@@ -482,7 +482,6 @@
 
     if-eqz v1, :cond_6
 
-    invoke-static {v3, v0}, Lebx/Order;->kinds(Lebx/Mini;Landroid/view/View;)V
 
     .line 59
     :cond_6

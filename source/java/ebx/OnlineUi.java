@@ -1,0 +1,335 @@
+package ebx;
+
+import android.app.Activity;
+import android.content.Context;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/** v11: Online book screen with separate Title and Author fields, compact controls. */
+public final class OnlineUi {
+    static volatile EditText authorField;
+    static volatile EditText titleField;
+    static volatile String qTitle = "";
+    static volatile String qAuthor = "";
+
+    private OnlineUi() {
+    }
+
+    static String norm(String s) {
+        return s == null ? "" : s.toLowerCase(Locale.ROOT).replace('\u0451', '\u0435').trim();
+    }
+
+    static List<String> words(String q) {
+        ArrayList<String> w = new ArrayList<String>();
+        for (String s : norm(q).split("[^\\p{L}\\p{N}]+")) if (!s.isEmpty()) w.add(s);
+        return w;
+    }
+
+    /** All words of q occur in text. */
+    static boolean hasAll(String text, String q) {
+        String t = norm(text);
+        for (String w : words(q)) if (!t.contains(w)) return false;
+        return true;
+    }
+
+    static String author() {
+        try {
+            EditText e = authorField;
+            return e == null ? "" : e.getText().toString().trim();
+        } catch (Throwable th) {
+            return "";
+        }
+    }
+
+    /** Hooked in LinksScreen.find: true = nothing to search. */
+    public static boolean skip(String title) {
+        try {
+            return (title == null || title.trim().isEmpty()) && author().isEmpty();
+        } catch (Throwable th) {
+            return title == null || title.trim().isEmpty();
+        }
+    }
+
+    /** Hooked in LinksScreen.find: remembers the fields and returns the text used as the search query. */
+    public static String begin(String title) {
+        try {
+            String t = title == null ? "" : title.trim();
+            String a = author();
+            qTitle = t;
+            qAuthor = a;
+            return t.isEmpty() ? a : t;
+        } catch (Throwable th) {
+            qTitle = title == null ? "" : title;
+            qAuthor = "";
+            return title;
+        }
+    }
+
+    public static String titleQ() {
+        return qTitle == null ? "" : qTitle;
+    }
+
+    public static String authorQ() {
+        return qAuthor == null ? "" : qAuthor;
+    }
+
+    /** Hooked instead of Free.find: built-in sources, filtered by the filled fields. */
+    public static Free.Answer freeFind(Context c, String query) {
+        Free.Answer ans = Free.find(c, query);
+        try {
+            String t = titleQ();
+            String a = authorQ();
+            if (t.isEmpty() && a.isEmpty()) return ans;
+            ArrayList<Free.Found> keep = new ArrayList<Free.Found>();
+            for (Free.Found f : ans.books) {
+                if (!t.isEmpty() && !hasAll(f.title, t)) continue;
+                if (!a.isEmpty()) {
+                    if (f.author != null && !f.author.trim().isEmpty()) {
+                        if (!hasAll(f.author, a)) continue;
+                    } else if (!hasAll(f.title, a)) {
+                        continue;
+                    }
+                }
+                keep.add(f);
+            }
+            ans.books.clear();
+            ans.books.addAll(keep);
+        } catch (Throwable th) {
+            Log.w("Ebx", "online free filter", th);
+        }
+        return ans;
+    }
+
+    static int enabledSources(Context c) {
+        int n = 0;
+        try {
+            if (Sources.gutenberg(c)) n++;
+            if (Sources.wikisource(c)) n++;
+            for (Opds.Catalog cat : Opds.list(c)) if (Sources.catalog(c, cat.id)) n++;
+        } catch (Throwable th) {
+            return 2;
+        }
+        return n;
+    }
+
+    static boolean isUrl(String s) {
+        if (s == null) return false;
+        String t = s.trim().toLowerCase(Locale.ROOT);
+        return t.startsWith("http://") || t.startsWith("https://") || t.startsWith("www.");
+    }
+
+    /** Subtitle of an OPDS result card. */
+    public static String sub(Context c, Opds.Catalog cat, String author) {
+        try {
+            String a = author == null ? "" : author.trim();
+            String name = cat == null || cat.name == null ? "" : cat.name.trim();
+            boolean showName = enabledSources(c) > 1 && !name.isEmpty() && !isUrl(name);
+            if (a.isEmpty()) return showName ? name : "";
+            return showName ? a + " \u00b7 " + name : a;
+        } catch (Throwable th) {
+            return author == null ? "" : author;
+        }
+    }
+
+    /** Subtitle of a built-in source result card ("where" is the source name). */
+    public static String subFree(Context c, String author, String where) {
+        try {
+            String a = author == null ? "" : author.trim();
+            String w = where == null ? "" : where.trim();
+            boolean showName = enabledSources(c) > 1 && !w.isEmpty() && !isUrl(w);
+            if (a.isEmpty()) return showName ? w : "";
+            return showName ? a + " \u00b7 " + w : a;
+        } catch (Throwable th) {
+            return author == null ? "" : author;
+        }
+    }
+
+    static TextView findText(ViewGroup g, String[] labels) {
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View v = g.getChildAt(i);
+            if (v instanceof TextView && !(v instanceof EditText)) {
+                String s = ((TextView) v).getText().toString().trim();
+                for (String l : labels) if (s.equals(l)) return (TextView) v;
+            }
+            if (v instanceof ViewGroup) {
+                TextView t = findText((ViewGroup) v, labels);
+                if (t != null) return t;
+            }
+        }
+        return null;
+    }
+
+    static EditText findEdit(ViewGroup g) {
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View v = g.getChildAt(i);
+            if (v instanceof EditText) return (EditText) v;
+            if (v instanceof ViewGroup) {
+                EditText e = findEdit((ViewGroup) v);
+                if (e != null) return e;
+            }
+        }
+        return null;
+    }
+
+    static void styleField(Activity a, EditText e, String hint) {
+        e.setHint(hint);
+        e.setSingleLine(true);
+        e.setTextSize(16.0f);
+        e.setTextColor(Ui.text(a));
+        e.setHintTextColor(-7302742);
+    }
+
+    /** Hooked at the end of LinksScreen.onCreate. */
+    public static void install(final Activity a, final LinearLayout scroller) {
+        try {
+            final EditText title = findEdit(scroller);
+            if (title == null) return;
+            titleField = title;
+            styleField(a, title, L.t(a, "Назва", "Название", "Title"));
+            final ViewGroup row = (ViewGroup) title.getParent();
+            TextView find = null;
+            for (int i = 0; i < row.getChildCount(); i++) {
+                View v = row.getChildAt(i);
+                if (v instanceof TextView && !(v instanceof EditText)) find = (TextView) v;
+            }
+            // Author field under the title field, inside the same column.
+            final EditText author = new EditText(a);
+            authorField = author;
+            styleField(a, author, L.t(a, "Автор", "Автор", "Author"));
+            author.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
+            author.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+            LinearLayout col = Ui.column(a);
+            int idx = row.indexOfChild(title);
+            row.removeView(title);
+            col.addView(title, new LinearLayout.LayoutParams(-1, -2));
+            col.addView(author, Ui.lp(a, -1, -2, 0, 2, 0, 0));
+            row.addView(col, idx, new LinearLayout.LayoutParams(0, -2, 1.0f));
+            final TextView findBtn = find;
+            author.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                @Override
+                public boolean onEditorAction(TextView v, int id, KeyEvent ev) {
+                    try {
+                        if (findBtn != null) findBtn.performClick();
+                        InputMethodManager imm = (InputMethodManager) a.getSystemService("input_method");
+                        imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+                    } catch (Throwable th) {
+                        Log.w("Ebx", "online author action", th);
+                    }
+                    return true;
+                }
+            });
+            TextWatcher w = new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) { }
+                @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
+                @Override public void afterTextChanged(Editable s) {
+                    try {
+                        if (findBtn == null) return;
+                        String t = title.getText().toString();
+                        if (!LinksScreen.link(t) && t.trim().isEmpty() && !author().isEmpty()) {
+                            findBtn.setText(L.t(a, "Знайти", "Найти", "Find"));
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            };
+            author.addTextChangedListener(w);
+            title.addTextChangedListener(w);
+
+            // Remove the explanatory hint.
+            for (int i = scroller.getChildCount() - 1; i >= 0; i--) {
+                View v = scroller.getChildAt(i);
+                if (v instanceof TextView && !(v instanceof EditText)) {
+                    String s = ((TextView) v).getText().toString();
+                    if (s.startsWith("Пошук:") || s.startsWith("Поиск:") || s.startsWith("Search:")) v.setVisibility(View.GONE);
+                }
+            }
+            // Remove the Search sources button (choices stay saved; dialog opens from the OPDS list).
+            TextView src = findText(scroller, new String[]{"Джерела пошуку", "Источники поиска", "Search sources"});
+            if (src != null && src.getParent() instanceof ViewGroup) ((ViewGroup) src.getParent()).removeView(src);
+
+            // Compact row: Search in the browser (+ pencil) and OPDS catalogs.
+            TextView browser = findText(scroller, new String[]{"Шукати в браузері", "Искать в браузере", "Search in the browser"});
+            TextView opds = findText(scroller, new String[]{"OPDS-каталоги", "OPDS catalogs"});
+            if (browser != null && opds != null) {
+                View bBlock = browser;
+                while (bBlock.getParent() != scroller && bBlock.getParent() instanceof View) bBlock = (View) bBlock.getParent();
+                View oBlock = opds;
+                while (oBlock.getParent() != scroller && oBlock.getParent() instanceof View) oBlock = (View) oBlock.getParent();
+                if (bBlock.getParent() == scroller && oBlock.getParent() == scroller && bBlock != oBlock) {
+                    int at = Math.min(scroller.indexOfChild(bBlock), scroller.indexOfChild(oBlock));
+                    ViewGroup bp = (ViewGroup) browser.getParent();
+                    View pencil = null;
+                    if (bp != scroller) {
+                        for (int i = 0; i < bp.getChildCount(); i++) if (bp.getChildAt(i) != browser) pencil = bp.getChildAt(i);
+                        bp.removeView(browser);
+                        if (pencil != null) bp.removeView(pencil);
+                    }
+                    scroller.removeView(bBlock);
+                    scroller.removeView(oBlock);
+                    LinearLayout line = Ui.row(a);
+                    small(a, browser);
+                    small(a, opds);
+                    line.addView(browser, new LinearLayout.LayoutParams(0, -2, 1.0f));
+                    if (pencil != null) {
+                        small(a, pencil);
+                        line.addView(pencil, Ui.lp(a, -2, -2, 6, 0, 0, 0));
+                    }
+                    line.addView(opds, Ui.lp(a, 0, -2, 6, 0, 0, 0) instanceof LinearLayout.LayoutParams ? weight() : weight());
+                    scroller.addView(line, at, Ui.lp(a, -1, -2, 0, 10, 0, 0));
+                }
+            }
+        } catch (Throwable th) {
+            Log.w("Ebx", "online ui", th);
+        }
+    }
+
+    static LinearLayout.LayoutParams weight() {
+        return new LinearLayout.LayoutParams(0, -2, 1.0f);
+    }
+
+    static void small(Activity a, View v) {
+        try {
+            if (v instanceof TextView) ((TextView) v).setTextSize(14.0f);
+            v.setMinimumHeight(0);
+            v.setMinimumWidth(0);
+            int h = Ui.dp(a, 10.0f);
+            int p = Ui.dp(a, 8.0f);
+            v.setPadding(h, p, h, p);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Small entry in the expanded OPDS catalog list that opens the search sources dialog. */
+    public static void sourcesEntry(final Activity a, LinearLayout panel) {
+        try {
+            TextView t = Ui.label(a, L.t(a, "Джерела пошуку", "Источники поиска", "Search sources"), 13.0f, -7302742);
+            t.setPadding(Ui.dp(a, 6.0f), Ui.dp(a, 8.0f), Ui.dp(a, 6.0f), Ui.dp(a, 4.0f));
+            t.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    try {
+                        Sources.dialog(a);
+                    } catch (Throwable th) {
+                        Log.w("Ebx", "sources entry", th);
+                    }
+                }
+            });
+            panel.addView(t, Ui.lp(a, -2, -2, 0, 4, 0, 0));
+        } catch (Throwable th) {
+            Log.w("Ebx", "sources entry add", th);
+        }
+    }
+}

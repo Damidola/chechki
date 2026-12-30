@@ -71,7 +71,6 @@
     .line 35
     iput-object p3, p0, Lebx/OpdsInline;->panel:Landroid/widget/LinearLayout;
 
-    .line 36
     return-void
 .end method
 
@@ -81,20 +80,17 @@
     .line 47
     const-string v0, "OPDS-\u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0438"
 
-    .line 48
-    nop
-
-    .line 50
     const/4 v1, 0x0
 
-    :try_start_4
+    .line 50
+    :try_start_3
     invoke-static {}, Lebx/Net;->off()Z
 
     move-result v2
 
     if-eqz v2, :cond_b
 
-    return-void
+    goto/16 :goto_82
 
     .line 51
     :cond_b
@@ -109,14 +105,14 @@
 
     invoke-direct {v2, p0}, Lebx/OpdsInline$1;-><init>(Landroid/app/Activity;)V
 
-    .line 51
     const/4 v3, 0x0
 
+    .line 51
     invoke-static {p0, v0, v3, v2}, Lebx/Ui;->button(Landroid/content/Context;Ljava/lang/CharSequence;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
     move-result-object v2
     :try_end_1b
-    .catchall {:try_start_4 .. :try_end_1b} :catchall_60
+    .catchall {:try_start_3 .. :try_end_1b} :catchall_60
 
     .line 59
     :try_start_1b
@@ -138,7 +134,6 @@
     :try_end_2c
     .catchall {:try_start_1b .. :try_end_2c} :catchall_5c
 
-    .line 74
     const/4 v9, 0x0
 
     const/4 v10, 0x0
@@ -153,6 +148,7 @@
 
     move-object v4, p0
 
+    .line 74
     :try_start_34
     invoke-static/range {v4 .. v10}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
@@ -165,7 +161,6 @@
     :try_start_39
     invoke-virtual {p1, v2, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 75
     const/4 v8, 0x0
 
     const/4 v9, 0x0
@@ -178,15 +173,16 @@
 
     const/16 v7, 0xa
 
+    .line 75
     invoke-static/range {v3 .. v9}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object p0
 
     invoke-virtual {p1, v1, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 76
     const/4 p0, 0x1
 
+    .line 76
     invoke-direct {v0, p0}, Lebx/OpdsInline;->refresh(Z)V
 
     .line 77
@@ -198,10 +194,8 @@
     :try_end_56
     .catchall {:try_start_39 .. :try_end_56} :catchall_57
 
-    .line 122
-    goto :goto_84
+    return-void
 
-    .line 113
     :catchall_57
     move-exception v0
 
@@ -241,15 +235,14 @@
 
     invoke-static {v4, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 116
     if-eqz v1, :cond_74
 
+    .line 116
     :try_start_6d
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
 
     goto :goto_74
 
-    .line 118
     :catchall_71
     move-exception v0
 
@@ -257,16 +250,16 @@
 
     goto :goto_7a
 
-    .line 117
     :cond_74
     :goto_74
-    if-eqz v2, :cond_80
+    if-eqz v2, :cond_7f
 
+    .line 117
     invoke-virtual {p1, v2}, Landroid/widget/LinearLayout;->removeView(Landroid/view/View;)V
     :try_end_79
     .catchall {:try_start_6d .. :try_end_79} :catchall_71
 
-    goto :goto_80
+    goto :goto_7f
 
     .line 119
     :goto_7a
@@ -274,38 +267,31 @@
 
     invoke-static {v4, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    goto :goto_81
-
-    .line 120
-    :cond_80
-    :goto_80
-    nop
-
     .line 121
-    :goto_81
+    :cond_7f
+    :goto_7f
     invoke-static {v3, p1}, Lebx/OpdsScreen;->button(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 
-    .line 123
-    :goto_84
+    :goto_82
     return-void
 .end method
 
 .method static catalogMenu(Landroid/app/Activity;Lebx/Opds$Catalog;Ljava/lang/Runnable;)V
     .registers 7
 
-    .line 260
     const/4 v0, 0x2
 
+    .line 261
     new-array v0, v0, [Ljava/lang/String;
 
-    .line 261
-    const-string v1, "\u0417\u043c\u0456\u043d\u0438\u0442\u0438"
+    const-string v1, "\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c"
 
-    const-string v2, "\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c"
+    const-string v2, "Edit"
 
-    const-string v3, "Edit"
+    .line 262
+    const-string v3, "\u0417\u043c\u0456\u043d\u0438\u0442\u0438"
 
-    invoke-static {p0, v1, v2, v3}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, v3, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -313,14 +299,14 @@
 
     aput-object v1, v0, v2
 
-    .line 262
-    const-string v1, "\u0412\u0438\u0434\u0430\u043b\u0438\u0442\u0438"
+    const-string v1, "\u0423\u0434\u0430\u043b\u0438\u0442\u044c"
 
-    const-string v2, "\u0423\u0434\u0430\u043b\u0438\u0442\u044c"
+    const-string v2, "Delete"
 
-    const-string v3, "Delete"
+    .line 263
+    const-string v3, "\u0412\u0438\u0434\u0430\u043b\u0438\u0442\u0438"
 
-    invoke-static {p0, v1, v2, v3}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, v3, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -328,14 +314,14 @@
 
     aput-object v1, v0, v2
 
-    .line 264
+    .line 265
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     iget-object v2, p1, Lebx/Opds$Catalog;->name:Ljava/lang/String;
 
-    .line 265
+    .line 266
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
@@ -344,15 +330,14 @@
 
     invoke-direct {v2, p0, p1, p2}, Lebx/OpdsInline$8;-><init>(Landroid/app/Activity;Lebx/Opds$Catalog;Ljava/lang/Runnable;)V
 
-    .line 266
+    .line 267
     invoke-virtual {v1, v0, v2}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 283
+    .line 284
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 284
     return-void
 .end method
 
@@ -365,10 +350,8 @@
     :try_end_3
     .catchall {:try_start_0 .. :try_end_3} :catchall_4
 
-    .line 170
     goto :goto_c
 
-    .line 168
     :catchall_4
     move-exception v0
 
@@ -379,27 +362,26 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 171
     :goto_c
     const/4 v0, 0x0
 
+    .line 171
     invoke-direct {p0, v0}, Lebx/OpdsInline;->refresh(Z)V
 
-    .line 172
     return-void
 .end method
 
 .method static editCatalogDialog(Landroid/app/Activity;Lebx/Opds$Catalog;Ljava/lang/Runnable;)V
     .registers 16
 
-    .line 287
+    .line 288
     invoke-static {p0}, Lebx/Ui;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 288
     const/high16 v1, 0x41a00000    # 20.0f
 
+    .line 289
     invoke-static {p0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result v2
@@ -418,12 +400,12 @@
 
     invoke-virtual {v0, v2, v3, v1, v4}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 290
+    .line 291
     new-instance v8, Landroid/widget/EditText;
 
     invoke-direct {v8, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 291
+    .line 292
     const-string v1, "\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435"
 
     const-string v2, "Name"
@@ -436,57 +418,57 @@
 
     invoke-virtual {v8, v1}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 292
     const/4 v1, 0x1
 
+    .line 293
     invoke-virtual {v8, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 293
     if-eqz p1, :cond_35
 
+    .line 294
     iget-object v2, p1, Lebx/Opds$Catalog;->name:Ljava/lang/String;
 
     invoke-virtual {v8, v2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 294
+    .line 295
     :cond_35
     invoke-virtual {v0, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 296
+    .line 297
     new-instance v6, Landroid/widget/EditText;
 
     invoke-direct {v6, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 297
+    .line 298
     const-string v2, "https://example.org/opds"
 
     invoke-virtual {v6, v2}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 298
+    .line 299
     invoke-virtual {v6, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 299
     const/16 v2, 0x11
 
+    .line 300
     invoke-virtual {v6, v2}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 300
     if-eqz p1, :cond_51
 
+    .line 301
     iget-object v2, p1, Lebx/Opds$Catalog;->url:Ljava/lang/String;
 
     invoke-virtual {v6, v2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 301
+    .line 302
     :cond_51
     invoke-virtual {v0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 303
+    .line 304
     new-instance v9, Landroid/widget/EditText;
 
     invoke-direct {v9, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 304
+    .line 305
     const-string v2, "\u041b\u043e\u0433\u0438\u043d (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)"
 
     const-string v3, "Login (optional)"
@@ -499,26 +481,26 @@
 
     invoke-virtual {v9, v2}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 305
+    .line 306
     invoke-virtual {v9, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 306
     if-eqz p1, :cond_70
 
+    .line 307
     iget-object v2, p1, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
     invoke-virtual {v9, v2}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 307
+    .line 308
     :cond_70
     invoke-virtual {v0, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 309
+    .line 310
     new-instance v10, Landroid/widget/EditText;
 
     invoke-direct {v10, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 310
+    .line 311
     const-string v2, "\u041f\u0430\u0440\u043e\u043b\u044c (\u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e)"
 
     const-string v3, "Password (optional)"
@@ -531,34 +513,33 @@
 
     invoke-virtual {v10, v2}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 311
+    .line 312
     invoke-virtual {v10, v1}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 312
     const/16 v1, 0x81
 
+    .line 313
     invoke-virtual {v10, v1}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 313
     if-eqz p1, :cond_94
 
+    .line 314
     iget-object v1, p1, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
 
     invoke-virtual {v10, v1}, Landroid/widget/EditText;->setText(Ljava/lang/CharSequence;)V
 
-    .line 314
+    .line 315
     :cond_94
     invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 316
+    .line 317
     new-instance v1, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 317
     if-nez p1, :cond_a9
 
-    .line 318
+    .line 319
     const-string v2, "\u041d\u043e\u0432\u044b\u0439 OPDS-\u043a\u0430\u0442\u0430\u043b\u043e\u0433"
 
     const-string v3, "New OPDS catalog"
@@ -571,7 +552,7 @@
 
     goto :goto_b3
 
-    .line 319
+    .line 320
     :cond_a9
     const-string v2, "\u0418\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u043a\u0430\u0442\u0430\u043b\u043e\u0433"
 
@@ -583,34 +564,34 @@
 
     move-result-object v2
 
-    .line 317
+    .line 318
     :goto_b3
     invoke-virtual {v1, v2}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v1
 
-    .line 320
+    .line 321
     invoke-virtual {v1, v0}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 321
     const/high16 v1, 0x1040000
 
     const/4 v2, 0x0
 
+    .line 322
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 322
-    const-string v1, "\u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438"
+    const-string v1, "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c"
 
-    const-string v2, "\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c"
+    const-string v2, "Save"
 
-    const-string v3, "Save"
+    .line 323
+    const-string v3, "\u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438"
 
-    invoke-static {p0, v1, v2, v3}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, v3, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -628,10 +609,9 @@
 
     move-result-object p0
 
-    .line 353
+    .line 354
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 354
     return-void
 .end method
 
@@ -675,10 +655,8 @@
     :try_end_a
     .catchall {:try_start_0 .. :try_end_a} :catchall_b
 
-    .line 43
-    goto :goto_13
+    return-void
 
-    .line 41
     :catchall_b
     move-exception p0
 
@@ -689,8 +667,6 @@
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 44
-    :goto_13
     return-void
 .end method
 
@@ -716,9 +692,9 @@
 
     move-result v2
 
-    .line 133
     if-eqz v2, :cond_15
 
+    .line 133
     const-string v3, "  \u25b4"
 
     goto :goto_17
@@ -760,7 +736,6 @@
 
     invoke-virtual {v3, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 135
     :cond_39
     if-nez v2, :cond_41
 
@@ -769,7 +744,6 @@
 
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 137
     return-void
 
     .line 139
@@ -790,14 +764,14 @@
 
     move-result-object v3
 
-    :goto_50
+    :cond_50
     invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v4
 
     const/4 v5, 0x0
 
-    if-eqz v4, :cond_95
+    if-eqz v4, :cond_94
 
     invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -805,9 +779,9 @@
 
     check-cast v4, Lebx/Opds$Catalog;
 
-    .line 142
     const/4 v6, 0x5
 
+    .line 142
     new-array v7, v6, [Ljava/lang/String;
 
     iget-object v8, v4, Lebx/Opds$Catalog;->id:Ljava/lang/String;
@@ -839,13 +813,13 @@
     aput-object v4, v7, v8
 
     :goto_78
-    if-ge v5, v6, :cond_94
+    if-ge v5, v6, :cond_50
 
     aget-object v4, v7, v5
 
-    .line 143
     if-nez v4, :cond_80
 
+    .line 143
     const-string v4, ""
 
     .line 144
@@ -866,56 +840,47 @@
 
     invoke-virtual {v8, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 142
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_78
 
-    .line 146
-    :cond_94
-    goto :goto_50
-
     .line 147
-    :cond_95
+    :cond_94
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v2
 
+    if-nez p1, :cond_a4
+
     .line 148
-    if-nez p1, :cond_a7
-
     iget-object p1, p0, Lebx/OpdsInline;->rendered:Ljava/lang/String;
 
-    if-eqz p1, :cond_a7
-
-    iget-object p1, p0, Lebx/OpdsInline;->rendered:Ljava/lang/String;
+    if-eqz p1, :cond_a4
 
     invoke-virtual {p1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-nez p1, :cond_ac
+    if-nez p1, :cond_a9
 
     .line 149
-    :cond_a7
+    :cond_a4
     invoke-direct {p0, v0}, Lebx/OpdsInline;->render(Ljava/util/List;)V
 
     .line 150
     iput-object v2, p0, Lebx/OpdsInline;->rendered:Ljava/lang/String;
 
     .line 152
-    :cond_ac
+    :cond_a9
     iget-object p1, p0, Lebx/OpdsInline;->panel:Landroid/widget/LinearLayout;
 
     invoke-virtual {p1, v5}, Landroid/widget/LinearLayout;->setVisibility(I)V
-    :try_end_b1
-    .catchall {:try_start_4 .. :try_end_b1} :catchall_b2
+    :try_end_ae
+    .catchall {:try_start_4 .. :try_end_ae} :catchall_af
 
-    .line 162
-    goto :goto_c9
+    return-void
 
-    .line 153
-    :catchall_b2
+    :catchall_af
     move-exception p1
 
     .line 154
@@ -939,8 +904,6 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 163
-    :goto_c9
     return-void
 .end method
 
@@ -1070,11 +1033,11 @@
 
     move-result-object v2
 
-    .line 184
     const/4 v3, 0x0
 
     const/4 v4, 0x1
 
+    .line 184
     invoke-virtual {v2, v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
     .line 185
@@ -1157,7 +1120,6 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 222
     goto/16 :goto_9
 
     .line 223
@@ -1166,16 +1128,14 @@
 
     iget-object v0, p0, Lebx/OpdsInline;->activity:Landroid/app/Activity;
 
-    iget-object v1, p0, Lebx/OpdsInline;->activity:Landroid/app/Activity;
+    const-string v1, "+ \u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u043a\u0430\u0442\u0430\u043b\u043e\u0433"
+
+    const-string v2, "+ Add catalog"
 
     .line 224
-    const-string v2, "+ \u0414\u043e\u0434\u0430\u0442\u0438 \u043a\u0430\u0442\u0430\u043b\u043e\u0433"
+    const-string v3, "+ \u0414\u043e\u0434\u0430\u0442\u0438 \u043a\u0430\u0442\u0430\u043b\u043e\u0433"
 
-    const-string v3, "+ \u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u043a\u0430\u0442\u0430\u043b\u043e\u0433"
-
-    const-string v4, "+ Add catalog"
-
-    invoke-static {v1, v2, v3, v4}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v3, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -1183,16 +1143,19 @@
 
     invoke-direct {v2, p0}, Lebx/OpdsInline$7;-><init>(Lebx/OpdsInline;)V
 
-    .line 223
     const/4 v3, 0x0
 
+    .line 223
     invoke-static {v0, v1, v3, v2}, Lebx/Ui;->button(Landroid/content/Context;Ljava/lang/CharSequence;ZLandroid/view/View$OnClickListener;)Landroid/widget/TextView;
 
     move-result-object v0
 
     iget-object v1, p0, Lebx/OpdsInline;->activity:Landroid/app/Activity;
 
-    .line 241
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
     const/4 v2, -0x1
 
     const/4 v3, -0x2
@@ -1201,10 +1164,7 @@
 
     const/4 v5, 0x0
 
-    const/4 v6, 0x0
-
-    const/4 v7, 0x0
-
+    .line 241
     invoke-static/range {v1 .. v7}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
@@ -1213,27 +1173,33 @@
     invoke-virtual {p1, v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 242
+    iget-object p1, p0, Lebx/OpdsInline;->activity:Landroid/app/Activity;
+
+    iget-object v0, p0, Lebx/OpdsInline;->panel:Landroid/widget/LinearLayout;
+
+    invoke-static {p1, v0}, Lebx/OnlineUi;->sourcesEntry(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+
     return-void
 .end method
 
 .method static requested(Lebx/OpdsScreen;)Lebx/Opds$Catalog;
     .registers 5
 
-    .line 247
     const/4 v0, 0x0
 
+    .line 248
     :try_start_1
     invoke-virtual {p0}, Lebx/OpdsScreen;->getIntent()Landroid/content/Intent;
 
     move-result-object v1
 
-    .line 248
     if-nez v1, :cond_9
 
     move-object v1, v0
 
     goto :goto_f
 
+    .line 249
     :cond_9
     const-string v2, "ebx.opds.inline_catalog"
 
@@ -1241,13 +1207,12 @@
 
     move-result-object v1
 
-    .line 249
     :goto_f
     if-nez v1, :cond_12
 
     return-object v0
 
-    .line 250
+    .line 251
     :cond_12
     invoke-static {p0}, Lebx/Opds;->list(Landroid/content/Context;)Ljava/util/List;
 
@@ -1257,12 +1222,12 @@
 
     move-result-object p0
 
-    :goto_1a
+    :cond_1a
     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_30
+    if-eqz v2, :cond_37
 
     invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -1270,39 +1235,29 @@
 
     check-cast v2, Lebx/Opds$Catalog;
 
-    .line 251
+    .line 252
     iget-object v3, v2, Lebx/Opds$Catalog;->id:Ljava/lang/String;
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
     :try_end_2c
-    .catchall {:try_start_1 .. :try_end_2c} :catchall_31
+    .catchall {:try_start_1 .. :try_end_2c} :catchall_2f
 
-    if-eqz v3, :cond_2f
+    if-eqz v3, :cond_1a
 
     return-object v2
 
-    .line 252
-    :cond_2f
-    goto :goto_1a
-
-    .line 255
-    :cond_30
-    goto :goto_39
-
-    .line 253
-    :catchall_31
+    :catchall_2f
     move-exception p0
 
-    .line 254
+    .line 255
     const-string v1, "Ebx"
 
     const-string v2, "opds inline request"
 
     invoke-static {v1, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 256
-    :goto_39
+    :cond_37
     return-object v0
 .end method

@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lebx/OpdsInline$7;)V
     .registers 2
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     .line 230
     iput-object p1, p0, Lebx/OpdsInline$7$1;->this$1:Lebx/OpdsInline$7;
@@ -53,6 +45,5 @@
 
     invoke-static {v0}, Lebx/OpdsInline;->-$$Nest$mchanged(Lebx/OpdsInline;)V
 
-    .line 234
     return-void
 .end method

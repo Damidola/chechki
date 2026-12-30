@@ -239,6 +239,7 @@ public final class OpdsInline {
                         }
                     }
                 }), Ui.lp(activity, -1, -2, 0, 0, 0, 0));
+        OnlineUi.sourcesEntry(activity, panel);
     }
 
     /** Returns the catalog requested by the inline list, or null for the normal OpdsScreen. */

@@ -3,7 +3,7 @@
 .source "OpdsSearch.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/Comparator;
 
 
 # annotations
@@ -16,46 +16,35 @@
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/Comparator<",
+        "Lebx/Opds$Entry;",
+        ">;"
+    }
+.end annotation
+
 
 # instance fields
-.field final synthetic val$a:Lebx/Opds$Entry;
+.field final synthetic val$fws:Ljava/util/List;
 
-.field final synthetic val$cat:Lebx/Opds$Catalog;
-
-.field final synthetic val$deadline:J
-
-.field final synthetic val$out:Ljava/util/List;
-
-.field final synthetic val$pick:Ljava/util/ArrayList;
-
-.field final synthetic val$seen:Ljava/util/HashSet;
-
-.field final synthetic val$sink:Lebx/OpdsSearch$Sink;
+.field final synthetic val$idx:Ljava/util/IdentityHashMap;
 
 
 # direct methods
-.method constructor <init>(JLebx/Opds$Catalog;Lebx/Opds$Entry;Ljava/util/ArrayList;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;)V
-    .registers 9
+.method constructor <init>(Ljava/util/List;Ljava/util/IdentityHashMap;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 616
-    iput-wide p1, p0, Lebx/OpdsSearch$2;->val$deadline:J
+    .line 626
+    iput-object p1, p0, Lebx/OpdsSearch$2;->val$fws:Ljava/util/List;
 
-    iput-object p3, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
-
-    iput-object p4, p0, Lebx/OpdsSearch$2;->val$a:Lebx/Opds$Entry;
-
-    iput-object p5, p0, Lebx/OpdsSearch$2;->val$pick:Ljava/util/ArrayList;
-
-    iput-object p6, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/List;
-
-    iput-object p7, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
-
-    iput-object p8, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
+    iput-object p2, p0, Lebx/OpdsSearch$2;->val$idx:Ljava/util/IdentityHashMap;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -64,75 +53,74 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 5
+.method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
+    .registers 6
 
-    .line 618
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+    .line 628
+    iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    move-result-wide v0
+    iget-object v1, p0, Lebx/OpdsSearch$2;->val$fws:Ljava/util/List;
 
-    iget-wide v2, p0, Lebx/OpdsSearch$2;->val$deadline:J
+    invoke-static {v0, v1}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
-    cmp-long v0, v0, v2
+    move-result v0
 
-    if-lez v0, :cond_b
+    iget-object v1, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    return-void
+    iget-object v2, p0, Lebx/OpdsSearch$2;->val$fws:Ljava/util/List;
 
-    .line 619
-    :cond_b
-    iget-object v0, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
-
-    iget-object v1, p0, Lebx/OpdsSearch$2;->val$a:Lebx/Opds$Entry;
-
-    iget-wide v2, p0, Lebx/OpdsSearch$2;->val$deadline:J
-
-    invoke-static {v0, v1, v2, v3}, Lebx/OpdsSearch;->-$$Nest$smauthorBooks9(Lebx/Opds$Catalog;Lebx/Opds$Entry;J)Ljava/util/List;
-
-    move-result-object v0
-
-    .line 621
-    iget-object v1, p0, Lebx/OpdsSearch$2;->val$pick:Ljava/util/ArrayList;
-
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+    invoke-static {v1, v2}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
     move-result v1
 
-    const/4 v2, 0x3
+    sub-int/2addr v0, v1
 
-    if-le v1, v2, :cond_30
+    if-eqz v0, :cond_14
 
-    invoke-interface {v0}, Ljava/util/List;->size()I
+    return v0
 
-    move-result v1
+    .line 630
+    :cond_14
+    iget-object v0, p0, Lebx/OpdsSearch$2;->val$idx:Ljava/util/IdentityHashMap;
 
-    const/4 v2, 0x6
+    invoke-virtual {v0, p1}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    if-le v1, v2, :cond_30
+    move-result-object p1
 
-    new-instance v1, Ljava/util/ArrayList;
+    check-cast p1, Ljava/lang/Integer;
 
-    const/4 v3, 0x0
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
-    invoke-interface {v0, v3, v2}, Ljava/util/List;->subList(II)Ljava/util/List;
+    move-result p1
 
-    move-result-object v0
+    iget-object v0, p0, Lebx/OpdsSearch$2;->val$idx:Ljava/util/IdentityHashMap;
 
-    invoke-direct {v1, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    invoke-virtual {v0, p2}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-object v0, v1
+    move-result-object p2
 
-    .line 622
-    :cond_30
-    iget-object v1, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/List;
+    check-cast p2, Ljava/lang/Integer;
 
-    iget-object v2, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
-    iget-object v3, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
+    move-result p2
 
-    invoke-static {v1, v2, v0, v3}, Lebx/OpdsSearch;->-$$Nest$smemit(Ljava/util/List;Ljava/util/HashSet;Ljava/util/List;Lebx/OpdsSearch$Sink;)V
+    sub-int/2addr p1, p2
 
-    .line 623
-    return-void
+    return p1
+.end method
+
+.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    .registers 3
+
+    .line 626
+    check-cast p1, Lebx/Opds$Entry;
+
+    check-cast p2, Lebx/Opds$Entry;
+
+    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$2;->compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
+
+    move-result p1
+
+    return p1
 .end method

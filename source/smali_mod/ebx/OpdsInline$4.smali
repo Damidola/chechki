@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lebx/OpdsInline;)V
     .registers 2
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     .line 156
     iput-object p1, p0, Lebx/OpdsInline$4;->this$0:Lebx/OpdsInline;
@@ -55,6 +47,5 @@
 
     invoke-static {p1}, Lebx/OpdsInline;->fallback(Landroid/app/Activity;)V
 
-    .line 160
     return-void
 .end method

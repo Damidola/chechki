@@ -48,6 +48,5 @@
 
     invoke-static {p1}, Lebx/OpdsInline;->fallback(Landroid/app/Activity;)V
 
-    .line 57
     return-void
 .end method

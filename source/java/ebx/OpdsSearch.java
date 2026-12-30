@@ -366,15 +366,29 @@ public final class OpdsSearch {
         final int[] ok = new int[1];
         final long deadline = System.currentTimeMillis() + BUDGET_MS;
 
-        // v10: no thread pool at all. Title search first (streamed), then the author search on this same thread.
+        // v11: Title field -> title search only; Author field -> author search only; both -> books matching both.
+        final String tq = OnlineUi.titleQ();
+        final String aq = OnlineUi.authorQ();
+        final boolean byTitle = !tq.isEmpty() || aq.isEmpty();
+        final boolean byAuthor = !aq.isEmpty();
+        final Sink rawSink = sink;
+        final Sink fsink = new Sink() {
+            @Override public void onBooks(List<Opds.Entry> books) {
+                if (rawSink == null) return;
+                ArrayList<Opds.Entry> k = new ArrayList<Opds.Entry>();
+                for (Opds.Entry e : books) if (keep(e, tq, aq)) k.add(e);
+                if (!k.isEmpty()) rawSink.onBooks(k);
+            }
+        };
+        // Title search first (streamed), then the author search on this same thread.
         final HashSet<String> bt = new HashSet<String>();
-        for (final String t : bookTmpls) {
+        if (byTitle) for (final String t : bookTmpls) {
             if (!bt.add(t)) continue;
             if (System.currentTimeMillis() > deadline) break;
             try {
-                List<Opds.Entry> b = titleBooks(cat, t, query);
+                List<Opds.Entry> b = titleBooks(cat, t, tq.isEmpty() ? query : tq);
                 ok[0]++;
-                emit(out, seen, b, sink);
+                emit(out, seen, b, fsink);
             } catch (Exception e) {
                 if (firstError[0] == null) firstError[0] = e;
             } catch (Throwable e) {
@@ -382,9 +396,9 @@ public final class OpdsSearch {
             }
             if (bt.size() >= 2) break;
         }
-        if (System.currentTimeMillis() < deadline) {
+        if (byAuthor && System.currentTimeMillis() < deadline) {
             try {
-                authorBooksAll(cat, bookTmpls, authorTmpls, query, out, seen, sink, deadline);
+                authorBooksAll(cat, bookTmpls, authorTmpls, aq, out, seen, fsink, deadline);
                 ok[0]++;
             } catch (Exception e) {
                 if (firstError[0] == null) firstError[0] = e;
@@ -393,12 +407,28 @@ public final class OpdsSearch {
             }
         }
         synchronized (out) {
+            for (int i = out.size() - 1; i >= 0; i--) if (!keep(out.get(i), tq, aq)) out.remove(i);
+        }
+        synchronized (out) {
             if (ok[0] == 0 && out.isEmpty() && firstError[0] != null) {
                 clearCache(app, cat);
                 throw firstError[0];
             }
             if (out.size() > LIMIT9) return new ArrayList<Opds.Entry>(out.subList(0, LIMIT9));
             return new ArrayList<Opds.Entry>(out);
+        }
+    }
+
+    static boolean keep(Opds.Entry e, String tq, String aq) {
+        try {
+            if (!tq.isEmpty() && !OnlineUi.hasAll(e.title, tq)) return false;
+            if (!aq.isEmpty()) {
+                if (e.author != null && !e.author.trim().isEmpty()) return OnlineUi.hasAll(e.author, aq);
+                return true;
+            }
+            return true;
+        } catch (Throwable th) {
+            return true;
         }
     }
 

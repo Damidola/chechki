@@ -24,14 +24,6 @@
 # direct methods
 .method constructor <init>(Lebx/OpdsInline$3;)V
     .registers 2
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010
-        }
-        names = {
-            null
-        }
-    .end annotation
 
     .line 80
     iput-object p1, p0, Lebx/OpdsInline$3$1;->this$0:Lebx/OpdsInline$3;
@@ -46,9 +38,9 @@
 .method public onWindowFocusChanged(Z)V
     .registers 3
 
-    .line 83
     if-eqz p1, :cond_a
 
+    .line 83
     iget-object p1, p0, Lebx/OpdsInline$3$1;->this$0:Lebx/OpdsInline$3;
 
     iget-object p1, p1, Lebx/OpdsInline$3;->val$inline:Lebx/OpdsInline;
@@ -57,7 +49,6 @@
 
     invoke-static {p1, v0}, Lebx/OpdsInline;->-$$Nest$mrefresh(Lebx/OpdsInline;Z)V
 
-    .line 84
     :cond_a
     return-void
 .end method

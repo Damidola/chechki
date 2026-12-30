@@ -38,7 +38,7 @@
         }
     .end annotation
 
-    .line 221
+    .line 218
     iput-object p1, p0, Lebx/OpdsFind$5;->val$a:Landroid/app/Activity;
 
     iput p2, p0, Lebx/OpdsFind$5;->val$gen:I
@@ -59,7 +59,7 @@
 .method public run()V
     .registers 12
 
-    .line 225
+    .line 222
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$5;->val$a:Landroid/app/Activity;
 
@@ -69,15 +69,12 @@
 
     move-result v0
 
-    if-nez v0, :cond_b
+    if-nez v0, :cond_c
 
-    return-void
+    goto/16 :goto_ac
 
-    .line 226
-    :cond_b
-    nop
-
-    .line 227
+    .line 224
+    :cond_c
     iget-object v0, p0, Lebx/OpdsFind$5;->val$books:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -99,7 +96,7 @@
 
     check-cast v2, Lebx/Opds$Entry;
 
-    .line 228
+    .line 225
     iget-object v3, p0, Lebx/OpdsFind$5;->val$cat:Lebx/Opds$Catalog;
 
     iget-object v3, v3, Lebx/Opds$Catalog;->id:Ljava/lang/String;
@@ -162,14 +159,14 @@
 
     move-result-object v3
 
-    .line 229
+    .line 226
     const-class v4, Lebx/OpdsFind;
 
     monitor-enter v4
     :try_end_62
     .catchall {:try_start_0 .. :try_end_62} :catchall_a4
 
-    .line 230
+    .line 227
     :try_start_62
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetSHOWN()Ljava/util/HashSet;
 
@@ -185,13 +182,13 @@
 
     goto :goto_13
 
-    .line 231
+    .line 228
     :cond_6e
     monitor-exit v4
     :try_end_6f
     .catchall {:try_start_62 .. :try_end_6f} :catchall_8c
 
-    .line 232
+    .line 229
     :try_start_6f
     iget-object v3, p0, Lebx/OpdsFind$5;->val$results:Landroid/widget/LinearLayout;
 
@@ -225,16 +222,14 @@
     :try_end_89
     .catchall {:try_start_6f .. :try_end_89} :catchall_a4
 
-    .line 233
     add-int/lit8 v1, v1, 0x1
 
-    .line 234
     goto :goto_13
 
-    .line 231
     :catchall_8c
     move-exception v0
 
+    .line 228
     :try_start_8d
     monitor-exit v4
     :try_end_8e
@@ -243,7 +238,7 @@
     :try_start_8e
     throw v0
 
-    .line 235
+    .line 232
     :cond_8f
     const-class v2, Lebx/OpdsFind;
 
@@ -251,7 +246,7 @@
     :try_end_92
     .catchall {:try_start_8e .. :try_end_92} :catchall_a4
 
-    .line 236
+    .line 233
     :try_start_92
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetshown()I
 
@@ -261,12 +256,12 @@
 
     invoke-static {v0}, Lebx/OpdsFind;->-$$Nest$sfputshown(I)V
 
-    .line 237
+    .line 234
     monitor-exit v2
     :try_end_9b
     .catchall {:try_start_92 .. :try_end_9b} :catchall_a1
 
-    .line 238
+    .line 235
     :try_start_9b
     iget-object v0, p0, Lebx/OpdsFind$5;->val$a:Landroid/app/Activity;
 
@@ -274,13 +269,12 @@
     :try_end_a0
     .catchall {:try_start_9b .. :try_end_a0} :catchall_a4
 
-    .line 241
-    goto :goto_ac
+    return-void
 
-    .line 237
     :catchall_a1
     move-exception v0
 
+    .line 234
     :try_start_a2
     monitor-exit v2
     :try_end_a3
@@ -291,18 +285,16 @@
     :try_end_a4
     .catchall {:try_start_a3 .. :try_end_a4} :catchall_a4
 
-    .line 239
     :catchall_a4
     move-exception v0
 
-    .line 240
+    .line 237
     const-string v1, "Ebx"
 
     const-string v2, "opds find show"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 242
     :goto_ac
     return-void
 .end method

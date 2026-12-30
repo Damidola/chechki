@@ -1457,22 +1457,11 @@
 .end method
 
 .method static kind(Landroid/content/Context;)I
-    .locals 2
+    .locals 1
 
-    .line 202
-    invoke-static {p0}, Lebx/Library;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    const/4 v0, 0x0
 
-    move-result-object p0
-
-    const-string v0, "books_only"
-
-    const/4 v1, 0x0
-
-    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
-
-    move-result p0
-
-    return p0
+    return v0
 .end method
 
 .method static kindName(Landroid/content/Context;I)Ljava/lang/String;

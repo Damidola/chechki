@@ -63,8 +63,6 @@
     iput-object p1, p0, Lebx/OpdsInline$3;->observer:Landroid/view/ViewTreeObserver;
 
     .line 91
-    iget-object p1, p0, Lebx/OpdsInline$3;->observer:Landroid/view/ViewTreeObserver;
-
     iget-object v0, p0, Lebx/OpdsInline$3;->focus:Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;
 
     invoke-virtual {p1, v0}, Landroid/view/ViewTreeObserver;->addOnWindowFocusChangeListener(Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;)V
@@ -75,14 +73,12 @@
     const/4 v0, 0x0
 
     invoke-static {p1, v0}, Lebx/OpdsInline;->-$$Nest$mrefresh(Lebx/OpdsInline;Z)V
-    :try_end_13
-    .catchall {:try_start_0 .. :try_end_13} :catchall_14
+    :try_end_11
+    .catchall {:try_start_0 .. :try_end_11} :catchall_12
 
-    .line 95
-    goto :goto_1c
+    return-void
 
-    .line 93
-    :catchall_14
+    :catchall_12
     move-exception p1
 
     .line 94
@@ -92,8 +88,6 @@
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 96
-    :goto_1c
     return-void
 .end method
 
@@ -104,15 +98,13 @@
     :try_start_0
     iget-object v0, p0, Lebx/OpdsInline$3;->observer:Landroid/view/ViewTreeObserver;
 
-    if-eqz v0, :cond_14
-
-    iget-object v0, p0, Lebx/OpdsInline$3;->observer:Landroid/view/ViewTreeObserver;
+    if-eqz v0, :cond_12
 
     invoke-virtual {v0}, Landroid/view/ViewTreeObserver;->isAlive()Z
 
     move-result v0
 
-    if-eqz v0, :cond_14
+    if-eqz v0, :cond_12
 
     .line 102
     iget-object p1, p0, Lebx/OpdsInline$3;->observer:Landroid/view/ViewTreeObserver;
@@ -121,10 +113,10 @@
 
     invoke-virtual {p1, v0}, Landroid/view/ViewTreeObserver;->removeOnWindowFocusChangeListener(Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;)V
 
-    goto :goto_23
+    goto :goto_21
 
     .line 104
-    :cond_14
+    :cond_12
     invoke-virtual {p1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
     move-result-object p1
@@ -134,26 +126,24 @@
 
     move-result v0
 
-    if-eqz v0, :cond_23
+    if-eqz v0, :cond_21
 
     iget-object v0, p0, Lebx/OpdsInline$3;->focus:Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;
 
     invoke-virtual {p1, v0}, Landroid/view/ViewTreeObserver;->removeOnWindowFocusChangeListener(Landroid/view/ViewTreeObserver$OnWindowFocusChangeListener;)V
 
-    .line 107
-    :cond_23
-    :goto_23
+    :cond_21
+    :goto_21
     const/4 p1, 0x0
 
+    .line 107
     iput-object p1, p0, Lebx/OpdsInline$3;->observer:Landroid/view/ViewTreeObserver;
-    :try_end_26
-    .catchall {:try_start_0 .. :try_end_26} :catchall_27
+    :try_end_24
+    .catchall {:try_start_0 .. :try_end_24} :catchall_25
 
-    .line 110
-    goto :goto_2f
+    return-void
 
-    .line 108
-    :catchall_27
+    :catchall_25
     move-exception p1
 
     .line 109
@@ -163,7 +153,5 @@
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 111
-    :goto_2f
     return-void
 .end method

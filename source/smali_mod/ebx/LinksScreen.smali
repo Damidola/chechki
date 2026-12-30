@@ -350,11 +350,15 @@
     move-result-object v0
 
     .line 76
-    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+    invoke-static {v0}, Lebx/OnlineUi;->skip(Ljava/lang/String;)Z
 
     move-result v1
 
     if-nez v1, :cond_1
+
+    invoke-static {v0}, Lebx/OnlineUi;->begin(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     iget-boolean v1, p0, Lebx/LinksScreen;->busy:Z
 
@@ -397,17 +401,7 @@
     invoke-static {p0, v1, v2, v0}, Lebx/OpdsFind;->start(Landroid/app/Activity;Landroid/widget/LinearLayout;Landroid/widget/TextView;Ljava/lang/String;)V
 
     .line 80
-    const-string p1, "\u0418\u0449\u0443\u2026"
 
-    const-string v1, "Searching\u2026"
-
-    const-string v2, "\u0428\u0443\u043a\u0430\u044e\u2026"
-
-    invoke-static {p0, v2, p1, v1}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-direct {p0, p1}, Lebx/LinksScreen;->say(Ljava/lang/String;)V
 
     .line 81
     invoke-virtual {p0}, Lebx/LinksScreen;->getApplicationContext()Landroid/content/Context;
@@ -535,6 +529,14 @@
     const/high16 v3, 0x41500000    # 13.0f
 
     const v4, -0x6f6e56
+
+    iget-object v3, p1, Lebx/Free$Found;->author:Ljava/lang/String;
+
+    iget-object v4, p1, Lebx/Free$Found;->where:Ljava/lang/String;
+
+    invoke-static {p0, v3, v4}, Lebx/OnlineUi;->subFree(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-static {p0, v2, v3, v4}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
 
@@ -1241,7 +1243,7 @@
     .locals 1
 
     .line 83
-    invoke-static {p1, p2}, Lebx/Free;->find(Landroid/content/Context;Ljava/lang/String;)Lebx/Free$Answer;
+    invoke-static {p1, p2}, Lebx/OnlineUi;->freeFind(Landroid/content/Context;Ljava/lang/String;)Lebx/Free$Answer;
 
     move-result-object p1
 
@@ -1922,6 +1924,8 @@
 
     .line 52
     invoke-direct {p0}, Lebx/LinksScreen;->show()V
+
+    invoke-static {p0, p1}, Lebx/OnlineUi;->install(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 
     return-void
 .end method

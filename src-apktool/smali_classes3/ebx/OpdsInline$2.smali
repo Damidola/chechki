@@ -59,17 +59,9 @@
 
     const/4 v1, 0x0
 
-    if-nez p1, :cond_c
-
-    move p1, v0
-
-    goto :goto_d
-
-    :cond_c
-    move p1, v1
+    xor-int/2addr p1, v0
 
     .line 66
-    :goto_d
     iget-object v2, p0, Lebx/OpdsInline$2;->val$activity:Landroid/app/Activity;
 
     const-string v3, "ebx_opds"
@@ -94,14 +86,12 @@
     iget-object p1, p0, Lebx/OpdsInline$2;->val$inline:Lebx/OpdsInline;
 
     invoke-static {p1, v0}, Lebx/OpdsInline;->-$$Nest$mrefresh(Lebx/OpdsInline;Z)V
-    :try_end_27
-    .catchall {:try_start_0 .. :try_end_27} :catchall_28
+    :try_end_23
+    .catchall {:try_start_0 .. :try_end_23} :catchall_24
 
-    .line 71
-    goto :goto_35
+    return-void
 
-    .line 68
-    :catchall_28
+    :catchall_24
     move-exception p1
 
     .line 69
@@ -116,7 +106,5 @@
 
     invoke-static {p1}, Lebx/OpdsInline;->fallback(Landroid/app/Activity;)V
 
-    .line 72
-    :goto_35
     return-void
 .end method

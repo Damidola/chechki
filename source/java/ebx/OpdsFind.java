@@ -125,10 +125,7 @@ public final class OpdsFind {
                     }
                     if (busy) {
                         // v10: no "Searching catalogs…" label; keep the normal "Searching…" until the catalogs finish.
-                        if (fd && fe) {
-                            state.setText(L.t(a, "Шукаю…", "Ищу…", "Searching…"));
-                            state.setVisibility(View.VISIBLE);
-                        }
+                        if (fd && fe) state.setVisibility(View.GONE);
                         return;
                     }
                     if (!fd) return;
@@ -331,7 +328,7 @@ public final class OpdsFind {
         row.setPadding(dp, Ui.dp(a, 10.0f), dp, Ui.dp(a, 10.0f));
         LinearLayout column = Ui.column(a);
         column.addView(Ui.title(a, e.title.isEmpty() ? "\u2026" : e.title));
-        String sub = e.author.isEmpty() ? cat.name : e.author + " \u00b7 " + cat.name;
+        String sub = OnlineUi.sub(a, cat, e.author);
         column.addView(Ui.label(a, sub, 13.0f, -7302742), Ui.lp(a, -1, -2, 0, 3, 0, 0));
         row.addView(column, new LinearLayout.LayoutParams(0, -2, 1.0f));
         final TextView button = Ui.button(a, L.t(a, "Завантажити", "Скачать", "Download"), true, null);
