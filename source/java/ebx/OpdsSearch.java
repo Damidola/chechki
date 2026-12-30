@@ -367,6 +367,8 @@ public final class OpdsSearch {
         final long deadline = System.currentTimeMillis() + BUDGET_MS;
 
         // v11: Title field -> title search only; Author field -> author search only; both -> books matching both.
+        resetMore(cat);
+        CUR_TQ.set(OnlineUi.titleQ());
         final String tq = OnlineUi.titleQ();
         final String aq = OnlineUi.authorQ();
         final boolean byTitle = !tq.isEmpty() || aq.isEmpty();
@@ -458,6 +460,7 @@ public final class OpdsSearch {
     /** Title search through one template; follows a "choose: authors / books" menu into its books branch only. */
     private static List<Opds.Entry> titleBooks(Opds.Catalog cat, String tmpl, String query) throws Exception {
         Opds.Feed feed = Opds.fetchFeed(cat, fill(tmpl, query));
+        if (feed.nextUrl != null && !feed.nextUrl.isEmpty()) noteNext(cat, feed.nextUrl, tqOf());
         ArrayList<Opds.Entry> out = new ArrayList<Opds.Entry>();
         HashSet<String> seen = new HashSet<String>();
         ArrayList<Opds.Entry> menu = new ArrayList<Opds.Entry>();
@@ -472,6 +475,7 @@ public final class OpdsSearch {
                 if (classify(e.title + " " + e.navUrl) == AUTHORS) continue;
                 try {
                     Opds.Feed f = Opds.fetchFeed(cat, e.navUrl);
+                    if (f.nextUrl != null && !f.nextUrl.isEmpty()) noteNext(cat, f.nextUrl, tqOf());
                     for (Opds.Entry b : f.entries) if (!b.acquisitions.isEmpty()) add(out, seen, b);
                 } catch (Throwable th) {
                     Log.w("Ebx", "opds title menu", th);
@@ -1050,5 +1054,81 @@ public final class OpdsSearch {
                 });
             }
         });
+    }
+
+    // v13: next-page links of the title search, so the results arrows can load further pages.
+    public static final class More {
+        public final Opds.Catalog cat;
+        public final Opds.Entry entry;
+        More(Opds.Catalog c, Opds.Entry e) { cat = c; entry = e; }
+    }
+    private static final java.util.HashMap<String, String> NEXT = new java.util.HashMap<String, String>();
+    private static final java.util.HashMap<String, String> NEXTQ = new java.util.HashMap<String, String>();
+    private static final ThreadLocal<String> CUR_TQ = new ThreadLocal<String>();
+    private static final java.util.LinkedHashMap<String, Opds.Catalog> NEXTC = new java.util.LinkedHashMap<String, Opds.Catalog>();
+
+    private static String tqOf() {
+        String t = CUR_TQ.get();
+        return t == null ? "" : t;
+    }
+
+    private static String ck(Opds.Catalog c) {
+        return c.id + "\u0000" + c.url;
+    }
+
+    static synchronized void resetMore(Opds.Catalog c) {
+        NEXT.remove(ck(c));
+        NEXTC.remove(ck(c));
+    }
+
+    static synchronized void noteNext(Opds.Catalog c, String url, String tq) {
+        if (!NEXT.containsKey(ck(c))) {
+            NEXT.put(ck(c), url);
+            NEXTQ.put(ck(c), tq);
+            NEXTC.put(ck(c), c);
+        }
+    }
+
+    public static synchronized boolean hasMore() {
+        return !NEXT.isEmpty();
+    }
+
+    /** Loads the next page of each catalog title search that has one. */
+    public static List<More> loadMore(Context app) {
+        ArrayList<More> out = new ArrayList<More>();
+        ArrayList<Opds.Catalog> cats = new ArrayList<Opds.Catalog>();
+        ArrayList<String> urls = new ArrayList<String>();
+        ArrayList<String> tqs = new ArrayList<String>();
+        synchronized (OpdsSearch.class) {
+            for (Opds.Catalog c : new ArrayList<Opds.Catalog>(NEXTC.values())) {
+                String u = NEXT.remove(ck(c));
+                NEXTC.remove(ck(c));
+                if (u == null) continue;
+                cats.add(c);
+                urls.add(u);
+                String q = NEXTQ.get(ck(c));
+                tqs.add(q == null ? "" : q);
+            }
+        }
+        String aq = OnlineUi.authorQ();
+        for (int i = 0; i < cats.size(); i++) {
+            Opds.Catalog c = cats.get(i);
+            try {
+                Opds.Feed f = Opds.fetchFeed(c, urls.get(i));
+                if (f.nextUrl != null && !f.nextUrl.isEmpty()) {
+                    synchronized (OpdsSearch.class) {
+                        NEXT.put(ck(c), f.nextUrl);
+                    }
+                }
+                for (Opds.Entry e : f.entries) {
+                    if (e.acquisitions.isEmpty()) continue;
+                    if (!keep(e, tqs.get(i), aq)) continue;
+                    out.add(new More(c, e));
+                }
+            } catch (Throwable th) {
+                Log.w("Ebx", "opds more", th);
+            }
+        }
+        return out;
     }
 }

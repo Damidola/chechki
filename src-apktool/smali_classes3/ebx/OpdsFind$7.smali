@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 346
+    .line 342
     iput-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lebx/OpdsFind$7;->val$cat:Lebx/Opds$Catalog;
@@ -55,7 +55,7 @@
 .method public onLongClick(Landroid/view/View;)Z
     .registers 5
 
-    .line 350
+    .line 346
     :try_start_0
     iget-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
@@ -74,7 +74,7 @@
     :catchall_c
     move-exception p1
 
-    .line 352
+    .line 348
     const-string v0, "Ebx"
 
     const-string v1, "opds find long"

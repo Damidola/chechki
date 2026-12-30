@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 391
+    .line 387
     iput-object p1, p0, Lebx/OpdsFind$9$1;->this$0:Lebx/OpdsFind$9;
 
     iput-object p2, p0, Lebx/OpdsFind$9$1;->val$file:Ljava/io/File;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 6
 
-    .line 395
+    .line 391
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$9$1;->this$0:Lebx/OpdsFind$9;
 
@@ -63,7 +63,7 @@
 
     invoke-static {v0, v1, v2}, Lebx/Finder;->add(Landroid/content/Context;Ljava/util/Collection;Ljava/lang/Runnable;)V
 
-    .line 396
+    .line 392
     iget-object v0, p0, Lebx/OpdsFind$9$1;->this$0:Lebx/OpdsFind$9;
 
     iget-object v0, v0, Lebx/OpdsFind$9;->val$button:Landroid/widget/TextView;
@@ -72,7 +72,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 397
+    .line 393
     iget-object v0, p0, Lebx/OpdsFind$9$1;->this$0:Lebx/OpdsFind$9;
 
     iget-object v0, v0, Lebx/OpdsFind$9;->val$button:Landroid/widget/TextView;
@@ -81,7 +81,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 398
+    .line 394
     iget-object v0, p0, Lebx/OpdsFind$9$1;->this$0:Lebx/OpdsFind$9;
 
     iget-object v0, v0, Lebx/OpdsFind$9;->val$a:Landroid/app/Activity;
@@ -109,14 +109,14 @@
     :catchall_35
     move-exception v0
 
-    .line 400
+    .line 396
     const-string v1, "Ebx"
 
     const-string v2, "opds find add"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 401
+    .line 397
     iget-object v0, p0, Lebx/OpdsFind$9$1;->this$0:Lebx/OpdsFind$9;
 
     iget-object v0, v0, Lebx/OpdsFind$9;->val$button:Landroid/widget/TextView;
@@ -137,7 +137,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 402
+    .line 398
     iget-object v0, p0, Lebx/OpdsFind$9$1;->this$0:Lebx/OpdsFind$9;
 
     iget-object v0, v0, Lebx/OpdsFind$9;->val$a:Landroid/app/Activity;

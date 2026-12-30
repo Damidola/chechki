@@ -2283,6 +2283,8 @@
 .method public static sideRow(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;)V
     .registers 12
 
+    return-void
+
     .line 604
     const-string v0, "OPDS-\u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0438"
 

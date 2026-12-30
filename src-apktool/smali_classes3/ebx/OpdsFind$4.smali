@@ -20,15 +20,15 @@
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
+.field final synthetic val$errLine:Z
+
 .field final synthetic val$gen:I
 
 .field final synthetic val$line:Ljava/lang/String;
 
-.field final synthetic val$results:Landroid/widget/LinearLayout;
-
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;ILjava/lang/String;Landroid/widget/LinearLayout;)V
+.method constructor <init>(Landroid/app/Activity;IZLjava/lang/String;)V
     .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -36,14 +36,14 @@
         }
     .end annotation
 
-    .line 198
+    .line 191
     iput-object p1, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
 
     iput p2, p0, Lebx/OpdsFind$4;->val$gen:I
 
-    iput-object p3, p0, Lebx/OpdsFind$4;->val$line:Ljava/lang/String;
+    iput-boolean p3, p0, Lebx/OpdsFind$4;->val$errLine:Z
 
-    iput-object p4, p0, Lebx/OpdsFind$4;->val$results:Landroid/widget/LinearLayout;
+    iput-object p4, p0, Lebx/OpdsFind$4;->val$line:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -53,9 +53,9 @@
 
 # virtual methods
 .method public run()V
-    .registers 10
+    .registers 4
 
-    .line 202
+    .line 195
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
 
@@ -67,59 +67,33 @@
 
     if-nez v0, :cond_b
 
-    goto :goto_33
+    goto :goto_1d
 
-    .line 203
+    .line 196
     :cond_b
-    iget-object v0, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
+    iget-boolean v0, p0, Lebx/OpdsFind$4;->val$errLine:Z
 
-    iget-object v1, p0, Lebx/OpdsFind$4;->val$line:Ljava/lang/String;
+    if-eqz v0, :cond_1d
 
-    const/high16 v2, 0x41500000    # 13.0f
+    iget-object v0, p0, Lebx/OpdsFind$4;->val$line:Ljava/lang/String;
 
-    const v3, -0x6f6e56
-
-    invoke-static {v0, v1, v2, v3}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
-
-    move-result-object v0
-
-    .line 204
-    iget-object v1, p0, Lebx/OpdsFind$4;->val$results:Landroid/widget/LinearLayout;
-
-    iget-object v2, p0, Lebx/OpdsFind$4;->val$a:Landroid/app/Activity;
-
-    const/4 v7, 0x0
-
-    const/16 v8, 0x8
-
-    const/4 v3, -0x1
-
-    const/4 v4, -0x2
-
-    const/4 v5, 0x4
-
-    const/4 v6, 0x0
-
-    invoke-static/range {v2 .. v8}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    :try_end_2a
-    .catchall {:try_start_0 .. :try_end_2a} :catchall_2b
+    invoke-static {v0}, Lebx/ResultsUi;->noteStatus(Ljava/lang/String;)V
+    :try_end_14
+    .catchall {:try_start_0 .. :try_end_14} :catchall_15
 
     return-void
 
-    :catchall_2b
+    :catchall_15
     move-exception v0
 
-    .line 206
+    .line 198
     const-string v1, "Ebx"
 
     const-string v2, "opds find status line"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :goto_33
+    :cond_1d
+    :goto_1d
     return-void
 .end method

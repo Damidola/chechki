@@ -269,6 +269,11 @@ public final class OnlineUi {
                 View oBlock = opds;
                 while (oBlock.getParent() != scroller && oBlock.getParent() instanceof View) oBlock = (View) oBlock.getParent();
                 if (bBlock.getParent() == scroller && oBlock.getParent() == scroller && bBlock != oBlock) {
+                    View panel = null;
+                    {
+                        int oi = scroller.indexOfChild(oBlock);
+                        if (oi >= 0 && oi + 1 < scroller.getChildCount() && scroller.getChildAt(oi + 1) instanceof LinearLayout) panel = scroller.getChildAt(oi + 1);
+                    }
                     int at = Math.min(scroller.indexOfChild(bBlock), scroller.indexOfChild(oBlock));
                     ViewGroup bp = (ViewGroup) browser.getParent();
                     View pencil = null;
@@ -288,7 +293,18 @@ public final class OnlineUi {
                         line.addView(pencil, Ui.lp(a, -2, -2, 6, 0, 0, 0));
                     }
                     line.addView(opds, Ui.lp(a, 0, -2, 6, 0, 0, 0) instanceof LinearLayout.LayoutParams ? weight() : weight());
-                    scroller.addView(line, at, Ui.lp(a, -1, -2, 0, 10, 0, 0));
+                    // v13: the row goes to the very top; the catalog list opens right under it.
+                    scroller.addView(line, 0, Ui.lp(a, -1, -2, 0, 0, 0, 8));
+                    if (panel != null && panel.getParent() == scroller) {
+                        scroller.removeView(panel);
+                        scroller.addView(panel, 1, Ui.lp(a, -1, -2, 0, 0, 0, 6));
+                    }
+                    LinearLayout.LayoutParams op = weight();
+                    op.leftMargin = Ui.dp(a, 6.0f);
+                    op.width = -2;
+                    op.weight = 0f;
+                    line.removeView(opds);
+                    line.addView(opds, op);
                 }
             }
         } catch (Throwable th) {

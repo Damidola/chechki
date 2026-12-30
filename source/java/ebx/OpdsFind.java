@@ -58,6 +58,8 @@ public final class OpdsFind {
                 curState = state;
                 curResults = results;
             }
+            ResultsUi.begin(a, results);
+            if (state != null) state.setVisibility(View.GONE);
             if (query == null || query.trim().isEmpty()) return;
             if (Net.off()) return;
             final Context app = a.getApplicationContext();
@@ -123,18 +125,8 @@ public final class OpdsFind {
                         sh = shown;
                         busy = pending > 0;
                     }
-                    if (busy) {
-                        // v10: no "Searching catalogs…" label; keep the normal "Searching…" until the catalogs finish.
-                        if (fd && fe) state.setVisibility(View.GONE);
-                        return;
-                    }
-                    if (!fd) return;
-                    if (sh > 0) {
-                        if (fe) state.setVisibility(View.GONE);
-                    } else if (fe) {
-                        state.setText(fm);
-                        state.setVisibility(View.VISIBLE);
-                    }
+                    state.setVisibility(View.GONE);
+                    if (!busy && fd) ResultsUi.done();
                 } catch (Throwable th) {
                     Log.w("Ebx", "opds find state", th);
                 }
@@ -195,13 +187,13 @@ public final class OpdsFind {
         } else {
             line = null; // v10: no "found N" line on success
         }
+        final boolean errLine = why != null && n == 0;
         if (line != null) Screen.MAIN.post(new Runnable() {
             @Override
             public void run() {
                 try {
                     if (!current(a, gen)) return;
-                    TextView t = Ui.label(a, line, 13.0f, -7302742);
-                    results.addView(t, Ui.lp(a, -1, -2, 4, 0, 0, 8));
+                    if (errLine) ResultsUi.noteStatus(line);
                 } catch (Throwable e) {
                     Log.w("Ebx", "opds find status line", e);
                 }
@@ -319,6 +311,10 @@ public final class OpdsFind {
     private static void add(List<Opds.Entry> out, HashSet<String> seen, Opds.Entry e) {
         String k = (e.title + "\u0000" + e.author).trim().toLowerCase(Locale.ROOT);
         if (seen.add(k)) out.add(e);
+    }
+
+    static View cardFor(Activity a, Opds.Catalog cat, Opds.Entry e) {
+        return card(a, cat, e);
     }
 
     private static View card(final Activity a, final Opds.Catalog cat, final Opds.Entry e) {

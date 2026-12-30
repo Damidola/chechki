@@ -615,6 +615,7 @@ public final class OpdsScreen extends Screen {
 
     public static void sideRow(final Activity activity, Context context, LinearLayout all) {
         try {
+            if (true) return; // v13: OPDS catalogs removed from the left sidebar (requested)
             if (Net.off()) return;
             LinearLayout row = Ui.row(context);
             row.setPadding(Ui.dp(context, 20.0f), 0, Ui.dp(context, 16.0f), 0);
