@@ -151,6 +151,87 @@ public final class Opds {
         return s;
     }
 
+    /** v26: active feed/text connections so cancelActive() can abort stale hanging sockets immediately. */
+    private static final java.util.Set<HttpURLConnection> ACTIVE_CONNS =
+            Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<HttpURLConnection, Boolean>());
+    private static final java.util.concurrent.ConcurrentHashMap<String, Long> WARMED =
+            new java.util.concurrent.ConcurrentHashMap<String, Long>();
+
+    static void abortActive() {
+        try {
+            ArrayList<HttpURLConnection> list = new ArrayList<HttpURLConnection>(ACTIVE_CONNS);
+            ACTIVE_CONNS.clear();
+            for (HttpURLConnection c : list) {
+                try { c.disconnect(); } catch (Throwable ignored) {}
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    /** v26: pre-warm DNS + TCP + TLS keep-alive connection when Online Book screen opens. */
+    public static void warm(final Context app) {
+        if (app == null) return;
+        try {
+            if (Net.off()) return;
+            OpdsSearch.POOL.execute(new Runnable() {
+                @Override public void run() {
+                    try {
+                        long now = System.currentTimeMillis();
+                        for (Catalog cat : list(app)) {
+                            if (!Sources.catalog(app, cat.id)) continue;
+                            Long prev = WARMED.get(cat.url);
+                            if (prev != null && now - prev < 30000L) continue;
+                            WARMED.put(cat.url, now);
+                            long t0 = System.currentTimeMillis();
+                            HttpURLConnection conn = null;
+                            try {
+                                conn = (HttpURLConnection) new URL(cat.url).openConnection();
+                                conn.setRequestMethod("HEAD");
+                                conn.setInstanceFollowRedirects(false);
+                                conn.setConnectTimeout(8000);
+                                conn.setReadTimeout(8000);
+                                conn.setRequestProperty("User-Agent", UA);
+                                conn.setRequestProperty("Connection", "keep-alive");
+                                int code = conn.getResponseCode();
+                                try {
+                                    InputStream in = code >= 400 ? conn.getErrorStream() : conn.getInputStream();
+                                    if (in != null) {
+                                        byte[] b = new byte[256];
+                                        while (in.read(b) > 0) {}
+                                        in.close();
+                                    }
+                                } catch (Throwable ignored) {}
+                                trace("WARM " + (System.currentTimeMillis() - t0) + "ms " + code + " " + safeUrl(cat.url));
+                            } catch (Throwable th) {
+                                if (conn != null) try { conn.disconnect(); } catch (Throwable ignored) {}
+                            }
+                        }
+                    } catch (Throwable ignored) {}
+                }
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    private static InputStream openBodyStream(HttpURLConnection conn) throws IOException {
+        InputStream raw = conn.getInputStream();
+        String enc = conn.getContentEncoding();
+        if (enc != null && enc.toLowerCase(Locale.ROOT).contains("gzip")) {
+            return new java.util.zip.GZIPInputStream(raw);
+        }
+        return raw;
+    }
+
+    private static void drainQuietly(InputStream in) {
+        try {
+            byte[] buf = new byte[1024];
+            int total = 0;
+            while (total < 16384) {
+                int n = in.read(buf);
+                if (n <= 0) break;
+                total += n;
+            }
+        } catch (Throwable ignored) {}
+    }
+
     /** v25: compact, credential-free URL summary for diagnostic traces. */
     static String safeUrl(String urlStr) {
         try {
@@ -202,8 +283,9 @@ public final class Opds {
             throw e;
         }
         String finalUrl = conn.getURL().toString();
+        boolean ok = false;
         try {
-            InputStream in = new BufferedInputStream(conn.getInputStream());
+            InputStream in = new BufferedInputStream(openBodyStream(conn));
             try {
                 ByteArrayOutputStream bos = new ByteArrayOutputStream();
                 byte[] buf = new byte[8192];
@@ -233,13 +315,17 @@ public final class Opds {
                 } catch (Throwable th) {
                     text = new String(data, "UTF-8");
                 }
+                ok = true;
                 trace("TXT " + (System.currentTimeMillis() - t0) + "ms 200 " + safeUrl(urlStr) + " len=" + text.length());
                 return new String[]{finalUrl, text};
             } finally {
                 in.close();
             }
         } finally {
-            conn.disconnect();
+            ACTIVE_CONNS.remove(conn);
+            if (!ok) {
+                try { conn.disconnect(); } catch (Throwable ignored) {}
+            }
         }
     }
 
@@ -253,9 +339,14 @@ public final class Opds {
         for (int hops = 0; hops < 6; hops++) {
             HttpURLConnection conn = (HttpURLConnection) new URL(cur).openConnection();
             conn.setInstanceFollowRedirects(false);
-            conn.setConnectTimeout(15000);
-            conn.setReadTimeout("*/*".equals(accept) ? 45000 : 15000);
+            boolean isDownload = "*/*".equals(accept);
+            conn.setConnectTimeout(isDownload ? 15000 : 10000);
+            conn.setReadTimeout(isDownload ? 45000 : 15000);
             conn.setRequestProperty("User-Agent", UA);
+            conn.setRequestProperty("Connection", "keep-alive");
+            if (!isDownload) {
+                conn.setRequestProperty("Accept-Encoding", "gzip");
+            }
             if (accept != null) {
                 conn.setRequestProperty("Accept", accept);
             }
@@ -264,9 +355,18 @@ public final class Opds {
                 String enc = Base64.encodeToString(cred.getBytes("UTF-8"), Base64.NO_WRAP);
                 conn.setRequestProperty("Authorization", "Basic " + enc);
             }
-            int code = conn.getResponseCode();
+            if (!isDownload) ACTIVE_CONNS.add(conn);
+            int code;
+            try {
+                code = conn.getResponseCode();
+            } catch (IOException ioe) {
+                if (!isDownload) ACTIVE_CONNS.remove(conn);
+                try { conn.disconnect(); } catch (Throwable ignored) {}
+                throw ioe;
+            }
             if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
                 String loc = conn.getHeaderField("Location");
+                if (!isDownload) ACTIVE_CONNS.remove(conn);
                 conn.disconnect();
                 if (loc == null || loc.isEmpty()) {
                     throw new IOException("HTTP " + code);
@@ -275,6 +375,7 @@ public final class Opds {
                 continue;
             }
             if (code < 200 || code >= 300) {
+                if (!isDownload) ACTIVE_CONNS.remove(conn);
                 conn.disconnect();
                 throw new IOException("HTTP " + code);
             }
@@ -295,10 +396,13 @@ public final class Opds {
             throw e;
         }
         String finalUrl = conn.getURL().toString();
+        boolean ok = false;
         try {
-            InputStream in = new BufferedInputStream(conn.getInputStream());
+            InputStream in = new BufferedInputStream(openBodyStream(conn));
             try {
                 Feed feed = parseFeed(in, finalUrl);
+                drainQuietly(in);
+                ok = true;
                 trace("GET " + (System.currentTimeMillis() - t0) + "ms 200 " + safeUrl(urlStr)
                         + " n=" + feed.entries.size() + (feed.nextUrl.isEmpty() ? "" : " +next"));
                 return feed;
@@ -311,7 +415,10 @@ public final class Opds {
                 in.close();
             }
         } finally {
-            conn.disconnect();
+            ACTIVE_CONNS.remove(conn);
+            if (!ok) {
+                try { conn.disconnect(); } catch (Throwable ignored) {}
+            }
         }
     }
 

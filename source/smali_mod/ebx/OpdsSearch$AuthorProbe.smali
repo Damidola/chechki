@@ -36,17 +36,17 @@
 .method private constructor <init>()V
     .registers 2
 
-    .line 488
+    .line 579
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 489
+    .line 580
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lebx/OpdsSearch$AuthorProbe;->authors:Ljava/util/ArrayList;
 
-    .line 490
+    .line 581
     const-string v0, ""
 
     iput-object v0, p0, Lebx/OpdsSearch$AuthorProbe;->nextUrl:Ljava/lang/String;

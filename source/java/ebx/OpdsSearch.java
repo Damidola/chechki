@@ -343,19 +343,89 @@ public final class OpdsSearch {
     // v17: generation counter so downloads or a new search stop background fetches immediately.
     private static final java.util.concurrent.atomic.AtomicInteger SEARCH_GEN = new java.util.concurrent.atomic.AtomicInteger();
 
+    private static volatile String PREFETCH_Q = "";
+    private static volatile Future<?> PREFETCH_FUT = null;
+    private static final Object PREFETCH_LOCK = new Object();
+
+    private static String normQ(String q) {
+        return q == null ? "" : q.toLowerCase(Locale.ROOT).replace('\u0451', '\u0435').trim();
+    }
+
     public static void cancelActive() {
         SEARCH_GEN.incrementAndGet();
+        synchronized (PREFETCH_LOCK) {
+            if (PREFETCH_FUT != null) {
+                PREFETCH_FUT.cancel(true);
+                PREFETCH_FUT = null;
+                PREFETCH_Q = "";
+            }
+        }
+        Opds.abortActive();
+    }
+
+    /** v26: cancel active search unless an identical speculative prefetch is already in flight. */
+    public static void cancelActiveFor(String query) {
+        String nq = normQ(query);
+        boolean keepPrefetch = false;
+        synchronized (PREFETCH_LOCK) {
+            if (!nq.isEmpty() && nq.equals(PREFETCH_Q) && PREFETCH_FUT != null && !PREFETCH_FUT.isDone()) {
+                keepPrefetch = true;
+            } else if (PREFETCH_FUT != null) {
+                PREFETCH_FUT.cancel(true);
+                PREFETCH_FUT = null;
+                PREFETCH_Q = "";
+            }
+        }
+        if (!keepPrefetch) {
+            SEARCH_GEN.incrementAndGet();
+            Opds.abortActive();
+        }
+    }
+
+    /** v26: speculative single-in-flight prefetch while the user types (populates disk cache silently). */
+    public static void prefetch(final Context app, final String query) {
+        try {
+            if (app == null || Net.off()) return;
+            final String q = query == null ? "" : query.trim();
+            final String nq = normQ(q);
+            if (nq.length() < 3) return;
+            synchronized (PREFETCH_LOCK) {
+                if (nq.equals(PREFETCH_Q) && PREFETCH_FUT != null && !PREFETCH_FUT.isDone()) return;
+                if (PREFETCH_FUT != null) {
+                    PREFETCH_FUT.cancel(true);
+                    PREFETCH_FUT = null;
+                }
+                PREFETCH_Q = nq;
+                final int pgen = SEARCH_GEN.incrementAndGet();
+                PREFETCH_FUT = POOL.submit(new Runnable() {
+                    @Override public void run() {
+                        try {
+                            for (Opds.Catalog cat : Opds.list(app)) {
+                                if (!Sources.catalog(app, cat.id)) continue;
+                                if (pgen != SEARCH_GEN.get()) return;
+                                if (loadCached(app, cat, q, null, null) != null) continue;
+                                Opds.trace("prefetch q=\"" + q + "\"");
+                                searchCore(app, cat, q, null, pgen, true);
+                            }
+                        } catch (Throwable ignored) {
+                        }
+                    }
+                });
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private static boolean alive(int sgen, long deadline) {
         return sgen == SEARCH_GEN.get() && System.currentTimeMillis() < deadline;
     }
 
-    // v23: persistent on-disk cache of recent search results (first page + author chips).
+    // v26: 7-day persistent cache of first page + author chips + pagination, with background refresh after 6h.
     private static final String RES_PREFS = "ebx_opds_res25";
     private static final String RES_KEYS = "r23_keys";
-    private static final int RES_MAX = 20;
-    private static final long RES_TTL_MS = 30L * 60L * 1000L;
+    private static final int RES_MAX = 60;
+    private static final long RES_TTL_MS = 7L * 24L * 3600L * 1000L;
+    private static final long RES_REFRESH_MS = 6L * 3600L * 1000L;
 
     private static SharedPreferences resPrefs(Context c) {
         return c.getSharedPreferences(RES_PREFS, 0);
@@ -367,12 +437,18 @@ public final class OpdsSearch {
     }
 
     private static List<Opds.Entry> loadCached(Context app, Opds.Catalog cat, String q, List<Opds.Entry> cachedAuthors) {
+        return loadCached(app, cat, q, cachedAuthors, null);
+    }
+
+    private static List<Opds.Entry> loadCached(Context app, Opds.Catalog cat, String q, List<Opds.Entry> cachedAuthors, long[] ageOut) {
         try {
             String raw = resPrefs(app).getString(resKey(cat, q), null);
             if (raw == null || raw.isEmpty()) return null;
             JSONObject root = new JSONObject(raw);
             long ts = root.optLong("ts", 0L);
-            if (System.currentTimeMillis() - ts > RES_TTL_MS) return null;
+            long age = System.currentTimeMillis() - ts;
+            if (age > RES_TTL_MS) return null;
+            if (ageOut != null && ageOut.length > 0) ageOut[0] = age;
             JSONArray ba = root.optJSONArray("b");
             if (ba == null || ba.length() == 0) return null;
             ArrayList<Opds.Entry> books = new ArrayList<Opds.Entry>();
@@ -417,6 +493,10 @@ public final class OpdsSearch {
     }
 
     private static void saveCached(Context app, Opds.Catalog cat, String q, List<Opds.Entry> books) {
+        saveCached(app, cat, q, books, null);
+    }
+
+    private static void saveCached(Context app, Opds.Catalog cat, String q, List<Opds.Entry> books, List<Opds.Entry> extraAuthors) {
         if (books == null || books.isEmpty()) return;
         try {
             JSONObject root = new JSONObject();
@@ -452,14 +532,25 @@ public final class OpdsSearch {
                 }
             }
             JSONArray aa = new JSONArray();
-            synchronized (AHITS) {
-                for (AuthorHit h : AHITS) {
-                    if (h.author == null) continue;
+            if (extraAuthors != null) {
+                for (Opds.Entry a : extraAuthors) {
+                    if (a == null) continue;
                     JSONObject j = new JSONObject();
-                    j.put("t", h.author.title == null ? "" : h.author.title);
-                    j.put("n", h.author.navUrl == null ? "" : h.author.navUrl);
-                    j.put("s", h.author.summary == null ? "" : h.author.summary);
+                    j.put("t", a.title == null ? "" : a.title);
+                    j.put("n", a.navUrl == null ? "" : a.navUrl);
+                    j.put("s", a.summary == null ? "" : a.summary);
                     aa.put(j);
+                }
+            } else {
+                synchronized (AHITS) {
+                    for (AuthorHit h : AHITS) {
+                        if (h.author == null) continue;
+                        JSONObject j = new JSONObject();
+                        j.put("t", h.author.title == null ? "" : h.author.title);
+                        j.put("n", h.author.navUrl == null ? "" : h.author.navUrl);
+                        j.put("s", h.author.summary == null ? "" : h.author.summary);
+                        aa.put(j);
+                    }
                 }
             }
             root.put("au", aa);
@@ -667,9 +758,17 @@ public final class OpdsSearch {
                         if (lastErr != null) lastErr[0] = th;
                         Opds.trace("feed-cache err " + Opds.safeUrl(direct) + " " + Opds.errDesc(th));
                         Log.w("Ebx", "opds remembered author feed " + Opds.errDesc(th));
+                        boolean transientTimeout = th instanceof java.net.SocketTimeoutException
+                                || (th.getCause() instanceof java.net.SocketTimeoutException);
+                        if (!transientTimeout) {
+                            if (learned) setAuthorFeed(ck(cat) + "|suffix", null);
+                            else setAuthorFeed(k, null);
+                        }
                     }
-                    if (learned) setAuthorFeed(ck(cat) + "|suffix", null);
-                    else setAuthorFeed(k, null);
+                    if (failedDirect != null && (lastErr == null || lastErr[0] == null)) {
+                        if (learned) setAuthorFeed(ck(cat) + "|suffix", null);
+                        else setAuthorFeed(k, null);
+                    }
                 } else if (direct != null) {
                     if (learned) setAuthorFeed(ck(cat) + "|suffix", null);
                     else setAuthorFeed(k, null);
@@ -721,31 +820,67 @@ public final class OpdsSearch {
      * - Defers extra author pages and secondary authors to the background.
      */
     public static List<Opds.Entry> search(final Context app, final Opds.Catalog cat, final String query, final Sink sink) throws Exception {
-        final long searchT0 = System.currentTimeMillis();
         final int sgen = SEARCH_GEN.get();
-        loadAuthorFeeds(app);
-        AUTHOR_RETRIES.set(new int[1]);
         final String tq = OnlineUi.titleQ();
         final String aq = OnlineUi.authorQ();
+        final String q = !tq.isEmpty() ? tq : (!aq.isEmpty() ? aq : (query == null ? "" : query.trim()));
+
+        // v26: if a speculative prefetch for this exact query is already in flight, join it!
+        if ((tq.isEmpty() || aq.isEmpty()) && !q.isEmpty()) {
+            Future<?> pf = null;
+            String nq = normQ(q);
+            synchronized (PREFETCH_LOCK) {
+                if (nq.equals(PREFETCH_Q) && PREFETCH_FUT != null) {
+                    pf = PREFETCH_FUT;
+                }
+            }
+            if (pf != null && !pf.isDone()) {
+                try {
+                    Opds.trace("join-prefetch q=\"" + q + "\"");
+                    pf.get(18000L, TimeUnit.MILLISECONDS);
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        return searchCore(app, cat, query, sink, sgen, false);
+    }
+
+    private static List<Opds.Entry> searchCore(final Context app, final Opds.Catalog cat, final String query,
+                                               final Sink sink, final int sgen, final boolean silent) throws Exception {
+        final long searchT0 = System.currentTimeMillis();
+        loadAuthorFeeds(app);
+        AUTHOR_RETRIES.set(new int[1]);
+        final String tq = silent ? "" : OnlineUi.titleQ();
+        final String aq = silent ? "" : OnlineUi.authorQ();
         CUR_TQ.set(tq);
         final String q = !tq.isEmpty() ? tq : (!aq.isEmpty() ? aq : (query == null ? "" : query.trim()));
-        Opds.trace("start q=\"" + q + "\"");
+        if (!silent) Opds.trace("start q=\"" + q + "\"");
 
-        resetMore(cat);
-        resetAuthors();
+        if (!silent) {
+            resetMore(cat);
+            resetAuthors();
+        }
 
-        // Instant hit from persistent on-disk result cache (single-field queries).
-        if ((tq.isEmpty() || aq.isEmpty()) && !q.isEmpty()) {
+        // Instant hit from 7-day persistent on-disk result cache (single-field queries).
+        if (!silent && (tq.isEmpty() || aq.isEmpty()) && !q.isEmpty()) {
             ArrayList<Opds.Entry> cachedAuthors = new ArrayList<Opds.Entry>();
-            List<Opds.Entry> cached = loadCached(app, cat, q, cachedAuthors);
+            long[] ageOut = new long[1];
+            List<Opds.Entry> cached = loadCached(app, cat, q, cachedAuthors, ageOut);
             if (cached != null && !cached.isEmpty()) {
-                Opds.trace("cache-hit q=\"" + q + "\" n=" + cached.size() + " au=" + cachedAuthors.size());
+                Opds.trace("cache-hit q=\"" + q + "\" n=" + cached.size() + " au=" + cachedAuthors.size() + " age=" + (ageOut[0] / 60000L) + "m");
                 if (cachedAuthors.size() > 1) {
                     try { publishAuthors(cat, cachedAuthors); } catch (Throwable ignored) { }
                 }
                 ArrayList<Opds.Entry> outC = new ArrayList<Opds.Entry>();
                 HashSet<String> seenC = new HashSet<String>();
                 emit(outC, seenC, cached, sink);
+                if (ageOut[0] > RES_REFRESH_MS) {
+                    POOL.execute(new Runnable() {
+                        @Override public void run() {
+                            try { searchCore(app, cat, q, null, sgen, true); } catch (Throwable ignored) {}
+                        }
+                    });
+                }
                 return outC;
             }
         }
@@ -785,6 +920,7 @@ public final class OpdsSearch {
         Exception firstError = null;
         int ok = 0;
         final boolean[] degraded = new boolean[]{false};
+        List<Opds.Entry> silentAuthors = null;
         final boolean[] authorLookupFailed = new boolean[]{false};
 
         if (!tq.isEmpty() && !aq.isEmpty()) {
@@ -809,14 +945,17 @@ public final class OpdsSearch {
             }
         } else {
             final List<String> ws = words(q);
+            final int rawWords = q.isEmpty() ? 0 : q.trim().split("\\s+").length;
+            if (rawWords > 1) AUTHOR_RETRIES.set(new int[]{1});
             final String fBookTmpl = bookTmpl;
             final String fAuthorTmpl = authorTmpl;
             final boolean fAuthorIsOpt = authorIsOpt;
 
-            // Start title search and author search together (at most 2 parallel requests).
+            // v26: for 1-2 word queries, run ONLY the author probe first (no competing title request on the server).
+            // For 3+ word queries (almost always book titles, including short words like "и"), start title search in parallel.
             Future<List<Opds.Entry>> titleFut = null;
             final TitleProbe titleProbe = new TitleProbe();
-            if (alive(sgen, deadline) && !q.isEmpty()) {
+            if (alive(sgen, deadline) && !q.isEmpty() && rawWords >= 3) {
                 titleFut = POOL.submit(new Callable<List<Opds.Entry>>() {
                     @Override public List<Opds.Entry> call() throws Exception {
                         TITLE_PROBE.set(titleProbe);
@@ -845,7 +984,7 @@ public final class OpdsSearch {
                     } catch (Exception e) {
                         ap.err = e;
                     }
-                } else if (ws.size() == 2) {
+                } else if (ws.size() == 2 && rawWords <= 2) {
                     String[] tries = new String[]{ws.get(1), ws.get(0)};
                     for (int ti = 0; ti < tries.length && alive(sgen, deadline); ti++) {
                         if (ti == 1 && tries[1].equals(tries[0])) continue;
@@ -908,7 +1047,8 @@ public final class OpdsSearch {
                 titleProbe.discarded = true;
                 if (titleFut != null) titleFut.cancel(true);
                 Opds.trace("pick=" + pick.size() + " top=" + pick.get(0).title + " (" + summaryCount(pick.get(0)) + ")");
-                if (pick.size() > 1) {
+                if (silent && pick.size() > 1) silentAuthors = pick;
+                if (!silent && pick.size() > 1) {
                     try { publishAuthors(cat, pick); } catch (Throwable th) { Log.w("Ebx", "opds author chips " + Opds.errDesc(th)); }
                 }
                 boolean allowMore = (pick.size() == 1);
@@ -938,7 +1078,7 @@ public final class OpdsSearch {
                 final String bgNext = ap.nextUrl;
                 final ArrayList<Opds.Entry> bgPick = new ArrayList<Opds.Entry>(pick);
                 final boolean needSecond = out.size() < 16 && bgPick.size() > 1;
-                if ((!bgNext.isEmpty() || needSecond) && alive(sgen, deadline)) {
+                if (!silent && (!bgNext.isEmpty() || needSecond) && alive(sgen, deadline)) {
                     POOL.execute(new Runnable() {
                         @Override public void run() {
                             try {
@@ -969,16 +1109,26 @@ public final class OpdsSearch {
                     });
                 }
             } else {
-                // No full-word author match: use the title search that has already been running in parallel.
-                if (titleFut != null) {
+                // No full-word author match: use parallel titleFut (3+ words) or run titleBooks now on warm keep-alive (1-2 words).
+                if (!q.isEmpty() && alive(sgen, deadline)) {
                     try {
-                        long rem = Math.max(1000L, deadline - System.currentTimeMillis());
-                        List<Opds.Entry> b = titleFut.get(rem, TimeUnit.MILLISECONDS);
+                        List<Opds.Entry> b;
+                        if (titleFut != null) {
+                            long rem = Math.max(1000L, deadline - System.currentTimeMillis());
+                            b = titleFut.get(rem, TimeUnit.MILLISECONDS);
+                        } else {
+                            TITLE_PROBE.set(titleProbe);
+                            try {
+                                b = titleBooks(cat, fBookTmpl, q, sgen, deadline);
+                            } finally {
+                                TITLE_PROBE.remove();
+                            }
+                        }
                         ok++;
                         boolean authorFailed = ap.err != null;
                         if (authorFailed) degraded[0] = true;
-                        resetMore(cat);
-                        if (!titleProbe.next.isEmpty()) noteNext(cat, titleProbe.next, titleProbe.query);
+                        if (!silent) resetMore(cat);
+                        if (!silent && !titleProbe.next.isEmpty()) noteNext(cat, titleProbe.next, titleProbe.query);
                         ArrayList<Opds.Entry> ranked = new ArrayList<Opds.Entry>(rankTitleFallback(b, ws, authorFailed));
                         emit(out, seen, ranked, rawSink);
                         if (authorFailed && out.isEmpty()) {
@@ -1012,7 +1162,7 @@ public final class OpdsSearch {
             throw firstError;
         }
         if ((tq.isEmpty() || aq.isEmpty()) && !q.isEmpty() && !out.isEmpty() && !degraded[0] && sgen == SEARCH_GEN.get()) {
-            saveCached(app, cat, q, out);
+            saveCached(app, cat, q, out, silent ? silentAuthors : null);
         }
         Opds.trace("done " + (System.currentTimeMillis() - searchT0) + "ms books=" + out.size() + " au=" + AHITS.size() + (degraded[0] ? " degraded" : ""));
         if (out.size() > LIMIT9) return new ArrayList<Opds.Entry>(out.subList(0, LIMIT9));

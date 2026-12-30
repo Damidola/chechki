@@ -26,6 +26,7 @@ public final class OnlineUi {
     static volatile View focusSink;
     static volatile String qTitle = "";
     static volatile String qAuthor = "";
+    private static Runnable pendingPrefetch;
 
     private OnlineUi() {
     }
@@ -72,6 +73,10 @@ public final class OnlineUi {
             String a = author();
             qTitle = t;
             qAuthor = a;
+            if (pendingPrefetch != null) {
+                Screen.MAIN.removeCallbacks(pendingPrefetch);
+                pendingPrefetch = null;
+            }
             hideCursor();
             return t.isEmpty() ? a : t;
         } catch (Throwable th) {
@@ -271,6 +276,8 @@ public final class OnlineUi {
             keyboardOverlay(a, scroller);
             smallFind(a, find);
             bindEnter(title, find);
+            Opds.warm(a.getApplicationContext());
+            bindPrefetch(a.getApplicationContext(), title);
             scroller.setFocusable(true);
             scroller.setFocusableInTouchMode(true);
             title.setOnTouchListener(new View.OnTouchListener() {
@@ -434,6 +441,36 @@ public final class OnlineUi {
                 }
             });
         } catch (Throwable ignored) {
+        }
+    }
+
+
+    /** v26: debounced speculative search while typing (one in flight, joins cleanly on Find). */
+    static void bindPrefetch(final Context app, final EditText field) {
+        if (field == null || app == null) return;
+        try {
+            field.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+                @Override public void afterTextChanged(Editable s) {
+                    try {
+                        if (pendingPrefetch != null) {
+                            Screen.MAIN.removeCallbacks(pendingPrefetch);
+                            pendingPrefetch = null;
+                        }
+                        final String text = s == null ? "" : s.toString().trim();
+                        if (text.length() < 3 || isUrl(text)) return;
+                        pendingPrefetch = new Runnable() {
+                            @Override public void run() {
+                                try { OpdsSearch.prefetch(app, text); } catch (Throwable ignored) {}
+                            }
+                        };
+                        Screen.MAIN.postDelayed(pendingPrefetch, 450L);
+                    } catch (Throwable ignored) {}
+                }
+            });
+        } catch (Throwable th) {
+            Log.w("Ebx", "online prefetch bind", th);
         }
     }
 

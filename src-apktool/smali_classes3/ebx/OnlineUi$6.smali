@@ -3,7 +3,7 @@
 .source "OnlineUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnKeyListener;
+.implements Landroid/widget/TextView$OnEditorActionListener;
 
 
 # annotations
@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 466
+    .line 492
     iput-object p1, p0, Lebx/OnlineUi$6;->val$run:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,59 +40,46 @@
 
 
 # virtual methods
-.method public onKey(Landroid/view/View;ILandroid/view/KeyEvent;)Z
+.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .registers 5
 
-    .line 469
-    const/16 p1, 0x42
+    .line 495
+    const/4 p1, 0x1
 
-    const/4 v0, 0x0
+    if-eqz p3, :cond_a
 
-    if-eq p2, p1, :cond_e
-
-    const/16 p1, 0xa0
-
-    if-eq p2, p1, :cond_e
-
-    const/16 p1, 0x54
-
-    if-eq p2, p1, :cond_e
-
-    .line 471
-    return v0
-
-    .line 472
-    :cond_e
-    :try_start_e
+    :try_start_3
     invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
 
-    move-result p1
+    move-result p2
 
-    if-nez p1, :cond_19
-
-    iget-object p1, p0, Lebx/OnlineUi$6;->val$run:Ljava/lang/Runnable;
-
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
-    :try_end_19
-    .catchall {:try_start_e .. :try_end_19} :catchall_1b
-
-    .line 473
-    :cond_19
-    const/4 p1, 0x1
+    if-eqz p2, :cond_a
 
     return p1
 
-    .line 474
-    :catchall_1b
-    move-exception p1
+    .line 496
+    :cond_a
+    iget-object p2, p0, Lebx/OnlineUi$6;->val$run:Ljava/lang/Runnable;
 
-    .line 475
-    const-string p2, "Ebx"
+    invoke-interface {p2}, Ljava/lang/Runnable;->run()V
+    :try_end_f
+    .catchall {:try_start_3 .. :try_end_f} :catchall_10
 
-    const-string p3, "online enter key"
+    .line 499
+    goto :goto_18
 
-    invoke-static {p2, p3, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    .line 497
+    :catchall_10
+    move-exception p2
 
-    .line 476
-    return v0
+    .line 498
+    const-string p3, "Ebx"
+
+    const-string v0, "online enter"
+
+    invoke-static {p3, v0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    .line 500
+    :goto_18
+    return p1
 .end method

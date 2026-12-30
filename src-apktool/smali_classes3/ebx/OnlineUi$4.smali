@@ -3,12 +3,12 @@
 .source "OnlineUi.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/text/TextWatcher;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OnlineUi;->bindEnter(Landroid/widget/EditText;Landroid/widget/TextView;)V
+    value = Lebx/OnlineUi;->bindPrefetch(Landroid/content/Context;Landroid/widget/EditText;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,24 +18,20 @@
 
 
 # instance fields
-.field final synthetic val$find:Landroid/widget/TextView;
-
-.field final synthetic val$last:[J
+.field final synthetic val$app:Landroid/content/Context;
 
 
 # direct methods
-.method constructor <init>([JLandroid/widget/TextView;)V
-    .registers 3
+.method constructor <init>(Landroid/content/Context;)V
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 447
-    iput-object p1, p0, Lebx/OnlineUi$4;->val$last:[J
-
-    iput-object p2, p0, Lebx/OnlineUi$4;->val$find:Landroid/widget/TextView;
+    .line 452
+    iput-object p1, p0, Lebx/OnlineUi$4;->val$app:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,47 +40,115 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 9
+.method public afterTextChanged(Landroid/text/Editable;)V
+    .registers 5
 
-    .line 449
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+    .line 457
+    :try_start_0
+    invoke-static {}, Lebx/OnlineUi;->-$$Nest$sfgetpendingPrefetch()Ljava/lang/Runnable;
 
-    move-result-wide v0
+    move-result-object v0
 
-    .line 450
-    iget-object v2, p0, Lebx/OnlineUi$4;->val$last:[J
+    if-eqz v0, :cond_13
 
-    const/4 v3, 0x0
+    .line 458
+    sget-object v0, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
-    aget-wide v4, v2, v3
+    invoke-static {}, Lebx/OnlineUi;->-$$Nest$sfgetpendingPrefetch()Ljava/lang/Runnable;
 
-    sub-long v4, v0, v4
+    move-result-object v1
 
-    const-wide/16 v6, 0x190
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    cmp-long v2, v4, v6
+    .line 459
+    const/4 v0, 0x0
 
-    if-gez v2, :cond_12
+    invoke-static {v0}, Lebx/OnlineUi;->-$$Nest$sfputpendingPrefetch(Ljava/lang/Runnable;)V
 
+    .line 461
+    :cond_13
+    if-nez p1, :cond_18
+
+    const-string p1, ""
+
+    goto :goto_20
+
+    :cond_18
+    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 462
+    :goto_20
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/4 v1, 0x3
+
+    if-lt v0, v1, :cond_42
+
+    invoke-static {p1}, Lebx/OnlineUi;->isUrl(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2e
+
+    goto :goto_42
+
+    .line 463
+    :cond_2e
+    new-instance v0, Lebx/OnlineUi$4$1;
+
+    invoke-direct {v0, p0, p1}, Lebx/OnlineUi$4$1;-><init>(Lebx/OnlineUi$4;Ljava/lang/String;)V
+
+    invoke-static {v0}, Lebx/OnlineUi;->-$$Nest$sfputpendingPrefetch(Ljava/lang/Runnable;)V
+
+    .line 468
+    sget-object p1, Lebx/Screen;->MAIN:Landroid/os/Handler;
+
+    invoke-static {}, Lebx/OnlineUi;->-$$Nest$sfgetpendingPrefetch()Ljava/lang/Runnable;
+
+    move-result-object v0
+
+    const-wide/16 v1, 0x1c2
+
+    invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    :try_end_41
+    .catchall {:try_start_0 .. :try_end_41} :catchall_43
+
+    goto :goto_44
+
+    .line 462
+    :cond_42
+    :goto_42
     return-void
 
-    .line 451
-    :cond_12
-    iget-object v2, p0, Lebx/OnlineUi$4;->val$last:[J
+    .line 469
+    :catchall_43
+    move-exception p1
 
-    aput-wide v0, v2, v3
+    :goto_44
+    nop
 
-    .line 452
-    iget-object v0, p0, Lebx/OnlineUi$4;->val$find:Landroid/widget/TextView;
+    .line 470
+    return-void
+.end method
 
-    if-eqz v0, :cond_1f
-
-    iget-object v0, p0, Lebx/OnlineUi$4;->val$find:Landroid/widget/TextView;
-
-    invoke-virtual {v0}, Landroid/widget/TextView;->performClick()Z
+.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 5
 
     .line 453
-    :cond_1f
+    return-void
+.end method
+
+.method public onTextChanged(Ljava/lang/CharSequence;III)V
+    .registers 5
+
+    .line 454
     return-void
 .end method

@@ -1,3 +1,6 @@
+# 26
+Прискорено пошук в OPDS-каталогах: повторне використання з'єднання (keep-alive і gzip), прогрів з'єднання при відкритті екрана, пошук без зайвого паралельного запиту за назвою, швидке скасування старих запитів, кеш на 7 днів і завчасний пошук під час введення|Ускорен поиск в OPDS-каталогах: повторное использование соединения (keep-alive и gzip), прогрев соединения при открытии экрана, поиск без лишнего параллельного запроса по названию, быстрая отмена старых запросов, кэш на 7 дней и предзагрузка во время ввода|Faster OPDS catalog search: keep-alive + gzip connection reuse, connection pre-warming on screen open, author-first search without a competing title request, instant abort of stale requests, 7-day cache with background refresh, and debounced prefetch while typing
+
 # 25
 Прибрано проміжний показ книг за назвою під час пошуку автора, виправлено повторне завантаження книг автора та кнопку «Повторити» при помилці, додано детальний трейс пошуку у звіт про проблему|Убран промежуточный показ книг по названию во время поиска автора, исправлена повторная загрузка книг автора и кнопка «Повторить» при ошибке, добавлен подробный трейс поиска в отчёт о проблеме|Removed interim title results while searching an author, fixed author-books fallback and Retry button on error, and added a detailed search trace to the problem report
 

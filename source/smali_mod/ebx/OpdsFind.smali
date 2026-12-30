@@ -2097,7 +2097,7 @@
 
     .line 61
     :try_start_20
-    invoke-static {}, Lebx/OpdsSearch;->cancelActive()V
+    invoke-static {p3}, Lebx/OpdsSearch;->cancelActiveFor(Ljava/lang/String;)V
 
     .line 62
     invoke-static {p0, p1}, Lebx/ResultsUi;->begin(Landroid/app/Activity;Landroid/widget/LinearLayout;)V

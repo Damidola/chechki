@@ -58,7 +58,7 @@ public final class OpdsFind {
                 curState = state;
                 curResults = results;
             }
-            OpdsSearch.cancelActive();
+            OpdsSearch.cancelActiveFor(query);
             ResultsUi.begin(a, results);
             if (state != null) state.setVisibility(View.GONE);
             if (query == null || query.trim().isEmpty()) return;
