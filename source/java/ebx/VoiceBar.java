@@ -435,8 +435,9 @@ public final class VoiceBar {
             this.root.getLocationOnScreen(this.from);
             int height = this.from[1] + this.root.getHeight();
             int i = height;
+            View slider = this.below[2];
             for (View view3 : this.below) {
-                if (view3 != null && view3.isShown() && view3.getHeight() != 0) {
+                if (view3 != null && view3 != slider && view3.isShown() && view3.getHeight() != 0) {
                     view3.getLocationOnScreen(this.at);
                     if (this.at[1] > this.from[1] + (this.root.getHeight() / 3)) {
                         i = Math.min(i, this.at[1]);

@@ -1170,6 +1170,17 @@
 
     if-eqz v7, :cond_7
 
+    iget-object v8, p0, Lebx/VoiceBar;->below:[Landroid/view/View;
+
+    const/4 v9, 0x2
+
+    aget-object v8, v8, v9
+
+    if-ne v7, v8, :cond_slider
+
+    goto :goto_4
+
+    :cond_slider
     .line 234
     invoke-virtual {v7}, Landroid/view/View;->isShown()Z
 
