@@ -1,5 +1,5 @@
-# 30
-Панель голосу лишається на місці, коли з’являється слайдер сторінок|Панель голоса остаётся на месте, когда появляется слайдер страниц|The voice bar stays in place when the page slider appears
+# 31
+Панель озвучки не показується, коли на екрані слайдер, а нижня панель не висунута|Панель озвучки не показывается, когда на экране слайдер, а нижняя панель не высунута|The voice bar stays hidden while the slider is on screen and the bottom panel is not pulled out
 
 # 29
 Книги автора відкриваються через найшвидшу стрічку каталогу, фонове довантаження вимкнено, знайдені автори та їхні стрічки зберігаються надовго|Книги автора открываются через самую быструю ленту каталога, фоновая догрузка отключена, найденные авторы и их ленты хранятся долго|Author books open through the fastest catalog feed, background loading is off, and found authors and their feeds are kept for a long time

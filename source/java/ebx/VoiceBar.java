@@ -426,10 +426,18 @@ public final class VoiceBar {
         this.bar.setVisibility(8);
     }
 
+
+    private boolean out(View view) {
+        return view != null && view.isShown() && view.getHeight() != 0 && view.getAlpha() != 0.0f;
+    }
+
     private void place() {
         View view;
         View view2 = this.cover;
         boolean z = (!(view2 instanceof ViewGroup) || ((ViewGroup) view2).getChildCount() <= 0) && ((view = this.top) == null || !view.isShown()) && (Voice.state == 0 ? !(this.later < 0 || !menu) : menu || picked != -2 || progress());
+        if (progress() && !out(this.below[0]) && !out(this.below[1])) {
+            z = false;
+        }
         show(z);
         if (z || this.bar.getVisibility() == 0) {
             this.root.getLocationOnScreen(this.from);

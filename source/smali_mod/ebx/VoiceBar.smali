@@ -1038,6 +1038,41 @@
     return-void
 .end method
 
+.method private out(Landroid/view/View;)Z
+    .locals 2
+
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p1}, Landroid/view/View;->isShown()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p1}, Landroid/view/View;->getHeight()I
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p1}, Landroid/view/View;->getAlpha()F
+
+    move-result v1
+
+    const/4 p1, 0x0
+
+    cmpl-float p1, v1, p1
+
+    if-eqz p1, :cond_0
+
+    const/4 v0, 0x1
+
+    :cond_0
+    return v0
+.end method
+
 .method private place()V
     .locals 10
 
@@ -1118,6 +1153,37 @@
 
     .line 228
     :goto_2
+    invoke-direct {p0}, Lebx/VoiceBar;->progress()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_show
+
+    iget-object v1, p0, Lebx/VoiceBar;->below:[Landroid/view/View;
+
+    const/4 v4, 0x0
+
+    aget-object v4, v1, v4
+
+    invoke-direct {p0, v4}, Lebx/VoiceBar;->out(Landroid/view/View;)Z
+
+    move-result v4
+
+    if-nez v4, :cond_show
+
+    const/4 v4, 0x1
+
+    aget-object v1, v1, v4
+
+    invoke-direct {p0, v1}, Lebx/VoiceBar;->out(Landroid/view/View;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_show
+
+    const/4 v0, 0x0
+
+    :cond_show
     invoke-direct {p0, v0}, Lebx/VoiceBar;->show(Z)V
 
     if-nez v0, :cond_5
