@@ -932,7 +932,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static/range {p0 .. p0}, Lebx/ChangesScreen;->newest(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static/range {p0 .. p0}, Lebx/ChangesScreen;->installed(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 

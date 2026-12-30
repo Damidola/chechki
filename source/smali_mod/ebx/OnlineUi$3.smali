@@ -3,12 +3,12 @@
 .source "OnlineUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnTouchListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OnlineUi;->smallFind(Landroid/app/Activity;Landroid/widget/TextView;)V
+    value = Lebx/OnlineUi;->titleFieldAlign(Landroid/widget/TextView;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,11 +17,26 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$field:Landroid/widget/EditText;
 
-    .line 417
+.field final synthetic val$find:Landroid/widget/TextView;
+
+
+# direct methods
+.method constructor <init>(Landroid/widget/EditText;Landroid/widget/TextView;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 394
+    iput-object p1, p0, Lebx/OnlineUi$3;->val$field:Landroid/widget/EditText;
+
+    iput-object p2, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,64 +44,97 @@
 
 
 # virtual methods
-.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
-    .registers 4
+.method public run()V
+    .registers 5
 
-    .line 420
+    .line 397
     :try_start_0
-    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
+    iget-object v0, p0, Lebx/OnlineUi$3;->val$field:Landroid/widget/EditText;
 
-    move-result p2
+    invoke-virtual {v0}, Landroid/widget/EditText;->getHeight()I
 
-    .line 421
-    const/4 v0, 0x1
+    move-result v0
 
-    if-nez p2, :cond_14
+    .line 398
+    if-gtz v0, :cond_9
 
-    .line 422
-    invoke-virtual {p1, v0}, Landroid/view/View;->performHapticFeedback(I)Z
+    return-void
 
-    .line 423
-    const p2, 0x3f733333    # 0.95f
+    .line 399
+    :cond_9
+    iget-object v1, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
 
-    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleX(F)V
+    invoke-virtual {v1}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
-    .line 424
-    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleY(F)V
+    move-result-object v1
 
-    goto :goto_21
+    const/high16 v2, 0x42200000    # 40.0f
 
-    .line 425
-    :cond_14
-    if-eq p2, v0, :cond_19
+    invoke-static {v1, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    const/4 v0, 0x3
+    move-result v1
 
-    if-ne p2, v0, :cond_21
+    .line 400
+    iget-object v2, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
 
-    .line 427
-    :cond_19
-    const/high16 p2, 0x3f800000    # 1.0f
+    invoke-virtual {v2}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
 
-    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleX(F)V
+    move-result-object v2
 
-    .line 428
-    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleY(F)V
-    :try_end_21
-    .catchall {:try_start_0 .. :try_end_21} :catchall_22
+    const/high16 v3, 0x42400000    # 48.0f
 
-    .line 431
-    :cond_21
-    :goto_21
-    goto :goto_23
+    invoke-static {v2, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    .line 430
-    :catchall_22
-    move-exception p1
+    move-result v2
 
-    .line 432
-    :goto_23
-    const/4 p1, 0x0
+    .line 401
+    if-ge v0, v1, :cond_24
 
-    return p1
+    move v0, v1
+
+    .line 402
+    :cond_24
+    if-le v0, v2, :cond_27
+
+    goto :goto_28
+
+    :cond_27
+    move v2, v0
+
+    .line 403
+    :goto_28
+    iget-object v0, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
+
+    invoke-virtual {v0}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v0
+
+    .line 404
+    if-eqz v0, :cond_3b
+
+    iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    if-eq v1, v2, :cond_3b
+
+    .line 405
+    iput v2, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 406
+    iget-object v1, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_3b
+    .catchall {:try_start_0 .. :try_end_3b} :catchall_3c
+
+    .line 409
+    :cond_3b
+    goto :goto_3d
+
+    .line 408
+    :catchall_3c
+    move-exception v0
+
+    .line 410
+    :goto_3d
+    return-void
 .end method

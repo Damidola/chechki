@@ -269,6 +269,7 @@ public final class OnlineUi {
             focusSink = scroller;
             keyboardOverlay(a, scroller);
             smallFind(a, find);
+            bindEnter(title, find);
             scroller.setFocusable(true);
             scroller.setFocusableInTouchMode(true);
             title.setOnTouchListener(new View.OnTouchListener() {
@@ -384,22 +385,97 @@ public final class OnlineUi {
         }
     }
 
+
+    /** v20: keep Find the same height as the search field when the field is already laid out. */
+    static void titleFieldAlign(final TextView find) {
+        try {
+            final EditText field = titleField;
+            if (field == null || find == null) return;
+            field.post(new Runnable() {
+                @Override public void run() {
+                    try {
+                        int h = field.getHeight();
+                        if (h <= 0) return;
+                        int min = Ui.dp(find.getContext(), 40.0f);
+                        int max = Ui.dp(find.getContext(), 48.0f);
+                        if (h < min) h = min;
+                        if (h > max) h = max;
+                        android.view.ViewGroup.LayoutParams lp = find.getLayoutParams();
+                        if (lp != null && lp.height != h) {
+                            lp.height = h;
+                            find.setLayoutParams(lp);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** v20: Enter and every keyboard action run the Find button once per press. */
+    static void bindEnter(final EditText field, final TextView find) {
+        if (field == null) return;
+        try {
+            field.setSingleLine(true);
+            field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+            final long[] last = new long[]{0L};
+            final Runnable run = new Runnable() {
+                @Override public void run() {
+                    long now = android.os.SystemClock.uptimeMillis();
+                    if (now - last[0] < 400L) return;
+                    last[0] = now;
+                    if (find != null) find.performClick();
+                }
+            };
+            field.setOnEditorActionListener(new TextView.OnEditorActionListener() {
+                @Override public boolean onEditorAction(TextView v, int actionId, android.view.KeyEvent event) {
+                    try {
+                        if (event != null && event.getAction() != android.view.KeyEvent.ACTION_DOWN) return true;
+                        run.run();
+                    } catch (Throwable th) {
+                        Log.w("Ebx", "online enter", th);
+                    }
+                    return true;
+                }
+            });
+            field.setOnKeyListener(new View.OnKeyListener() {
+                @Override public boolean onKey(View v, int keyCode, android.view.KeyEvent event) {
+                    try {
+                        if (keyCode != android.view.KeyEvent.KEYCODE_ENTER
+                                && keyCode != android.view.KeyEvent.KEYCODE_NUMPAD_ENTER
+                                && keyCode != android.view.KeyEvent.KEYCODE_SEARCH) return false;
+                        if (event.getAction() == android.view.KeyEvent.ACTION_DOWN) run.run();
+                        return true;
+                    } catch (Throwable th) {
+                        Log.w("Ebx", "online enter key", th);
+                        return false;
+                    }
+                }
+            });
+        } catch (Throwable th) {
+            Log.w("Ebx", "online enter bind", th);
+        }
+    }
+
     /** v19: smaller Find button with haptic feedback and a pressed state only while touched. */
     static void smallFind(Activity a, TextView find) {
         if (find == null) return;
         try {
-            find.setTextSize(13.0f);
+            find.setTextSize(15.0f);
             find.setSingleLine(true);
             find.setMinHeight(0);
             find.setMinimumHeight(0);
             find.setMinWidth(0);
             find.setMinimumWidth(0);
             find.setPadding(Ui.dp(a, 12.0f), 0, Ui.dp(a, 12.0f), 0);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, Ui.dp(a, 34.0f));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, Ui.dp(a, 42.0f));
             lp.leftMargin = Ui.dp(a, 8.0f);
             lp.gravity = android.view.Gravity.CENTER_VERTICAL;
             find.setLayoutParams(lp);
             find.setGravity(android.view.Gravity.CENTER);
+            final TextView findBtn = find;
+            titleFieldAlign(findBtn);
 
             int radius = Ui.dp(a, 10.0f);
             android.graphics.drawable.Drawable bg = find.getBackground();

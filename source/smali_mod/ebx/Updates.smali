@@ -4854,7 +4854,7 @@
     .locals 0
 
     .line 139
-    invoke-static {p0}, Lebx/ChangesScreen;->newest(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {p0}, Lebx/ChangesScreen;->installed(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
 

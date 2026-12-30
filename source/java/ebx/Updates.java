@@ -230,7 +230,7 @@ final class Updates {
     }
 
     private static int mine(Context context) {
-        return number(ChangesScreen.newest(context));
+        return number(ChangesScreen.installed(context));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

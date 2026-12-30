@@ -57,7 +57,7 @@ public final class AboutScreen extends Screen {
         row.addView(title);
         row.addView(Ui.label(this, L.t(this, "На основі eBoox ", "На основе eBoox ", "Based on eBoox ") + str, 13.0f, -7302742), Ui.lp(this, -2, -2, 12, 4, 0, 0));
         scroller.addView(row, new LinearLayout.LayoutParams(-1, -2));
-        TextView button = Ui.button(this, L.t(this, "Версія ", "Версия ", "Version ") + ChangesScreen.newest(this) + "  ›", false, new View.OnClickListener() { // from class: ebx.AboutScreen$$ExternalSyntheticLambda0
+        TextView button = Ui.button(this, L.t(this, "Версія ", "Версия ", "Version ") + ChangesScreen.installed(this) + "  ›", false, new View.OnClickListener() { // from class: ebx.AboutScreen$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 AboutScreen.this.m1lambda$onCreate$0$ebxAboutScreen(view);

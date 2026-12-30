@@ -36,6 +36,17 @@ public final class ChangesScreen extends Screen {
         return new BufferedReader(new InputStreamReader(context.getAssets().open("ebx/about.txt"), "UTF-8"));
     }
 
+
+    /** Installed eBoox+ versionCode, not the first changelog heading. */
+    static String installed(Context context) {
+        try {
+            int code = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+            if (code > 0) return String.valueOf(code);
+        } catch (Throwable ignored) {
+        }
+        return newest(context);
+    }
+
     static String newest(Context context) {
         try {
             BufferedReader open = open(context);
@@ -65,7 +76,12 @@ public final class ChangesScreen extends Screen {
                     if (readLine == null) {
                         break;
                     }
-                    if (readLine.startsWith("# ")) {
+                    if (readLine.startsWith("## ")) {
+                        text(scroller, sb);
+                        String[] head = readLine.substring(3).split("\\|");
+                        String label = head.length >= 3 ? L.t(this, head[0], head[1], head[2]) : readLine.substring(3);
+                        scroller.addView(Ui.title(this, label), Ui.lp(this, -1, -2, 0, 28, 0, 0));
+                    } else if (readLine.startsWith("# ")) {
                         text(scroller, sb);
                         scroller.addView(Ui.title(this, L.t(this, "Версія ", "Версия ", "Version ") + readLine.substring(2)), Ui.lp(this, -1, -2, 0, scroller.getChildCount() == 0 ? 0 : 24, 0, 0));
                     } else if (!readLine.isEmpty()) {

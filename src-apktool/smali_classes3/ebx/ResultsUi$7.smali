@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 527
+    .line 532
     iput p1, p0, Lebx/ResultsUi$7;->val$idx:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 528
+    .line 533
     iget p1, p0, Lebx/ResultsUi$7;->val$idx:I
 
     invoke-static {p1}, Lebx/ResultsUi;->selectChip(I)V

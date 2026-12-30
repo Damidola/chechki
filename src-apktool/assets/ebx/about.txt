@@ -1,3 +1,52 @@
+# 20
+Повернуто список змін старих версій під заголовком «Старі версії»; додано записи версій 11–20|Возвращён список изменений старых версий под заголовком «Старые версии»; добавлены записи версий 11–20|Restored the old versions' changelog under an "Old versions" heading; added entries for versions 11–20
+Кнопка оновлення порівнює випуск зі справжнім номером установленої версії і каже, що вже стоїть остання, якщо новішої немає|Кнопка обновления сравнивает выпуск с настоящим номером установленной версии и говорит, что уже стоит последняя, если новее нет|The update button compares the release with the real installed version and says it is already the newest when nothing newer exists
+Кнопку «Знайти» збільшено приблизно до 42 dp і вирівняно з полем; відгук натискання збережено|Кнопку «Найти» увеличено примерно до 42 dp и выровнено с полем; отклик нажатия сохранён|The Find button is larger, about 42 dp, and aligned with the field; press feedback is kept
+Клавіша Enter і клавіша пошуку на клавіатурі роблять те саме, що кнопка «Знайти»|Клавиша Enter и клавиша поиска на клавиатуре делают то же, что кнопка «Найти»|Enter and the keyboard search key do the same as the Find button
+Стрілки сторінок результатів більші й рівніші|Стрелки страниц результатов больше и ровнее|The result page arrows are larger and cleaner
+Пошук із кількох слів раніше пробує пошук за назвою, якщо жоден автор не збігається з усіма словами|Поиск из нескольких слов раньше пробует поиск по названию, если ни один автор не совпадает со всеми словами|A multi-word search tries the title search sooner when no author matches every word
+
+# 19
+Стрілки сторінок перенесено під поле пошуку; клавіатура більше не стискає список результатів|Стрелки страниц перенесены под поле поиска; клавиатура больше не сжимает список результатов|Page arrows moved under the search field; the keyboard no longer squeezes the result list
+Кнопку «Знайти» зменшено, натискання відчувається вібрацією|Кнопку «Найти» уменьшено, нажатие ощущается вибрацией|The Find button was made smaller, and pressing it gives haptic feedback
+
+# 18
+Одне поле пошуку для назви, автора, «автор назва» або посилання|Одно поле поиска для названия, автора, «автор название» или ссылки|One search field for a title, an author, "author title", or a link
+Список результатів заповнює висоту до нижнього краю без порожнього місця|Список результатов заполняет высоту до нижнего края без пустого места|The result list fills the height down to the bottom with no empty space
+
+# 17
+Швидший спрощений пошук в OPDS-каталогах|Быстрый упрощённый поиск в OPDS-каталогах|Faster simplified OPDS catalog search
+На сторінці 8 компактних рядків; прибрано підпис із кількістю|На странице 8 компактных строк; убрана подпись с количеством|8 compact rows per page; the count label was removed
+Пошук «автор назва» в одному запиті; курсор ховається після «Знайти»|Поиск «автор название» в одном запросе; курсор скрывается после «Найти»|Combined author and title search in one query; the cursor hides after Find
+
+# 16
+Кількість рядків на сторінці рахується від повної висоти вікна|Число строк на странице считается от полной высоты окна|Rows per page are calculated from the full window height
+Стрілки сторінок по центру; кнопка «Знайти» не блимає|Стрелки страниц по центру; кнопка «Найти» не мигает|Page arrows are centered; the Find button no longer blinks
+Для пошуку за прізвищем показано кнопки авторів|Для поиска по фамилии показаны кнопки авторов|Surname search shows author buttons
+
+# 15
+Прибрано напис «Нічого не знайдено»|Убрана надпись «Ничего не найдено»|Removed the "Nothing found" text
+Швидший пошук в OPDS-каталогах; книги одного автора показуються першими|Быстрый поиск в OPDS-каталогах; книги одного автора показываются первыми|Faster OPDS catalog search; books by a single author are shown first
+Смуга кількості та стрілок унизу; рядки на сторінці підлаштовуються під екран|Полоса количества и стрелок внизу; строки на странице подстраиваются под экран|Count and pager bar at the bottom; rows per page fit the screen
+
+# 14
+Результати «Книги онлайн» показуються у власному блоці сторінки|Результаты «Книги онлайн» показываются в собственном блоке страницы|Online book results are shown in their own page area
+Верхній ряд узгоджено з кнопкою OPDS-каталогів|Верхний ряд согласован с кнопкой OPDS-каталогов|The top row matches the OPDS catalogs button
+
+# 13
+OPDS-каталоги прибрано з бічного меню|OPDS-каталоги убраны из бокового меню|OPDS catalogs were removed from the side menu
+Зверху ряд із браузером і маленькою кнопкою OPDS-каталогів|Сверху ряд с браузером и маленькой кнопкой OPDS-каталогов|A top row with the browser and a small OPDS catalogs button
+Компактні результати зі сторінками, кількістю і стрілками; без напису «Нічого не знайдено»|Компактные результаты со страницами, количеством и стрелками; без надписи «Ничего не найдено»|Compact paged results with a count and arrows; no "Nothing found" text
+
+# 12
+Виправлено виліт «Книги онлайн» (VerifyError)|Исправлен вылет «Книги онлайн» (VerifyError)|Fixed the Online book crash (VerifyError)
+Бібліотека і меню без затемнення; підписи з невеликим темним фоном; кнопки опущено на 20 dp|Библиотека и меню без затемнения; подписи с небольшим тёмным фоном; кнопки опущены на 20 dp|Library and menu without dimming; labels with a small dark background; buttons moved 20 dp lower
+
+# 11
+Компактне меню сортування бібліотеки без фільтрів «Читаю» і «Не почато»|Компактное меню сортировки библиотеки без фильтров «Читаю» и «Не начато»|Compact library sort menu without the Reading and Not started filters
+«Книга онлайн» з полями назви й автора; без кнопки джерел пошуку і без підказок|«Книга онлайн» с полями названия и автора; без кнопки источников поиска и без подсказок|Online book with Title and Author fields; no search sources button and no hint text
+Компактний ряд браузера й OPDS-каталогів; охайніші картки результатів|Компактный ряд браузера и OPDS-каталогов; более аккуратные карточки результатов|Compact browser and OPDS row; cleaner result cards
+
 # 10
 Пошук в «Книзі онлайн» швидше показує книги автора з OPDS-каталогу; прибрано напис «Searching catalogs…»|Поиск в «Книге онлайн» быстрее показывает книги автора из OPDS-каталога; убрана надпись «Searching catalogs…»|Search in "Online book" shows an author's books from an OPDS catalog faster; the "Searching catalogs…" label was removed
 
@@ -37,6 +86,8 @@ OPDS-каталоги: додавання своїх каталогів, пер�
 Один точний лічильник сторінок у бібліотеці та читалці без стрибків між приблизним і точним числом|Один точный счётчик страниц в библиотеке и читалке без скачков между примерным и точным числом|Single exact page counter in both library and reader with no jumping between approximate and exact counts
 Новий пакет com.reader.books.pages2 із власним ключем підпису; при імпорті резервної копії шляхи до обкладинок і книг автоматично оновлюються|Новый пакет com.reader.books.pages2 со своим ключом подписи; при импорте резервной копии пути к обложкам и книгам автоматически обновляются|New package com.reader.books.pages2 with a new signing key; backup import automatically rewrites cover and book paths
 Оновлення в один клік переведено на гілку eboox-new (починаючи з v1)|Обновления в один клик переведены на ветку eboox-new (начиная с v1)|One-tap updates switched to branch eboox-new (starting at v1)
+
+## Старі версії|Старые версии|Old versions
 
 # 87
 Панель повзунка сторінок у читалці напівпрозоріша|Панель ползунка страниц в читалке более полупрозрачная|The page slider of the reader is more see-through

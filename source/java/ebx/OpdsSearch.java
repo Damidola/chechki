@@ -330,6 +330,10 @@ public final class OpdsSearch {
     private static final int LIMIT9 = 120;
     private static final int MAX_AUTHORS9 = 20;
     private static final long BUDGET_MS = 30000;
+    // v20: title template of the current search thread, and whether a title probe already ran.
+    private static final ThreadLocal<String> BOOK_TMPL = new ThreadLocal<String>();
+    private static final ThreadLocal<String> TITLE_PROBED = new ThreadLocal<String>();
+
 
     /** Books found in the catalog. Throws NoSearch if the catalog has no search, or the failure. */
     public static List<Opds.Entry> search(final Context app, final Opds.Catalog cat, final String query) throws Exception {
@@ -382,6 +386,8 @@ public final class OpdsSearch {
             for (Opt o : opts) if (o.kind != AUTHORS) { bookTmpl = o.template; break; }
         }
         if (bookTmpl == null) bookTmpl = opts.get(0).template;
+        BOOK_TMPL.set(bookTmpl);
+        TITLE_PROBED.remove();
         // Prefer explicit AUTHORS template, then GENERIC template (which supports searchType=authors / menus), then BOOKS template.
         if (authorTmpl == null) {
             for (Opt o : opts) if (o.kind == GENERIC) { authorTmpl = o.template; authorIsOpt = false; break; }
@@ -445,7 +451,7 @@ public final class OpdsSearch {
                 }
             }
             // 2. Otherwise search books by title (e.g. "библия", "чарли и шоколадная фабрика").
-            if (out.isEmpty() && alive(sgen, deadline)) {
+            if (out.isEmpty() && alive(sgen, deadline) && !q.equals(TITLE_PROBED.get())) {
                 try {
                     List<Opds.Entry> b = titleBooks(cat, bookTmpl, q, sgen, deadline);
                     ok++;
@@ -709,6 +715,35 @@ public final class OpdsSearch {
         // 2. For multi-word queries (e.g. "Роальд Даль"), try reversed order ("Даль Роальд"), then single words
         int best = 0;
         for (Opds.Entry a : authors) best = Math.max(best, matched(a.title, ws));
+        // v20: if no author matches every word, try the title search before more author lookups.
+        if (titleFilter.isEmpty() && best < 2 * ws.size() && ws.size() > 1 && out.isEmpty() && alive(sgen, deadline)) {
+            String bt = BOOK_TMPL.get();
+            if (bt != null && !bt.isEmpty()) {
+                try {
+                    List<Opds.Entry> b = titleBooks(cat, bt, query, sgen, deadline);
+                    ArrayList<Opds.Entry> hit = new ArrayList<Opds.Entry>();
+                    for (Opds.Entry e : b) {
+                        String au = e.author == null ? "" : e.author;
+                        if (matched(au, ws) <= 0) continue;
+                        if (OnlineUi.hasAll(e.title + " " + au, query, false)) hit.add(e);
+                    }
+                    if (hit.isEmpty()) {
+                        for (Opds.Entry e : b) {
+                            String au = e.author == null ? "" : e.author;
+                            if (matched(au, ws) <= 0) continue;
+                            if (OnlineUi.hasAll(e.title + " " + au, query, true)) hit.add(e);
+                        }
+                    }
+                    TITLE_PROBED.set(query);
+                    if (!hit.isEmpty()) {
+                        emit(out, seen, hit, sink);
+                        return;
+                    }
+                } catch (Throwable th) {
+                    Log.w("Ebx", "opds title probe", th);
+                }
+            }
+        }
         if (best < 2 * ws.size() && ws.size() > 1 && alive(sgen, deadline)) {
             ArrayList<String> alt = new ArrayList<String>();
             StringBuilder rev = new StringBuilder();

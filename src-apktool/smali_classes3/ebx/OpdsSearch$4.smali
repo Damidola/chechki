@@ -39,7 +39,7 @@
         }
     .end annotation
 
-    .line 818
+    .line 853
     iput-object p1, p0, Lebx/OpdsSearch$4;->val$i2:Ljava/util/IdentityHashMap;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -52,7 +52,7 @@
 .method public compare(Lebx/OpdsSearch$AuthorHit;Lebx/OpdsSearch$AuthorHit;)I
     .registers 5
 
-    .line 820
+    .line 855
     iget v0, p1, Lebx/OpdsSearch$AuthorHit;->count:I
 
     iget v1, p2, Lebx/OpdsSearch$AuthorHit;->count:I
@@ -67,7 +67,7 @@
 
     return p2
 
-    .line 821
+    .line 856
     :cond_c
     iget-object v0, p0, Lebx/OpdsSearch$4;->val$i2:Ljava/util/IdentityHashMap;
 
@@ -100,8 +100,18 @@
 
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x1000,
+            0x1000
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
 
-    .line 818
+    .line 853
     check-cast p1, Lebx/OpdsSearch$AuthorHit;
 
     check-cast p2, Lebx/OpdsSearch$AuthorHit;

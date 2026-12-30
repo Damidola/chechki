@@ -1,12 +1,12 @@
 {
- "version": 19,
- "size": 41618647,
- "sha256": "86556ef029a26b1f9455e4e9122fc74c3dc03363132b5b263c1b9f50af3ee997",
+ "version": 20,
+ "size": 41622743,
+ "sha256": "a4058534b0207c505116e1310d62b3bbb8b9abd456cf1b1af4b650419150f470",
  "parts": [
   "eBoox-plus.apk"
  ],
  "sizes": [
-  41618647
+  41622743
  ],
  "at": "eboox-new"
 }

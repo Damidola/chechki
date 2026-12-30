@@ -285,7 +285,7 @@ public final class Report {
             synchronized (arrayDeque) {
                 peekLast = arrayDeque.isEmpty() ? "" : arrayDeque.peekLast();
             }
-            add(file, time(System.currentTimeMillis()) + " v" + ChangesScreen.newest(app) + " stood still for " + j + " ms, last step: " + peekLast + "\n" + str);
+            add(file, time(System.currentTimeMillis()) + " v" + ChangesScreen.installed(app) + " stood still for " + j + " ms, last step: " + peekLast + "\n" + str);
         }
     }
 
@@ -392,7 +392,7 @@ public final class Report {
             try {
                 FileOutputStream fileOutputStream = new FileOutputStream(file);
                 try {
-                    fileOutputStream.write(("#### " + str + " " + time(System.currentTimeMillis()) + ", v" + ChangesScreen.newest(app) + "\n" + trace() + str2).getBytes("UTF-8"));
+                    fileOutputStream.write(("#### " + str + " " + time(System.currentTimeMillis()) + ", v" + ChangesScreen.installed(app) + "\n" + trace() + str2).getBytes("UTF-8"));
                     fileOutputStream.close();
                 } catch (Throwable th) {
                     try {
@@ -461,7 +461,7 @@ public final class Report {
         FileInputStream fileInputStream;
         StringBuilder sb = new StringBuilder();
         sb.append("eBoox+ v");
-        sb.append(ChangesScreen.newest(context));
+        sb.append(ChangesScreen.installed(context));
         sb.append(", ");
         sb.append(Build.MANUFACTURER);
         sb.append(' ');

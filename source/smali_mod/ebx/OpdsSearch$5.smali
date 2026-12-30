@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 867
+    .line 902
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
     .registers 3
 
-    .line 868
+    .line 903
     invoke-static {p2}, Lebx/OpdsSearch;->-$$Nest$smsubScore(Lebx/Opds$Entry;)I
 
     move-result p2
@@ -57,8 +57,18 @@
 
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x1000,
+            0x1000
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
 
-    .line 867
+    .line 902
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;

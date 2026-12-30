@@ -26,13 +26,24 @@
 # direct methods
 .method constructor <init>(Lebx/OpdsSearch$7;Ljava/lang/String;)V
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
+
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 1231
+    .line 1266
     iput-object p1, p0, Lebx/OpdsSearch$7$1;->this$0:Lebx/OpdsSearch$7;
 
     iput-object p2, p0, Lebx/OpdsSearch$7$1;->val$msg:Ljava/lang/String;
@@ -47,7 +58,7 @@
 .method public run()V
     .registers 4
 
-    .line 1235
+    .line 1270
     :try_start_0
     iget-object v0, p0, Lebx/OpdsSearch$7$1;->this$0:Lebx/OpdsSearch$7;
 
@@ -71,7 +82,7 @@
 
     goto :goto_1f
 
-    .line 1236
+    .line 1271
     :cond_15
     iget-object v0, p0, Lebx/OpdsSearch$7$1;->this$0:Lebx/OpdsSearch$7;
 
@@ -83,26 +94,26 @@
     :try_end_1e
     .catchall {:try_start_0 .. :try_end_1e} :catchall_20
 
-    .line 1239
+    .line 1274
     goto :goto_28
 
-    .line 1235
+    .line 1270
     :cond_1f
     :goto_1f
     return-void
 
-    .line 1237
+    .line 1272
     :catchall_20
     move-exception v0
 
-    .line 1238
+    .line 1273
     const-string v1, "Ebx"
 
     const-string v2, "opds check show"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 1240
+    .line 1275
     :goto_28
     return-void
 .end method

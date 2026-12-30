@@ -1786,7 +1786,7 @@
 
     sget-object v4, Lebx/Report;->app:Landroid/content/Context;
 
-    invoke-static {v4}, Lebx/ChangesScreen;->newest(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {v4}, Lebx/ChangesScreen;->installed(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -2075,7 +2075,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {p0}, Lebx/ChangesScreen;->newest(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {p0}, Lebx/ChangesScreen;->installed(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -3045,7 +3045,7 @@
 
     sget-object p0, Lebx/Report;->app:Landroid/content/Context;
 
-    invoke-static {p0}, Lebx/ChangesScreen;->newest(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {p0}, Lebx/ChangesScreen;->installed(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
 

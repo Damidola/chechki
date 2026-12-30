@@ -84,7 +84,7 @@
 
     iget-object v4, p0, Lebx/CrashShare$4;->val$app:Landroid/content/Context;
 
-    invoke-static {v4}, Lebx/ChangesScreen;->newest(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {v4}, Lebx/ChangesScreen;->installed(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v4
 

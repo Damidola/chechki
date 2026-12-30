@@ -227,7 +227,7 @@ public final class ResultsUi {
         View searchRow = searchRow(parent);
         int pagerAt = searchRow != null ? parent.indexOfChild(searchRow) + 1 : Math.max(0, at);
         bar.setPadding(0, 0, 0, 0);
-        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(-1, Ui.dp(a, 30.0f));
+        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(-1, Ui.dp(a, 44.0f));
         barLp.topMargin = Ui.dp(a, 4.0f);
         barLp.bottomMargin = Ui.dp(a, 2.0f);
         parent.addView(bar, pagerAt, barLp);
@@ -273,11 +273,16 @@ public final class ResultsUi {
     }
 
     static TextView arrow(Activity a, String s) {
-        TextView t = Ui.label(a, s, 20.0f, Ui.text(a));
+        TextView t = Ui.label(a, s, 28.0f, Ui.text(a));
         t.setGravity(Gravity.CENTER);
         t.setIncludeFontPadding(false);
-        t.setPadding(Ui.dp(a, 14.0f), 0, Ui.dp(a, 14.0f), 0);
-        t.setBackground(Ui.round(Ui.panel(a), Ui.dp(a, 10.0f)));
+        int side = Ui.dp(a, 44.0f);
+        t.setMinWidth(side);
+        t.setMinimumWidth(side);
+        t.setMinHeight(side);
+        t.setMinimumHeight(side);
+        t.setPadding(0, 0, 0, Ui.dp(a, 2.0f));
+        t.setBackground(Ui.round(Ui.panel(a), side / 2));
         return t;
     }
 
@@ -669,7 +674,7 @@ public final class ResultsUi {
                     for (int i = from; i < to; i++) {
                         View v = pg.getChildAt(i);
                         if (v == bar) {
-                            if (pagerWanted) y += Ui.dp(act, 30.0f) + topMargin(v) + bottomMargin(v);
+                            if (pagerWanted) y += Ui.dp(act, 44.0f) + topMargin(v) + bottomMargin(v);
                             continue;
                         }
                         if (v.getVisibility() == View.GONE) continue;

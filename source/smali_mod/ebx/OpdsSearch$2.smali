@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 557
+    .line 563
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
     .registers 7
 
-    .line 559
+    .line 565
     iget-object v0, p1, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
     const/4 v1, 0x1
@@ -67,7 +67,7 @@
     :cond_12
     move p1, v3
 
-    .line 560
+    .line 566
     :goto_13
     iget-object v0, p2, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -86,7 +86,7 @@
     :cond_20
     move v1, v3
 
-    .line 561
+    .line 567
     :goto_21
     sub-int/2addr p1, v1
 
@@ -95,8 +95,18 @@
 
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x1000,
+            0x1000
+        }
+        names = {
+            null,
+            null
+        }
+    .end annotation
 
-    .line 557
+    .line 563
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;

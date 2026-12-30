@@ -101,7 +101,7 @@ public final class CrashShare {
                 boolean ok = false;
                 try {
                     StringBuilder sb = new StringBuilder();
-                    sb.append("eBoox+ v").append(ChangesScreen.newest(app)).append("\n");
+                    sb.append("eBoox+ v").append(ChangesScreen.installed(app)).append("\n");
                     sb.append(Build.MANUFACTURER).append(' ').append(Build.MODEL)
                             .append(", Android ").append(Build.VERSION.RELEASE)
                             .append(" (API ").append(Build.VERSION.SDK_INT).append(")\n\n");
