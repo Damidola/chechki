@@ -327,7 +327,7 @@ public final class Opds {
             conn.setInstanceFollowRedirects(false);
             boolean isDownload = "*/*".equals(accept);
             conn.setConnectTimeout(isDownload ? 15000 : 10000);
-            conn.setReadTimeout(isDownload ? 45000 : 15000);
+            conn.setReadTimeout(isDownload ? 45000 : 30000); // v28: slow author lookups get ~30s
             conn.setRequestProperty("User-Agent", UA);
             conn.setRequestProperty("Connection", "keep-alive");
             if (!isDownload) {

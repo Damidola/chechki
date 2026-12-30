@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->publishAuthors(Lebx/Opds$Catalog;Ljava/util/List;)V
+    value = Lebx/OpdsSearch;->authorBooksFull(Lebx/Opds$Catalog;Lebx/Opds$Entry;Ljava/lang/String;ZIJLjava/util/HashSet;[Ljava/lang/Throwable;)Ljava/util/List;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,28 +20,17 @@
     value = {
         "Ljava/lang/Object;",
         "Ljava/util/Comparator<",
-        "Lebx/OpdsSearch$AuthorHit;",
+        "Lebx/Opds$Entry;",
         ">;"
     }
 .end annotation
 
 
-# instance fields
-.field final synthetic val$i2:Ljava/util/IdentityHashMap;
-
-
 # direct methods
-.method constructor <init>(Ljava/util/IdentityHashMap;)V
-    .registers 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 1521
-    iput-object p1, p0, Lebx/OpdsSearch$8;->val$i2:Ljava/util/IdentityHashMap;
-
+    .line 1496
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -49,64 +38,32 @@
 
 
 # virtual methods
-.method public compare(Lebx/OpdsSearch$AuthorHit;Lebx/OpdsSearch$AuthorHit;)I
-    .registers 5
+.method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
+    .registers 3
 
-    .line 1523
-    iget v0, p1, Lebx/OpdsSearch$AuthorHit;->count:I
+    .line 1497
+    invoke-static {p2}, Lebx/OpdsSearch;->-$$Nest$smsubScore(Lebx/Opds$Entry;)I
 
-    iget v1, p2, Lebx/OpdsSearch$AuthorHit;->count:I
+    move-result p2
 
-    if-eq v0, v1, :cond_c
+    invoke-static {p1}, Lebx/OpdsSearch;->-$$Nest$smsubScore(Lebx/Opds$Entry;)I
 
-    iget p2, p2, Lebx/OpdsSearch$AuthorHit;->count:I
-
-    iget p1, p1, Lebx/OpdsSearch$AuthorHit;->count:I
+    move-result p1
 
     sub-int/2addr p2, p1
 
     return p2
-
-    .line 1524
-    :cond_c
-    iget-object v0, p0, Lebx/OpdsSearch$8;->val$i2:Ljava/util/IdentityHashMap;
-
-    invoke-virtual {v0, p1}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    check-cast p1, Ljava/lang/Integer;
-
-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
-
-    move-result p1
-
-    iget-object v0, p0, Lebx/OpdsSearch$8;->val$i2:Ljava/util/IdentityHashMap;
-
-    invoke-virtual {v0, p2}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Ljava/lang/Integer;
-
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
-
-    move-result p2
-
-    sub-int/2addr p1, p2
-
-    return p1
 .end method
 
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 1521
-    check-cast p1, Lebx/OpdsSearch$AuthorHit;
+    .line 1496
+    check-cast p1, Lebx/Opds$Entry;
 
-    check-cast p2, Lebx/OpdsSearch$AuthorHit;
+    check-cast p2, Lebx/Opds$Entry;
 
-    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$8;->compare(Lebx/OpdsSearch$AuthorHit;Lebx/OpdsSearch$AuthorHit;)I
+    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$8;->compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
 
     move-result p1
 

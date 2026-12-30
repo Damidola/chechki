@@ -1,3 +1,6 @@
+# 28
+Пошук чекає на книги автора і не показує замість них випадкові збіги за назвою; якщо пошук автора не вдався, з’являється «Повторити»; шаблони пошуку каталогу зберігаються|Поиск дожидается книг автора и не показывает вместо них случайные совпадения по названию; если поиск автора не удался, появляется «Повторить»; шаблоны поиска каталога сохраняются|Search waits for the author's books instead of showing unrelated title matches; Retry appears when the author lookup fails; catalog search templates are kept
+
 # 26
 Прискорено пошук в OPDS-каталогах: повторне використання з'єднання (keep-alive і gzip), прогрів з'єднання при відкритті екрана, пошук без зайвого паралельного запиту за назвою, швидке скасування старих запитів, кеш на 7 днів і завчасний пошук під час введення|Ускорен поиск в OPDS-каталогах: повторное использование соединения (keep-alive и gzip), прогрев соединения при открытии экрана, поиск без лишнего параллельного запроса по названию, быстрая отмена старых запросов, кэш на 7 дней и предзагрузка во время ввода|Faster OPDS catalog search: keep-alive + gzip connection reuse, connection pre-warming on screen open, author-first search without a competing title request, instant abort of stale requests, 7-day cache with background refresh, and debounced prefetch while typing
 

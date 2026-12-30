@@ -3076,7 +3076,7 @@
     :goto_3
     const/4 v2, 0x6
 
-    if-ge v1, v2, :cond_11f
+    if-ge v1, v2, :cond_121
 
     .line 326
     new-instance v2, Ljava/net/URL;
@@ -3100,26 +3100,29 @@
     move-result v3
 
     .line 329
+    if-eqz v3, :cond_1f
+
     const/16 v4, 0x3a98
 
-    if-eqz v3, :cond_20
+    goto :goto_21
 
-    move v5, v4
+    :cond_1f
+    const/16 v4, 0x2710
 
-    goto :goto_22
-
-    :cond_20
-    const/16 v5, 0x2710
-
-    :goto_22
-    invoke-virtual {v2, v5}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+    :goto_21
+    invoke-virtual {v2, v4}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
     .line 330
     if-eqz v3, :cond_2a
 
     const v4, 0xafc8
 
+    goto :goto_2c
+
     :cond_2a
+    const/16 v4, 0x7530
+
+    :goto_2c
     invoke-virtual {v2, v4}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
     .line 331
@@ -3137,7 +3140,7 @@
     invoke-virtual {v2, v4, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 333
-    if-nez v3, :cond_44
+    if-nez v3, :cond_46
 
     .line 334
     const-string v3, "Accept-Encoding"
@@ -3147,8 +3150,8 @@
     invoke-virtual {v2, v3, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 336
-    :cond_44
-    if-eqz p2, :cond_4b
+    :cond_46
+    if-eqz p2, :cond_4d
 
     .line 337
     const-string v3, "Accept"
@@ -3156,12 +3159,12 @@
     invoke-virtual {v2, v3, p2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 339
-    :cond_4b
-    if-eqz p0, :cond_9e
+    :cond_4d
+    if-eqz p0, :cond_a0
 
     iget-object v3, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
-    if-eqz v3, :cond_9e
+    if-eqz v3, :cond_a0
 
     iget-object v3, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
@@ -3169,23 +3172,23 @@
 
     move-result v3
 
-    if-nez v3, :cond_9e
+    if-nez v3, :cond_a0
 
     .line 340
     iget-object v3, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
     iget-object v4, p0, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
 
-    if-nez v4, :cond_62
+    if-nez v4, :cond_64
 
     const-string v4, ""
 
-    goto :goto_64
+    goto :goto_66
 
-    :cond_62
+    :cond_64
     iget-object v4, p0, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
 
-    :goto_64
+    :goto_66
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -3245,13 +3248,13 @@
     invoke-virtual {v2, v4, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 346
-    :cond_9e
-    :try_start_9e
+    :cond_a0
+    :try_start_a0
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v3
-    :try_end_a2
-    .catch Ljava/io/IOException; {:try_start_9e .. :try_end_a2} :catch_118
+    :try_end_a4
+    .catch Ljava/io/IOException; {:try_start_a0 .. :try_end_a4} :catch_11a
 
     .line 350
     nop
@@ -3261,41 +3264,41 @@
 
     const-string v5, "HTTP "
 
-    if-eq v3, v4, :cond_dd
+    if-eq v3, v4, :cond_df
 
     const/16 v4, 0x12e
 
-    if-eq v3, v4, :cond_dd
+    if-eq v3, v4, :cond_df
 
     const/16 v4, 0x12f
 
-    if-eq v3, v4, :cond_dd
+    if-eq v3, v4, :cond_df
 
     const/16 v4, 0x133
 
-    if-eq v3, v4, :cond_dd
+    if-eq v3, v4, :cond_df
 
     const/16 v4, 0x134
 
-    if-ne v3, v4, :cond_ba
+    if-ne v3, v4, :cond_bc
 
-    goto :goto_dd
+    goto :goto_df
 
     .line 360
-    :cond_ba
+    :cond_bc
     const/16 p0, 0xc8
 
-    if-lt v3, p0, :cond_c3
+    if-lt v3, p0, :cond_c5
 
     const/16 p0, 0x12c
 
-    if-ge v3, p0, :cond_c3
+    if-ge v3, p0, :cond_c5
 
     .line 364
     return-object v2
 
     .line 361
-    :cond_c3
+    :cond_c5
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
     .line 362
@@ -3322,8 +3325,8 @@
     throw p0
 
     .line 352
-    :cond_dd
-    :goto_dd
+    :cond_df
+    :goto_df
     const-string v4, "Location"
 
     invoke-virtual {v2, v4}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
@@ -3334,13 +3337,13 @@
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
     .line 354
-    if-eqz v4, :cond_101
+    if-eqz v4, :cond_103
 
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_101
+    if-nez v2, :cond_103
 
     .line 357
     new-instance v2, Ljava/net/URL;
@@ -3364,7 +3367,7 @@
     goto/16 :goto_3
 
     .line 355
-    :cond_101
+    :cond_103
     new-instance p0, Ljava/io/IOException;
 
     new-instance p1, Ljava/lang/StringBuilder;
@@ -3388,26 +3391,26 @@
     throw p0
 
     .line 347
-    :catch_118
+    :catch_11a
     move-exception p0
 
     .line 348
-    :try_start_119
+    :try_start_11b
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
-    :try_end_11c
-    .catchall {:try_start_119 .. :try_end_11c} :catchall_11d
+    :try_end_11e
+    .catchall {:try_start_11b .. :try_end_11e} :catchall_11f
 
-    goto :goto_11e
+    goto :goto_120
 
-    :catchall_11d
+    :catchall_11f
     move-exception p1
 
     .line 349
-    :goto_11e
+    :goto_120
     throw p0
 
     .line 366
-    :cond_11f
+    :cond_121
     new-instance p0, Ljava/io/IOException;
 
     const-string p1, "Too many redirects"

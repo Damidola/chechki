@@ -1091,7 +1091,7 @@
     :try_start_1a
     sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
-    const-wide/16 v10, 0x2d
+    const-wide/16 v10, 0x5a
 
     invoke-interface {p1, v10, v11, v0}, Ljava/util/concurrent/Future;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
 

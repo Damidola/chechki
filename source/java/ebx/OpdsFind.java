@@ -174,7 +174,7 @@ public final class OpdsFind {
                     });
                 }
             });
-            found = f.get(45, TimeUnit.SECONDS);
+            found = f.get(90, TimeUnit.SECONDS);
         } catch (Throwable th) {
             if (f != null) f.cancel(true);
             Log.w("Ebx", "opds find " + cat.name + " " + Opds.errDesc(th), th);
