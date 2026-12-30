@@ -23,9 +23,9 @@ import java.util.Locale;
  */
 public final class ResultsUi {
     static int PAGE = 8;
-    static final int ROW_DP = 58;
-    static final int MAX_PAGE = 8;
+    static final int ROW_DP = 56;
     static final int MIN_PAGE = 4;
+    static int cardH = -2; // v18: exact per-card height (px) so rows fill down to the pager
 
     static Activity act;
     static LinearLayout results;
@@ -225,7 +225,7 @@ public final class ResultsUi {
         if (body != null && body.getOrientation() == LinearLayout.VERTICAL) {
             int gi = gestureInset();
             bar.setPadding(Ui.dp(a, 6.0f), 0, Ui.dp(a, 6.0f), gi);
-            body.addView(bar, new LinearLayout.LayoutParams(-1, Ui.dp(a, 40.0f) + gi));
+            body.addView(bar, new LinearLayout.LayoutParams(-1, Ui.dp(a, 36.0f) + gi));
         } else {
             parent.addView(bar, Math.max(0, at), Ui.lp(a, -1, -2, 2, 6, 2, 4));
         }
@@ -260,7 +260,7 @@ public final class ResultsUi {
     }
 
     static int pages() {
-        int p = PAGE > 0 ? PAGE : MAX_PAGE;
+        int p = PAGE > 0 ? PAGE : 8;
         return Math.max(1, (items.size() + p - 1) / p);
     }
 
@@ -273,9 +273,16 @@ public final class ResultsUi {
     }
 
     /** Adds a card to the column only if it belongs to the current page. */
+    static LinearLayout.LayoutParams rowLp() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, cardH > 0 ? cardH : -2);
+        lp.bottomMargin = Ui.dp(act, 4.0f);
+        return lp;
+    }
+
     static void place(View child, int index) {
         if (index / PAGE != page) return;
-        target().addView(child, Ui.lp(act, -1, -2, 0, 0, 0, 4));
+        if (child instanceof LinearLayout) ((LinearLayout) child).setGravity(Gravity.CENTER_VERTICAL);
+        target().addView(child, rowLp());
     }
 
     static void go(int p) {
@@ -296,7 +303,8 @@ public final class ResultsUi {
         for (int i = page * PAGE; i < Math.min(items.size(), (page + 1) * PAGE); i++) {
             View v = items.get(i);
             if (v.getParent() instanceof ViewGroup) ((ViewGroup) v.getParent()).removeView(v);
-            box.addView(v, Ui.lp(act, -1, -2, 0, 0, 0, 4));
+            if (v instanceof LinearLayout) ((LinearLayout) v).setGravity(Gravity.CENTER_VERTICAL);
+            box.addView(v, rowLp());
         }
     }
 
@@ -587,16 +595,7 @@ public final class ResultsUi {
         try {
             LinearLayout box = target();
             if (box == null || act == null) return;
-            int rowH = Ui.dp(act, ROW_DP);
-            if (box.getChildCount() > 0) {
-                View c = box.getChildAt(0);
-                int h = c.getHeight();
-                if (c.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
-                    ViewGroup.MarginLayoutParams m = (ViewGroup.MarginLayoutParams) c.getLayoutParams();
-                    h += m.topMargin + m.bottomMargin;
-                }
-                if (h > Ui.dp(act, 30.0f)) rowH = h;
-            }
+
             View decor = act.getWindow().getDecorView();
             android.graphics.Rect vis = new android.graphics.Rect();
             decor.getWindowVisibleDisplayFrame(vis);
@@ -606,11 +605,11 @@ public final class ResultsUi {
             int bottom = vis.bottom;
             if (fullBottom - bottom > Ui.dp(act, 120.0f)) bottom = fullBottom;
             if (bottom <= 0) bottom = act.getResources().getDisplayMetrics().heightPixels;
-            int barH = Ui.dp(act, 40.0f) + gestureInset();
+            int barH = Ui.dp(act, 36.0f) + gestureInset();
             if (bar != null && bar.getParent() != null) {
                 int[] b = new int[2];
                 bar.getLocationOnScreen(b);
-                int h = bar.getHeight() > 0 ? bar.getHeight() : Ui.dp(act, 40.0f);
+                int h = bar.getHeight() > 0 ? bar.getHeight() : Ui.dp(act, 36.0f);
                 int bb = b[1] + h;
                 if (bar.getVisibility() == View.VISIBLE && b[1] > 0 && bottom - bb < Ui.dp(act, 80.0f)) bottom = b[1];
                 else bottom -= barH;
@@ -621,11 +620,15 @@ public final class ResultsUi {
             box.getLocationOnScreen(loc);
             int top = loc[1];
             if (top <= 0 || top >= bottom) {
-                top = vis.top + Ui.dp(act, 56.0f + 48.0f + 2 * 52.0f + 8.0f);
+                top = vis.top + Ui.dp(act, 56.0f + 48.0f + 56.0f + 8.0f);
             }
             int avail = bottom - top;
-            int n = avail / rowH;
-            PAGE = Math.max(MIN_PAGE, Math.min(MAX_PAGE, n));
+            int baseRowH = Ui.dp(act, ROW_DP);
+            int n = Math.max(MIN_PAGE, avail / baseRowH);
+            PAGE = n;
+            int gap = Ui.dp(act, 4.0f);
+            int slot = avail / PAGE;
+            cardH = Math.max(Ui.dp(act, 48.0f), slot - gap);
             watchLayout();
         } catch (Throwable th) {
             Log.w("Ebx", "results fit", th);
@@ -656,9 +659,10 @@ public final class ResultsUi {
                 @Override public void onGlobalLayout() {
                     try {
                         if (!active) return;
-                        int old = PAGE;
+                        int oldP = PAGE;
+                        int oldH = cardH;
                         fitPage();
-                        if (PAGE != old) {
+                        if (PAGE != oldP || Math.abs(cardH - oldH) > 4) {
                             page = Math.min(page, pages() - 1);
                             showPage();
                             update();

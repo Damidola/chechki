@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 655
+    .line 658
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,9 +30,9 @@
 
 # virtual methods
 .method public onGlobalLayout()V
-    .registers 3
+    .registers 4
 
-    .line 658
+    .line 661
     :try_start_0
     sget-boolean v0, Lebx/ResultsUi;->active:Z
 
@@ -40,19 +40,35 @@
 
     return-void
 
-    .line 659
+    .line 662
     :cond_5
     sget v0, Lebx/ResultsUi;->PAGE:I
 
-    .line 660
+    .line 663
+    sget v1, Lebx/ResultsUi;->cardH:I
+
+    .line 664
     invoke-static {}, Lebx/ResultsUi;->fitPage()V
 
-    .line 661
-    sget v1, Lebx/ResultsUi;->PAGE:I
+    .line 665
+    sget v2, Lebx/ResultsUi;->PAGE:I
 
-    if-eq v1, v0, :cond_22
+    if-ne v2, v0, :cond_1a
 
-    .line 662
+    sget v0, Lebx/ResultsUi;->cardH:I
+
+    sub-int/2addr v0, v1
+
+    invoke-static {v0}, Ljava/lang/Math;->abs(I)I
+
+    move-result v0
+
+    const/4 v1, 0x4
+
+    if-le v0, v1, :cond_2e
+
+    .line 666
+    :cond_1a
     sget v0, Lebx/ResultsUi;->page:I
 
     invoke-static {}, Lebx/ResultsUi;->pages()I
@@ -67,23 +83,23 @@
 
     sput v0, Lebx/ResultsUi;->page:I
 
-    .line 663
+    .line 667
     invoke-static {}, Lebx/ResultsUi;->showPage()V
 
-    .line 664
+    .line 668
     invoke-static {}, Lebx/ResultsUi;->update()V
-    :try_end_22
-    .catchall {:try_start_0 .. :try_end_22} :catchall_23
+    :try_end_2e
+    .catchall {:try_start_0 .. :try_end_2e} :catchall_2f
 
-    .line 667
-    :cond_22
-    goto :goto_24
+    .line 671
+    :cond_2e
+    goto :goto_30
 
-    .line 666
-    :catchall_23
+    .line 670
+    :catchall_2f
     move-exception v0
 
-    .line 668
-    :goto_24
+    .line 672
+    :goto_30
     return-void
 .end method

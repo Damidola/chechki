@@ -256,67 +256,25 @@ public final class OnlineUi {
             final EditText title = findEdit(scroller);
             if (title == null) return;
             titleField = title;
-            styleField(a, title, L.t(a, "Назва", "Название", "Title"));
+            // v18: single search field for title, author, "author title", or link
+            authorField = null;
+            styleField(a, title, L.t(a, "Книга, автор або посилання", "Книга, автор или ссылка", "Book, author, or link"));
             final ViewGroup row = (ViewGroup) title.getParent();
             TextView find = null;
             for (int i = 0; i < row.getChildCount(); i++) {
                 View v = row.getChildAt(i);
                 if (v instanceof TextView && !(v instanceof EditText)) find = (TextView) v;
             }
-            // Author field under the title field, inside the same column.
-            final EditText author = new EditText(a);
-            authorField = author;
-            styleField(a, author, L.t(a, "Автор", "Автор", "Author"));
-            author.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
-            author.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
-            LinearLayout col = Ui.column(a);
-            int idx = row.indexOfChild(title);
-            row.removeView(title);
-            col.addView(title, new LinearLayout.LayoutParams(-1, -2));
-            col.addView(author, Ui.lp(a, -1, -2, 0, 2, 0, 0));
-            row.addView(col, idx, new LinearLayout.LayoutParams(0, -2, 1.0f));
-            final TextView findBtn = find;
             findButton = find;
             focusSink = scroller;
             scroller.setFocusable(true);
             scroller.setFocusableInTouchMode(true);
-            View.OnTouchListener showCursor = new View.OnTouchListener() {
+            title.setOnTouchListener(new View.OnTouchListener() {
                 @Override public boolean onTouch(View v, android.view.MotionEvent ev) {
                     if (v instanceof EditText) ((EditText) v).setCursorVisible(true);
                     return false;
                 }
-            };
-            title.setOnTouchListener(showCursor);
-            author.setOnTouchListener(showCursor);
-            author.setOnEditorActionListener(new TextView.OnEditorActionListener() {
-                @Override
-                public boolean onEditorAction(TextView v, int id, KeyEvent ev) {
-                    try {
-                        if (findBtn != null) findBtn.performClick();
-                        InputMethodManager imm = (InputMethodManager) a.getSystemService("input_method");
-                        imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
-                    } catch (Throwable th) {
-                        Log.w("Ebx", "online author action", th);
-                    }
-                    return true;
-                }
             });
-            TextWatcher w = new TextWatcher() {
-                @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) { }
-                @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
-                @Override public void afterTextChanged(Editable s) {
-                    try {
-                        if (findBtn == null) return;
-                        String t = title.getText().toString();
-                        if (!LinksScreen.link(t) && t.trim().isEmpty() && !author().isEmpty()) {
-                            findBtn.setText(L.t(a, "Знайти", "Найти", "Find"));
-                        }
-                    } catch (Throwable ignored) {
-                    }
-                }
-            };
-            author.addTextChangedListener(w);
-            title.addTextChangedListener(w);
 
             // Remove the explanatory hint.
             for (int i = scroller.getChildCount() - 1; i >= 0; i--) {

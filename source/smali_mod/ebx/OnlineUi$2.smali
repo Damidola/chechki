@@ -3,12 +3,12 @@
 .source "OnlineUi.java"
 
 # interfaces
-.implements Landroid/widget/TextView$OnEditorActionListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OnlineUi;->install(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+    value = Lebx/OnlineUi;->sourcesEntry(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,22 +20,18 @@
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
-.field final synthetic val$findBtn:Landroid/widget/TextView;
-
 
 # direct methods
-.method constructor <init>(Landroid/widget/TextView;Landroid/app/Activity;)V
-    .registers 3
+.method constructor <init>(Landroid/app/Activity;)V
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 291
-    iput-object p1, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
-
-    iput-object p2, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
+    .line 370
+    iput-object p1, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,59 +40,32 @@
 
 
 # virtual methods
-.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
+.method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 295
+    .line 374
     :try_start_0
-    iget-object p2, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
+    iget-object p1, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
 
-    if-eqz p2, :cond_9
+    invoke-static {p1}, Lebx/Sources;->dialog(Landroid/app/Activity;)V
+    :try_end_5
+    .catchall {:try_start_0 .. :try_end_5} :catchall_6
 
-    iget-object p2, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
+    .line 377
+    goto :goto_e
 
-    invoke-virtual {p2}, Landroid/widget/TextView;->performClick()Z
-
-    .line 296
-    :cond_9
-    iget-object p2, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
-
-    const-string p3, "input_method"
-
-    invoke-virtual {p2, p3}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Landroid/view/inputmethod/InputMethodManager;
-
-    .line 297
-    invoke-virtual {p1}, Landroid/widget/TextView;->getWindowToken()Landroid/os/IBinder;
-
-    move-result-object p1
-
-    const/4 p3, 0x0
-
-    invoke-virtual {p2, p1, p3}, Landroid/view/inputmethod/InputMethodManager;->hideSoftInputFromWindow(Landroid/os/IBinder;I)Z
-    :try_end_1b
-    .catchall {:try_start_0 .. :try_end_1b} :catchall_1c
-
-    .line 300
-    goto :goto_24
-
-    .line 298
-    :catchall_1c
+    .line 375
+    :catchall_6
     move-exception p1
 
-    .line 299
-    const-string p2, "Ebx"
+    .line 376
+    const-string v0, "Ebx"
 
-    const-string p3, "online author action"
+    const-string v1, "sources entry"
 
-    invoke-static {p2, p3, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 301
-    :goto_24
-    const/4 p1, 0x1
-
-    return p1
+    .line 378
+    :goto_e
+    return-void
 .end method

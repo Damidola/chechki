@@ -39,7 +39,7 @@
         }
     .end annotation
 
-    .line 476
+    .line 484
     iput-object p1, p0, Lebx/ResultsUi$6;->val$cnt:[I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -52,7 +52,7 @@
 .method public compare(Ljava/lang/Integer;Ljava/lang/Integer;)I
     .registers 6
 
-    .line 478
+    .line 486
     iget-object v0, p0, Lebx/ResultsUi$6;->val$cnt:[I
 
     invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
@@ -91,7 +91,7 @@
 
     return p2
 
-    .line 479
+    .line 487
     :cond_24
     invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
@@ -109,7 +109,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 476
+    .line 484
     check-cast p1, Ljava/lang/Integer;
 
     check-cast p2, Ljava/lang/Integer;

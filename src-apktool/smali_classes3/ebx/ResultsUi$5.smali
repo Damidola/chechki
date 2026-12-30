@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 439
+    .line 447
     iput-object p1, p0, Lebx/ResultsUi$5;->val$list:Ljava/util/List;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .registers 4
 
-    .line 442
+    .line 450
     :try_start_0
     sget-boolean v0, Lebx/ResultsUi;->active:Z
 
@@ -69,7 +69,7 @@
 
     goto :goto_23
 
-    .line 443
+    .line 451
     :cond_16
     new-instance v0, Ljava/util/ArrayList;
 
@@ -79,31 +79,31 @@
 
     sput-object v0, Lebx/ResultsUi;->authorHits:Ljava/util/List;
 
-    .line 444
+    .line 452
     invoke-static {}, Lebx/ResultsUi;->buildChips()V
     :try_end_22
     .catchall {:try_start_0 .. :try_end_22} :catchall_24
 
-    .line 447
+    .line 455
     goto :goto_2c
 
-    .line 442
+    .line 450
     :cond_23
     :goto_23
     return-void
 
-    .line 445
+    .line 453
     :catchall_24
     move-exception v0
 
-    .line 446
+    .line 454
     const-string v1, "Ebx"
 
     const-string v2, "results authors"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 448
+    .line 456
     :goto_2c
     return-void
 .end method

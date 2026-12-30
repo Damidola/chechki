@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->publishAuthors(Lebx/Opds$Catalog;Ljava/util/List;)V
+    value = Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;IJ)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,27 +20,31 @@
     value = {
         "Ljava/lang/Object;",
         "Ljava/util/Comparator<",
-        "Lebx/OpdsSearch$AuthorHit;",
+        "Lebx/Opds$Entry;",
         ">;"
     }
 .end annotation
 
 
 # instance fields
-.field final synthetic val$i2:Ljava/util/IdentityHashMap;
+.field final synthetic val$fws:Ljava/util/List;
+
+.field final synthetic val$idx:Ljava/util/IdentityHashMap;
 
 
 # direct methods
-.method constructor <init>(Ljava/util/IdentityHashMap;)V
-    .registers 2
+.method constructor <init>(Ljava/util/List;Ljava/util/IdentityHashMap;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 819
-    iput-object p1, p0, Lebx/OpdsSearch$3;->val$i2:Ljava/util/IdentityHashMap;
+    .line 739
+    iput-object p1, p0, Lebx/OpdsSearch$3;->val$fws:Ljava/util/List;
+
+    iput-object p2, p0, Lebx/OpdsSearch$3;->val$idx:Ljava/util/IdentityHashMap;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -49,27 +53,53 @@
 
 
 # virtual methods
-.method public compare(Lebx/OpdsSearch$AuthorHit;Lebx/OpdsSearch$AuthorHit;)I
-    .registers 5
+.method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
+    .registers 6
 
-    .line 821
-    iget v0, p1, Lebx/OpdsSearch$AuthorHit;->count:I
+    .line 741
+    iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    iget v1, p2, Lebx/OpdsSearch$AuthorHit;->count:I
+    iget-object v1, p0, Lebx/OpdsSearch$3;->val$fws:Ljava/util/List;
 
-    if-eq v0, v1, :cond_c
+    invoke-static {v0, v1}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
-    iget p2, p2, Lebx/OpdsSearch$AuthorHit;->count:I
+    move-result v0
 
-    iget p1, p1, Lebx/OpdsSearch$AuthorHit;->count:I
+    iget-object v1, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    sub-int/2addr p2, p1
+    iget-object v2, p0, Lebx/OpdsSearch$3;->val$fws:Ljava/util/List;
 
-    return p2
+    invoke-static {v1, v2}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
-    .line 822
-    :cond_c
-    iget-object v0, p0, Lebx/OpdsSearch$3;->val$i2:Ljava/util/IdentityHashMap;
+    move-result v1
+
+    sub-int/2addr v0, v1
+
+    .line 742
+    if-eqz v0, :cond_14
+
+    return v0
+
+    .line 743
+    :cond_14
+    invoke-static {p1}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
+
+    move-result v0
+
+    invoke-static {p2}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
+
+    move-result v1
+
+    .line 744
+    if-eq v0, v1, :cond_20
+
+    sub-int/2addr v1, v0
+
+    return v1
+
+    .line 745
+    :cond_20
+    iget-object v0, p0, Lebx/OpdsSearch$3;->val$idx:Ljava/util/IdentityHashMap;
 
     invoke-virtual {v0, p1}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -81,7 +111,7 @@
 
     move-result p1
 
-    iget-object v0, p0, Lebx/OpdsSearch$3;->val$i2:Ljava/util/IdentityHashMap;
+    iget-object v0, p0, Lebx/OpdsSearch$3;->val$idx:Ljava/util/IdentityHashMap;
 
     invoke-virtual {v0, p2}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -101,12 +131,12 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 819
-    check-cast p1, Lebx/OpdsSearch$AuthorHit;
+    .line 739
+    check-cast p1, Lebx/Opds$Entry;
 
-    check-cast p2, Lebx/OpdsSearch$AuthorHit;
+    check-cast p2, Lebx/Opds$Entry;
 
-    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$3;->compare(Lebx/OpdsSearch$AuthorHit;Lebx/OpdsSearch$AuthorHit;)I
+    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$3;->compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
 
     move-result p1
 

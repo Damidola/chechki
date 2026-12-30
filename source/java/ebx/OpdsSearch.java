@@ -411,9 +411,9 @@ public final class OpdsSearch {
         Exception firstError = null;
         int ok = 0;
 
+        // v18: unified single-field search (handles title, author, surname, or "author title" together).
+        String q = !tq.isEmpty() ? tq : (!aq.isEmpty() ? aq : (query == null ? "" : query.trim()));
         if (!tq.isEmpty() && !aq.isEmpty()) {
-            // Combined: both Title and Author fields filled.
-            // Fast path: 1 title search filtered by both title and author.
             if (alive(sgen, deadline)) {
                 try {
                     List<Opds.Entry> b = titleBooks(cat, bookTmpl, tq, sgen, deadline);
@@ -425,7 +425,6 @@ public final class OpdsSearch {
                     if (firstError == null) firstError = e;
                 }
             }
-            // Fallback: search the author and scan their books for the title.
             if (out.isEmpty() && alive(sgen, deadline)) {
                 try {
                     authorBooksAll(cat, authorTmpl, authorIsOpt, aq, tq, out, seen, rawSink, sgen, deadline);
@@ -434,38 +433,28 @@ public final class OpdsSearch {
                     if (firstError == null) firstError = e;
                 }
             }
-        } else if (!aq.isEmpty()) {
-            // Author field only.
-            if (alive(sgen, deadline)) {
-                try {
-                    authorBooksAll(cat, authorTmpl, authorIsOpt, aq, "", out, seen, fsink, sgen, deadline);
-                    ok++;
-                } catch (Exception e) {
-                    if (firstError == null) firstError = e;
-                }
-            }
-            // If user typed "author title" into the Author field and no author matched, try combined split.
-            if (out.isEmpty() && words(aq).size() >= 2 && alive(sgen, deadline)) {
-                try {
-                    combinedSingleField(cat, bookTmpl, authorTmpl, authorIsOpt, aq, out, seen, rawSink, sgen, deadline);
-                    ok++;
-                } catch (Exception e) {
-                    if (firstError == null) firstError = e;
-                }
-            }
         } else {
-            // Title field only (or fallback query).
-            String q = tq.isEmpty() ? query : tq;
+            // 1. Fast author check: if one or more authors match ALL words of q (e.g. "ницше", "даль", "роальд даль"),
+            //    emit the top author's books + author chips immediately.
             if (alive(sgen, deadline)) {
+                try {
+                    authorBooksAll(cat, authorTmpl, authorIsOpt, q, "", out, seen, rawSink, sgen, deadline);
+                    ok++;
+                } catch (Exception e) {
+                    if (firstError == null) firstError = e;
+                }
+            }
+            // 2. Otherwise search books by title (e.g. "библия", "чарли и шоколадная фабрика").
+            if (out.isEmpty() && alive(sgen, deadline)) {
                 try {
                     List<Opds.Entry> b = titleBooks(cat, bookTmpl, q, sgen, deadline);
                     ok++;
-                    emit(out, seen, b, fsink);
+                    emit(out, seen, b, rawSink);
                 } catch (Exception e) {
                     if (firstError == null) firstError = e;
                 }
             }
-            // Combined "author title" typed in the single Title field (e.g. "даль матильда" / "даль матика").
+            // 3. If still empty and 2+ words (e.g. "даль матильда" / "даль матика"), split into author + title.
             if (out.isEmpty() && words(q).size() >= 2 && alive(sgen, deadline)) {
                 try {
                     combinedSingleField(cat, bookTmpl, authorTmpl, authorIsOpt, q, out, seen, rawSink, sgen, deadline);
@@ -563,6 +552,16 @@ public final class OpdsSearch {
 
     private static void emit(List<Opds.Entry> out, HashSet<String> seen, List<Opds.Entry> add, Sink sink) {
         if (add == null || add.isEmpty()) return;
+        // v18: keep single-author books ahead of multi-author anthologies (",") cheaply
+        ArrayList<Opds.Entry> ordered = new ArrayList<Opds.Entry>(add);
+        java.util.Collections.sort(ordered, new Comparator<Opds.Entry>() {
+            @Override public int compare(Opds.Entry a, Opds.Entry b) {
+                int ma = (a.author != null && a.author.contains(",")) ? 1 : 0;
+                int mb = (b.author != null && b.author.contains(",")) ? 1 : 0;
+                return ma - mb;
+            }
+        });
+        add = ordered;
         ArrayList<Opds.Entry> fresh = new ArrayList<Opds.Entry>();
         synchronized (out) {
             for (Opds.Entry e : add) {
@@ -748,7 +747,7 @@ public final class OpdsSearch {
         });
 
         int top = matched(authors.get(0).title, ws);
-        if (ws.size() >= 2 && titleFilter.isEmpty() && top < 2 * ws.size()) return;
+        if (titleFilter.isEmpty() && top < 2 * ws.size()) return;
         ArrayList<Opds.Entry> pick = new ArrayList<Opds.Entry>();
         for (Opds.Entry a : authors) {
             if (pick.size() >= MAX_AUTHORS9) break;

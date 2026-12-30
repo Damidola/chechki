@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 283
+    .line 272
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .registers 3
 
-    .line 285
+    .line 274
     instance-of p2, p1, Landroid/widget/EditText;
 
     if-eqz p2, :cond_a
@@ -43,7 +43,7 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/EditText;->setCursorVisible(Z)V
 
-    .line 286
+    .line 275
     :cond_a
     const/4 p1, 0x0
 
