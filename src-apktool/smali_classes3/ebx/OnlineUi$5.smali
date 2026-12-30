@@ -3,7 +3,7 @@
 .source "OnlineUi.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/widget/TextView$OnEditorActionListener;
 
 
 # annotations
@@ -18,24 +18,20 @@
 
 
 # instance fields
-.field final synthetic val$find:Landroid/widget/TextView;
-
-.field final synthetic val$last:[J
+.field final synthetic val$run:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>([JLandroid/widget/TextView;)V
-    .registers 3
+.method constructor <init>(Ljava/lang/Runnable;)V
+    .registers 2
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 484
-    iput-object p1, p0, Lebx/OnlineUi$5;->val$last:[J
-
-    iput-object p2, p0, Lebx/OnlineUi$5;->val$find:Landroid/widget/TextView;
+    .line 457
+    iput-object p1, p0, Lebx/OnlineUi$5;->val$run:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,47 +40,46 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 9
+.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
+    .registers 5
 
-    .line 486
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+    .line 460
+    const/4 p1, 0x1
 
-    move-result-wide v0
+    if-eqz p3, :cond_a
 
-    .line 487
-    iget-object v2, p0, Lebx/OnlineUi$5;->val$last:[J
+    :try_start_3
+    invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
 
-    const/4 v3, 0x0
+    move-result p2
 
-    aget-wide v4, v2, v3
+    if-eqz p2, :cond_a
 
-    sub-long v4, v0, v4
+    return p1
 
-    const-wide/16 v6, 0x190
+    .line 461
+    :cond_a
+    iget-object p2, p0, Lebx/OnlineUi$5;->val$run:Ljava/lang/Runnable;
 
-    cmp-long v2, v4, v6
+    invoke-interface {p2}, Ljava/lang/Runnable;->run()V
+    :try_end_f
+    .catchall {:try_start_3 .. :try_end_f} :catchall_10
 
-    if-gez v2, :cond_12
+    .line 464
+    goto :goto_18
 
-    return-void
+    .line 462
+    :catchall_10
+    move-exception p2
 
-    .line 488
-    :cond_12
-    iget-object v2, p0, Lebx/OnlineUi$5;->val$last:[J
+    .line 463
+    const-string p3, "Ebx"
 
-    aput-wide v0, v2, v3
+    const-string v0, "online enter"
 
-    .line 489
-    iget-object v0, p0, Lebx/OnlineUi$5;->val$find:Landroid/widget/TextView;
+    invoke-static {p3, v0, p2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    if-eqz v0, :cond_1f
-
-    iget-object v0, p0, Lebx/OnlineUi$5;->val$find:Landroid/widget/TextView;
-
-    invoke-virtual {v0}, Landroid/widget/TextView;->performClick()Z
-
-    .line 490
-    :cond_1f
-    return-void
+    .line 465
+    :goto_18
+    return p1
 .end method

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 392
+    .line 386
     iput-object p1, p0, Lebx/OnlineUi$2;->val$header:Landroid/view/View;
 
     iput-object p2, p0, Lebx/OnlineUi$2;->val$body:Landroid/widget/LinearLayout;
@@ -47,37 +47,37 @@
 .method public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
     .registers 8
 
-    .line 395
+    .line 389
     :try_start_0
     invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetLeft()I
 
     move-result p1
 
-    .line 396
+    .line 390
     invoke-virtual {p2}, Landroid/view/WindowInsets;->getSystemWindowInsetRight()I
 
     move-result v0
 
-    .line 398
+    .line 392
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v2, 0x1e
 
     if-lt v1, v2, :cond_1e
 
-    .line 399
+    .line 393
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
 
     move-result v1
 
-    .line 400
+    .line 394
     invoke-static {}, Landroid/view/WindowInsets$Type;->displayCutout()I
 
     move-result v2
 
     or-int/2addr v1, v2
 
-    .line 399
+    .line 393
     invoke-virtual {p2, v1}, Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets;
 
     move-result-object v1
@@ -86,13 +86,13 @@
 
     goto :goto_22
 
-    .line 402
+    .line 396
     :cond_1e
     invoke-virtual {p2}, Landroid/view/WindowInsets;->getStableInsetBottom()I
 
     move-result v1
 
-    .line 404
+    .line 398
     :goto_22
     iget-object v2, p0, Lebx/OnlineUi$2;->val$header:Landroid/view/View;
 
@@ -108,7 +108,7 @@
 
     invoke-virtual {v2, p1, v4, v0, v3}, Landroid/view/View;->setPadding(IIII)V
 
-    .line 405
+    .line 399
     :cond_30
     iget-object v2, p0, Lebx/OnlineUi$2;->val$body:Landroid/widget/LinearLayout;
 
@@ -116,21 +116,21 @@
     :try_end_35
     .catchall {:try_start_0 .. :try_end_35} :catchall_36
 
-    .line 408
+    .line 402
     goto :goto_3e
 
-    .line 406
+    .line 400
     :catchall_36
     move-exception p1
 
-    .line 407
+    .line 401
     const-string v0, "Ebx"
 
     const-string v1, "online insets"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 409
+    .line 403
     :goto_3e
     invoke-virtual {p2}, Landroid/view/WindowInsets;->consumeSystemWindowInsets()Landroid/view/WindowInsets;
 

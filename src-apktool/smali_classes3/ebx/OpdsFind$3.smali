@@ -52,7 +52,7 @@
         }
     .end annotation
 
-    .line 145
+    .line 163
     iput-object p1, p0, Lebx/OpdsFind$3;->val$app:Landroid/content/Context;
 
     iput-object p2, p0, Lebx/OpdsFind$3;->val$cat:Lebx/Opds$Catalog;
@@ -82,7 +82,7 @@
         }
     .end annotation
 
-    .line 145
+    .line 163
     invoke-virtual {p0}, Lebx/OpdsFind$3;->call()Ljava/util/List;
 
     move-result-object v0
@@ -107,7 +107,7 @@
         }
     .end annotation
 
-    .line 148
+    .line 166
     iget-object v0, p0, Lebx/OpdsFind$3;->val$app:Landroid/content/Context;
 
     iget-object v1, p0, Lebx/OpdsFind$3;->val$cat:Lebx/Opds$Catalog;

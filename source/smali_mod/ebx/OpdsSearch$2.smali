@@ -1,11 +1,14 @@
 .class Lebx/OpdsSearch$2;
-.super Ljava/util/LinkedHashMap;
+.super Ljava/lang/Object;
 .source "OpdsSearch.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lebx/OpdsSearch;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lebx/OpdsSearch;->searchCore(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;IZ)Ljava/util/List;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -13,56 +16,69 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/util/LinkedHashMap<",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        ">;"
-    }
-.end annotation
+
+# instance fields
+.field final synthetic val$app:Landroid/content/Context;
+
+.field final synthetic val$cat:Lebx/Opds$Catalog;
+
+.field final synthetic val$q:Ljava/lang/String;
+
+.field final synthetic val$sgen:I
 
 
 # direct methods
-.method constructor <init>()V
-    .registers 1
+.method constructor <init>(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;I)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 627
-    invoke-direct {p0}, Ljava/util/LinkedHashMap;-><init>()V
+    .line 776
+    iput-object p1, p0, Lebx/OpdsSearch$2;->val$app:Landroid/content/Context;
+
+    iput-object p2, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
+
+    iput-object p3, p0, Lebx/OpdsSearch$2;->val$q:Ljava/lang/String;
+
+    iput p4, p0, Lebx/OpdsSearch$2;->val$sgen:I
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method protected removeEldestEntry(Ljava/util/Map$Entry;)Z
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/Map$Entry<",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            ">;)Z"
-        }
-    .end annotation
+.method public run()V
+    .registers 7
 
-    .line 628
-    invoke-virtual {p0}, Lebx/OpdsSearch$2;->size()I
+    .line 778
+    :try_start_0
+    iget-object v0, p0, Lebx/OpdsSearch$2;->val$app:Landroid/content/Context;
 
-    move-result p1
+    iget-object v1, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
 
-    const/16 v0, 0x12c
+    iget-object v2, p0, Lebx/OpdsSearch$2;->val$q:Ljava/lang/String;
 
-    if-le p1, v0, :cond_a
+    iget v4, p0, Lebx/OpdsSearch$2;->val$sgen:I
 
-    const/4 p1, 0x1
+    const/4 v5, 0x1
 
-    goto :goto_b
+    const/4 v3, 0x0
 
-    :cond_a
-    const/4 p1, 0x0
+    invoke-static/range {v0 .. v5}, Lebx/OpdsSearch;->-$$Nest$smsearchCore(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;IZ)Ljava/util/List;
+    :try_end_d
+    .catchall {:try_start_0 .. :try_end_d} :catchall_e
 
-    :goto_b
-    return p1
+    goto :goto_f
+
+    :catchall_e
+    move-exception v0
+
+    .line 779
+    :goto_f
+    return-void
 .end method

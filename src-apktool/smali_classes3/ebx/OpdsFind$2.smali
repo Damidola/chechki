@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 112
+    .line 130
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public run()V
     .registers 6
 
-    .line 120
+    .line 138
     :try_start_0
     const-class v0, Lebx/OpdsFind;
 
@@ -40,7 +40,7 @@
     :try_end_3
     .catchall {:try_start_0 .. :try_end_3} :catchall_4e
 
-    .line 121
+    .line 139
     :try_start_3
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetcurGen()I
 
@@ -64,29 +64,29 @@
 
     goto :goto_49
 
-    .line 122
+    .line 140
     :cond_18
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetcurState()Landroid/widget/TextView;
 
     move-result-object v1
 
-    .line 123
+    .line 141
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetfreeDone()Z
 
     move-result v2
 
-    .line 124
+    .line 142
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetfreeEmpty()Z
 
-    .line 125
+    .line 143
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetfreeMsg()Ljava/lang/String;
 
-    .line 126
+    .line 144
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetshown()I
 
     move-result v3
 
-    .line 127
+    .line 145
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetpending()I
 
     move-result v4
@@ -100,19 +100,19 @@
     :cond_32
     const/4 v4, 0x0
 
-    .line 128
+    .line 146
     :goto_33
     monitor-exit v0
     :try_end_34
     .catchall {:try_start_3 .. :try_end_34} :catchall_4b
 
-    .line 129
+    .line 147
     const/16 v0, 0x8
 
     :try_start_36
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 130
+    .line 148
     if-nez v4, :cond_48
 
     if-nez v2, :cond_45
@@ -130,11 +130,11 @@
     :try_end_48
     .catchall {:try_start_36 .. :try_end_48} :catchall_4e
 
-    .line 133
+    .line 151
     :cond_48
     goto :goto_56
 
-    .line 121
+    .line 139
     :cond_49
     :goto_49
     :try_start_49
@@ -142,7 +142,7 @@
 
     return-void
 
-    .line 128
+    .line 146
     :catchall_4b
     move-exception v1
 
@@ -155,18 +155,18 @@
     :try_end_4e
     .catchall {:try_start_4d .. :try_end_4e} :catchall_4e
 
-    .line 131
+    .line 149
     :catchall_4e
     move-exception v0
 
-    .line 132
+    .line 150
     const-string v1, "Ebx"
 
     const-string v2, "opds find state"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 134
+    .line 152
     :goto_56
     return-void
 .end method

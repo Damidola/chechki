@@ -151,21 +151,8 @@ public final class Opds {
         return s;
     }
 
-    /** v26: active feed/text connections so cancelActive() can abort stale hanging sockets immediately. */
-    private static final java.util.Set<HttpURLConnection> ACTIVE_CONNS =
-            Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<HttpURLConnection, Boolean>());
     private static final java.util.concurrent.ConcurrentHashMap<String, Long> WARMED =
             new java.util.concurrent.ConcurrentHashMap<String, Long>();
-
-    static void abortActive() {
-        try {
-            ArrayList<HttpURLConnection> list = new ArrayList<HttpURLConnection>(ACTIVE_CONNS);
-            ACTIVE_CONNS.clear();
-            for (HttpURLConnection c : list) {
-                try { c.disconnect(); } catch (Throwable ignored) {}
-            }
-        } catch (Throwable ignored) {}
-    }
 
     /** v26: pre-warm DNS + TCP + TLS keep-alive connection when Online Book screen opens. */
     public static void warm(final Context app) {
@@ -322,7 +309,6 @@ public final class Opds {
                 in.close();
             }
         } finally {
-            ACTIVE_CONNS.remove(conn);
             if (!ok) {
                 try { conn.disconnect(); } catch (Throwable ignored) {}
             }
@@ -355,18 +341,15 @@ public final class Opds {
                 String enc = Base64.encodeToString(cred.getBytes("UTF-8"), Base64.NO_WRAP);
                 conn.setRequestProperty("Authorization", "Basic " + enc);
             }
-            if (!isDownload) ACTIVE_CONNS.add(conn);
             int code;
             try {
                 code = conn.getResponseCode();
             } catch (IOException ioe) {
-                if (!isDownload) ACTIVE_CONNS.remove(conn);
                 try { conn.disconnect(); } catch (Throwable ignored) {}
                 throw ioe;
             }
             if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
                 String loc = conn.getHeaderField("Location");
-                if (!isDownload) ACTIVE_CONNS.remove(conn);
                 conn.disconnect();
                 if (loc == null || loc.isEmpty()) {
                     throw new IOException("HTTP " + code);
@@ -375,7 +358,6 @@ public final class Opds {
                 continue;
             }
             if (code < 200 || code >= 300) {
-                if (!isDownload) ACTIVE_CONNS.remove(conn);
                 conn.disconnect();
                 throw new IOException("HTTP " + code);
             }
@@ -415,7 +397,6 @@ public final class Opds {
                 in.close();
             }
         } finally {
-            ACTIVE_CONNS.remove(conn);
             if (!ok) {
                 try { conn.disconnect(); } catch (Throwable ignored) {}
             }

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->emit(Ljava/util/List;Ljava/util/HashSet;Ljava/util/List;Lebx/OpdsSearch$Sink;)V
+    value = Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;IJ)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,11 +26,26 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$fws:Ljava/util/List;
 
-    .line 1253
+.field final synthetic val$idx:Ljava/util/IdentityHashMap;
+
+
+# direct methods
+.method constructor <init>(Ljava/util/List;Ljava/util/IdentityHashMap;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 1442
+    iput-object p1, p0, Lebx/OpdsSearch$7;->val$fws:Ljava/util/List;
+
+    iput-object p2, p0, Lebx/OpdsSearch$7;->val$idx:Ljava/util/IdentityHashMap;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -39,56 +54,76 @@
 
 # virtual methods
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
-    .registers 7
+    .registers 6
 
-    .line 1255
-    iget-object v0, p1, Lebx/Opds$Entry;->author:Ljava/lang/String;
+    .line 1444
+    iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    const/4 v1, 0x1
+    iget-object v1, p0, Lebx/OpdsSearch$7;->val$fws:Ljava/util/List;
 
-    const-string v2, ","
+    invoke-static {v0, v1}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
-    const/4 v3, 0x0
+    move-result v0
 
-    if-eqz v0, :cond_12
+    iget-object v1, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    iget-object p1, p1, Lebx/Opds$Entry;->author:Ljava/lang/String;
+    iget-object v2, p0, Lebx/OpdsSearch$7;->val$fws:Ljava/util/List;
 
-    invoke-virtual {p1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-static {v1, v2}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
+
+    move-result v1
+
+    sub-int/2addr v0, v1
+
+    .line 1445
+    if-eqz v0, :cond_14
+
+    return v0
+
+    .line 1446
+    :cond_14
+    invoke-static {p1}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
+
+    move-result v0
+
+    invoke-static {p2}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
+
+    move-result v1
+
+    .line 1447
+    if-eq v0, v1, :cond_20
+
+    sub-int/2addr v1, v0
+
+    return v1
+
+    .line 1448
+    :cond_20
+    iget-object v0, p0, Lebx/OpdsSearch$7;->val$idx:Ljava/util/IdentityHashMap;
+
+    invoke-virtual {v0, p1}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Integer;
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
     move-result p1
 
-    if-eqz p1, :cond_12
+    iget-object v0, p0, Lebx/OpdsSearch$7;->val$idx:Ljava/util/IdentityHashMap;
 
-    move p1, v1
+    invoke-virtual {v0, p2}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_13
+    move-result-object p2
 
-    :cond_12
-    move p1, v3
+    check-cast p2, Ljava/lang/Integer;
 
-    .line 1256
-    :goto_13
-    iget-object v0, p2, Lebx/Opds$Entry;->author:Ljava/lang/String;
-
-    if-eqz v0, :cond_20
-
-    iget-object p2, p2, Lebx/Opds$Entry;->author:Ljava/lang/String;
-
-    invoke-virtual {p2, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
     move-result p2
 
-    if-eqz p2, :cond_20
-
-    goto :goto_21
-
-    :cond_20
-    move v1, v3
-
-    .line 1257
-    :goto_21
-    sub-int/2addr p1, v1
+    sub-int/2addr p1, p2
 
     return p1
 .end method
@@ -96,7 +131,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 1253
+    .line 1442
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;

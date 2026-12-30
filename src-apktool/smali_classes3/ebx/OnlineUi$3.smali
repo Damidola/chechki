@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 425
+    .line 419
     iput-object p1, p0, Lebx/OnlineUi$3;->val$field:Landroid/widget/EditText;
 
     iput-object p2, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 5
 
-    .line 428
+    .line 422
     :try_start_0
     iget-object v0, p0, Lebx/OnlineUi$3;->val$field:Landroid/widget/EditText;
 
@@ -55,12 +55,12 @@
 
     move-result v0
 
-    .line 429
+    .line 423
     if-gtz v0, :cond_9
 
     return-void
 
-    .line 430
+    .line 424
     :cond_9
     iget-object v1, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
 
@@ -74,7 +74,7 @@
 
     move-result v1
 
-    .line 431
+    .line 425
     iget-object v2, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
 
     invoke-virtual {v2}, Landroid/widget/TextView;->getContext()Landroid/content/Context;
@@ -87,12 +87,12 @@
 
     move-result v2
 
-    .line 432
+    .line 426
     if-ge v0, v1, :cond_24
 
     move v0, v1
 
-    .line 433
+    .line 427
     :cond_24
     if-le v0, v2, :cond_27
 
@@ -101,7 +101,7 @@
     :cond_27
     move v2, v0
 
-    .line 434
+    .line 428
     :goto_28
     iget-object v0, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
 
@@ -109,32 +109,32 @@
 
     move-result-object v0
 
-    .line 435
+    .line 429
     if-eqz v0, :cond_3b
 
     iget v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
     if-eq v1, v2, :cond_3b
 
-    .line 436
+    .line 430
     iput v2, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
 
-    .line 437
+    .line 431
     iget-object v1, p0, Lebx/OnlineUi$3;->val$find:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
     :try_end_3b
     .catchall {:try_start_0 .. :try_end_3b} :catchall_3c
 
-    .line 440
+    .line 434
     :cond_3b
     goto :goto_3d
 
-    .line 439
+    .line 433
     :catchall_3c
     move-exception v0
 
-    .line 441
+    .line 435
     :goto_3d
     return-void
 .end method

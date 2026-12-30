@@ -26,15 +26,15 @@
 .method private constructor <init>()V
     .registers 2
 
-    .line 619
+    .line 539
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 621
+    .line 541
     const-string v0, ""
 
     iput-object v0, p0, Lebx/OpdsSearch$TitleProbe;->next:Ljava/lang/String;
 
-    .line 622
+    .line 542
     iput-object v0, p0, Lebx/OpdsSearch$TitleProbe;->query:Ljava/lang/String;
 
     return-void

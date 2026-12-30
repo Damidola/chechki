@@ -343,77 +343,8 @@ public final class OpdsSearch {
     // v17: generation counter so downloads or a new search stop background fetches immediately.
     private static final java.util.concurrent.atomic.AtomicInteger SEARCH_GEN = new java.util.concurrent.atomic.AtomicInteger();
 
-    private static volatile String PREFETCH_Q = "";
-    private static volatile Future<?> PREFETCH_FUT = null;
-    private static final Object PREFETCH_LOCK = new Object();
-
-    private static String normQ(String q) {
-        return q == null ? "" : q.toLowerCase(Locale.ROOT).replace('\u0451', '\u0435').trim();
-    }
-
     public static void cancelActive() {
         SEARCH_GEN.incrementAndGet();
-        synchronized (PREFETCH_LOCK) {
-            if (PREFETCH_FUT != null) {
-                PREFETCH_FUT.cancel(true);
-                PREFETCH_FUT = null;
-                PREFETCH_Q = "";
-            }
-        }
-        Opds.abortActive();
-    }
-
-    /** v26: cancel active search unless an identical speculative prefetch is already in flight. */
-    public static void cancelActiveFor(String query) {
-        String nq = normQ(query);
-        boolean keepPrefetch = false;
-        synchronized (PREFETCH_LOCK) {
-            if (!nq.isEmpty() && nq.equals(PREFETCH_Q) && PREFETCH_FUT != null && !PREFETCH_FUT.isDone()) {
-                keepPrefetch = true;
-            } else if (PREFETCH_FUT != null) {
-                PREFETCH_FUT.cancel(true);
-                PREFETCH_FUT = null;
-                PREFETCH_Q = "";
-            }
-        }
-        if (!keepPrefetch) {
-            SEARCH_GEN.incrementAndGet();
-            Opds.abortActive();
-        }
-    }
-
-    /** v26: speculative single-in-flight prefetch while the user types (populates disk cache silently). */
-    public static void prefetch(final Context app, final String query) {
-        try {
-            if (app == null || Net.off()) return;
-            final String q = query == null ? "" : query.trim();
-            final String nq = normQ(q);
-            if (nq.length() < 3) return;
-            synchronized (PREFETCH_LOCK) {
-                if (nq.equals(PREFETCH_Q) && PREFETCH_FUT != null && !PREFETCH_FUT.isDone()) return;
-                if (PREFETCH_FUT != null) {
-                    PREFETCH_FUT.cancel(true);
-                    PREFETCH_FUT = null;
-                }
-                PREFETCH_Q = nq;
-                final int pgen = SEARCH_GEN.incrementAndGet();
-                PREFETCH_FUT = POOL.submit(new Runnable() {
-                    @Override public void run() {
-                        try {
-                            for (Opds.Catalog cat : Opds.list(app)) {
-                                if (!Sources.catalog(app, cat.id)) continue;
-                                if (pgen != SEARCH_GEN.get()) return;
-                                if (loadCached(app, cat, q, null, null) != null) continue;
-                                Opds.trace("prefetch q=\"" + q + "\"");
-                                searchCore(app, cat, q, null, pgen, true);
-                            }
-                        } catch (Throwable ignored) {
-                        }
-                    }
-                });
-            }
-        } catch (Throwable ignored) {
-        }
     }
 
     private static boolean alive(int sgen, long deadline) {
@@ -587,18 +518,7 @@ public final class OpdsSearch {
     private static String fetchAuthorPage0(Opds.Catalog cat, String url, List<Opds.Entry> authors, HashSet<String> aseen,
                                            int sgen, long deadline) throws Exception {
         if (!alive(sgen, deadline)) return "";
-        Opds.Feed f;
-        try {
-            f = Opds.fetchFeed(cat, url);
-        } catch (Exception first) {
-            int[] retried = AUTHOR_RETRIES.get();
-            if ((retried != null && retried[0] > 0) || sgen != SEARCH_GEN.get()
-                    || System.currentTimeMillis() >= deadline + 10000L) throw first;
-            if (retried != null) retried[0]++;
-            Opds.trace("author-retry " + Opds.safeUrl(url) + " " + Opds.errDesc(first));
-            Log.w("Ebx", "opds author search retry " + Opds.errDesc(first));
-            f = Opds.fetchFeed(cat, url);
-        }
+        Opds.Feed f = Opds.fetchFeed(cat, url);
         boolean menu = false;
         for (Opds.Entry e : f.entries) if (isMenuEntry(e)) menu = true;
         if (menu) {
@@ -820,29 +740,7 @@ public final class OpdsSearch {
      * - Defers extra author pages and secondary authors to the background.
      */
     public static List<Opds.Entry> search(final Context app, final Opds.Catalog cat, final String query, final Sink sink) throws Exception {
-        final int sgen = SEARCH_GEN.get();
-        final String tq = OnlineUi.titleQ();
-        final String aq = OnlineUi.authorQ();
-        final String q = !tq.isEmpty() ? tq : (!aq.isEmpty() ? aq : (query == null ? "" : query.trim()));
-
-        // v26: if a speculative prefetch for this exact query is already in flight, join it!
-        if ((tq.isEmpty() || aq.isEmpty()) && !q.isEmpty()) {
-            Future<?> pf = null;
-            String nq = normQ(q);
-            synchronized (PREFETCH_LOCK) {
-                if (nq.equals(PREFETCH_Q) && PREFETCH_FUT != null) {
-                    pf = PREFETCH_FUT;
-                }
-            }
-            if (pf != null && !pf.isDone()) {
-                try {
-                    Opds.trace("join-prefetch q=\"" + q + "\"");
-                    pf.get(18000L, TimeUnit.MILLISECONDS);
-                } catch (Throwable ignored) {
-                }
-            }
-        }
-        return searchCore(app, cat, query, sink, sgen, false);
+        return searchCore(app, cat, query, sink, SEARCH_GEN.get(), false);
     }
 
     private static List<Opds.Entry> searchCore(final Context app, final Opds.Catalog cat, final String query,
@@ -946,118 +844,193 @@ public final class OpdsSearch {
         } else {
             final List<String> ws = words(q);
             final int rawWords = q.isEmpty() ? 0 : q.trim().split("\\s+").length;
-            if (rawWords > 1) AUTHOR_RETRIES.set(new int[]{1});
             final String fBookTmpl = bookTmpl;
             final String fAuthorTmpl = authorTmpl;
             final boolean fAuthorIsOpt = authorIsOpt;
+            final long AUTHOR_HEADSTART_MS = 3000L;
 
-            // v26: for 1-2 word queries, run ONLY the author probe first (no competing title request on the server).
-            // For 3+ word queries (almost always book titles, including short words like "и"), start title search in parallel.
-            Future<List<Opds.Entry>> titleFut = null;
+            final Object raceLock = new Object();
+            final AuthorProbe ap = new AuthorProbe();
+            final ArrayList<Opds.Entry> pick = new ArrayList<Opds.Entry>();
+            final boolean[] authorDone = new boolean[]{false};
+            final boolean[] titleStarted = new boolean[]{false};
+            final boolean[] titleDone = new boolean[]{false};
+            final List<Opds.Entry>[] titleRes = new List[1];
+            final Exception[] titleErr = new Exception[1];
             final TitleProbe titleProbe = new TitleProbe();
-            if (alive(sgen, deadline) && !q.isEmpty() && rawWords >= 3) {
-                titleFut = POOL.submit(new Callable<List<Opds.Entry>>() {
-                    @Override public List<Opds.Entry> call() throws Exception {
-                        TITLE_PROBE.set(titleProbe);
-                        CUR_TQ.set(tq);
+
+            final Runnable startTitle = new Runnable() {
+                @Override public void run() {
+                    synchronized (raceLock) {
+                        if (titleStarted[0] || q.isEmpty() || !alive(sgen, deadline)) return;
+                        titleStarted[0] = true;
+                    }
+                    POOL.execute(new Runnable() {
+                        @Override public void run() {
+                            TITLE_PROBE.set(titleProbe);
+                            CUR_TQ.set(tq);
+                            try {
+                                List<Opds.Entry> res = titleBooks(cat, fBookTmpl, q, sgen, deadline);
+                                synchronized (raceLock) {
+                                    titleRes[0] = res;
+                                    titleDone[0] = true;
+                                    raceLock.notifyAll();
+                                }
+                            } catch (Exception e) {
+                                synchronized (raceLock) {
+                                    titleErr[0] = e;
+                                    titleDone[0] = true;
+                                    raceLock.notifyAll();
+                                }
+                            } finally {
+                                TITLE_PROBE.remove();
+                                CUR_TQ.remove();
+                            }
+                        }
+                    });
+                }
+            };
+
+            // Start author probe on POOL so it never blocks the 2.5s title fallback.
+            if (!ws.isEmpty() && alive(sgen, deadline)) {
+                POOL.execute(new Runnable() {
+                    @Override public void run() {
+                        HashSet<String> aseen = new HashSet<String>();
                         try {
-                            return titleBooks(cat, fBookTmpl, q, sgen, deadline);
+                            if (ws.size() == 1) {
+                                try {
+                                    ap.nextUrl = fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, q), ap.authors, aseen, sgen, deadline);
+                                    ap.any = true;
+                                } catch (Exception e) {
+                                    ap.err = e;
+                                }
+                            } else if (ws.size() == 2 && rawWords <= 2) {
+                                String[] tries = new String[]{ws.get(1), ws.get(0)};
+                                for (int ti = 0; ti < tries.length && alive(sgen, deadline); ti++) {
+                                    if (ti == 1 && tries[1].equals(tries[0])) continue;
+                                    try {
+                                        fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, tries[ti]), ap.authors, aseen, sgen, deadline);
+                                        ap.any = true;
+                                    } catch (Exception e) {
+                                        if (ap.err == null) ap.err = e;
+                                    }
+                                    int bb = 0;
+                                    for (Opds.Entry a : ap.authors) bb = Math.max(bb, matched(a.title, ws));
+                                    if (bb >= 2 * ws.size()) break;
+                                }
+                                if (ap.authors.isEmpty() && alive(sgen, deadline)) {
+                                    try {
+                                        fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, q), ap.authors, aseen, sgen, deadline);
+                                        ap.any = true;
+                                    } catch (Exception e) {
+                                        if (ap.err == null) ap.err = e;
+                                    }
+                                }
+                            } else {
+                                try {
+                                    fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, q), ap.authors, aseen, sgen, deadline);
+                                    ap.any = true;
+                                } catch (Exception e) {
+                                    ap.err = e;
+                                }
+                            }
+                            if (!ap.authors.isEmpty() && !ws.isEmpty()) {
+                                final java.util.IdentityHashMap<Opds.Entry, Integer> idx = new java.util.IdentityHashMap<Opds.Entry, Integer>();
+                                for (int i = 0; i < ap.authors.size(); i++) idx.put(ap.authors.get(i), i);
+                                java.util.Collections.sort(ap.authors, new Comparator<Opds.Entry>() {
+                                    @Override public int compare(Opds.Entry a, Opds.Entry b) {
+                                        int d = matched(b.title, ws) - matched(a.title, ws);
+                                        if (d != 0) return d;
+                                        int ca = summaryCount(a), cb = summaryCount(b);
+                                        if (ca != cb) return cb - ca;
+                                        return idx.get(a) - idx.get(b);
+                                    }
+                                });
+                                int top = matched(ap.authors.get(0).title, ws);
+                                if (top >= 2 * ws.size()) {
+                                    for (Opds.Entry a : ap.authors) {
+                                        if (pick.size() >= MAX_AUTHORS9) break;
+                                        if (matched(a.title, ws) < top) break;
+                                        pick.add(a);
+                                    }
+                                }
+                            }
                         } finally {
-                            TITLE_PROBE.remove();
-                            CUR_TQ.remove();
+                            synchronized (raceLock) {
+                                authorDone[0] = true;
+                                raceLock.notifyAll();
+                            }
                         }
                     }
                 });
+            } else {
+                authorDone[0] = true;
             }
 
-            // Author probe (runs concurrently with titleFut):
-            // - 1 word: page 0 only (defer page 1 to background)
-            // - 2 words: try last word first (surname in "First Last"), then first word ("Last First")
-            // - 3+ words: single full-query check (most 3+ word queries are book titles)
-            AuthorProbe ap = new AuthorProbe();
-            HashSet<String> aseen = new HashSet<String>();
-            if (!ws.isEmpty() && alive(sgen, deadline)) {
-                if (ws.size() == 1) {
-                    try {
-                        ap.nextUrl = fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, q), ap.authors, aseen, sgen, deadline);
-                        ap.any = true;
-                    } catch (Exception e) {
-                        ap.err = e;
+            // 3+ word queries are almost always book titles -> start title search immediately alongside author probe.
+            if (rawWords >= 3) {
+                startTitle.run();
+            }
+
+            // Give author probe up to AUTHOR_HEADSTART_MS (2.5s) before firing title fallback for 1-2 word queries.
+            long headUntil = searchT0 + AUTHOR_HEADSTART_MS;
+            synchronized (raceLock) {
+                while (!authorDone[0] && alive(sgen, deadline)) {
+                    if (rawWords >= 3 && titleDone[0] && titleRes[0] != null && !titleRes[0].isEmpty()
+                            && System.currentTimeMillis() >= searchT0 + 1200L) {
+                        break;
                     }
-                } else if (ws.size() == 2 && rawWords <= 2) {
-                    String[] tries = new String[]{ws.get(1), ws.get(0)};
-                    for (int ti = 0; ti < tries.length && alive(sgen, deadline); ti++) {
-                        if (ti == 1 && tries[1].equals(tries[0])) continue;
-                        try {
-                            fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, tries[ti]), ap.authors, aseen, sgen, deadline);
-                            ap.any = true;
-                        } catch (Exception e) {
-                            if (ap.err == null) ap.err = e;
+                    long wait = headUntil - System.currentTimeMillis();
+                    if (wait <= 0) break;
+                    try { raceLock.wait(Math.min(wait, 250L)); } catch (InterruptedException ignored) { break; }
+                }
+            }
+
+            boolean authorWon;
+            synchronized (raceLock) {
+                authorWon = authorDone[0] && !pick.isEmpty();
+            }
+
+            if (!authorWon && !q.isEmpty() && alive(sgen, deadline)) {
+                if (!titleStarted[0]) {
+                    if (!authorDone[0]) Opds.trace("title-fallback-start " + (System.currentTimeMillis() - searchT0) + "ms");
+                    startTitle.run();
+                }
+                // Wait for whichever produces results first: author match or non-empty title results (or both done).
+                synchronized (raceLock) {
+                    while (alive(sgen, deadline)) {
+                        if (authorDone[0] && !pick.isEmpty()) {
+                            authorWon = true;
+                            break;
                         }
-                        int bb = 0;
-                        for (Opds.Entry a : ap.authors) bb = Math.max(bb, matched(a.title, ws));
-                        if (bb >= 2 * ws.size()) break;
-                    }
-                    if (ap.authors.isEmpty() && alive(sgen, deadline)) {
-                        try {
-                            fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, q), ap.authors, aseen, sgen, deadline);
-                            ap.any = true;
-                        } catch (Exception e) {
-                            if (ap.err == null) ap.err = e;
+                        if (titleDone[0]) {
+                            boolean hasTitleBooks = titleRes[0] != null && !titleRes[0].isEmpty();
+                            if (hasTitleBooks || authorDone[0]) break;
                         }
-                    }
-                } else {
-                    try {
-                        fetchAuthorPage0(cat, authorUrl(fAuthorTmpl, fAuthorIsOpt, q), ap.authors, aseen, sgen, deadline);
-                        ap.any = true;
-                    } catch (Exception e) {
-                        ap.err = e;
+                        long rem = deadline - System.currentTimeMillis();
+                        if (rem <= 0) break;
+                        try { raceLock.wait(Math.min(rem, 250L)); } catch (InterruptedException ignored) { break; }
                     }
                 }
             }
+
             if (ap.any) ok++;
             else if (ap.err != null && firstError == null) firstError = ap.err;
 
-            // Rank authors: matched words DESC, summary book count DESC, original order ASC.
-            ArrayList<Opds.Entry> pick = new ArrayList<Opds.Entry>();
-            if (!ap.authors.isEmpty() && !ws.isEmpty()) {
-                final java.util.IdentityHashMap<Opds.Entry, Integer> idx = new java.util.IdentityHashMap<Opds.Entry, Integer>();
-                for (int i = 0; i < ap.authors.size(); i++) idx.put(ap.authors.get(i), i);
-                java.util.Collections.sort(ap.authors, new Comparator<Opds.Entry>() {
-                    @Override public int compare(Opds.Entry a, Opds.Entry b) {
-                        int d = matched(b.title, ws) - matched(a.title, ws);
-                        if (d != 0) return d;
-                        int ca = summaryCount(a), cb = summaryCount(b);
-                        if (ca != cb) return cb - ca;
-                        return idx.get(a) - idx.get(b);
-                    }
-                });
-                int top = matched(ap.authors.get(0).title, ws);
-                if (top >= 2 * ws.size()) {
-                    for (Opds.Entry a : ap.authors) {
-                        if (pick.size() >= MAX_AUTHORS9) break;
-                        if (matched(a.title, ws) < top) break;
-                        pick.add(a);
-                    }
-                }
-            }
-
-            if (!pick.isEmpty()) {
-                // Exact author match! Cancel title search and fetch ONLY the top author's page 1.
-                titleProbe.discarded = true;
-                if (titleFut != null) titleFut.cancel(true);
+            if (authorWon) {
                 Opds.trace("pick=" + pick.size() + " top=" + pick.get(0).title + " (" + summaryCount(pick.get(0)) + ")");
-                if (silent && pick.size() > 1) silentAuthors = pick;
-                if (!silent && pick.size() > 1) {
-                    try { publishAuthors(cat, pick); } catch (Throwable th) { Log.w("Ebx", "opds author chips " + Opds.errDesc(th)); }
+                titleProbe.discarded = true;
+                if (pick.size() > 1) {
+                    if (silent) silentAuthors = new ArrayList<Opds.Entry>(pick);
+                    else publishAuthors(cat, pick);
                 }
-                boolean allowMore = (pick.size() == 1);
-                long authorDeadline = Math.max(deadline, System.currentTimeMillis() + 12000L);
-                resetMore(cat);
+                boolean allowMore = (pick.size() == 1 || summaryCount(pick.get(0)) >= 16);
                 Throwable[] lastErr = new Throwable[1];
                 HashSet<String> failedUrls = new HashSet<String>();
-                List<Opds.Entry> b = authorBooks9(cat, pick.get(0), "", allowMore, sgen, authorDeadline, lastErr, failedUrls);
-                if (b.isEmpty() && sgen == SEARCH_GEN.get()) {
+                List<Opds.Entry> b = authorBooks9(cat, pick.get(0), "", allowMore, sgen, deadline, lastErr, failedUrls);
+                boolean timedOut = lastErr[0] instanceof java.net.SocketTimeoutException
+                        || (lastErr[0] != null && lastErr[0].getCause() instanceof java.net.SocketTimeoutException);
+                if (b.isEmpty() && !timedOut && sgen == SEARCH_GEN.get()) {
                     try { Thread.sleep(350L); } catch (InterruptedException ignored) { }
                     if (sgen == SEARCH_GEN.get()) {
                         Opds.trace("author-books retry " + Opds.safeUrl(pick.get(0).navUrl));
@@ -1068,10 +1041,27 @@ public final class OpdsSearch {
                     emit(out, seen, b, rawSink);
                 }
                 if (b.isEmpty() && sgen == SEARCH_GEN.get()) {
-                    Throwable cause = lastErr[0];
-                    String msg = "Author books unavailable" + (cause != null ? " (" + Opds.errDesc(cause) + ")" : "");
-                    Opds.trace("fail " + (System.currentTimeMillis() - searchT0) + "ms " + msg);
-                    throw new java.io.IOException(msg, cause);
+                    // Author books failed: fall back to title search if available so the user still gets books!
+                    if (!titleStarted[0] && !q.isEmpty()) startTitle.run();
+                    synchronized (raceLock) {
+                        while (!titleDone[0] && alive(sgen, deadline)) {
+                            long rem = deadline - System.currentTimeMillis();
+                            if (rem <= 0) break;
+                            try { raceLock.wait(Math.min(rem, 250L)); } catch (InterruptedException ignored) { break; }
+                        }
+                    }
+                    ArrayList<Opds.Entry> ranked = (titleRes[0] != null && !titleRes[0].isEmpty())
+                            ? new ArrayList<Opds.Entry>(rankTitleFallback(titleRes[0], ws, true))
+                            : new ArrayList<Opds.Entry>();
+                    if (!ranked.isEmpty()) {
+                        degraded[0] = true;
+                        emit(out, seen, ranked, rawSink);
+                    } else {
+                        Throwable cause = lastErr[0];
+                        String msg = "Author books unavailable" + (cause != null ? " (" + Opds.errDesc(cause) + ")" : "");
+                        Opds.trace("fail " + (System.currentTimeMillis() - searchT0) + "ms " + msg);
+                        throw new java.io.IOException(msg, cause);
+                    }
                 }
 
                 // Defer extra author page (chips) and 2nd author (if <16 books) to the background.
@@ -1109,37 +1099,54 @@ public final class OpdsSearch {
                     });
                 }
             } else {
-                // No full-word author match: use parallel titleFut (3+ words) or run titleBooks now on warm keep-alive (1-2 words).
-                if (!q.isEmpty() && alive(sgen, deadline)) {
-                    try {
-                        List<Opds.Entry> b;
-                        if (titleFut != null) {
-                            long rem = Math.max(1000L, deadline - System.currentTimeMillis());
-                            b = titleFut.get(rem, TimeUnit.MILLISECONDS);
-                        } else {
-                            TITLE_PROBE.set(titleProbe);
-                            try {
-                                b = titleBooks(cat, fBookTmpl, q, sgen, deadline);
-                            } finally {
-                                TITLE_PROBE.remove();
-                            }
-                        }
-                        ok++;
-                        boolean authorFailed = ap.err != null;
-                        if (authorFailed) degraded[0] = true;
-                        if (!silent) resetMore(cat);
-                        if (!silent && !titleProbe.next.isEmpty()) noteNext(cat, titleProbe.next, titleProbe.query);
-                        ArrayList<Opds.Entry> ranked = new ArrayList<Opds.Entry>(rankTitleFallback(b, ws, authorFailed));
-                        emit(out, seen, ranked, rawSink);
-                        if (authorFailed && out.isEmpty()) {
-                            if (firstError == null) firstError = ap.err;
-                            authorLookupFailed[0] = true;
-                        }
-                    } catch (Exception e) {
-                        Throwable c = (e instanceof java.util.concurrent.ExecutionException && e.getCause() != null) ? e.getCause() : e;
-                        if (firstError == null && c instanceof Exception) firstError = (Exception) c;
-                    }
+                // Title path won (author returned 0, errored, or was slower than 2.5s + title response).
+                List<Opds.Entry> tb;
+                Exception te;
+                boolean aDoneNow;
+                synchronized (raceLock) {
+                    tb = titleRes[0];
+                    te = titleErr[0];
+                    aDoneNow = authorDone[0];
                 }
+                if (tb != null) {
+                    ok++;
+                    boolean authorIncomplete = !aDoneNow || ap.err != null;
+                    if (authorIncomplete) degraded[0] = true;
+                    if (!silent) resetMore(cat);
+                    if (!silent && !titleProbe.next.isEmpty()) noteNext(cat, titleProbe.next, titleProbe.query);
+
+                    // Rank books whose author matches the query FIRST, then exact title, then loose.
+                    ArrayList<Opds.Entry> ranked = new ArrayList<Opds.Entry>(rankTitleFallback(tb, ws, false));
+
+                    // Quick path: extract rel="related" author links from author-matched title entries as author chips.
+                    ArrayList<Opds.Entry> quickAuthors = new ArrayList<Opds.Entry>();
+                    HashSet<String> qaSeen = new HashSet<String>();
+                    for (Opds.Entry e : ranked) {
+                        if (quickAuthors.size() >= MAX_AUTHORS9) break;
+                        if (e.author == null || e.author.isEmpty() || !wholeWords(e.author, ws)) continue;
+                        for (String relHref : e.relatedAuthors) {
+                            if (relHref == null || relHref.isEmpty() || !qaSeen.add(relHref)) continue;
+                            Opds.Entry qa = new Opds.Entry();
+                            qa.title = e.author;
+                            qa.navUrl = relHref;
+                            quickAuthors.add(qa);
+                            break;
+                        }
+                    }
+                    if (!quickAuthors.isEmpty()) {
+                        Opds.trace("title-author-quick books=" + ranked.size() + " au=" + quickAuthors.size());
+                        if (!silent) publishAuthors(cat, quickAuthors);
+                    }
+
+                    emit(out, seen, ranked, rawSink);
+                    if (ap.err != null && out.isEmpty()) {
+                        if (firstError == null) firstError = ap.err;
+                        authorLookupFailed[0] = true;
+                    }
+                } else if (te != null && firstError == null) {
+                    firstError = te;
+                }
+
                 // Still empty and 2+ words (e.g. "даль матильда"): split into author + title.
                 if (out.isEmpty() && ws.size() >= 2 && alive(sgen, deadline)) {
                     try {

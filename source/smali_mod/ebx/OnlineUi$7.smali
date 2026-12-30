@@ -3,12 +3,12 @@
 .source "OnlineUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnKeyListener;
+.implements Landroid/view/View$OnTouchListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OnlineUi;->bindEnter(Landroid/widget/EditText;Landroid/widget/TextView;)V
+    value = Lebx/OnlineUi;->smallFind(Landroid/app/Activity;Landroid/widget/TextView;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,22 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$run:Ljava/lang/Runnable;
-
-
 # direct methods
-.method constructor <init>(Ljava/lang/Runnable;)V
-    .registers 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 503
-    iput-object p1, p0, Lebx/OnlineUi$7;->val$run:Ljava/lang/Runnable;
-
+    .line 519
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -40,59 +29,64 @@
 
 
 # virtual methods
-.method public onKey(Landroid/view/View;ILandroid/view/KeyEvent;)Z
-    .registers 5
+.method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
+    .registers 4
 
-    .line 506
-    const/16 p1, 0x42
+    .line 522
+    :try_start_0
+    invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
-    const/4 v0, 0x0
+    move-result p2
 
-    if-eq p2, p1, :cond_e
+    .line 523
+    const/4 v0, 0x1
 
-    const/16 p1, 0xa0
+    if-nez p2, :cond_14
 
-    if-eq p2, p1, :cond_e
+    .line 524
+    invoke-virtual {p1, v0}, Landroid/view/View;->performHapticFeedback(I)Z
 
-    const/16 p1, 0x54
+    .line 525
+    const p2, 0x3f733333    # 0.95f
 
-    if-eq p2, p1, :cond_e
+    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleX(F)V
 
-    .line 508
-    return v0
+    .line 526
+    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleY(F)V
 
-    .line 509
-    :cond_e
-    :try_start_e
-    invoke-virtual {p3}, Landroid/view/KeyEvent;->getAction()I
+    goto :goto_21
 
-    move-result p1
+    .line 527
+    :cond_14
+    if-eq p2, v0, :cond_19
 
-    if-nez p1, :cond_19
+    const/4 v0, 0x3
 
-    iget-object p1, p0, Lebx/OnlineUi$7;->val$run:Ljava/lang/Runnable;
+    if-ne p2, v0, :cond_21
 
-    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
-    :try_end_19
-    .catchall {:try_start_e .. :try_end_19} :catchall_1b
-
-    .line 510
+    .line 529
     :cond_19
-    const/4 p1, 0x1
+    const/high16 p2, 0x3f800000    # 1.0f
 
-    return p1
+    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleX(F)V
 
-    .line 511
-    :catchall_1b
+    .line 530
+    invoke-virtual {p1, p2}, Landroid/view/View;->setScaleY(F)V
+    :try_end_21
+    .catchall {:try_start_0 .. :try_end_21} :catchall_22
+
+    .line 533
+    :cond_21
+    :goto_21
+    goto :goto_23
+
+    .line 532
+    :catchall_22
     move-exception p1
 
-    .line 512
-    const-string p2, "Ebx"
+    .line 534
+    :goto_23
+    const/4 p1, 0x0
 
-    const-string p3, "online enter key"
-
-    invoke-static {p2, p3, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 513
-    return v0
+    return p1
 .end method

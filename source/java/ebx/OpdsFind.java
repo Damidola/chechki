@@ -34,6 +34,7 @@ public final class OpdsFind {
     // v9: coordination between the built-in sources (Free) and the OPDS catalogs of one Find.
     private static int curGen;
     private static int pending;
+    private static String curQuery = "";
     private static boolean freeDone;
     private static boolean freeEmpty;
     private static String freeMsg = "";
@@ -43,12 +44,29 @@ public final class OpdsFind {
     private static LinearLayout curResults;
     private static final HashSet<String> SHOWN = new HashSet<String>();
 
+    private static String queryKey(String q) {
+        String t = OnlineUi.titleQ();
+        String a = OnlineUi.authorQ();
+        String s = q == null ? "" : q.trim();
+        return (t + "\u0000" + a + "\u0000" + s).toLowerCase(Locale.ROOT).replace('\u0451', '\u0435').trim();
+    }
+
     /** Hooked from LinksScreen.find (only for non-link queries). */
     public static void start(final Activity a, final LinearLayout results, final TextView state, final String query) {
+        final String qKey = queryKey(query);
+        synchronized (OpdsFind.class) {
+            if (pending > 0 && curA == a && curResults == results
+                    && !qKey.isEmpty() && qKey.equals(curQuery)
+                    && !a.isFinishing() && !a.isDestroyed()) {
+                Opds.trace("join-active q=\"" + (query == null ? "" : query.trim()) + "\"");
+                return;
+            }
+        }
         final int gen = GEN.incrementAndGet();
         try {
             synchronized (OpdsFind.class) {
                 curGen = gen;
+                curQuery = qKey;
                 pending = 0;
                 freeDone = false;
                 freeEmpty = false;
@@ -58,7 +76,7 @@ public final class OpdsFind {
                 curState = state;
                 curResults = results;
             }
-            OpdsSearch.cancelActiveFor(query);
+            OpdsSearch.cancelActive();
             ResultsUi.begin(a, results);
             if (state != null) state.setVisibility(View.GONE);
             if (query == null || query.trim().isEmpty()) return;
