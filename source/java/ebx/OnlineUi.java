@@ -22,6 +22,8 @@ import java.util.Locale;
 public final class OnlineUi {
     static volatile EditText authorField;
     static volatile EditText titleField;
+    static volatile TextView findButton;
+    static volatile View focusSink;
     static volatile String qTitle = "";
     static volatile String qAuthor = "";
 
@@ -70,12 +72,63 @@ public final class OnlineUi {
             String a = author();
             qTitle = t;
             qAuthor = a;
+            hideCursor();
             return t.isEmpty() ? a : t;
         } catch (Throwable th) {
             qTitle = title == null ? "" : title;
             qAuthor = "";
             return title;
         }
+    }
+
+    /** v17: stop the blinking cursor in both text fields after Find is pressed. */
+    public static void hideCursor() {
+        try {
+            EditText t = titleField;
+            EditText a = authorField;
+            if (t != null) {
+                t.setCursorVisible(false);
+                t.clearFocus();
+            }
+            if (a != null) {
+                a.setCursorVisible(false);
+                a.clearFocus();
+            }
+            View sink = focusSink;
+            if (sink != null) {
+                sink.setFocusable(true);
+                sink.setFocusableInTouchMode(true);
+                sink.requestFocus();
+            }
+            View v = t != null ? t : a;
+            if (v != null) {
+                InputMethodManager imm = (InputMethodManager) v.getContext().getSystemService("input_method");
+                if (imm != null) imm.hideSoftInputFromWindow(v.getWindowToken(), 0);
+            }
+        } catch (Throwable th) {
+            Log.w("Ebx", "online hide cursor", th);
+        }
+    }
+
+    /** v17: re-run the last search (used by the failure Retry button). */
+    public static void retry() {
+        try {
+            TextView b = findButton;
+            if (b != null) b.performClick();
+        } catch (Throwable th) {
+            Log.w("Ebx", "online retry", th);
+        }
+    }
+
+    /** All words of q occur in text (with optional 4-char prefix match for typos). */
+    static boolean hasAll(String text, String q, boolean prefix) {
+        String t = norm(text);
+        for (String w : words(q)) {
+            if (t.contains(w)) continue;
+            if (prefix && w.length() >= 4 && t.contains(w.substring(0, 4))) continue;
+            return false;
+        }
+        return true;
     }
 
     public static String titleQ() {
@@ -223,6 +276,18 @@ public final class OnlineUi {
             col.addView(author, Ui.lp(a, -1, -2, 0, 2, 0, 0));
             row.addView(col, idx, new LinearLayout.LayoutParams(0, -2, 1.0f));
             final TextView findBtn = find;
+            findButton = find;
+            focusSink = scroller;
+            scroller.setFocusable(true);
+            scroller.setFocusableInTouchMode(true);
+            View.OnTouchListener showCursor = new View.OnTouchListener() {
+                @Override public boolean onTouch(View v, android.view.MotionEvent ev) {
+                    if (v instanceof EditText) ((EditText) v).setCursorVisible(true);
+                    return false;
+                }
+            };
+            title.setOnTouchListener(showCursor);
+            author.setOnTouchListener(showCursor);
             author.setOnEditorActionListener(new TextView.OnEditorActionListener() {
                 @Override
                 public boolean onEditorAction(TextView v, int id, KeyEvent ev) {

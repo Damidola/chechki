@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 382
+    .line 384
     iput-object p1, p0, Lebx/OpdsFind$9;->val$app:Landroid/content/Context;
 
     iput-object p2, p0, Lebx/OpdsFind$9;->val$cat:Lebx/Opds$Catalog;
@@ -63,7 +63,7 @@
 .method public run()V
     .registers 5
 
-    .line 386
+    .line 388
     :try_start_0
     iget-object v0, p0, Lebx/OpdsFind$9;->val$app:Landroid/content/Context;
 
@@ -73,11 +73,11 @@
 
     iget-object v3, p0, Lebx/OpdsFind$9;->val$link:Lebx/Opds$Link;
 
-    invoke-static {v0, v1, v2, v3}, Lebx/Opds;->downloadBook(Landroid/content/Context;Lebx/Opds$Catalog;Lebx/Opds$Entry;Lebx/Opds$Link;)Ljava/io/File;
+    invoke-static {v0, v1, v2, v3}, Lebx/OpdsFind;->-$$Nest$smdownloadWithFallback(Landroid/content/Context;Lebx/Opds$Catalog;Lebx/Opds$Entry;Lebx/Opds$Link;)Ljava/io/File;
 
     move-result-object v0
 
-    .line 387
+    .line 389
     sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lebx/OpdsFind$9$1;
@@ -88,19 +88,21 @@
     :try_end_16
     .catchall {:try_start_0 .. :try_end_16} :catchall_17
 
-    return-void
+    .line 418
+    goto :goto_29
 
+    .line 404
     :catchall_17
     move-exception v0
 
-    .line 403
+    .line 405
     const-string v1, "Ebx"
 
     const-string v2, "opds find download"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 404
+    .line 406
     sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lebx/OpdsFind$9$2;
@@ -109,5 +111,7 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
+    .line 419
+    :goto_29
     return-void
 .end method

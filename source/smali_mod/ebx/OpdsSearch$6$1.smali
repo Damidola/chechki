@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 1044
+    .line 1232
     iput-object p1, p0, Lebx/OpdsSearch$6$1;->this$0:Lebx/OpdsSearch$6;
 
     iput-object p2, p0, Lebx/OpdsSearch$6$1;->val$msg:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 4
 
-    .line 1048
+    .line 1236
     :try_start_0
     iget-object v0, p0, Lebx/OpdsSearch$6$1;->this$0:Lebx/OpdsSearch$6;
 
@@ -57,7 +57,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_27
+    if-nez v0, :cond_1f
 
     iget-object v0, p0, Lebx/OpdsSearch$6$1;->this$0:Lebx/OpdsSearch$6;
 
@@ -69,9 +69,9 @@
 
     if-eqz v0, :cond_15
 
-    goto :goto_27
+    goto :goto_1f
 
-    .line 1049
+    .line 1237
     :cond_15
     iget-object v0, p0, Lebx/OpdsSearch$6$1;->this$0:Lebx/OpdsSearch$6;
 
@@ -81,21 +81,28 @@
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->setMessage(Ljava/lang/CharSequence;)V
     :try_end_1e
-    .catchall {:try_start_0 .. :try_end_1e} :catchall_1f
+    .catchall {:try_start_0 .. :try_end_1e} :catchall_20
 
+    .line 1240
+    goto :goto_28
+
+    .line 1236
+    :cond_1f
+    :goto_1f
     return-void
 
-    :catchall_1f
+    .line 1238
+    :catchall_20
     move-exception v0
 
-    .line 1051
+    .line 1239
     const-string v1, "Ebx"
 
     const-string v2, "opds check show"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :cond_27
-    :goto_27
+    .line 1241
+    :goto_28
     return-void
 .end method

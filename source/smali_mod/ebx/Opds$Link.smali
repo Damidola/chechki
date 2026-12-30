@@ -44,22 +44,23 @@
     :cond_a
     iput-object p2, p0, Lebx/Opds$Link;->rel:Ljava/lang/String;
 
+    .line 63
     if-nez p3, :cond_f
 
     move-object p3, p1
 
-    .line 63
     :cond_f
     iput-object p3, p0, Lebx/Opds$Link;->type:Ljava/lang/String;
 
+    .line 64
     if-nez p4, :cond_14
 
     move-object p4, p1
 
-    .line 64
     :cond_14
     iput-object p4, p0, Lebx/Opds$Link;->title:Ljava/lang/String;
 
+    .line 65
     return-void
 .end method
 

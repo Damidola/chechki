@@ -15,20 +15,6 @@
 
 
 # static fields
-.field private static final FEEDS:Ljava/util/LinkedHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/LinkedHashMap<",
-            "Ljava/lang/String;",
-            "[",
-            "Ljava/lang/Object;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field private static final FEED_TTL:J = 0x493e0L
-
 .field private static final KEY_CATALOGS:Ljava/lang/String; = "catalogs"
 
 .field private static final PREFS:Ljava/lang/String; = "ebx_opds"
@@ -61,13 +47,6 @@
 
     sput-object v0, Lebx/Opds;->TAGS:Ljava/util/regex/Pattern;
 
-    .line 239
-    new-instance v0, Ljava/util/LinkedHashMap;
-
-    invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
-
-    sput-object v0, Lebx/Opds;->FEEDS:Ljava/util/LinkedHashMap;
-
     return-void
 .end method
 
@@ -77,6 +56,7 @@
     .line 102
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    .line 103
     return-void
 .end method
 
@@ -99,7 +79,7 @@
         }
     .end annotation
 
-    .line 435
+    .line 413
     invoke-virtual {p3}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p2
@@ -110,7 +90,7 @@
 
     move-result-object p2
 
-    .line 436
+    .line 414
     const-string p3, "{searchTerms}"
 
     invoke-virtual {p1, p3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -119,14 +99,14 @@
 
     if-eqz v0, :cond_17
 
-    .line 437
+    .line 415
     invoke-virtual {p1, p3, p2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    .line 440
+    .line 418
     :cond_17
     const-string v0, "application/opensearchdescription+xml, application/xml, text/xml, */*"
 
@@ -134,7 +114,7 @@
 
     move-result-object p0
 
-    .line 441
+    .line 419
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getURL()Ljava/net/URL;
 
     move-result-object v0
@@ -143,8 +123,11 @@
 
     move-result-object v0
 
-    .line 444
-    :try_start_25
+    .line 420
+    nop
+
+    .line 422
+    :try_start_26
     new-instance v1, Ljava/io/BufferedInputStream;
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
@@ -152,45 +135,46 @@
     move-result-object v2
 
     invoke-direct {v1, v2}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
-    :try_end_2e
-    .catchall {:try_start_25 .. :try_end_2e} :catchall_c7
+    :try_end_2f
+    .catchall {:try_start_26 .. :try_end_2f} :catchall_ca
 
-    .line 446
-    :try_start_2e
+    .line 424
+    :try_start_2f
     invoke-static {}, Landroid/util/Xml;->newPullParser()Lorg/xmlpull/v1/XmlPullParser;
 
     move-result-object v2
 
-    .line 447
+    .line 425
     const-string v3, "http://xmlpull.org/v1/doc/features.html#process-namespaces"
 
     const/4 v4, 0x1
 
     invoke-interface {v2, v3, v4}, Lorg/xmlpull/v1/XmlPullParser;->setFeature(Ljava/lang/String;Z)V
 
+    .line 426
     const/4 v3, 0x0
 
-    .line 448
     invoke-interface {v2, v1, v3}, Lorg/xmlpull/v1/XmlPullParser;->setInput(Ljava/io/InputStream;Ljava/lang/String;)V
 
-    .line 449
+    .line 427
     invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->getEventType()I
 
     move-result v5
-    :try_end_40
-    .catchall {:try_start_2e .. :try_end_40} :catchall_c2
+    :try_end_41
+    .catchall {:try_start_2f .. :try_end_41} :catchall_c5
 
     const-string v6, ""
 
-    :goto_42
-    if-eq v5, v4, :cond_8b
+    .line 428
+    :goto_43
+    if-eq v5, v4, :cond_8c
 
+    .line 429
     const/4 v7, 0x2
 
-    if-ne v5, v7, :cond_86
+    if-ne v5, v7, :cond_87
 
-    .line 451
-    :try_start_47
+    :try_start_48
     const-string v5, "Url"
 
     invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
@@ -201,32 +185,32 @@
 
     move-result v5
 
-    if-eqz v5, :cond_86
+    if-eqz v5, :cond_87
 
-    .line 452
+    .line 430
     const-string v5, "template"
 
     invoke-interface {v2, v3, v5}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 453
+    .line 431
     const-string v7, "type"
 
     invoke-interface {v2, v3, v7}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
 
-    if-eqz v5, :cond_86
+    .line 432
+    if-eqz v5, :cond_87
 
-    .line 454
     invoke-virtual {v5, p3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_86
+    if-eqz v8, :cond_87
 
-    .line 455
+    .line 433
     invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v5
@@ -235,14 +219,14 @@
 
     move-result-object v5
 
-    .line 456
+    .line 434
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
     move-result v8
 
-    if-nez v8, :cond_85
+    if-nez v8, :cond_86
 
-    if-eqz v7, :cond_86
+    if-eqz v7, :cond_87
 
     sget-object v8, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -256,58 +240,65 @@
 
     move-result v7
 
-    if-eqz v7, :cond_86
+    if-eqz v7, :cond_87
 
-    :cond_85
+    .line 435
+    :cond_86
     move-object v6, v5
 
-    .line 461
-    :cond_86
+    .line 439
+    :cond_87
     invoke-interface {v2}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
     move-result v5
-    :try_end_8a
-    .catchall {:try_start_47 .. :try_end_8a} :catchall_c2
+    :try_end_8b
+    .catchall {:try_start_48 .. :try_end_8b} :catchall_c5
 
-    goto :goto_42
+    goto :goto_43
 
-    .line 464
-    :cond_8b
-    :try_start_8b
+    .line 442
+    :cond_8c
+    :try_start_8c
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
-    :try_end_8e
-    .catchall {:try_start_8b .. :try_end_8e} :catchall_c7
+    :try_end_8f
+    .catchall {:try_start_8c .. :try_end_8f} :catchall_ca
 
-    .line 467
+    .line 443
+    nop
+
+    .line 445
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 469
+    .line 446
+    nop
+
+    .line 447
     invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
 
     move-result p0
 
-    if-nez p0, :cond_9c
+    if-nez p0, :cond_9f
 
-    .line 470
+    .line 448
     invoke-virtual {v6, p3, p2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    .line 473
-    :cond_9c
+    .line 451
+    :cond_9f
     const-string p0, "?"
 
     invoke-virtual {p1, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result p3
 
-    if-eqz p3, :cond_a6
+    if-eqz p3, :cond_a9
 
     const-string p0, "&"
 
-    :cond_a6
+    :cond_a9
     new-instance p3, Ljava/lang/StringBuilder;
 
     invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
@@ -336,34 +327,34 @@
 
     return-object p0
 
-    :catchall_c2
+    .line 442
+    :catchall_c5
     move-exception p1
 
-    .line 464
-    :try_start_c3
+    :try_start_c6
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
 
-    .line 465
+    .line 443
     throw p1
-    :try_end_c7
-    .catchall {:try_start_c3 .. :try_end_c7} :catchall_c7
+    :try_end_ca
+    .catchall {:try_start_c6 .. :try_end_ca} :catchall_ca
 
-    :catchall_c7
+    .line 445
+    :catchall_ca
     move-exception p1
 
-    .line 467
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 468
+    .line 446
     throw p1
 .end method
 
 .method private static cleanHtml(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
+    .line 391
     if-eqz p0, :cond_6e
 
-    .line 413
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
@@ -372,7 +363,7 @@
 
     goto :goto_6e
 
-    .line 414
+    .line 392
     :cond_9
     sget-object v0, Lebx/Opds;->TAGS:Ljava/util/regex/Pattern;
 
@@ -386,71 +377,71 @@
 
     move-result-object p0
 
+    .line 393
     const-string v1, "&amp;"
 
     const-string v2, "&"
 
-    .line 415
     invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
+    .line 394
     const-string v1, "&lt;"
 
     const-string v2, "<"
 
-    .line 416
     invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
+    .line 395
     const-string v1, "&gt;"
 
     const-string v2, ">"
 
-    .line 417
     invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
+    .line 396
     const-string v1, "&quot;"
 
     const-string v2, "\""
 
-    .line 418
     invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
+    .line 397
     const-string v1, "&#39;"
 
     const-string v2, "\'"
 
-    .line 419
     invoke-virtual {p0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
+    .line 398
     const-string v1, "&nbsp;"
 
-    .line 420
     invoke-virtual {p0, v1, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
 
+    .line 399
     const-string v1, "\\s+"
 
-    .line 421
     invoke-virtual {p0, v1, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 422
+    .line 400
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 423
+    .line 401
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -486,7 +477,7 @@
     :cond_6d
     return-object p0
 
-    .line 413
+    .line 391
     :cond_6e
     :goto_6e
     const-string p0, ""
@@ -502,7 +493,7 @@
         }
     .end annotation
 
-    .line 512
+    .line 490
     new-instance v0, Ljava/io/File;
 
     sget-object v1, Landroid/os/Environment;->DIRECTORY_DOWNLOADS:Ljava/lang/String;
@@ -515,7 +506,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 513
+    .line 491
     invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
 
     move-result v1
@@ -535,7 +526,7 @@
 
     if-nez v1, :cond_3a
 
-    .line 514
+    .line 492
     :cond_1f
     sget-object v0, Landroid/os/Environment;->DIRECTORY_DOWNLOADS:Ljava/lang/String;
 
@@ -543,9 +534,9 @@
 
     move-result-object v0
 
+    .line 493
     if-eqz v0, :cond_2e
 
-    .line 515
     new-instance p0, Ljava/io/File;
 
     invoke-direct {p0, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
@@ -563,11 +554,11 @@
 
     invoke-direct {v0, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 516
+    .line 494
     :goto_37
     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
 
-    .line 518
+    .line 496
     :cond_3a
     iget-object p0, p3, Lebx/Opds$Link;->href:Ljava/lang/String;
 
@@ -577,7 +568,7 @@
 
     move-result-object p0
 
-    .line 520
+    .line 498
     :try_start_42
     const-string p1, "Content-Disposition"
 
@@ -585,12 +576,12 @@
 
     move-result-object p1
 
-    .line 521
+    .line 499
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getContentType()Ljava/lang/String;
 
     move-result-object v1
 
-    .line 522
+    .line 500
     iget-object v2, p3, Lebx/Opds$Link;->type:Ljava/lang/String;
 
     iget-object p3, p3, Lebx/Opds$Link;->href:Ljava/lang/String;
@@ -599,14 +590,14 @@
 
     move-result-object p1
 
-    .line 523
+    .line 501
     iget-object p2, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     invoke-static {p2}, Lebx/Opds;->sanitize(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p2
 
-    .line 524
+    .line 502
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
     move-result p3
@@ -615,13 +606,13 @@
 
     const-string p2, "book"
 
-    .line 525
+    .line 503
     :cond_62
     invoke-static {v0, p2, p1}, Lebx/Opds;->uniqueFile(Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
 
     move-result-object p1
 
-    .line 526
+    .line 504
     new-instance p2, Ljava/io/File;
 
     invoke-virtual {p1}, Ljava/io/File;->getPath()Ljava/lang/String;
@@ -648,9 +639,9 @@
 
     invoke-direct {p2, p3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
     :try_end_82
-    .catchall {:try_start_42 .. :try_end_82} :catchall_d8
+    .catchall {:try_start_42 .. :try_end_82} :catchall_db
 
-    .line 528
+    .line 506
     :try_start_82
     new-instance p3, Ljava/io/BufferedInputStream;
 
@@ -660,23 +651,23 @@
 
     invoke-direct {p3, v0}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
     :try_end_8b
-    .catchall {:try_start_82 .. :try_end_8b} :catchall_d3
+    .catchall {:try_start_82 .. :try_end_8b} :catchall_d6
 
-    .line 530
+    .line 508
     :try_start_8b
     new-instance v0, Ljava/io/FileOutputStream;
 
     invoke-direct {v0, p2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
     :try_end_90
-    .catchall {:try_start_8b .. :try_end_90} :catchall_ce
+    .catchall {:try_start_8b .. :try_end_90} :catchall_d1
 
+    .line 510
     const/16 v1, 0x4000
 
-    .line 532
     :try_start_92
     new-array v1, v1, [B
 
-    .line 534
+    .line 512
     :goto_94
     invoke-virtual {p3, v1}, Ljava/io/InputStream;->read([B)I
 
@@ -684,27 +675,33 @@
 
     if-lez v2, :cond_9f
 
+    .line 513
     const/4 v3, 0x0
 
-    .line 535
     invoke-virtual {v0, v1, v3, v2}, Ljava/io/FileOutputStream;->write([BII)V
     :try_end_9e
-    .catchall {:try_start_92 .. :try_end_9e} :catchall_c9
+    .catchall {:try_start_92 .. :try_end_9e} :catchall_cc
 
     goto :goto_94
 
-    .line 538
+    .line 516
     :cond_9f
     :try_start_9f
     invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
     :try_end_a2
-    .catchall {:try_start_9f .. :try_end_a2} :catchall_ce
+    .catchall {:try_start_9f .. :try_end_a2} :catchall_d1
 
-    .line 541
-    :try_start_a2
+    .line 517
+    nop
+
+    .line 519
+    :try_start_a3
     invoke-virtual {p3}, Ljava/io/InputStream;->close()V
 
-    .line 543
+    .line 520
+    nop
+
+    .line 521
     invoke-virtual {p2}, Ljava/io/File;->length()J
 
     move-result-wide v0
@@ -713,25 +710,29 @@
 
     cmp-long p3, v0, v2
 
-    if-lez p3, :cond_c1
+    if-lez p3, :cond_c4
 
-    .line 546
+    .line 524
     invoke-virtual {p2, p1}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
     move-result p3
-    :try_end_b3
-    .catchall {:try_start_a2 .. :try_end_b3} :catchall_d3
+    :try_end_b5
+    .catchall {:try_start_a3 .. :try_end_b5} :catchall_d6
 
-    if-eqz p3, :cond_b9
+    if-eqz p3, :cond_bc
 
-    .line 555
+    .line 527
+    nop
+
+    .line 533
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
+    .line 527
     return-object p1
 
-    .line 547
-    :cond_b9
-    :try_start_b9
+    .line 525
+    :cond_bc
+    :try_start_bc
     new-instance p1, Ljava/io/IOException;
 
     const-string p3, "Rename failed"
@@ -740,8 +741,8 @@
 
     throw p1
 
-    .line 544
-    :cond_c1
+    .line 522
+    :cond_c4
     new-instance p1, Ljava/io/IOException;
 
     const-string p3, "Empty file"
@@ -749,285 +750,72 @@
     invoke-direct {p1, p3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw p1
-    :try_end_c9
-    .catchall {:try_start_b9 .. :try_end_c9} :catchall_d3
+    :try_end_cc
+    .catchall {:try_start_bc .. :try_end_cc} :catchall_d6
 
-    :catchall_c9
+    .line 516
+    :catchall_cc
     move-exception p1
 
-    .line 538
-    :try_start_ca
+    :try_start_cd
     invoke-virtual {v0}, Ljava/io/FileOutputStream;->close()V
 
-    .line 539
+    .line 517
     throw p1
-    :try_end_ce
-    .catchall {:try_start_ca .. :try_end_ce} :catchall_ce
+    :try_end_d1
+    .catchall {:try_start_cd .. :try_end_d1} :catchall_d1
 
-    :catchall_ce
+    .line 519
+    :catchall_d1
     move-exception p1
 
-    .line 541
-    :try_start_cf
+    :try_start_d2
     invoke-virtual {p3}, Ljava/io/InputStream;->close()V
 
-    .line 542
+    .line 520
     throw p1
-    :try_end_d3
-    .catchall {:try_start_cf .. :try_end_d3} :catchall_d3
+    :try_end_d6
+    .catchall {:try_start_d2 .. :try_end_d6} :catchall_d6
 
-    :catchall_d3
+    .line 528
+    :catchall_d6
     move-exception p1
 
-    .line 551
-    :try_start_d4
+    .line 529
+    :try_start_d7
     invoke-virtual {p2}, Ljava/io/File;->delete()Z
 
-    .line 552
+    .line 530
     throw p1
-    :try_end_d8
-    .catchall {:try_start_d4 .. :try_end_d8} :catchall_d8
+    :try_end_db
+    .catchall {:try_start_d7 .. :try_end_db} :catchall_db
 
-    :catchall_d8
+    .line 533
+    :catchall_db
     move-exception p1
 
-    .line 555
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 556
+    .line 534
     throw p1
-.end method
-
-.method static feedKey(Lebx/Opds$Catalog;Ljava/lang/String;)Ljava/lang/String;
-    .registers 5
-
-    .line 243
-    const-string v0, "\u0000"
-
-    if-nez p0, :cond_7
-
-    const-string p0, ""
-
-    goto :goto_20
-
-    :cond_7
-    iget-object v1, p0, Lebx/Opds$Catalog;->id:Ljava/lang/String;
-
-    iget-object p0, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    :goto_20
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
 .end method
 
 .method public static fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
-    .registers 12
+    .registers 4
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 247
-    invoke-static {p0, p1}, Lebx/Opds;->feedKey(Lebx/Opds$Catalog;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 248
-    sget-object v1, Lebx/Opds;->FEEDS:Ljava/util/LinkedHashMap;
-
-    monitor-enter v1
-
-    .line 249
-    :try_start_7
-    invoke-virtual {v1, v0}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, [Ljava/lang/Object;
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x1
-
-    if-eqz v2, :cond_2b
-
-    .line 250
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v5
-
-    aget-object v7, v2, v4
-
-    check-cast v7, Ljava/lang/Long;
-
-    invoke-virtual {v7}, Ljava/lang/Long;->longValue()J
-
-    move-result-wide v7
-
-    sub-long/2addr v5, v7
-
-    const-wide/32 v7, 0x493e0
-
-    cmp-long v9, v5, v7
-
-    if-gez v9, :cond_2b
-
-    aget-object p0, v2, v3
-
-    check-cast p0, Lebx/Opds$Feed;
-
-    monitor-exit v1
-
-    return-object p0
-
-    .line 251
-    :cond_2b
-    monitor-exit v1
-    :try_end_2c
-    .catchall {:try_start_7 .. :try_end_2c} :catchall_63
-
-    .line 252
-    invoke-static {p0, p1}, Lebx/Opds;->fetchFeedNet(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
-
-    move-result-object p0
-
-    .line 253
-    monitor-enter v1
-
-    .line 254
-    :try_start_31
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v5
-
-    invoke-static {v5, v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object p1
-
-    const/4 v2, 0x2
-
-    new-array v2, v2, [Ljava/lang/Object;
-
-    aput-object p0, v2, v3
-
-    aput-object p1, v2, v4
-
-    invoke-virtual {v1, v0, v2}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 255
-    :goto_43
-    sget-object p1, Lebx/Opds;->FEEDS:Ljava/util/LinkedHashMap;
-
-    invoke-virtual {p1}, Ljava/util/LinkedHashMap;->size()I
-
-    move-result v0
-
-    const/16 v2, 0x50
-
-    if-le v0, v2, :cond_5d
-
-    invoke-virtual {p1}, Ljava/util/LinkedHashMap;->keySet()Ljava/util/Set;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/util/LinkedHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_43
-
-    .line 256
-    :cond_5d
-    monitor-exit v1
-
-    return-object p0
-
-    :goto_5f
-    monitor-exit v1
-    :try_end_60
-    .catchall {:try_start_31 .. :try_end_60} :catchall_61
-
-    throw p0
-
-    :catchall_61
-    move-exception p0
-
-    goto :goto_5f
-
-    :catchall_63
-    move-exception p0
-
-    .line 251
-    :try_start_64
-    monitor-exit v1
-    :try_end_65
-    .catchall {:try_start_64 .. :try_end_65} :catchall_63
-
-    throw p0
-.end method
-
-.method private static fetchFeedNet(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
-    .registers 3
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Exception;
-        }
-    .end annotation
-
-    .line 261
+    .line 239
     const-string v0, "application/atom+xml, application/xml, text/xml, */*"
 
     invoke-static {p0, p1, v0}, Lebx/Opds;->open(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;)Ljava/net/HttpURLConnection;
 
     move-result-object p0
 
-    .line 262
+    .line 240
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getURL()Ljava/net/URL;
 
     move-result-object p1
@@ -1036,39 +824,62 @@
 
     move-result-object p1
 
-    .line 264
+    .line 242
+    :try_start_e
     new-instance v0, Ljava/io/BufferedInputStream;
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
-    move-result-object p0
+    move-result-object v1
 
-    invoke-direct {v0, p0}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
+    invoke-direct {v0, v1}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
+    :try_end_17
+    .catchall {:try_start_e .. :try_end_17} :catchall_27
 
-    .line 266
+    .line 244
     :try_start_17
     invoke-static {v0, p1}, Lebx/Opds;->parseFeed(Ljava/io/InputStream;Ljava/lang/String;)Lebx/Opds$Feed;
 
-    move-result-object p0
+    move-result-object p1
     :try_end_1b
-    .catchall {:try_start_17 .. :try_end_1b} :catchall_1f
+    .catchall {:try_start_17 .. :try_end_1b} :catchall_22
 
-    .line 268
+    .line 246
+    :try_start_1b
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+    :try_end_1e
+    .catchall {:try_start_1b .. :try_end_1e} :catchall_27
+
+    .line 249
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+
+    .line 244
+    return-object p1
+
+    .line 246
+    :catchall_22
+    move-exception p1
+
+    :try_start_23
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    return-object p0
+    .line 247
+    throw p1
+    :try_end_27
+    .catchall {:try_start_23 .. :try_end_27} :catchall_27
 
-    :catchall_1f
-    move-exception p0
+    .line 249
+    :catchall_27
+    move-exception p1
 
-    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 269
-    throw p0
+    .line 250
+    throw p1
 .end method
 
 .method public static fetchText(Lebx/Opds$Catalog;Ljava/lang/String;)[Ljava/lang/String;
-    .registers 9
+    .registers 10
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
@@ -1092,6 +903,7 @@
     move-result-object p1
 
     .line 159
+    :try_start_e
     new-instance v0, Ljava/io/BufferedInputStream;
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
@@ -1099,6 +911,8 @@
     move-result-object v1
 
     invoke-direct {v0, v1}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
+    :try_end_17
+    .catchall {:try_start_e .. :try_end_17} :catchall_b9
 
     .line 161
     :try_start_17
@@ -1106,9 +920,9 @@
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
+    .line 162
     const/16 v2, 0x2000
 
-    .line 162
     new-array v2, v2, [B
 
     .line 164
@@ -1133,284 +947,325 @@
 
     if-le v3, v5, :cond_20
 
-    .line 169
+    .line 168
     :cond_32
+    nop
+
+    .line 169
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getContentType()Ljava/lang/String;
 
-    move-result-object p0
-    :try_end_36
-    .catchall {:try_start_17 .. :try_end_36} :catchall_af
+    move-result-object v2
+    :try_end_37
+    .catchall {:try_start_17 .. :try_end_37} :catchall_b4
 
     .line 170
-    const-string v2, "UTF-8"
+    const-string v3, "UTF-8"
 
-    if-eqz p0, :cond_71
+    if-eqz v2, :cond_72
 
     .line 171
-    :try_start_3a
-    sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    :try_start_3b
+    sget-object v5, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    invoke-virtual {p0, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    invoke-virtual {v2, v5}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v5
 
-    const-string v5, "charset="
+    const-string v6, "charset="
 
-    invoke-virtual {v3, v5}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
+    invoke-virtual {v5, v6}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
-    move-result v3
+    move-result v5
 
-    if-ltz v3, :cond_71
-
-    add-int/lit8 v3, v3, 0x8
+    .line 172
+    if-ltz v5, :cond_72
 
     .line 173
-    invoke-virtual {p0, v3}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+    add-int/lit8 v5, v5, 0x8
 
-    move-result-object p0
+    invoke-virtual {v2, v5}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v2
 
-    move-result-object p0
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    const-string v3, "\""
+    move-result-object v2
 
-    const-string v5, ""
+    const-string v5, "\""
 
-    invoke-virtual {p0, v3, v5}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    const-string v6, ""
 
-    move-result-object p0
+    invoke-virtual {v2, v5, v6}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
-    const/16 v3, 0x3b
+    move-result-object v2
 
     .line 174
-    invoke-virtual {p0, v3}, Ljava/lang/String;->indexOf(I)I
+    const/16 v5, 0x3b
 
-    move-result v3
+    invoke-virtual {v2, v5}, Ljava/lang/String;->indexOf(I)I
 
-    if-ltz v3, :cond_6a
+    move-result v5
 
     .line 175
-    invoke-virtual {p0, v4, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+    if-ltz v5, :cond_6b
 
-    move-result-object p0
+    invoke-virtual {v2, v4, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
-    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v2
 
-    move-result-object p0
+    invoke-virtual {v2}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v2
 
     .line 176
-    :cond_6a
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+    :cond_6b
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v3
+    move-result v5
 
-    if-nez v3, :cond_71
+    if-nez v5, :cond_72
 
-    goto :goto_72
-
-    :cond_71
-    move-object p0, v2
+    goto :goto_73
 
     .line 179
-    :goto_72
+    :cond_72
+    move-object v2, v3
+
+    :goto_73
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object v1
 
     .line 180
-    new-instance v3, Ljava/lang/String;
+    new-instance v5, Ljava/lang/String;
 
-    array-length v5, v1
+    array-length v6, v1
 
-    const/16 v6, 0xc8
+    const/16 v7, 0xc8
 
-    invoke-static {v5, v6}, Ljava/lang/Math;->min(II)I
+    invoke-static {v6, v7}, Ljava/lang/Math;->min(II)I
 
-    move-result v5
+    move-result v6
 
-    const-string v6, "ISO-8859-1"
+    const-string v7, "ISO-8859-1"
 
-    invoke-direct {v3, v1, v4, v5, v6}, Ljava/lang/String;-><init>([BIILjava/lang/String;)V
+    invoke-direct {v5, v1, v4, v6, v7}, Ljava/lang/String;-><init>([BIILjava/lang/String;)V
 
     .line 181
-    const-string v5, "encoding=[\"\']([A-Za-z0-9_\\-]+)"
+    const-string v6, "encoding=[\"\']([A-Za-z0-9_\\-]+)"
 
-    invoke-static {v5}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+    invoke-static {v6}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v5}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v5
 
-    invoke-virtual {v5, v3}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v3
-
     .line 182
-    invoke-virtual {v3}, Ljava/util/regex/Matcher;->find()Z
+    invoke-virtual {v5}, Ljava/util/regex/Matcher;->find()Z
 
-    move-result v5
+    move-result v6
 
-    const/4 v6, 0x1
+    const/4 v7, 0x1
 
-    if-eqz v5, :cond_99
+    if-eqz v6, :cond_9a
 
-    invoke-virtual {v3, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    invoke-virtual {v5, v7}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
-    move-result-object p0
-    :try_end_99
-    .catchall {:try_start_3a .. :try_end_99} :catchall_af
+    move-result-object v2
+    :try_end_9a
+    .catchall {:try_start_3b .. :try_end_9a} :catchall_b4
 
     .line 185
-    :cond_99
-    :try_start_99
-    new-instance v3, Ljava/lang/String;
+    :cond_9a
+    :try_start_9a
+    new-instance v5, Ljava/lang/String;
 
-    invoke-direct {v3, v1, p0}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
-    :try_end_9e
-    .catchall {:try_start_99 .. :try_end_9e} :catchall_9f
+    invoke-direct {v5, v1, v2}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
+    :try_end_9f
+    .catchall {:try_start_9a .. :try_end_9f} :catchall_a0
 
-    goto :goto_a4
+    .line 188
+    goto :goto_a6
+
+    .line 186
+    :catchall_a0
+    move-exception v2
 
     .line 187
-    :catchall_9f
-    :try_start_9f
-    new-instance v3, Ljava/lang/String;
+    :try_start_a1
+    new-instance v5, Ljava/lang/String;
 
-    invoke-direct {v3, v1, v2}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
-
-    :goto_a4
-    const/4 p0, 0x2
+    invoke-direct {v5, v1, v3}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
 
     .line 189
-    new-array p0, p0, [Ljava/lang/String;
+    :goto_a6
+    const/4 v1, 0x2
 
-    aput-object p1, p0, v4
+    new-array v1, v1, [Ljava/lang/String;
 
-    aput-object v3, p0, v6
-    :try_end_ab
-    .catchall {:try_start_9f .. :try_end_ab} :catchall_af
+    aput-object p1, v1, v4
+
+    aput-object v5, v1, v7
+    :try_end_ad
+    .catchall {:try_start_a1 .. :try_end_ad} :catchall_b4
 
     .line 191
+    :try_start_ad
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+    :try_end_b0
+    .catchall {:try_start_ad .. :try_end_b0} :catchall_b9
 
-    return-object p0
+    .line 194
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    :catchall_af
-    move-exception p0
+    .line 189
+    return-object v1
 
+    .line 191
+    :catchall_b4
+    move-exception p1
+
+    :try_start_b5
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
     .line 192
-    throw p0
+    throw p1
+    :try_end_b9
+    .catchall {:try_start_b5 .. :try_end_b9} :catchall_b9
+
+    .line 194
+    :catchall_b9
+    move-exception p1
+
+    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+
+    .line 195
+    throw p1
 .end method
 
 .method public static fetchThumb(Lebx/Opds$Catalog;Ljava/lang/String;)Landroid/graphics/Bitmap;
     .registers 9
 
+    .line 455
     const/4 v0, 0x0
 
-    if-eqz p1, :cond_6e
+    if-eqz p1, :cond_73
 
-    .line 477
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
 
     if-eqz v1, :cond_a
 
-    goto :goto_6e
+    goto :goto_73
 
-    .line 480
+    .line 456
     :cond_a
-    :try_start_a
+    nop
+
+    .line 458
+    :try_start_b
     const-string v1, "image/*, */*"
 
     invoke-static {p0, p1, v1}, Lebx/Opds;->open(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;)Ljava/net/HttpURLConnection;
 
     move-result-object p0
-    :try_end_10
-    .catchall {:try_start_a .. :try_end_10} :catchall_67
+    :try_end_11
+    .catchall {:try_start_b .. :try_end_11} :catchall_6a
 
-    .line 481
-    :try_start_10
+    .line 459
+    :try_start_11
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object p1
 
-    .line 482
+    .line 460
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
+    .line 461
     const/16 v2, 0x2000
 
-    .line 483
     new-array v2, v2, [B
 
+    .line 462
     const/4 v3, 0x0
 
-    const/4 v4, 0x0
+    move v4, v3
 
-    .line 486
-    :goto_1f
+    .line 464
+    :goto_20
     invoke-virtual {p1, v2}, Ljava/io/InputStream;->read([B)I
 
     move-result v5
-    :try_end_23
-    .catchall {:try_start_10 .. :try_end_23} :catchall_65
+    :try_end_24
+    .catchall {:try_start_11 .. :try_end_24} :catchall_68
 
-    if-lez v5, :cond_34
+    if-lez v5, :cond_36
 
+    .line 465
     add-int/2addr v4, v5
 
+    .line 466
     const/high16 v6, 0x100000
 
-    if-le v4, v6, :cond_30
+    if-le v4, v6, :cond_32
 
-    if-eqz p0, :cond_2f
+    .line 467
+    nop
 
-    .line 507
+    .line 485
+    if-eqz p0, :cond_31
+
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    :cond_2f
+    .line 467
+    :cond_31
     return-object v0
 
-    .line 491
-    :cond_30
-    :try_start_30
+    .line 469
+    :cond_32
+    :try_start_32
     invoke-virtual {v1, v2, v3, v5}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    goto :goto_1f
+    goto :goto_20
 
-    .line 493
-    :cond_34
+    .line 471
+    :cond_36
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
 
     move-result-object p1
 
-    .line 494
+    .line 472
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
+    .line 473
     const/4 v2, 0x1
 
-    .line 495
     iput-boolean v2, v1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 496
+    .line 474
     array-length v4, p1
 
     invoke-static {p1, v3, v4, v1}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 498
-    :goto_44
+    .line 475
+    nop
+
+    .line 476
+    :goto_47
     iget v4, v1, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
     div-int/2addr v4, v2
 
     const/16 v5, 0xc8
 
-    if-gt v4, v5, :cond_62
+    if-gt v4, v5, :cond_65
 
     iget v4, v1, Landroid/graphics/BitmapFactory$Options;->outHeight:I
 
@@ -1418,64 +1273,76 @@
 
     const/16 v5, 0x118
 
-    if-le v4, v5, :cond_53
+    if-le v4, v5, :cond_56
 
-    goto :goto_62
+    goto :goto_65
 
-    .line 501
-    :cond_53
+    .line 479
+    :cond_56
     iput-boolean v3, v1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 502
+    .line 480
     iput v2, v1, Landroid/graphics/BitmapFactory$Options;->inSampleSize:I
 
-    .line 503
+    .line 481
     array-length v2, p1
 
     invoke-static {p1, v3, v2, v1}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
     move-result-object p1
-    :try_end_5c
-    .catchall {:try_start_30 .. :try_end_5c} :catchall_65
+    :try_end_5f
+    .catchall {:try_start_32 .. :try_end_5f} :catchall_68
 
-    if-eqz p0, :cond_61
+    .line 485
+    if-eqz p0, :cond_64
 
-    .line 507
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    :cond_61
+    .line 481
+    :cond_64
     return-object p1
 
-    :cond_62
-    :goto_62
+    .line 477
+    :cond_65
+    :goto_65
     mul-int/lit8 v2, v2, 0x2
 
-    goto :goto_44
+    goto :goto_47
 
-    :catchall_65
-    nop
+    .line 482
+    :catchall_68
+    move-exception p1
 
-    goto :goto_69
+    goto :goto_6c
 
-    :catchall_67
-    nop
+    :catchall_6a
+    move-exception p0
 
     move-object p0, v0
 
-    :goto_69
-    if-eqz p0, :cond_6e
+    .line 483
+    :goto_6c
+    nop
+
+    .line 485
+    if-eqz p0, :cond_72
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    :cond_6e
-    :goto_6e
+    .line 483
+    :cond_72
+    return-object v0
+
+    .line 455
+    :cond_73
+    :goto_73
     return-object v0
 .end method
 
 .method private static formatRank(Lebx/Opds$Link;)I
     .registers 3
 
-    .line 374
+    .line 352
     iget-object v0, p0, Lebx/Opds$Link;->type:Ljava/lang/String;
 
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -1484,7 +1351,7 @@
 
     move-result-object v0
 
-    .line 375
+    .line 353
     iget-object p0, p0, Lebx/Opds$Link;->href:Ljava/lang/String;
 
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -1493,7 +1360,7 @@
 
     move-result-object p0
 
-    .line 376
+    .line 354
     const-string v1, "epub"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1512,7 +1379,7 @@
 
     goto/16 :goto_8c
 
-    .line 377
+    .line 355
     :cond_22
     const-string v1, "fb2+zip"
 
@@ -1532,7 +1399,7 @@
 
     goto :goto_8a
 
-    .line 378
+    .line 356
     :cond_33
     const-string v1, "fictionbook"
 
@@ -1560,7 +1427,7 @@
 
     goto :goto_88
 
-    .line 379
+    .line 357
     :cond_4c
     const-string v1, "mobipocket"
 
@@ -1580,7 +1447,7 @@
 
     goto :goto_86
 
-    .line 380
+    .line 358
     :cond_5d
     const-string v1, "azw"
 
@@ -1600,7 +1467,7 @@
 
     goto :goto_84
 
-    .line 381
+    .line 359
     :cond_6e
     const-string v1, "pdf"
 
@@ -1620,41 +1487,48 @@
 
     goto :goto_82
 
+    .line 360
     :cond_7f
     const/16 p0, 0xa
 
     return p0
 
+    .line 359
     :cond_82
     :goto_82
     const/4 p0, 0x5
 
     return p0
 
+    .line 358
     :cond_84
     :goto_84
     const/4 p0, 0x4
 
     return p0
 
+    .line 357
     :cond_86
     :goto_86
     const/4 p0, 0x3
 
     return p0
 
+    .line 356
     :cond_88
     :goto_88
     const/4 p0, 0x2
 
     return p0
 
+    .line 355
     :cond_8a
     :goto_8a
     const/4 p0, 0x1
 
     return p0
 
+    .line 354
     :cond_8c
     :goto_8c
     const/4 p0, 0x0
@@ -1665,7 +1539,7 @@
 .method private static guessExt(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 8
 
-    .line 560
+    .line 538
     const-string v0, ""
 
     if-nez p0, :cond_5
@@ -1706,7 +1580,7 @@
 
     move-result-object p0
 
-    .line 561
+    .line 539
     const-string p1, "epub"
 
     invoke-virtual {p0, p1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1719,7 +1593,7 @@
 
     return-object v0
 
-    .line 562
+    .line 540
     :cond_30
     const-string p1, "fb2+zip"
 
@@ -1733,7 +1607,7 @@
 
     return-object v1
 
-    .line 563
+    .line 541
     :cond_3b
     const-string p1, "fictionbook"
 
@@ -1753,7 +1627,7 @@
 
     goto/16 :goto_cc
 
-    .line 564
+    .line 542
     :cond_4d
     const-string p1, "mobipocket"
 
@@ -1767,7 +1641,7 @@
 
     return-object p0
 
-    .line 565
+    .line 543
     :cond_58
     const-string p1, "pdf"
 
@@ -1781,6 +1655,7 @@
 
     return-object p0
 
+    .line 544
     :cond_63
     const/4 p0, 0x6
 
@@ -1788,7 +1663,7 @@
 
     if-eqz p2, :cond_9d
 
-    .line 567
+    .line 545
     const-string v2, "filename\\*?=(?:UTF-8\'\')?\"?([^;\"]+)\"?"
 
     const/4 v3, 0x2
@@ -1801,16 +1676,16 @@
 
     move-result-object p2
 
-    .line 568
+    .line 546
     invoke-virtual {p2}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v2
 
     if-eqz v2, :cond_9d
 
+    .line 547
     const/4 v2, 0x1
 
-    .line 569
     invoke-virtual {p2, v2}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object p2
@@ -1821,7 +1696,7 @@
 
     move-result-object p2
 
-    .line 570
+    .line 548
     invoke-virtual {p2, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v2
@@ -1830,15 +1705,15 @@
 
     return-object v1
 
-    .line 571
+    .line 549
     :cond_8b
     invoke-virtual {p2, p1}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result v2
 
+    .line 550
     if-lez v2, :cond_9d
 
-    .line 572
     invoke-virtual {p2}, Ljava/lang/String;->length()I
 
     move-result v3
@@ -1853,7 +1728,7 @@
 
     return-object p0
 
-    .line 575
+    .line 553
     :cond_9d
     const-string p2, "[?#]"
 
@@ -1871,7 +1746,7 @@
 
     move-result-object p2
 
-    .line 576
+    .line 554
     invoke-virtual {p2, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result p3
@@ -1880,15 +1755,15 @@
 
     return-object v1
 
-    .line 577
+    .line 555
     :cond_b3
     invoke-virtual {p2, p1}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result p1
 
+    .line 556
     const/16 p3, 0x2f
 
-    .line 578
     invoke-virtual {p2, p3}, Ljava/lang/String;->lastIndexOf(I)I
 
     move-result p3
@@ -1903,17 +1778,18 @@
 
     if-gt p3, p0, :cond_cb
 
-    .line 579
+    .line 557
     invoke-virtual {p2, p1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
+    .line 559
     :cond_cb
     return-object v0
 
-    .line 563
+    .line 541
     :cond_cc
     :goto_cc
     const-string p0, ".fb2"
@@ -1924,7 +1800,7 @@
 .method private static isBookMime(Ljava/lang/String;)Z
     .registers 2
 
-    .line 361
+    .line 339
     const-string v0, "epub"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -1949,9 +1825,9 @@
 
     if-nez v0, :cond_33
 
+    .line 340
     const-string v0, "mobipocket"
 
-    .line 362
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
@@ -1979,19 +1855,21 @@
     :cond_31
     const/4 p0, 0x0
 
-    return p0
+    goto :goto_34
 
     :cond_33
     :goto_33
     const/4 p0, 0x1
 
+    .line 339
+    :goto_34
     return p0
 .end method
 
 .method private static isNavLink(Ljava/lang/String;Ljava/lang/String;)Z
     .registers 4
 
-    .line 366
+    .line 344
     const-string v0, "alternate"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2016,9 +1894,9 @@
 
     if-nez v0, :cond_2e
 
+    .line 345
     const-string v0, "http://opds-spec.org/facet"
 
-    .line 367
     invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v0
@@ -2033,7 +1911,7 @@
 
     goto :goto_2e
 
-    .line 370
+    .line 348
     :cond_27
     const-string p0, "profile=opds-catalog"
 
@@ -2043,7 +1921,7 @@
 
     return p0
 
-    .line 368
+    .line 346
     :cond_2e
     :goto_2e
     const-string v0, "atom+xml"
@@ -2079,12 +1957,13 @@
     :cond_4b
     const/4 p0, 0x0
 
-    return p0
+    goto :goto_4e
 
     :cond_4d
     :goto_4d
     const/4 p0, 0x1
 
+    :goto_4e
     return p0
 .end method
 
@@ -2132,24 +2011,27 @@
     invoke-direct {v2, p0}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
 
     .line 110
-    :goto_1b
+    nop
+
+    :goto_1c
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
     move-result p0
 
-    if-ge v3, p0, :cond_81
+    if-ge v3, p0, :cond_79
 
     .line 111
     invoke-virtual {v2, v3}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object p0
 
-    if-nez p0, :cond_28
+    .line 112
+    if-nez p0, :cond_29
 
-    goto :goto_75
+    goto :goto_76
 
     .line 113
-    :cond_28
+    :cond_29
     const-string v4, "url"
 
     invoke-virtual {p0, v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -2165,12 +2047,12 @@
 
     move-result v4
 
-    if-eqz v4, :cond_39
+    if-eqz v4, :cond_3a
 
-    goto :goto_75
+    goto :goto_76
 
     .line 115
-    :cond_39
+    :cond_3a
     const-string v4, "id"
 
     invoke-virtual {p0, v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -2182,7 +2064,7 @@
 
     move-result v5
 
-    if-eqz v5, :cond_4d
+    if-eqz v5, :cond_4e
 
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
@@ -2192,7 +2074,7 @@
 
     move-result-object v4
 
-    :cond_4d
+    :cond_4e
     move-object v6, v4
 
     .line 117
@@ -2211,17 +2093,17 @@
 
     move-result v5
 
-    if-eqz v5, :cond_60
+    if-eqz v5, :cond_61
 
     move-object v7, v8
 
-    goto :goto_61
+    goto :goto_62
 
-    :cond_60
+    :cond_61
     move-object v7, v4
 
     .line 119
-    :goto_61
+    :goto_62
     new-instance v5, Lebx/Opds$Catalog;
 
     const-string v4, "user"
@@ -2239,15 +2121,21 @@
     invoke-direct/range {v5 .. v10}, Lebx/Opds$Catalog;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v1, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-    :try_end_75
-    .catchall {:try_start_7 .. :try_end_75} :catchall_78
+    :try_end_76
+    .catchall {:try_start_7 .. :try_end_76} :catchall_7a
 
-    :goto_75
+    .line 110
+    :goto_76
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_1b
+    goto :goto_1c
 
-    :catchall_78
+    .line 123
+    :cond_79
+    goto :goto_83
+
+    .line 121
+    :catchall_7a
     move-exception v0
 
     move-object p0, v0
@@ -2259,7 +2147,8 @@
 
     invoke-static {v0, v2, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    :cond_81
+    .line 124
+    :goto_83
     return-object v1
 .end method
 
@@ -2298,7 +2187,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_2e
+    if-nez v0, :cond_32
 
     const-string v0, "https://"
 
@@ -2306,14 +2195,18 @@
 
     move-result v1
 
-    if-nez v1, :cond_2e
+    if-nez v1, :cond_32
 
     .line 149
     new-instance v1, Ljava/lang/StringBuilder;
 
-    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -2321,7 +2214,8 @@
 
     move-result-object p0
 
-    :cond_2e
+    .line 151
+    :cond_32
     return-object p0
 .end method
 
@@ -2333,14 +2227,18 @@
         }
     .end annotation
 
+    .line 204
+    nop
+
+    .line 205
     const/4 v0, 0x0
 
-    const/4 v1, 0x0
+    move v1, v0
 
-    :goto_2
+    :goto_3
     const/4 v2, 0x6
 
-    if-ge v1, v2, :cond_ea
+    if-ge v1, v2, :cond_104
 
     .line 206
     new-instance v2, Ljava/net/URL;
@@ -2356,14 +2254,28 @@
     .line 207
     invoke-virtual {v2, v0}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
+    .line 208
     const/16 v3, 0x3a98
 
-    .line 208
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    const/16 v3, 0x7530
-
     .line 209
+    const-string v3, "*/*"
+
+    invoke-virtual {v3, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_25
+
+    const v3, 0xafc8
+
+    goto :goto_27
+
+    :cond_25
+    const/16 v3, 0x61a8
+
+    :goto_27
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
     .line 210
@@ -2373,20 +2285,21 @@
 
     invoke-virtual {v2, v3, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    if-eqz p2, :cond_2b
+    .line 211
+    if-eqz p2, :cond_38
 
     .line 212
     const-string v3, "Accept"
 
     invoke-virtual {v2, v3, p2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    :cond_2b
-    if-eqz p0, :cond_7a
-
     .line 214
+    :cond_38
+    if-eqz p0, :cond_8b
+
     iget-object v3, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
-    if-eqz v3, :cond_7a
+    if-eqz v3, :cond_8b
 
     iget-object v3, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
@@ -2394,23 +2307,23 @@
 
     move-result v3
 
-    if-nez v3, :cond_7a
+    if-nez v3, :cond_8b
 
     .line 215
     iget-object v3, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
     iget-object v4, p0, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
 
-    if-nez v4, :cond_42
+    if-nez v4, :cond_4f
 
     const-string v4, ""
 
-    goto :goto_44
+    goto :goto_51
 
-    :cond_42
+    :cond_4f
     iget-object v4, p0, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
 
-    :goto_44
+    :goto_51
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -2449,9 +2362,13 @@
     .line 217
     new-instance v4, Ljava/lang/StringBuilder;
 
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
     const-string v5, "Basic "
 
-    invoke-direct {v4, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
 
     invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2466,49 +2383,51 @@
     invoke-virtual {v2, v4, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     .line 219
-    :cond_7a
+    :cond_8b
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v3
 
+    .line 220
     const/16 v4, 0x12d
 
-    .line 220
     const-string v5, "HTTP "
 
-    if-eq v3, v4, :cond_b4
+    if-eq v3, v4, :cond_c9
 
     const/16 v4, 0x12e
 
-    if-eq v3, v4, :cond_b4
+    if-eq v3, v4, :cond_c9
 
     const/16 v4, 0x12f
 
-    if-eq v3, v4, :cond_b4
+    if-eq v3, v4, :cond_c9
 
     const/16 v4, 0x133
 
-    if-eq v3, v4, :cond_b4
+    if-eq v3, v4, :cond_c9
 
     const/16 v4, 0x134
 
-    if-ne v3, v4, :cond_95
+    if-ne v3, v4, :cond_a6
 
-    goto :goto_b4
+    goto :goto_c9
 
-    :cond_95
+    .line 229
+    :cond_a6
     const/16 p0, 0xc8
 
-    if-lt v3, p0, :cond_9e
+    if-lt v3, p0, :cond_af
 
     const/16 p0, 0x12c
 
-    if-ge v3, p0, :cond_9e
+    if-ge v3, p0, :cond_af
 
+    .line 233
     return-object v2
 
     .line 230
-    :cond_9e
+    :cond_af
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
     .line 231
@@ -2516,7 +2435,11 @@
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
 
     invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -2531,8 +2454,8 @@
     throw p0
 
     .line 221
-    :cond_b4
-    :goto_b4
+    :cond_c9
+    :goto_c9
     const-string v4, "Location"
 
     invoke-virtual {v2, v4}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
@@ -2542,14 +2465,14 @@
     .line 222
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    if-eqz v4, :cond_d7
-
     .line 223
+    if-eqz v4, :cond_ed
+
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_d7
+    if-nez v2, :cond_ed
 
     .line 226
     new-instance v2, Ljava/net/URL;
@@ -2564,17 +2487,25 @@
 
     move-result-object p1
 
+    .line 227
+    nop
+
+    .line 205
     add-int/lit8 v1, v1, 0x1
 
-    goto/16 :goto_2
+    goto/16 :goto_3
 
     .line 224
-    :cond_d7
+    :cond_ed
     new-instance p0, Ljava/io/IOException;
 
     new-instance p1, Ljava/lang/StringBuilder;
 
-    invoke-direct {p1, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
 
     invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
@@ -2589,7 +2520,7 @@
     throw p0
 
     .line 235
-    :cond_ea
+    :cond_104
     new-instance p0, Ljava/io/IOException;
 
     const-string p1, "Too many redirects"
@@ -2607,32 +2538,38 @@
         }
     .end annotation
 
-    .line 276
+    .line 254
     new-instance v0, Lebx/Opds$Feed;
 
     invoke-direct {v0}, Lebx/Opds$Feed;-><init>()V
 
-    .line 277
+    .line 255
     iput-object p1, v0, Lebx/Opds$Feed;->url:Ljava/lang/String;
 
-    .line 278
+    .line 256
     invoke-static {}, Landroid/util/Xml;->newPullParser()Lorg/xmlpull/v1/XmlPullParser;
 
     move-result-object v1
 
-    .line 279
+    .line 257
     const-string v2, "http://xmlpull.org/v1/doc/features.html#process-namespaces"
 
     const/4 v3, 0x1
 
     invoke-interface {v1, v2, v3}, Lorg/xmlpull/v1/XmlPullParser;->setFeature(Ljava/lang/String;Z)V
 
+    .line 258
     const/4 v2, 0x0
 
-    .line 280
     invoke-interface {v1, p0, v2}, Lorg/xmlpull/v1/XmlPullParser;->setInput(Ljava/io/InputStream;Ljava/lang/String;)V
 
-    .line 284
+    .line 260
+    nop
+
+    .line 261
+    nop
+
+    .line 262
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->getEventType()I
 
     move-result p0
@@ -2641,135 +2578,140 @@
 
     move-object v5, v2
 
-    const/4 v6, 0x0
+    move v6, v4
 
-    :goto_1c
-    if-eq p0, v3, :cond_20e
+    .line 263
+    :goto_1e
+    if-eq p0, v3, :cond_211
 
+    .line 264
     const/4 v7, 0x2
 
-    .line 286
     const-string v8, "author"
 
     const-string v9, "entry"
 
-    if-ne p0, v7, :cond_1ce
+    if-ne p0, v7, :cond_1d1
 
-    .line 287
+    .line 265
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 288
+    .line 266
     invoke-virtual {v9, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_37
+    if-eqz v7, :cond_39
 
-    .line 289
+    .line 267
     new-instance p0, Lebx/Opds$Entry;
 
     invoke-direct {p0}, Lebx/Opds$Entry;-><init>()V
 
     move-object v5, p0
 
-    goto/16 :goto_208
+    goto/16 :goto_1d0
 
-    .line 290
-    :cond_37
+    .line 268
+    :cond_39
     invoke-virtual {v8, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_40
+    if-eqz v7, :cond_42
 
-    const/4 v6, 0x1
+    .line 269
+    move v6, v3
 
-    goto/16 :goto_208
+    goto/16 :goto_1d0
 
-    .line 292
-    :cond_40
+    .line 270
+    :cond_42
     const-string v7, "title"
 
     invoke-virtual {v7, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_66
+    if-eqz v8, :cond_67
 
-    .line 293
+    .line 271
     invoke-static {v1}, Lebx/Opds;->readText(Lorg/xmlpull/v1/XmlPullParser;)Ljava/lang/String;
 
     move-result-object p0
 
-    if-eqz v5, :cond_5a
+    .line 272
+    if-eqz v5, :cond_5b
 
-    .line 295
+    .line 273
     iget-object v7, v5, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-eqz v7, :cond_208
+    if-eqz v7, :cond_65
 
     iput-object p0, v5, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    goto/16 :goto_208
+    goto :goto_65
 
-    .line 297
-    :cond_5a
+    .line 275
+    :cond_5b
     iget-object v7, v0, Lebx/Opds$Feed;->title:Ljava/lang/String;
 
     invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-eqz v7, :cond_208
+    if-eqz v7, :cond_65
 
     iput-object p0, v0, Lebx/Opds$Feed;->title:Ljava/lang/String;
 
-    goto/16 :goto_208
+    .line 277
+    :cond_65
+    :goto_65
+    goto/16 :goto_1d0
 
-    .line 299
-    :cond_66
+    :cond_67
     const-string v8, "name"
 
     invoke-virtual {v8, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v8
 
-    if-eqz v8, :cond_a2
+    if-eqz v8, :cond_a3
 
-    if-eqz v6, :cond_a2
+    if-eqz v6, :cond_a3
 
-    if-eqz v5, :cond_a2
+    if-eqz v5, :cond_a3
 
-    .line 300
+    .line 278
     invoke-static {v1}, Lebx/Opds;->readText(Lorg/xmlpull/v1/XmlPullParser;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 301
+    .line 279
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-nez v7, :cond_208
+    if-nez v7, :cond_a1
 
-    .line 302
+    .line 280
     iget-object v7, v5, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
     invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-eqz v7, :cond_85
+    if-eqz v7, :cond_86
 
-    goto :goto_9e
+    goto :goto_9f
 
-    :cond_85
+    :cond_86
     iget-object v7, v5, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
     new-instance v8, Ljava/lang/StringBuilder;
@@ -2794,20 +2736,21 @@
 
     move-result-object p0
 
-    :goto_9e
+    :goto_9f
     iput-object p0, v5, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    goto/16 :goto_208
+    .line 282
+    :cond_a1
+    goto/16 :goto_1d0
 
-    .line 304
-    :cond_a2
+    :cond_a3
     const-string v8, "summary"
 
     invoke-virtual {v8, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v9
 
-    if-nez v9, :cond_b2
+    if-nez v9, :cond_b3
 
     const-string v9, "content"
 
@@ -2815,12 +2758,12 @@
 
     move-result v9
 
-    if-eqz v9, :cond_d4
+    if-eqz v9, :cond_d5
 
-    :cond_b2
-    if-eqz v5, :cond_d4
+    :cond_b3
+    if-eqz v5, :cond_d5
 
-    .line 305
+    .line 283
     invoke-static {v1}, Lebx/Opds;->readText(Lorg/xmlpull/v1/XmlPullParser;)Ljava/lang/String;
 
     move-result-object v7
@@ -2829,12 +2772,12 @@
 
     move-result-object v7
 
-    .line 306
+    .line 284
     invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
 
     move-result v9
 
-    if-nez v9, :cond_208
+    if-nez v9, :cond_1cf
 
     iget-object v9, v5, Lebx/Opds$Entry;->summary:Ljava/lang/String;
 
@@ -2842,59 +2785,59 @@
 
     move-result v9
 
-    if-nez v9, :cond_d0
+    if-nez v9, :cond_d1
 
     invoke-virtual {v8, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_208
+    if-eqz p0, :cond_1cf
 
-    .line 307
-    :cond_d0
+    .line 285
+    :cond_d1
     iput-object v7, v5, Lebx/Opds$Entry;->summary:Ljava/lang/String;
 
-    goto/16 :goto_208
+    goto/16 :goto_1cf
 
-    .line 309
-    :cond_d4
+    .line 287
+    :cond_d5
     const-string v8, "link"
 
     invoke-virtual {v8, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_208
+    if-eqz p0, :cond_1cf
 
-    .line 310
+    .line 288
     const-string p0, "href"
 
     invoke-interface {v1, v2, p0}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 311
+    .line 289
     const-string v8, "rel"
 
     invoke-interface {v1, v2, v8}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v8
 
-    .line 312
+    .line 290
     const-string v9, "type"
 
     invoke-interface {v1, v2, v9}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 313
+    .line 291
     invoke-interface {v1, v2, v7}, Lorg/xmlpull/v1/XmlPullParser;->getAttributeValue(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
 
-    if-eqz p0, :cond_208
+    .line 292
+    if-eqz p0, :cond_1d0
 
-    .line 314
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v10
@@ -2903,9 +2846,9 @@
 
     move-result v10
 
-    if-nez v10, :cond_208
+    if-nez v10, :cond_1d0
 
-    .line 315
+    .line 293
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
@@ -2914,16 +2857,16 @@
 
     move-result-object p0
 
-    .line 316
+    .line 294
     const-string v10, ""
 
-    if-nez v8, :cond_10c
+    if-nez v8, :cond_10d
 
     move-object v8, v10
 
-    goto :goto_116
+    goto :goto_117
 
-    :cond_10c
+    :cond_10d
     invoke-virtual {v8}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v8
@@ -2934,13 +2877,13 @@
 
     move-result-object v8
 
-    :goto_116
-    if-nez v9, :cond_119
+    .line 295
+    :goto_117
+    if-nez v9, :cond_11a
 
-    goto :goto_123
+    goto :goto_124
 
-    .line 317
-    :cond_119
+    :cond_11a
     invoke-virtual {v9}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v9
@@ -2951,26 +2894,27 @@
 
     move-result-object v10
 
-    :goto_123
-    if-nez v5, :cond_15f
+    .line 296
+    :goto_124
+    if-nez v5, :cond_160
 
-    .line 319
+    .line 297
     const-string v7, "search"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_14b
+    if-eqz v7, :cond_14c
 
-    .line 320
+    .line 298
     iget-object v7, v0, Lebx/Opds$Feed;->searchHref:Ljava/lang/String;
 
     invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-nez v7, :cond_145
+    if-nez v7, :cond_146
 
     const-string v7, "atom"
 
@@ -2978,7 +2922,7 @@
 
     move-result v7
 
-    if-nez v7, :cond_145
+    if-nez v7, :cond_146
 
     const-string v7, "opensearch"
 
@@ -2986,26 +2930,26 @@
 
     move-result v7
 
-    if-eqz v7, :cond_208
+    if-eqz v7, :cond_1d0
 
-    .line 321
-    :cond_145
+    .line 299
+    :cond_146
     iput-object p0, v0, Lebx/Opds$Feed;->searchHref:Ljava/lang/String;
 
-    .line 322
+    .line 300
     iput-object v10, v0, Lebx/Opds$Feed;->searchType:Ljava/lang/String;
 
-    goto/16 :goto_208
+    goto/16 :goto_1d0
 
-    .line 324
-    :cond_14b
+    .line 302
+    :cond_14c
     const-string v7, "next"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_208
+    if-eqz v7, :cond_1d0
 
     iget-object v7, v0, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
@@ -3013,40 +2957,40 @@
 
     move-result v7
 
-    if-eqz v7, :cond_208
+    if-eqz v7, :cond_1d0
 
-    .line 325
+    .line 303
     iput-object p0, v0, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
-    goto/16 :goto_208
+    goto/16 :goto_1d0
 
-    .line 328
-    :cond_15f
+    .line 306
+    :cond_160
     const-string v9, "http://opds-spec.org/acquisition"
 
     invoke-virtual {v8, v9}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v9
 
-    if-nez v9, :cond_1ae
+    if-nez v9, :cond_1af
 
     invoke-static {v10}, Lebx/Opds;->isBookMime(Ljava/lang/String;)Z
 
     move-result v9
 
-    if-eqz v9, :cond_16e
+    if-eqz v9, :cond_16f
 
-    goto :goto_1ae
+    goto :goto_1af
 
-    .line 330
-    :cond_16e
+    .line 308
+    :cond_16f
     const-string v7, "image/thumbnail"
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v7
 
-    if-nez v7, :cond_1ab
+    if-nez v7, :cond_1ac
 
     const-string v7, "cover-image-thumbnail"
 
@@ -3054,19 +2998,19 @@
 
     move-result v7
 
-    if-eqz v7, :cond_17f
+    if-eqz v7, :cond_180
 
-    goto :goto_1ab
+    goto :goto_1ac
 
-    .line 332
-    :cond_17f
+    .line 310
+    :cond_180
     const-string v7, "http://opds-spec.org/image"
 
     invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-nez v7, :cond_18f
+    if-nez v7, :cond_190
 
     const-string v7, "cover-image"
 
@@ -3074,29 +3018,29 @@
 
     move-result v7
 
-    if-eqz v7, :cond_19a
+    if-eqz v7, :cond_19b
 
-    :cond_18f
+    :cond_190
     iget-object v7, v5, Lebx/Opds$Entry;->thumbUrl:Ljava/lang/String;
 
     invoke-virtual {v7}, Ljava/lang/String;->isEmpty()Z
 
     move-result v7
 
-    if-eqz v7, :cond_19a
+    if-eqz v7, :cond_19b
 
-    .line 333
+    .line 311
     iput-object p0, v5, Lebx/Opds$Entry;->thumbUrl:Ljava/lang/String;
 
-    goto :goto_1b8
+    goto :goto_1b9
 
-    .line 334
-    :cond_19a
+    .line 312
+    :cond_19b
     invoke-static {v8, v10}, Lebx/Opds;->isNavLink(Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_1b8
+    if-eqz v7, :cond_1b9
 
     iget-object v7, v5, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -3104,23 +3048,23 @@
 
     move-result v7
 
-    if-eqz v7, :cond_1b8
+    if-eqz v7, :cond_1b9
 
-    .line 335
+    .line 313
     iput-object p0, v5, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
-    goto :goto_1b8
+    goto :goto_1b9
 
-    .line 331
-    :cond_1ab
-    :goto_1ab
+    .line 309
+    :cond_1ac
+    :goto_1ac
     iput-object p0, v5, Lebx/Opds$Entry;->thumbUrl:Ljava/lang/String;
 
-    goto :goto_1b8
+    goto :goto_1b9
 
-    .line 329
-    :cond_1ae
-    :goto_1ae
+    .line 307
+    :cond_1af
+    :goto_1af
     iget-object v9, v5, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     new-instance v11, Lebx/Opds$Link;
@@ -3129,16 +3073,16 @@
 
     invoke-interface {v9, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 337
-    :cond_1b8
-    :goto_1b8
+    .line 315
+    :cond_1b9
+    :goto_1b9
     const-string v7, "related"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_208
+    if-eqz v7, :cond_1d0
 
     const-string v7, "/author/"
 
@@ -3146,59 +3090,70 @@
 
     move-result v7
 
-    if-eqz v7, :cond_208
+    if-eqz v7, :cond_1d0
 
-    .line 338
+    .line 316
     iget-object v7, v5, Lebx/Opds$Entry;->relatedAuthors:Ljava/util/List;
 
     invoke-interface {v7, p0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_208
+    goto :goto_1d0
 
-    :cond_1ce
+    .line 287
+    :cond_1cf
+    :goto_1cf
+    nop
+
+    .line 321
+    :cond_1d0
+    :goto_1d0
+    goto :goto_20b
+
+    :cond_1d1
     const/4 v7, 0x3
 
-    if-ne p0, v7, :cond_208
+    if-ne p0, v7, :cond_1d0
 
-    .line 344
+    .line 322
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->getName()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 345
+    .line 323
     invoke-virtual {v8, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_1dd
+    if-eqz v7, :cond_1e0
 
-    const/4 v6, 0x0
+    .line 324
+    move v6, v4
 
-    goto :goto_208
+    goto :goto_20b
 
-    .line 347
-    :cond_1dd
+    .line 325
+    :cond_1e0
     invoke-virtual {v9, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_208
+    if-eqz p0, :cond_20b
 
-    if-eqz v5, :cond_208
+    if-eqz v5, :cond_20b
 
-    .line 348
+    .line 326
     iget-object p0, v5, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-static {p0}, Lebx/Opds;->sortAcquisitions(Ljava/util/List;)V
 
-    .line 349
+    .line 327
     iget-object p0, v5, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result p0
 
-    if-eqz p0, :cond_202
+    if-eqz p0, :cond_205
 
     iget-object p0, v5, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
@@ -3206,7 +3161,7 @@
 
     move-result p0
 
-    if-eqz p0, :cond_202
+    if-eqz p0, :cond_205
 
     iget-object p0, v5, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -3214,27 +3169,29 @@
 
     move-result p0
 
-    if-nez p0, :cond_207
+    if-nez p0, :cond_20a
 
-    .line 350
-    :cond_202
+    .line 328
+    :cond_205
     iget-object p0, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {p0, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    :cond_207
+    .line 330
+    :cond_20a
     move-object v5, v2
 
-    .line 355
-    :cond_208
-    :goto_208
+    .line 333
+    :cond_20b
+    :goto_20b
     invoke-interface {v1}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
     move-result p0
 
-    goto/16 :goto_1c
+    goto/16 :goto_1e
 
-    :cond_20e
+    .line 335
+    :cond_211
     return-object v0
 .end method
 
@@ -3246,24 +3203,26 @@
         }
     .end annotation
 
-    .line 395
+    .line 373
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
+    .line 374
     const/4 v1, 0x1
 
-    const/4 v2, 0x1
+    move v2, v1
 
-    :cond_7
+    .line 375
     :goto_7
     if-lez v2, :cond_31
 
-    .line 398
+    .line 376
     invoke-interface {p0}, Lorg/xmlpull/v1/XmlPullParser;->next()I
 
     move-result v3
 
+    .line 377
     const/4 v4, 0x4
 
     if-eq v3, v4, :cond_23
@@ -3274,37 +3233,43 @@
 
     goto :goto_23
 
+    .line 379
     :cond_14
     const/4 v4, 0x2
 
     if-ne v3, v4, :cond_1a
 
+    .line 380
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_7
+    goto :goto_30
 
+    .line 381
     :cond_1a
     const/4 v4, 0x3
 
     if-ne v3, v4, :cond_20
 
+    .line 382
     add-int/lit8 v2, v2, -0x1
 
-    goto :goto_7
+    goto :goto_30
 
+    .line 383
     :cond_20
-    if-ne v3, v1, :cond_7
+    if-ne v3, v1, :cond_30
 
+    .line 384
     goto :goto_31
 
-    .line 400
+    .line 378
     :cond_23
     :goto_23
     invoke-interface {p0}, Lorg/xmlpull/v1/XmlPullParser;->getText()Ljava/lang/String;
 
     move-result-object v3
 
-    if-eqz v3, :cond_7
+    if-eqz v3, :cond_30
 
     invoke-interface {p0}, Lorg/xmlpull/v1/XmlPullParser;->getText()Ljava/lang/String;
 
@@ -3312,9 +3277,12 @@
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    .line 386
+    :cond_30
+    :goto_30
     goto :goto_7
 
-    .line 409
+    .line 387
     :cond_31
     :goto_31
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
@@ -3331,7 +3299,7 @@
 .method private static resolve(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 428
+    .line 406
     :try_start_0
     new-instance v0, Ljava/net/URL;
 
@@ -3349,21 +3317,25 @@
 
     return-object p0
 
+    .line 407
     :catchall_f
+    move-exception p0
+
+    .line 408
     return-object p1
 .end method
 
 .method private static sanitize(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
+    .line 563
     if-nez p0, :cond_5
 
-    .line 585
     const-string p0, ""
 
     return-object p0
 
-    .line 586
+    .line 564
     :cond_5
     const-string v0, "[\\\\/:*?\"<>|\\r\\n]+"
 
@@ -3383,7 +3355,7 @@
 
     move-result-object p0
 
-    .line 587
+    .line 565
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -3402,6 +3374,7 @@
 
     move-result-object p0
 
+    .line 566
     :cond_28
     return-object p0
 .end method
@@ -3508,6 +3481,7 @@
     .line 137
     invoke-virtual {v0, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
+    .line 138
     goto :goto_9
 
     .line 139
@@ -3538,8 +3512,10 @@
     :try_end_66
     .catchall {:try_start_39 .. :try_end_66} :catchall_67
 
-    return-void
+    .line 142
+    goto :goto_6f
 
+    .line 140
     :catchall_67
     move-exception p0
 
@@ -3550,6 +3526,8 @@
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
+    .line 143
+    :goto_6f
     return-void
 .end method
 
@@ -3564,20 +3542,21 @@
         }
     .end annotation
 
-    .line 386
+    .line 364
     new-instance v0, Lebx/Opds$1;
 
     invoke-direct {v0}, Lebx/Opds$1;-><init>()V
 
     invoke-static {p0, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
+    .line 370
     return-void
 .end method
 
 .method private static uniqueFile(Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;
     .registers 7
 
-    .line 592
+    .line 570
     new-instance v0, Ljava/io/File;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -3598,7 +3577,7 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 593
+    .line 571
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v1
@@ -3607,6 +3586,7 @@
 
     return-object v0
 
+    .line 572
     :cond_1d
     const/4 v0, 0x2
 
@@ -3615,7 +3595,7 @@
 
     if-ge v0, v1, :cond_52
 
-    .line 595
+    .line 573
     new-instance v1, Ljava/io/File;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -3652,7 +3632,7 @@
 
     invoke-direct {v1, p0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 596
+    .line 574
     invoke-virtual {v1}, Ljava/io/File;->exists()Z
 
     move-result v2
@@ -3661,12 +3641,13 @@
 
     return-object v1
 
+    .line 572
     :cond_4f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1e
 
-    .line 598
+    .line 576
     :cond_52
     new-instance v0, Ljava/io/File;
 

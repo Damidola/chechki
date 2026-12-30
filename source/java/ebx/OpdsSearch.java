@@ -340,7 +340,25 @@ public final class OpdsSearch {
      * v9: books by title AND books of the matching authors, streamed through sink as parts finish.
      * Waits for every part (no early cut after the first results), up to BUDGET_MS.
      */
+    // v17: generation counter so downloads or a new search stop background fetches immediately.
+    private static final java.util.concurrent.atomic.AtomicInteger SEARCH_GEN = new java.util.concurrent.atomic.AtomicInteger();
+
+    public static void cancelActive() {
+        SEARCH_GEN.incrementAndGet();
+    }
+
+    private static boolean alive(int sgen, long deadline) {
+        return sgen == SEARCH_GEN.get() && System.currentTimeMillis() < deadline;
+    }
+
+    /**
+     * v17: simplified, fast OPDS search.
+     * - Single template per mode, minimal requests, no parallel hammering.
+     * - Emits page 1 immediately; further pages load lazily via loadMore().
+     * - Supports title-only, author-only, both fields, and combined "author title" in one field.
+     */
     public static List<Opds.Entry> search(final Context app, final Opds.Catalog cat, final String query, final Sink sink) throws Exception {
+        final int sgen = SEARCH_GEN.get();
         List<Opt> opts;
         try {
             opts = options(app, cat, false);
@@ -350,101 +368,184 @@ public final class OpdsSearch {
         }
         if (opts.isEmpty()) throw new NoSearch();
 
-        // Title/book templates: everything that is not an author/series/genre option.
-        final ArrayList<String> bookTmpls = new ArrayList<String>();
-        final ArrayList<String> authorTmpls = new ArrayList<String>();
+        String bookTmpl = null;
+        String authorTmpl = null;
+        boolean authorIsOpt = false;
         for (Opt o : opts) {
-            if (o.kind == AUTHORS) authorTmpls.add(o.template);
-            else if (o.kind != OTHER) bookTmpls.add(o.template);
+            if (o.kind == BOOKS && bookTmpl == null) bookTmpl = o.template;
+            if (o.kind == AUTHORS && authorTmpl == null) { authorTmpl = o.template; authorIsOpt = true; }
         }
-        if (bookTmpls.isEmpty()) for (Opt o : opts) if (o.kind != AUTHORS) bookTmpls.add(o.template);
-        if (bookTmpls.isEmpty()) for (Opt o : opts) bookTmpls.add(o.template);
+        if (bookTmpl == null) {
+            for (Opt o : opts) if (o.kind != AUTHORS && o.kind != OTHER) { bookTmpl = o.template; break; }
+        }
+        if (bookTmpl == null) {
+            for (Opt o : opts) if (o.kind != AUTHORS) { bookTmpl = o.template; break; }
+        }
+        if (bookTmpl == null) bookTmpl = opts.get(0).template;
+        // Prefer explicit AUTHORS template, then GENERIC template (which supports searchType=authors / menus), then BOOKS template.
+        if (authorTmpl == null) {
+            for (Opt o : opts) if (o.kind == GENERIC) { authorTmpl = o.template; authorIsOpt = false; break; }
+        }
+        if (authorTmpl == null) { authorTmpl = bookTmpl; authorIsOpt = false; }
 
         final ArrayList<Opds.Entry> out = new ArrayList<Opds.Entry>();
         final HashSet<String> seen = new HashSet<String>();
-        final Exception[] firstError = new Exception[1];
-        final int[] ok = new int[1];
         final long deadline = System.currentTimeMillis() + BUDGET_MS;
 
-        // v11: Title field -> title search only; Author field -> author search only; both -> books matching both.
         resetMore(cat);
         resetAuthors();
-        CUR_TQ.set(OnlineUi.titleQ());
         final String tq = OnlineUi.titleQ();
         final String aq = OnlineUi.authorQ();
-        final boolean byTitle = !tq.isEmpty() || aq.isEmpty();
-        final boolean byAuthor = !aq.isEmpty();
+        CUR_TQ.set(tq);
+
         final Sink rawSink = sink;
         final Sink fsink = new Sink() {
             @Override public void onBooks(List<Opds.Entry> books) {
                 if (rawSink == null) return;
                 ArrayList<Opds.Entry> k = new ArrayList<Opds.Entry>();
-                for (Opds.Entry e : books) if (keep(e, tq, aq)) k.add(e);
+                for (Opds.Entry e : books) if (keep(e, tq, aq, false)) k.add(e);
                 if (!k.isEmpty()) rawSink.onBooks(k);
             }
         };
-        // Title search first (streamed), then the author search on this same thread.
-        final HashSet<String> bt = new HashSet<String>();
-        if (byTitle) for (final String t : bookTmpls) {
-            if (!bt.add(t)) continue;
-            if (System.currentTimeMillis() > deadline) break;
-            try {
-                List<Opds.Entry> b = titleBooks(cat, t, tq.isEmpty() ? query : tq);
-                ok[0]++;
-                emit(out, seen, b, fsink);
-            } catch (Exception e) {
-                if (firstError[0] == null) firstError[0] = e;
-            } catch (Throwable e) {
-                if (firstError[0] == null) firstError[0] = new Exception(e);
-            }
-            if (bt.size() >= 2) break;
-        }
-        // v15: author fast path runs in parallel with the author search: a quick book search for the
-        // author text, then the rel="related" author links of entries whose author matches.
-        final Future<?> fast = byAuthor ? POOL.submit(new Runnable() {
-            @Override public void run() {
+
+        Exception firstError = null;
+        int ok = 0;
+
+        if (!tq.isEmpty() && !aq.isEmpty()) {
+            // Combined: both Title and Author fields filled.
+            // Fast path: 1 title search filtered by both title and author.
+            if (alive(sgen, deadline)) {
                 try {
-                    relatedAuthorBooks(cat, bookTmpls, aq, tq, out, seen, fsink, deadline);
-                } catch (Throwable th) {
-                    Log.w("Ebx", "opds related authors", th);
+                    List<Opds.Entry> b = titleBooks(cat, bookTmpl, tq, sgen, deadline);
+                    ok++;
+                    List<Opds.Entry> matched = filterBoth(b, tq, aq, false);
+                    if (matched.isEmpty()) matched = filterBoth(b, tq, aq, true);
+                    emit(out, seen, matched, rawSink);
+                } catch (Exception e) {
+                    if (firstError == null) firstError = e;
                 }
             }
-        }) : null;
-        if (byAuthor && System.currentTimeMillis() < deadline) {
-            try {
-                authorBooksAll(cat, bookTmpls, authorTmpls, aq, out, seen, fsink, deadline);
-                ok[0]++;
-            } catch (Exception e) {
-                if (firstError[0] == null) firstError[0] = e;
-            } catch (Throwable e) {
-                if (firstError[0] == null) firstError[0] = new Exception(e);
+            // Fallback: search the author and scan their books for the title.
+            if (out.isEmpty() && alive(sgen, deadline)) {
+                try {
+                    authorBooksAll(cat, authorTmpl, authorIsOpt, aq, tq, out, seen, rawSink, sgen, deadline);
+                    ok++;
+                } catch (Exception e) {
+                    if (firstError == null) firstError = e;
+                }
+            }
+        } else if (!aq.isEmpty()) {
+            // Author field only.
+            if (alive(sgen, deadline)) {
+                try {
+                    authorBooksAll(cat, authorTmpl, authorIsOpt, aq, "", out, seen, fsink, sgen, deadline);
+                    ok++;
+                } catch (Exception e) {
+                    if (firstError == null) firstError = e;
+                }
+            }
+            // If user typed "author title" into the Author field and no author matched, try combined split.
+            if (out.isEmpty() && words(aq).size() >= 2 && alive(sgen, deadline)) {
+                try {
+                    combinedSingleField(cat, bookTmpl, authorTmpl, authorIsOpt, aq, out, seen, rawSink, sgen, deadline);
+                    ok++;
+                } catch (Exception e) {
+                    if (firstError == null) firstError = e;
+                }
+            }
+        } else {
+            // Title field only (or fallback query).
+            String q = tq.isEmpty() ? query : tq;
+            if (alive(sgen, deadline)) {
+                try {
+                    List<Opds.Entry> b = titleBooks(cat, bookTmpl, q, sgen, deadline);
+                    ok++;
+                    emit(out, seen, b, fsink);
+                } catch (Exception e) {
+                    if (firstError == null) firstError = e;
+                }
+            }
+            // Combined "author title" typed in the single Title field (e.g. "даль матильда" / "даль матика").
+            if (out.isEmpty() && words(q).size() >= 2 && alive(sgen, deadline)) {
+                try {
+                    combinedSingleField(cat, bookTmpl, authorTmpl, authorIsOpt, q, out, seen, rawSink, sgen, deadline);
+                    ok++;
+                } catch (Exception e) {
+                    if (firstError == null) firstError = e;
+                }
             }
         }
-        if (fast != null) {
-            try {
-                fast.get(Math.max(1, deadline - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
-            } catch (Throwable th) {
-                fast.cancel(true);
+
+        if (ok == 0 && out.isEmpty() && firstError != null) {
+            clearCache(app, cat);
+            throw firstError;
+        }
+        if (out.size() > LIMIT9) return new ArrayList<Opds.Entry>(out.subList(0, LIMIT9));
+        return new ArrayList<Opds.Entry>(out);
+    }
+
+    /** v17: single-field query with 2+ words (e.g. "даль матильда" / "даль матика") -> split into author + title. */
+    private static void combinedSingleField(Opds.Catalog cat, String bookTmpl, String authorTmpl, boolean authorIsOpt,
+                                            String q, List<Opds.Entry> out, HashSet<String> seen, Sink sink,
+                                            int sgen, long deadline) throws Exception {
+        List<String> ws = words(q);
+        if (ws.size() < 2) return;
+        // Fast Try 1: 1 title search on the longest word, filtered so all words match (title + " " + author)
+        String longest = ws.get(0);
+        for (String w : ws) if (w.length() > longest.length()) longest = w;
+        List<Opds.Entry> b = titleBooks(cat, bookTmpl, longest, sgen, deadline);
+        ArrayList<Opds.Entry> hit = new ArrayList<Opds.Entry>();
+        for (Opds.Entry e : b) {
+            if (OnlineUi.hasAll(e.title + " " + e.author, q, false)) hit.add(e);
+        }
+        if (hit.isEmpty()) {
+            for (Opds.Entry e : b) {
+                if (OnlineUi.hasAll(e.title + " " + e.author, q, true)) hit.add(e);
             }
         }
-        synchronized (out) {
-            for (int i = out.size() - 1; i >= 0; i--) if (!keep(out.get(i), tq, aq)) out.remove(i);
-        }
-        synchronized (out) {
-            if (ok[0] == 0 && out.isEmpty() && firstError[0] != null) {
-                clearCache(app, cat);
-                throw firstError[0];
-            }
-            if (out.size() > LIMIT9) return new ArrayList<Opds.Entry>(out.subList(0, LIMIT9));
-            return new ArrayList<Opds.Entry>(out);
+        emit(out, seen, hit, sink);
+        if (!out.isEmpty() || !alive(sgen, deadline)) return;
+
+        // Try 2: first word = author, rest = title
+        String first = ws.get(0);
+        String restFirst = joinWords(ws, 1, ws.size());
+        authorBooksAll(cat, authorTmpl, authorIsOpt, first, restFirst, out, seen, sink, sgen, deadline);
+        if (!out.isEmpty() || !alive(sgen, deadline)) return;
+
+        // Try 3: last word = author, preceding = title
+        String last = ws.get(ws.size() - 1);
+        String restLast = joinWords(ws, 0, ws.size() - 1);
+        if (!last.equals(first)) {
+            authorBooksAll(cat, authorTmpl, authorIsOpt, last, restLast, out, seen, sink, sgen, deadline);
         }
     }
 
+    private static String joinWords(List<String> ws, int from, int to) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = from; i < to; i++) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(ws.get(i));
+        }
+        return sb.toString();
+    }
+
+    private static List<Opds.Entry> filterBoth(List<Opds.Entry> books, String tq, String aq, boolean prefixTitle) {
+        ArrayList<Opds.Entry> k = new ArrayList<Opds.Entry>();
+        for (Opds.Entry e : books) {
+            if (keep(e, tq, aq, prefixTitle)) k.add(e);
+        }
+        return k;
+    }
+
     static boolean keep(Opds.Entry e, String tq, String aq) {
+        return keep(e, tq, aq, false);
+    }
+
+    static boolean keep(Opds.Entry e, String tq, String aq, boolean prefixTitle) {
         try {
-            if (!tq.isEmpty() && !OnlineUi.hasAll(e.title, tq)) return false;
+            if (!tq.isEmpty() && !OnlineUi.hasAll(e.title, tq, prefixTitle)) return false;
             if (!aq.isEmpty()) {
-                if (e.author != null && !e.author.trim().isEmpty()) return OnlineUi.hasAll(e.author, aq);
+                if (e.author != null && !e.author.trim().isEmpty()) return OnlineUi.hasAll(e.author, aq, false);
                 return true;
             }
             return true;
@@ -460,24 +561,25 @@ public final class OpdsSearch {
         }
     }
 
-    /** Adds new books (deduped, capped) and reports them to the sink. */
     private static void emit(List<Opds.Entry> out, HashSet<String> seen, List<Opds.Entry> add, Sink sink) {
+        if (add == null || add.isEmpty()) return;
         ArrayList<Opds.Entry> fresh = new ArrayList<Opds.Entry>();
         synchronized (out) {
             for (Opds.Entry e : add) {
                 if (out.size() >= LIMIT9) break;
-                int before = out.size();
-                OpdsSearch.add(out, seen, e);
-                if (out.size() > before) fresh.add(e);
+                String k = (e.title + "\u0000" + e.author).trim().toLowerCase(Locale.ROOT);
+                if (seen.add(k)) {
+                    out.add(e);
+                    fresh.add(e);
+                }
             }
         }
-        if (sink != null && !fresh.isEmpty()) {
-            try { sink.onBooks(fresh); } catch (Throwable ignored) { }
-        }
+        if (sink != null && !fresh.isEmpty()) sink.onBooks(fresh);
     }
 
-    /** Title search through one template; follows a "choose: authors / books" menu into its books branch only. */
-    private static List<Opds.Entry> titleBooks(Opds.Catalog cat, String tmpl, String query) throws Exception {
+    /** Title/book search: page 1 only, emits fast, saves nextUrl for lazy loadMore(). */
+    private static List<Opds.Entry> titleBooks(Opds.Catalog cat, String tmpl, String query, int sgen, long deadline) throws Exception {
+        if (!alive(sgen, deadline)) return new ArrayList<Opds.Entry>();
         Opds.Feed feed = Opds.fetchFeed(cat, fill(tmpl, query));
         if (feed.nextUrl != null && !feed.nextUrl.isEmpty()) noteNext(cat, feed.nextUrl, tqOf());
         ArrayList<Opds.Entry> out = new ArrayList<Opds.Entry>();
@@ -491,6 +593,7 @@ public final class OpdsSearch {
         }
         if (out.isEmpty() && !menu.isEmpty()) {
             for (Opds.Entry e : menu) {
+                if (!alive(sgen, deadline)) break;
                 if (classify(e.title + " " + e.navUrl) == AUTHORS) continue;
                 try {
                     Opds.Feed f = Opds.fetchFeed(cat, e.navUrl);
@@ -499,13 +602,13 @@ public final class OpdsSearch {
                 } catch (Throwable th) {
                     Log.w("Ebx", "opds title menu", th);
                 }
+                if (!out.isEmpty()) break;
             }
             return out;
         }
-        // Book hits that are links to a book page.
         int followed = 0;
         for (Opds.Entry e : nav) {
-            if (out.size() >= LIMIT9 || followed >= 6) break;
+            if (out.size() >= LIMIT9 || followed >= 4 || !alive(sgen, deadline)) break;
             followed++;
             try {
                 Opds.Feed d = Opds.fetchFeed(cat, e.navUrl);
@@ -534,12 +637,14 @@ public final class OpdsSearch {
 
     private static List<String> words(String q) {
         ArrayList<String> w = new ArrayList<String>();
-        for (String s : q.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{N}]+")) if (s.length() >= 2) w.add(s);
+        for (String s : q.toLowerCase(Locale.ROOT).replace('\u0451', '\u0435').split("[^\\p{L}\\p{N}]+")) {
+            if (s.length() >= 2) w.add(s);
+        }
         return w;
     }
 
     private static int matched(String name, List<String> ws) {
-        String n = name.toLowerCase(Locale.ROOT);
+        String n = name.toLowerCase(Locale.ROOT).replace('\u0451', '\u0435');
         java.util.HashSet<String> nw = new java.util.HashSet<String>(words(n));
         int m = 0;
         for (String w : ws) {
@@ -549,100 +654,86 @@ public final class OpdsSearch {
         return m;
     }
 
-    /** Author entries from an author-search feed (navigation entries that are not menus). */
     private static void takeAuthors(Opds.Feed f, List<Opds.Entry> out, HashSet<String> seen) {
         for (Opds.Entry e : f.entries) {
             if (!e.acquisitions.isEmpty() || e.navUrl.isEmpty() || isMenuEntry(e)) continue;
-            String k = e.navUrl;
-            if (seen.add(k)) out.add(e);
+            if (seen.add(e.navUrl)) out.add(e);
+        }
+    }
+
+    private static void fetchAuthorListing(Opds.Catalog cat, String url, List<Opds.Entry> authors, HashSet<String> aseen,
+                                           boolean followNext, int sgen, long deadline) throws Exception {
+        if (!alive(sgen, deadline)) return;
+        Opds.Feed f = Opds.fetchFeed(cat, url);
+        boolean menu = false;
+        for (Opds.Entry e : f.entries) if (isMenuEntry(e)) menu = true;
+        if (menu) {
+            for (Opds.Entry e : f.entries) {
+                if (!alive(sgen, deadline)) break;
+                if (!isMenuEntry(e) || classify(e.title + " " + e.navUrl) != AUTHORS) continue;
+                try { takeAuthors(Opds.fetchFeed(cat, e.navUrl), authors, aseen); } catch (Throwable th) { Log.w("Ebx", "opds author menu", th); }
+            }
+        } else {
+            takeAuthors(f, authors, aseen);
+            if (followNext && !f.nextUrl.isEmpty() && f.nextUrl.contains("authors") && alive(sgen, deadline)) {
+                try { takeAuthors(Opds.fetchFeed(cat, f.nextUrl), authors, aseen); } catch (Throwable ignored) { }
+            }
         }
     }
 
     /**
-     * v9: author search. Uses the catalog's author option if it has one, otherwise asks the
-     * generic/book search with searchType=authors, otherwise follows the "search authors" menu entry.
-     * Catalogs list authors as "Surname Name", so for a multi-word query that finds nobody it also
-     * tries the reversed order and each single word, then keeps authors whose name contains every word.
+     * v17: fast, single-template author search.
+     * - Reverses multi-word queries ("Роальд Даль" -> "Даль Роальд") if needed.
+     * - Ranks authors by matched words DESC, then book count DESC (most books first).
+     * - Publishes author chips immediately when several authors match.
+     * - Fetches only top authors sequentially, emitting page 1 immediately (no server hammering).
      */
-    private static void authorBooksAll(Opds.Catalog cat, List<String> bookTmpls, List<String> authorTmpls, String query,
-                                       List<Opds.Entry> out, HashSet<String> seen, Sink sink, long deadline) throws Exception {
+    private static void authorBooksAll(Opds.Catalog cat, String authorTmpl, boolean isAuthorOpt, String query,
+                                       String titleFilter, List<Opds.Entry> out, HashSet<String> seen, Sink sink,
+                                       int sgen, long deadline) throws Exception {
         ArrayList<Opds.Entry> authors = new ArrayList<Opds.Entry>();
         HashSet<String> aseen = new HashSet<String>();
         List<String> ws = words(query);
-        ArrayList<String> queries = new ArrayList<String>();
-        queries.add(query.trim());
+        if (ws.isEmpty()) return;
+
         Exception err = null;
         boolean any = false;
-        // primary author listings
-        ArrayList<String> urls = new ArrayList<String>();
-        final ArrayList<String> atmpls = new ArrayList<String>();
-        atmpls.addAll(authorTmpls);
-        for (String t : bookTmpls) if (!atmpls.contains(t)) atmpls.add(t);
-        for (String t : atmpls) urls.add(authorUrl(t, authorTmpls.contains(t), query));
-        ArrayList<Opds.Feed> menus = new ArrayList<Opds.Feed>();
-        for (String u : urls) {
-            try {
-                Opds.Feed f = Opds.fetchFeed(cat, u);
-                any = true;
-                boolean menu = false;
-                for (Opds.Entry e : f.entries) if (isMenuEntry(e)) menu = true;
-                if (menu) {
-                    for (Opds.Entry e : f.entries) {
-                        if (!isMenuEntry(e) || classify(e.title + " " + e.navUrl) != AUTHORS) continue;
-                        try { takeAuthors(Opds.fetchFeed(cat, e.navUrl), authors, aseen); } catch (Throwable th) { Log.w("Ebx", "opds author menu", th); }
-                    }
-                } else {
-                    takeAuthors(f, authors, aseen);
-                    if (!f.nextUrl.isEmpty() && f.nextUrl.contains("authors")) {
-                        try { takeAuthors(Opds.fetchFeed(cat, f.nextUrl), authors, aseen); } catch (Throwable ignored) { }
-                    }
-                }
-                if (!authors.isEmpty()) break; // this template lists authors; no need to try others
-            } catch (Exception e) {
-                if (err == null) err = e;
-            }
+
+        // 1. Try query as typed
+        try {
+            fetchAuthorListing(cat, authorUrl(authorTmpl, isAuthorOpt, query), authors, aseen, ws.size() == 1, sgen, deadline);
+            any = true;
+        } catch (Exception e) {
+            err = e;
         }
+
+        // 2. For multi-word queries (e.g. "Роальд Даль"), try reversed order ("Даль Роальд"), then single words
         int best = 0;
         for (Opds.Entry a : authors) best = Math.max(best, matched(a.title, ws));
-        if (best < 2 * ws.size() && ws.size() > 1) {
+        if (best < 2 * ws.size() && ws.size() > 1 && alive(sgen, deadline)) {
             ArrayList<String> alt = new ArrayList<String>();
             StringBuilder rev = new StringBuilder();
             for (int i = ws.size() - 1; i >= 0; i--) rev.append(rev.length() > 0 ? " " : "").append(ws.get(i));
             alt.add(rev.toString());
             for (int i = ws.size() - 1; i >= 0; i--) alt.add(ws.get(i));
             for (String q : alt) {
-                if (System.currentTimeMillis() > deadline) break;
-                for (String t : atmpls) {
-                  try {
-                        String u = authorUrl(t, authorTmpls.contains(t), q);
-                        Opds.Feed f = Opds.fetchFeed(cat, u);
-                        any = true;
-                        boolean menu = false;
-                        for (Opds.Entry e : f.entries) if (isMenuEntry(e)) menu = true;
-                        if (menu) {
-                            for (Opds.Entry e : f.entries) {
-                                if (!isMenuEntry(e) || classify(e.title + " " + e.navUrl) != AUTHORS) continue;
-                                try { takeAuthors(Opds.fetchFeed(cat, e.navUrl), authors, aseen); } catch (Throwable ignored) { }
-                            }
-                        } else {
-                            takeAuthors(f, authors, aseen);
-                        }
-                  } catch (Exception e) {
-                        if (err == null) err = e;
-                  }
-                  int bb = 0;
-                  for (Opds.Entry a : authors) bb = Math.max(bb, matched(a.title, ws));
-                  if (bb >= 2 * ws.size()) break; // found authors matching every word
+                if (!alive(sgen, deadline)) break;
+                try {
+                    fetchAuthorListing(cat, authorUrl(authorTmpl, isAuthorOpt, q), authors, aseen, false, sgen, deadline);
+                    any = true;
+                } catch (Exception e) {
+                    if (err == null) err = e;
                 }
-                int b2 = 0;
-                for (Opds.Entry a : authors) b2 = Math.max(b2, matched(a.title, ws));
-                if (b2 >= 2 * ws.size()) break;
+                int bb = 0;
+                for (Opds.Entry a : authors) bb = Math.max(bb, matched(a.title, ws));
+                if (bb >= 2 * ws.size()) break;
             }
         }
+
         if (!any && err != null) throw err;
         if (authors.isEmpty()) return;
 
-        // Rank: authors whose name contains more query words first; keep original order otherwise.
+        // Rank: matched query words DESC, then summary book count DESC, then original order ASC.
         final List<String> fws = ws;
         final java.util.IdentityHashMap<Opds.Entry, Integer> idx = new java.util.IdentityHashMap<Opds.Entry, Integer>();
         for (int i = 0; i < authors.size(); i++) idx.put(authors.get(i), i);
@@ -650,52 +741,46 @@ public final class OpdsSearch {
             @Override public int compare(Opds.Entry a, Opds.Entry b) {
                 int d = matched(b.title, fws) - matched(a.title, fws);
                 if (d != 0) return d;
+                int ca = summaryCount(a), cb = summaryCount(b);
+                if (ca != cb) return cb - ca;
                 return idx.get(a) - idx.get(b);
             }
         });
+
         int top = matched(authors.get(0).title, ws);
+        if (ws.size() >= 2 && titleFilter.isEmpty() && top < 2 * ws.size()) return;
         ArrayList<Opds.Entry> pick = new ArrayList<Opds.Entry>();
         for (Opds.Entry a : authors) {
             if (pick.size() >= MAX_AUTHORS9) break;
             if (top > 0 && matched(a.title, ws) < top) break;
             pick.add(a);
         }
-        // v16: several matching authors -> offer author chips (ordered by book count), without waiting.
-        try {
-            if (pick.size() > 1) publishAuthors(cat, pick);
-        } catch (Throwable th) {
-            Log.w("Ebx", "opds author chips", th);
+        if (pick.isEmpty()) return;
+
+        // Publish author chips immediately when several authors match (and not filtering by a specific title).
+        if (pick.size() > 1 && titleFilter.isEmpty()) {
+            try { publishAuthors(cat, pick); } catch (Throwable th) { Log.w("Ebx", "opds author chips", th); }
         }
-        // v10: up to 3 authors at a time in a pool of its own (workers never wait on other tasks),
-        // each author's books are shown as soon as they are loaded. Best-ranked authors go first.
-        ExecutorService ap = Executors.newFixedThreadPool(3);
-        try {
-            ArrayList<Future<?>> af = new ArrayList<Future<?>>();
-            for (final Opds.Entry a : pick) {
-                af.add(ap.submit(new Runnable() {
-                    @Override public void run() {
-                        if (System.currentTimeMillis() > deadline) return;
-                        List<Opds.Entry> b = authorBooks9(cat, a, deadline);
-                        // Several matching authors: keep a few books per author so one prolific author cannot fill the cap.
-                        if (pick.size() > 3 && b.size() > 6) b = new ArrayList<Opds.Entry>(b.subList(0, 6));
-                        emit(out, seen, b, sink);
-                    }
-                }));
+
+        // Fetch top authors sequentially (minimal requests, zero server hammering).
+        // Top author (most books) goes first and populates page 1 immediately!
+        int maxFetch = titleFilter.isEmpty() ? Math.min(pick.size(), 2) : Math.min(pick.size(), 3);
+        boolean allowMore = (pick.size() == 1 && titleFilter.isEmpty());
+        for (int i = 0; i < maxFetch; i++) {
+            if (!alive(sgen, deadline)) break;
+            Opds.Entry a = pick.get(i);
+            List<Opds.Entry> b = authorBooks9(cat, a, titleFilter, allowMore, sgen, deadline);
+            if (!titleFilter.isEmpty()) {
+                List<Opds.Entry> hit = filterBoth(b, titleFilter, "", false);
+                if (hit.isEmpty()) hit = filterBoth(b, titleFilter, "", true);
+                emit(out, seen, hit, sink);
+                if (!out.isEmpty()) break; // found matching book(s) for combined query
+            } else {
+                emit(out, seen, b, sink);
+                if (out.size() >= 16) break; // already have 2+ full pages of 8; user has chips for other authors
             }
-            for (Future<?> f : af) {
-                try {
-                    f.get(Math.max(1, deadline - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
-                } catch (Exception e) {
-                    f.cancel(true);
-                }
-            }
-        } finally {
-            ap.shutdownNow();
         }
     }
-
-
-    /** One author: open the author feed and follow "alphabet" (then "without series", then anything). */
 
     /** v16: an author matching the author query, with its book count. */
     public static final class AuthorHit {
@@ -746,19 +831,23 @@ public final class OpdsSearch {
         synchronized (AHITS) { AHITS.clear(); }
     }
 
-    /** v16: books of one author chip. */
+    /** v17: books of one author chip (page 1 fast; further pages via loadMore). */
     public static List<Opds.Entry> booksOfAuthor(AuthorHit h) {
         try {
-            return authorBooks9(h.cat, h.author, System.currentTimeMillis() + 30000);
+            resetMore(h.cat);
+            return authorBooks9(h.cat, h.author, "", true, SEARCH_GEN.get(), System.currentTimeMillis() + 25000);
         } catch (Throwable th) {
             Log.w("Ebx", "opds author books", th);
             return new ArrayList<Opds.Entry>();
         }
     }
 
-    private static List<Opds.Entry> authorBooks9(Opds.Catalog cat, Opds.Entry author, long deadline) {
+    /** One author: open author feed -> best sub-listing -> page 1 only (unless scanning for titleFilter). */
+    private static List<Opds.Entry> authorBooks9(Opds.Catalog cat, Opds.Entry author, String titleFilter,
+                                                 boolean allowMore, int sgen, long deadline) {
         ArrayList<Opds.Entry> out = new ArrayList<Opds.Entry>();
         HashSet<String> seen = new HashSet<String>();
+        if (!alive(sgen, deadline)) return out;
         try {
             Opds.Feed d = Opds.fetchFeed(cat, author.navUrl);
             for (Opds.Entry x : d.entries) {
@@ -767,7 +856,10 @@ public final class OpdsSearch {
                 if (x.author.isEmpty()) x.author = author.title;
                 add(out, seen, x);
             }
-            if (!out.isEmpty()) return out;
+            if (!out.isEmpty()) {
+                if (allowMore && d.nextUrl != null && !d.nextUrl.isEmpty()) noteNext(cat, d.nextUrl, "");
+                return out;
+            }
             ArrayList<Opds.Entry> subs = new ArrayList<Opds.Entry>();
             for (Opds.Entry x : d.entries) {
                 if (!x.navUrl.isEmpty() && x.acquisitions.isEmpty()) subs.add(x);
@@ -776,14 +868,16 @@ public final class OpdsSearch {
             java.util.Collections.sort(subs, new Comparator<Opds.Entry>() {
                 @Override public int compare(Opds.Entry a, Opds.Entry b) { return subScore(b) - subScore(a); }
             });
-            int tried = 0;
-            // Prefer the "by date added" listing when the author page offers one: popular books come first there.
-            for (Opds.Entry s : subs) {
-                String st = (s.title + " " + s.navUrl).toLowerCase(Locale.ROOT);
-                if (st.contains("по дате") || st.contains("за датою") || st.contains("/time")) { subs.remove(s); subs.add(0, s); break; }
+            // Prefer "by date added" (/time) when browsing author; prefer alphabet when searching a specific title.
+            if (titleFilter.isEmpty()) {
+                for (Opds.Entry s : subs) {
+                    String st = (s.title + " " + s.navUrl).toLowerCase(Locale.ROOT);
+                    if (st.contains("по дате") || st.contains("за датою") || st.contains("/time")) { subs.remove(s); subs.add(0, s); break; }
+                }
             }
+            int tried = 0;
             for (Opds.Entry s : subs) {
-                if (subScore(s) < 0 || tried >= 2 || !out.isEmpty() || System.currentTimeMillis() > deadline) break;
+                if (subScore(s) < 0 || tried >= 2 || !out.isEmpty() || !alive(sgen, deadline)) break;
                 tried++;
                 try {
                     Opds.Feed f = Opds.fetchFeed(cat, s.navUrl);
@@ -796,29 +890,38 @@ public final class OpdsSearch {
                             deeper.add(x);
                         }
                     }
-                    String nx = f.nextUrl;
-                    for (int pg = 0; pg < 2 && nx != null && !nx.isEmpty() && out.size() < LIMIT9 && System.currentTimeMillis() < deadline; pg++) {
-                        try {
-                            Opds.Feed nf = Opds.fetchFeed(cat, nx);
-                            for (Opds.Entry x : nf.entries) {
-                                if (x.acquisitions.isEmpty() || !bookish(x)) continue;
-                                if (x.author.isEmpty()) x.author = author.title;
-                                add(out, seen, x);
-                            }
-                            nx = nf.nextUrl;
-                        } catch (Throwable ignored) { break; }
+                    if (titleFilter.isEmpty()) {
+                        // Fast path: page 1 only; save nextUrl for lazy paging!
+                        if (allowMore && f.nextUrl != null && !f.nextUrl.isEmpty()) noteNext(cat, f.nextUrl, "");
+                    } else {
+                        // Combined query: scan up to 5 extra pages until we find the title.
+                        String nx = f.nextUrl;
+                        for (int pg = 0; pg < 5 && nx != null && !nx.isEmpty() && alive(sgen, deadline); pg++) {
+                            if (!filterBoth(out, titleFilter, "", false).isEmpty()) break;
+                            try {
+                                Opds.Feed nf = Opds.fetchFeed(cat, nx);
+                                for (Opds.Entry x : nf.entries) {
+                                    if (x.acquisitions.isEmpty() || !bookish(x)) continue;
+                                    if (x.author.isEmpty()) x.author = author.title;
+                                    add(out, seen, x);
+                                }
+                                nx = nf.nextUrl;
+                            } catch (Throwable ignored) { break; }
+                        }
                     }
-                    int n = 0;
-                    for (Opds.Entry g : deeper) {
-                        if (n++ >= 6 || out.size() >= LIMIT9) break;
-                        try {
-                            Opds.Feed h = Opds.fetchFeed(cat, g.navUrl);
-                            for (Opds.Entry x : h.entries) {
-                                if (x.acquisitions.isEmpty() || !bookish(x)) continue;
-                                if (x.author.isEmpty()) x.author = author.title;
-                                add(out, seen, x);
-                            }
-                        } catch (Throwable ignored) { }
+                    if (out.isEmpty()) {
+                        int n = 0;
+                        for (Opds.Entry g : deeper) {
+                            if (n++ >= 3 || !alive(sgen, deadline)) break;
+                            try {
+                                Opds.Feed h = Opds.fetchFeed(cat, g.navUrl);
+                                for (Opds.Entry x : h.entries) {
+                                    if (x.acquisitions.isEmpty() || !bookish(x)) continue;
+                                    if (x.author.isEmpty()) x.author = author.title;
+                                    add(out, seen, x);
+                                }
+                            } catch (Throwable ignored) { }
+                        }
                     }
                 } catch (Throwable th) {
                     Log.w("Ebx", "opds author sub", th);
@@ -1217,47 +1320,4 @@ public final class OpdsSearch {
         return out;
     }
 
-    /** v15: follow rel="related" author links from a book search for the author text. */
-    private static void relatedAuthorBooks(Opds.Catalog cat, List<String> bookTmpls, String aq, String tq,
-                                           List<Opds.Entry> out, HashSet<String> seen, Sink sink, long deadline) throws Exception {
-        ArrayList<String> links = new ArrayList<String>();
-        HashSet<String> lseen = new HashSet<String>();
-        int tried = 0;
-        for (String t : bookTmpls) {
-            if (tried++ >= 2 || System.currentTimeMillis() > deadline) break;
-            try {
-                Opds.Feed f = Opds.fetchFeed(cat, fill(t, aq));
-                ArrayList<Opds.Feed> feeds = new ArrayList<Opds.Feed>();
-                feeds.add(f);
-                for (Opds.Entry e : f.entries) {
-                    if (e.acquisitions.isEmpty() && !e.navUrl.isEmpty() && isMenuEntry(e) && classify(e.title + " " + e.navUrl) != AUTHORS) {
-                        try { feeds.add(Opds.fetchFeed(cat, e.navUrl)); } catch (Throwable ignored) { }
-                    }
-                }
-                for (Opds.Feed g : feeds) {
-                    for (Opds.Entry e : g.entries) {
-                        if (e.author == null || e.author.isEmpty() || !OnlineUi.hasAll(e.author, aq)) continue;
-                        for (String l : e.relatedAuthors) if (lseen.add(l)) links.add(l);
-                    }
-                }
-                if (!links.isEmpty()) break;
-            } catch (Throwable th) {
-                Log.w("Ebx", "opds related probe", th);
-            }
-        }
-        int n = 0;
-        for (String l : links) {
-            if (n++ >= 6 || System.currentTimeMillis() > deadline) break;
-            try {
-                Opds.Entry a = new Opds.Entry();
-                a.navUrl = l;
-                List<Opds.Entry> b = authorBooks9(cat, a, deadline);
-                ArrayList<Opds.Entry> k = new ArrayList<Opds.Entry>();
-                for (Opds.Entry e : b) if (keep(e, tq, aq)) k.add(e);
-                emit(out, seen, k, sink);
-            } catch (Throwable th) {
-                Log.w("Ebx", "opds related author", th);
-            }
-        }
-    }
 }

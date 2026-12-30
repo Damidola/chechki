@@ -3,7 +3,7 @@
 .source "OnlineUi.java"
 
 # interfaces
-.implements Landroid/text/TextWatcher;
+.implements Landroid/widget/TextView$OnEditorActionListener;
 
 
 # annotations
@@ -22,24 +22,20 @@
 
 .field final synthetic val$findBtn:Landroid/widget/TextView;
 
-.field final synthetic val$title:Landroid/widget/EditText;
-
 
 # direct methods
-.method constructor <init>(Landroid/widget/TextView;Landroid/widget/EditText;Landroid/app/Activity;)V
-    .registers 4
+.method constructor <init>(Landroid/widget/TextView;Landroid/app/Activity;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 239
+    .line 291
     iput-object p1, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
 
-    iput-object p2, p0, Lebx/OnlineUi$2;->val$title:Landroid/widget/EditText;
-
-    iput-object p3, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
+    iput-object p2, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,89 +44,59 @@
 
 
 # virtual methods
-.method public afterTextChanged(Landroid/text/Editable;)V
-    .registers 6
+.method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
+    .registers 4
 
-    .line 244
+    .line 295
     :try_start_0
-    iget-object p1, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
+    iget-object p2, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
 
-    if-nez p1, :cond_5
+    if-eqz p2, :cond_9
 
-    goto :goto_3a
+    iget-object p2, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
 
-    .line 245
-    :cond_5
-    iget-object p1, p0, Lebx/OnlineUi$2;->val$title:Landroid/widget/EditText;
+    invoke-virtual {p2}, Landroid/widget/TextView;->performClick()Z
 
-    invoke-virtual {p1}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
+    .line 296
+    :cond_9
+    iget-object p2, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
 
-    move-result-object p1
+    const-string p3, "input_method"
 
-    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+    invoke-virtual {p2, p3}, Landroid/app/Activity;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object p1
+    move-result-object p2
 
-    .line 246
-    invoke-static {p1}, Lebx/LinksScreen;->link(Ljava/lang/String;)Z
+    check-cast p2, Landroid/view/inputmethod/InputMethodManager;
 
-    move-result v0
-
-    if-nez v0, :cond_3a
-
-    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+    .line 297
+    invoke-virtual {p1}, Landroid/widget/TextView;->getWindowToken()Landroid/os/IBinder;
 
     move-result-object p1
 
-    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+    const/4 p3, 0x0
 
-    move-result p1
+    invoke-virtual {p2, p1, p3}, Landroid/view/inputmethod/InputMethodManager;->hideSoftInputFromWindow(Landroid/os/IBinder;I)Z
+    :try_end_1b
+    .catchall {:try_start_0 .. :try_end_1b} :catchall_1c
 
-    if-eqz p1, :cond_3a
+    .line 300
+    goto :goto_24
 
-    invoke-static {}, Lebx/OnlineUi;->author()Ljava/lang/String;
+    .line 298
+    :catchall_1c
+    move-exception p1
 
-    move-result-object p1
+    .line 299
+    const-string p2, "Ebx"
 
-    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+    const-string p3, "online author action"
 
-    move-result p1
+    invoke-static {p2, p3, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    if-nez p1, :cond_3a
+    .line 301
+    :goto_24
+    const/4 p1, 0x1
 
-    .line 247
-    iget-object p1, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
-
-    iget-object v0, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;
-
-    const-string v1, "\u0417\u043d\u0430\u0439\u0442\u0438"
-
-    const-string v2, "\u041d\u0430\u0439\u0442\u0438"
-
-    const-string v3, "Find"
-
-    invoke-static {v0, v1, v2, v3}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    :try_end_3a
-    .catchall {:try_start_0 .. :try_end_3a} :catchall_3a
-
-    :catchall_3a
-    :cond_3a
-    :goto_3a
-    return-void
-.end method
-
-.method public beforeTextChanged(Ljava/lang/CharSequence;III)V
-    .registers 5
-
-    return-void
-.end method
-
-.method public onTextChanged(Ljava/lang/CharSequence;III)V
-    .registers 5
-
-    return-void
+    return p1
 .end method

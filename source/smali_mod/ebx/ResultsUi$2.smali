@@ -3,12 +3,12 @@
 .source "ResultsUi.java"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->buildChips()V
+    value = Lebx/ResultsUi;->ensureBar(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,32 +16,12 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/Comparator<",
-        "Ljava/lang/Integer;",
-        ">;"
-    }
-.end annotation
-
-
-# instance fields
-.field final synthetic val$cnt:[I
-
 
 # direct methods
-.method constructor <init>([I)V
-    .registers 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 93
-    iput-object p1, p0, Lebx/ResultsUi$2;->val$cnt:[I
-
+    .line 219
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -49,74 +29,11 @@
 
 
 # virtual methods
-.method public compare(Ljava/lang/Integer;Ljava/lang/Integer;)I
-    .registers 6
+.method public onClick(Landroid/view/View;)V
+    .registers 2
 
-    .line 95
-    iget-object v0, p0, Lebx/ResultsUi$2;->val$cnt:[I
+    .line 220
+    invoke-static {}, Lebx/ResultsUi;->onNext()V
 
-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
-
-    move-result v1
-
-    aget v0, v0, v1
-
-    iget-object v1, p0, Lebx/ResultsUi$2;->val$cnt:[I
-
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
-
-    move-result v2
-
-    aget v1, v1, v2
-
-    if-eq v0, v1, :cond_24
-
-    iget-object v0, p0, Lebx/ResultsUi$2;->val$cnt:[I
-
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
-
-    move-result p2
-
-    aget p2, v0, p2
-
-    iget-object v0, p0, Lebx/ResultsUi$2;->val$cnt:[I
-
-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
-
-    move-result p1
-
-    aget p1, v0, p1
-
-    sub-int/2addr p2, p1
-
-    return p2
-
-    .line 96
-    :cond_24
-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
-
-    move-result p1
-
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
-
-    move-result p2
-
-    sub-int/2addr p1, p2
-
-    return p1
-.end method
-
-.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .registers 3
-
-    .line 93
-    check-cast p1, Ljava/lang/Integer;
-
-    check-cast p2, Ljava/lang/Integer;
-
-    invoke-virtual {p0, p1, p2}, Lebx/ResultsUi$2;->compare(Ljava/lang/Integer;Ljava/lang/Integer;)I
-
-    move-result p1
-
-    return p1
+    return-void
 .end method

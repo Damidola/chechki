@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 378
+    .line 402
     iput-object p1, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
 
     iput-object p2, p0, Lebx/OpdsSearch$1;->val$tq:Ljava/lang/String;
@@ -49,7 +49,7 @@
 
 # virtual methods
 .method public onBooks(Ljava/util/List;)V
-    .registers 6
+    .registers 7
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -59,20 +59,20 @@
         }
     .end annotation
 
-    .line 380
+    .line 404
     iget-object v0, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 381
+    .line 405
     :cond_5
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 382
+    .line 406
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -83,7 +83,7 @@
 
     move-result v1
 
-    if-eqz v1, :cond_28
+    if-eqz v1, :cond_29
 
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -95,7 +95,9 @@
 
     iget-object v3, p0, Lebx/OpdsSearch$1;->val$aq:Ljava/lang/String;
 
-    invoke-static {v1, v2, v3}, Lebx/OpdsSearch;->keep(Lebx/Opds$Entry;Ljava/lang/String;Ljava/lang/String;)Z
+    const/4 v4, 0x0
+
+    invoke-static {v1, v2, v3, v4}, Lebx/OpdsSearch;->keep(Lebx/Opds$Entry;Ljava/lang/String;Ljava/lang/String;Z)Z
 
     move-result v2
 
@@ -105,19 +107,19 @@
 
     goto :goto_e
 
-    .line 383
-    :cond_28
+    .line 407
+    :cond_29
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result p1
 
-    if-nez p1, :cond_33
+    if-nez p1, :cond_34
 
     iget-object p1, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
 
     invoke-interface {p1, v0}, Lebx/OpdsSearch$Sink;->onBooks(Ljava/util/List;)V
 
-    .line 384
-    :cond_33
+    .line 408
+    :cond_34
     return-void
 .end method

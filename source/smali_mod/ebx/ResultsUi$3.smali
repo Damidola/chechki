@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->chip(Ljava/lang/String;ZI)Landroid/widget/TextView;
+    value = Lebx/ResultsUi;->ensureBar(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,22 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$idx:I
-
-
 # direct methods
-.method constructor <init>(I)V
-    .registers 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 115
-    iput p1, p0, Lebx/ResultsUi$3;->val$idx:I
-
+    .line 244
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -43,10 +32,8 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 116
-    iget p1, p0, Lebx/ResultsUi$3;->val$idx:I
-
-    invoke-static {p1}, Lebx/ResultsUi;->selectChip(I)V
+    .line 245
+    invoke-static {}, Lebx/OnlineUi;->retry()V
 
     return-void
 .end method

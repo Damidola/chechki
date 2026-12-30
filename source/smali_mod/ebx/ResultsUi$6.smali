@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->rankTail()V
+    value = Lebx/ResultsUi;->buildChips()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,17 +20,28 @@
     value = {
         "Ljava/lang/Object;",
         "Ljava/util/Comparator<",
-        "Landroid/view/View;",
+        "Ljava/lang/Integer;",
         ">;"
     }
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$cnt:[I
 
-    .line 324
+
+# direct methods
+.method constructor <init>([I)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 476
+    iput-object p1, p0, Lebx/ResultsUi$6;->val$cnt:[I
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -38,35 +49,58 @@
 
 
 # virtual methods
-.method public compare(Landroid/view/View;Landroid/view/View;)I
-    .registers 5
+.method public compare(Ljava/lang/Integer;Ljava/lang/Integer;)I
+    .registers 6
 
-    .line 326
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    .line 478
+    iget-object v0, p0, Lebx/ResultsUi$6;->val$cnt:[I
 
-    sget-object v1, Lebx/ResultsUi;->MULTI:Ljava/util/IdentityHashMap;
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
-    invoke-virtual {v1, p1}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result v1
 
-    move-result-object p1
+    aget v0, v0, v1
 
-    invoke-virtual {v0, p1}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    iget-object v1, p0, Lebx/ResultsUi$6;->val$cnt:[I
 
-    move-result p1
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
-    sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+    move-result v2
 
-    sget-object v1, Lebx/ResultsUi;->MULTI:Ljava/util/IdentityHashMap;
+    aget v1, v1, v2
 
-    invoke-virtual {v1, p2}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    if-eq v0, v1, :cond_24
 
-    move-result-object p2
+    iget-object v0, p0, Lebx/ResultsUi$6;->val$cnt:[I
 
-    invoke-virtual {v0, p2}, Ljava/lang/Boolean;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
     move-result p2
 
-    .line 327
+    aget p2, v0, p2
+
+    iget-object v0, p0, Lebx/ResultsUi$6;->val$cnt:[I
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    aget p1, v0, p1
+
+    sub-int/2addr p2, p1
+
+    return p2
+
+    .line 479
+    :cond_24
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+
+    move-result p2
+
     sub-int/2addr p1, p2
 
     return p1
@@ -75,12 +109,12 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 324
-    check-cast p1, Landroid/view/View;
+    .line 476
+    check-cast p1, Ljava/lang/Integer;
 
-    check-cast p2, Landroid/view/View;
+    check-cast p2, Ljava/lang/Integer;
 
-    invoke-virtual {p0, p1, p2}, Lebx/ResultsUi$6;->compare(Landroid/view/View;Landroid/view/View;)I
+    invoke-virtual {p0, p1, p2}, Lebx/ResultsUi$6;->compare(Ljava/lang/Integer;Ljava/lang/Integer;)I
 
     move-result p1
 

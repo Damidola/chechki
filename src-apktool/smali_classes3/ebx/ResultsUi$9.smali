@@ -3,12 +3,12 @@
 .source "ResultsUi.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->onNext()V
+    value = Lebx/ResultsUi;->watchLayout()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,26 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$a:Landroid/app/Activity;
-
-.field final synthetic val$app:Landroid/content/Context;
-
-
 # direct methods
-.method constructor <init>(Landroid/content/Context;Landroid/app/Activity;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 491
-    iput-object p1, p0, Lebx/ResultsUi$9;->val$app:Landroid/content/Context;
-
-    iput-object p2, p0, Lebx/ResultsUi$9;->val$a:Landroid/app/Activity;
-
+    .line 655
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -44,51 +29,61 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public onGlobalLayout()V
+    .registers 3
 
-    .line 493
-    nop
+    .line 658
+    :try_start_0
+    sget-boolean v0, Lebx/ResultsUi;->active:Z
 
-    .line 495
-    :try_start_1
-    iget-object v0, p0, Lebx/ResultsUi$9;->val$app:Landroid/content/Context;
+    if-nez v0, :cond_5
 
-    invoke-static {v0}, Lebx/OpdsSearch;->loadMore(Landroid/content/Context;)Ljava/util/List;
+    return-void
 
-    move-result-object v0
-    :try_end_7
-    .catchall {:try_start_1 .. :try_end_7} :catchall_8
+    .line 659
+    :cond_5
+    sget v0, Lebx/ResultsUi;->PAGE:I
 
-    .line 498
-    goto :goto_11
+    .line 660
+    invoke-static {}, Lebx/ResultsUi;->fitPage()V
 
-    .line 496
-    :catchall_8
+    .line 661
+    sget v1, Lebx/ResultsUi;->PAGE:I
+
+    if-eq v1, v0, :cond_22
+
+    .line 662
+    sget v0, Lebx/ResultsUi;->page:I
+
+    invoke-static {}, Lebx/ResultsUi;->pages()I
+
+    move-result v1
+
+    add-int/lit8 v1, v1, -0x1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    sput v0, Lebx/ResultsUi;->page:I
+
+    .line 663
+    invoke-static {}, Lebx/ResultsUi;->showPage()V
+
+    .line 664
+    invoke-static {}, Lebx/ResultsUi;->update()V
+    :try_end_22
+    .catchall {:try_start_0 .. :try_end_22} :catchall_23
+
+    .line 667
+    :cond_22
+    goto :goto_24
+
+    .line 666
+    :catchall_23
     move-exception v0
 
-    .line 497
-    const-string v1, "Ebx"
-
-    const-string v2, "results more"
-
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    const/4 v0, 0x0
-
-    .line 499
-    :goto_11
-    nop
-
-    .line 500
-    sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
-
-    new-instance v2, Lebx/ResultsUi$9$1;
-
-    invoke-direct {v2, p0, v0}, Lebx/ResultsUi$9$1;-><init>(Lebx/ResultsUi$9;Ljava/util/List;)V
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 522
+    .line 668
+    :goto_24
     return-void
 .end method

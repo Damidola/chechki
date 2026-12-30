@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->selectChip(I)V
+    value = Lebx/ResultsUi;->onNext()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,13 +20,13 @@
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
-.field final synthetic val$g:I
+.field final synthetic val$app:Landroid/content/Context;
 
-.field final synthetic val$h:Lebx/OpdsSearch$AuthorHit;
+.field final synthetic val$g:I
 
 
 # direct methods
-.method constructor <init>(Lebx/OpdsSearch$AuthorHit;ILandroid/app/Activity;)V
+.method constructor <init>(Landroid/content/Context;ILandroid/app/Activity;)V
     .registers 4
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -34,8 +34,8 @@
         }
     .end annotation
 
-    .line 144
-    iput-object p1, p0, Lebx/ResultsUi$4;->val$h:Lebx/OpdsSearch$AuthorHit;
+    .line 315
+    iput-object p1, p0, Lebx/ResultsUi$4;->val$app:Landroid/content/Context;
 
     iput p2, p0, Lebx/ResultsUi$4;->val$g:I
 
@@ -51,14 +51,40 @@
 .method public run()V
     .registers 4
 
-    .line 146
-    iget-object v0, p0, Lebx/ResultsUi$4;->val$h:Lebx/OpdsSearch$AuthorHit;
+    .line 317
+    nop
 
-    invoke-static {v0}, Lebx/OpdsSearch;->booksOfAuthor(Lebx/OpdsSearch$AuthorHit;)Ljava/util/List;
+    .line 319
+    :try_start_1
+    iget-object v0, p0, Lebx/ResultsUi$4;->val$app:Landroid/content/Context;
+
+    invoke-static {v0}, Lebx/OpdsSearch;->loadMore(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object v0
+    :try_end_7
+    .catchall {:try_start_1 .. :try_end_7} :catchall_8
 
-    .line 147
+    .line 322
+    goto :goto_11
+
+    .line 320
+    :catchall_8
+    move-exception v0
+
+    .line 321
+    const-string v1, "Ebx"
+
+    const-string v2, "results more"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    const/4 v0, 0x0
+
+    .line 323
+    :goto_11
+    nop
+
+    .line 324
     sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lebx/ResultsUi$4$1;
@@ -67,6 +93,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 169
+    .line 346
     return-void
 .end method

@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 74
+    .line 75
     iput-object p1, p0, Lebx/OpdsFind$1;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lebx/OpdsFind$1;->val$app:Landroid/content/Context;
@@ -63,7 +63,7 @@
 .method public run()V
     .registers 7
 
-    .line 77
+    .line 78
     iget-object v0, p0, Lebx/OpdsFind$1;->val$a:Landroid/app/Activity;
 
     iget-object v1, p0, Lebx/OpdsFind$1;->val$app:Landroid/content/Context;
@@ -82,5 +82,6 @@
 
     invoke-static/range {v0 .. v5}, Lebx/OpdsFind;->-$$Nest$smone(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Lebx/Opds$Catalog;Ljava/lang/String;I)V
 
+    .line 79
     return-void
 .end method

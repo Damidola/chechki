@@ -4,20 +4,13 @@
 
 
 # static fields
-.field static final MULTI:Ljava/util/IdentityHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/IdentityHashMap<",
-            "Landroid/view/View;",
-            "Ljava/lang/Boolean;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field static final MAX_PAGE:I = 0x8
+
+.field static final MIN_PAGE:I = 0x4
 
 .field static PAGE:I = 0x0
 
-.field static final ROW_DP:I = 0x4c
+.field static final ROW_DP:I = 0x3a
 
 .field static act:Landroid/app/Activity;
 
@@ -55,17 +48,13 @@
 
 .field static chips:Landroid/widget/HorizontalScrollView;
 
-.field static count:Landroid/widget/TextView;
+.field static errorBox:Landroid/widget/LinearLayout;
 
-.field static error:Landroid/widget/TextView;
+.field static errorText:Landroid/widget/TextView;
 
 .field static errors:Ljava/lang/String;
 
 .field static filtered:Z
-
-.field static firstShown:Z
-
-.field static frozen:I
 
 .field static final items:Ljava/util/ArrayList;
     .annotation system Ldalvik/annotation/Signature;
@@ -93,8 +82,6 @@
 
 .field static results:Landroid/widget/LinearLayout;
 
-.field static scheduled:Z
-
 .field static watching:Z
 
 
@@ -102,45 +89,38 @@
 .method static constructor <clinit>()V
     .registers 1
 
-    .line 21
-    const/4 v0, 0x6
+    .line 25
+    const/16 v0, 0x8
 
     sput v0, Lebx/ResultsUi;->PAGE:I
 
-    .line 23
-    new-instance v0, Ljava/util/IdentityHashMap;
-
-    invoke-direct {v0}, Ljava/util/IdentityHashMap;-><init>()V
-
-    sput-object v0, Lebx/ResultsUi;->MULTI:Ljava/util/IdentityHashMap;
-
-    .line 38
+    .line 43
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
-    .line 40
+    .line 44
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lebx/ResultsUi;->allItems:Ljava/util/ArrayList;
 
-    .line 42
+    .line 46
     const/4 v0, -0x1
 
     sput v0, Lebx/ResultsUi;->chipSel:I
 
-    .line 44
+    .line 48
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lebx/ResultsUi;->authorHits:Ljava/util/List;
 
-    .line 49
+    .line 55
     const-string v0, ""
 
     sput-object v0, Lebx/ResultsUi;->errors:Ljava/lang/String;
@@ -151,17 +131,17 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 206
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 207
+    .line 58
     return-void
 .end method
 
 .method static arrow(Landroid/app/Activity;Ljava/lang/String;)Landroid/widget/TextView;
     .registers 6
 
-    .line 434
+    .line 254
     const/high16 v0, 0x41b00000    # 22.0f
 
     invoke-static {p0}, Lebx/Ui;->text(Landroid/content/Context;)I
@@ -172,19 +152,19 @@
 
     move-result-object p1
 
-    .line 435
+    .line 255
     const/16 v0, 0x11
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 436
+    .line 256
     const/high16 v0, 0x40c00000    # 6.0f
 
     invoke-static {p0, v0}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    .line 437
+    .line 257
     const/high16 v1, 0x41600000    # 14.0f
 
     invoke-static {p0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
@@ -201,7 +181,7 @@
 
     invoke-virtual {p1, v2, v3, v1, v0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 438
+    .line 258
     invoke-static {p0}, Lebx/Ui;->panel(Landroid/content/Context;)I
 
     move-result v0
@@ -218,7 +198,7 @@
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 439
+    .line 259
     return-object p1
 .end method
 
@@ -233,26 +213,26 @@
         }
     .end annotation
 
-    .line 55
+    .line 439
     :try_start_0
     sget-object v0, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
-    new-instance v1, Lebx/ResultsUi$1;
+    new-instance v1, Lebx/ResultsUi$5;
 
-    invoke-direct {v1, p0}, Lebx/ResultsUi$1;-><init>(Ljava/util/List;)V
+    invoke-direct {v1, p0}, Lebx/ResultsUi$5;-><init>(Ljava/util/List;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
     :try_end_a
     .catchall {:try_start_0 .. :try_end_a} :catchall_b
 
-    .line 67
+    .line 451
     goto :goto_c
 
-    .line 66
+    .line 450
     :catchall_b
     move-exception p0
 
-    .line 68
+    .line 452
     :goto_c
     return-void
 .end method
@@ -260,39 +240,48 @@
 .method public static begin(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
     .registers 5
 
-    .line 347
+    .line 152
     :try_start_0
+    sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
+
+    if-eq v0, p0, :cond_9
+
+    .line 153
+    invoke-static {}, Lebx/ResultsUi;->resetActivityViews()V
+
+    .line 154
     sput-object p0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    .line 348
+    .line 156
+    :cond_9
     sget-object v0, Lebx/ResultsUi;->pageBox:Landroid/widget/LinearLayout;
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_f
 
     sput-object p1, Lebx/ResultsUi;->results:Landroid/widget/LinearLayout;
 
-    .line 349
-    :cond_8
+    .line 157
+    :cond_f
     sget-object p1, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {p1}, Ljava/util/ArrayList;->clear()V
 
-    .line 350
+    .line 158
     sget-object p1, Lebx/ResultsUi;->allItems:Ljava/util/ArrayList;
 
     invoke-virtual {p1}, Ljava/util/ArrayList;->clear()V
 
-    .line 351
+    .line 159
     const/4 p1, 0x0
 
     sput-boolean p1, Lebx/ResultsUi;->filtered:Z
 
-    .line 352
+    .line 160
     const/4 v0, -0x1
 
     sput v0, Lebx/ResultsUi;->chipSel:I
 
-    .line 353
+    .line 161
     sget v0, Lebx/ResultsUi;->chipGen:I
 
     const/4 v1, 0x1
@@ -301,17 +290,17 @@
 
     sput v0, Lebx/ResultsUi;->chipGen:I
 
-    .line 354
+    .line 162
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     sput-object v0, Lebx/ResultsUi;->authorHits:Ljava/util/List;
 
-    .line 355
+    .line 163
     sget-object v0, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
-    if-eqz v0, :cond_30
+    if-eqz v0, :cond_37
 
     sget-object v0, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
@@ -319,80 +308,74 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
 
-    .line 356
-    :cond_30
+    .line 164
+    :cond_37
     sput p1, Lebx/ResultsUi;->page:I
 
-    .line 357
-    sput-boolean p1, Lebx/ResultsUi;->firstShown:Z
-
-    .line 358
-    sput p1, Lebx/ResultsUi;->frozen:I
-
-    .line 359
-    sput-boolean p1, Lebx/ResultsUi;->scheduled:Z
-
-    .line 360
+    .line 165
     sput-boolean v1, Lebx/ResultsUi;->busy:Z
 
-    .line 361
+    .line 166
     sput-boolean p1, Lebx/ResultsUi;->loadingMore:Z
 
-    .line 362
+    .line 167
     sput-boolean v1, Lebx/ResultsUi;->active:Z
 
-    .line 363
+    .line 168
     const-string p1, ""
 
     sput-object p1, Lebx/ResultsUi;->errors:Ljava/lang/String;
 
-    .line 364
+    .line 169
     invoke-static {}, Lebx/ResultsUi;->target()Landroid/widget/LinearLayout;
 
     move-result-object p1
 
     invoke-static {p0, p1}, Lebx/ResultsUi;->ensureBar(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 
-    .line 365
+    .line 170
     invoke-static {}, Lebx/ResultsUi;->target()Landroid/widget/LinearLayout;
 
     move-result-object p0
 
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 366
+    .line 171
+    invoke-static {}, Lebx/ResultsUi;->fitPage()V
+
+    .line 172
     invoke-static {}, Lebx/ResultsUi;->update()V
-    :try_end_53
-    .catchall {:try_start_0 .. :try_end_53} :catchall_54
+    :try_end_57
+    .catchall {:try_start_0 .. :try_end_57} :catchall_58
 
-    .line 369
-    goto :goto_5c
+    .line 175
+    goto :goto_60
 
-    .line 367
-    :catchall_54
+    .line 173
+    :catchall_58
     move-exception p0
 
-    .line 368
+    .line 174
     const-string p1, "Ebx"
 
     const-string v0, "results begin"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 370
-    :goto_5c
+    .line 176
+    :goto_60
     return-void
 .end method
 
 .method static buildChips()V
     .registers 11
 
-    .line 71
+    .line 455
     invoke-static {}, Lebx/ResultsUi;->target()Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 72
+    .line 456
     if-eqz v0, :cond_153
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
@@ -405,7 +388,7 @@
 
     goto/16 :goto_153
 
-    .line 73
+    .line 457
     :cond_10
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
 
@@ -413,7 +396,7 @@
 
     check-cast v1, Landroid/view/ViewGroup;
 
-    .line 74
+    .line 458
     sget-object v2, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
     const/4 v3, 0x0
@@ -428,7 +411,7 @@
 
     if-eq v2, v1, :cond_80
 
-    .line 75
+    .line 459
     :cond_23
     sget-object v2, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
@@ -456,7 +439,7 @@
 
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
-    .line 76
+    .line 460
     :cond_3e
     new-instance v2, Landroid/widget/HorizontalScrollView;
 
@@ -466,12 +449,12 @@
 
     sput-object v2, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
-    .line 77
+    .line 461
     sget-object v2, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
     invoke-virtual {v2, v3}, Landroid/widget/HorizontalScrollView;->setHorizontalScrollBarEnabled(Z)V
 
-    .line 78
+    .line 462
     sget-object v2, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
     invoke-static {v2}, Lebx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
@@ -480,14 +463,14 @@
 
     sput-object v2, Lebx/ResultsUi;->chipRow:Landroid/widget/LinearLayout;
 
-    .line 79
+    .line 463
     sget-object v2, Lebx/ResultsUi;->chipRow:Landroid/widget/LinearLayout;
 
     const/16 v4, 0x10
 
     invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 80
+    .line 464
     sget-object v2, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
     sget-object v4, Lebx/ResultsUi;->chipRow:Landroid/widget/LinearLayout;
@@ -500,12 +483,12 @@
 
     invoke-virtual {v2, v4, v5}, Landroid/widget/HorizontalScrollView;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 81
+    .line 465
     invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v0
 
-    .line 82
+    .line 466
     sget-object v2, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
     invoke-static {v3, v0}, Ljava/lang/Math;->max(II)I
@@ -522,7 +505,7 @@
 
     const/4 v7, 0x0
 
-    const/4 v8, 0x2
+    const/4 v8, 0x0
 
     invoke-static/range {v4 .. v10}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
@@ -530,13 +513,13 @@
 
     invoke-virtual {v1, v2, v0, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 84
+    .line 468
     :cond_80
     sget-object v0, Lebx/ResultsUi;->chipRow:Landroid/widget/LinearLayout;
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 85
+    .line 469
     sget-object v0, Lebx/ResultsUi;->chipRow:Landroid/widget/LinearLayout;
 
     sget-object v1, Lebx/ResultsUi;->act:Landroid/app/Activity;
@@ -573,7 +556,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 87
+    .line 470
     sget-object v0, Lebx/ResultsUi;->authorHits:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -582,12 +565,12 @@
 
     new-array v0, v0, [I
 
-    .line 88
+    .line 471
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 89
+    .line 472
     move v2, v3
 
     :goto_b1
@@ -599,7 +582,7 @@
 
     if-ge v2, v5, :cond_ea
 
-    .line 90
+    .line 473
     sget-object v5, Lebx/ResultsUi;->authorHits:Ljava/util/List;
 
     invoke-interface {v5, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -642,27 +625,27 @@
     :goto_de
     aput v5, v0, v2
 
-    .line 91
+    .line 474
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
 
     invoke-virtual {v1, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 89
+    .line 472
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_b1
 
-    .line 93
+    .line 476
     :cond_ea
-    new-instance v2, Lebx/ResultsUi$2;
+    new-instance v2, Lebx/ResultsUi$6;
 
-    invoke-direct {v2, v0}, Lebx/ResultsUi$2;-><init>([I)V
+    invoke-direct {v2, v0}, Lebx/ResultsUi$6;-><init>([I)V
 
     invoke-static {v1, v2}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 99
+    .line 482
     move v2, v3
 
     :goto_f3
@@ -672,7 +655,7 @@
 
     if-ge v2, v5, :cond_14d
 
-    .line 100
+    .line 483
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v5
@@ -683,7 +666,7 @@
 
     move-result v5
 
-    .line 101
+    .line 484
     sget-object v6, Lebx/ResultsUi;->authorHits:Ljava/util/List;
 
     invoke-interface {v6, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -692,7 +675,7 @@
 
     check-cast v6, Lebx/OpdsSearch$AuthorHit;
 
-    .line 102
+    .line 485
     iget-object v6, v6, Lebx/OpdsSearch$AuthorHit;->name:Ljava/lang/String;
 
     aget v7, v0, v5
@@ -741,7 +724,7 @@
 
     move-result-object v6
 
-    .line 103
+    .line 486
     sget-object v7, Lebx/ResultsUi;->chipRow:Landroid/widget/LinearLayout;
 
     sget v8, Lebx/ResultsUi;->chipSel:I
@@ -762,21 +745,21 @@
 
     invoke-virtual {v7, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 99
+    .line 482
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_f3
 
-    .line 105
+    .line 488
     :cond_14d
     sget-object v0, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
     invoke-virtual {v0, v3}, Landroid/widget/HorizontalScrollView;->setVisibility(I)V
 
-    .line 106
+    .line 489
     return-void
 
-    .line 72
+    .line 456
     :cond_153
     :goto_153
     return-void
@@ -785,7 +768,7 @@
 .method static chip(Ljava/lang/String;ZI)Landroid/widget/TextView;
     .registers 10
 
-    .line 109
+    .line 492
     sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
     sget-object v1, Lebx/ResultsUi;->act:Landroid/app/Activity;
@@ -804,21 +787,21 @@
     move-result v1
 
     :goto_f
-    const/high16 v2, 0x41500000    # 13.0f
+    const/high16 v2, 0x41400000    # 12.0f
 
     invoke-static {v0, p0, v2, v1}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
 
     move-result-object p0
 
-    .line 110
+    .line 493
     const/4 v0, 0x1
 
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setSingleLine(Z)V
 
-    .line 111
+    .line 494
     sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    const/high16 v1, 0x41400000    # 12.0f
+    const/high16 v1, 0x41200000    # 10.0f
 
     invoke-static {v0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
@@ -826,7 +809,7 @@
 
     sget-object v2, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    const/high16 v3, 0x40a00000    # 5.0f
+    const/high16 v3, 0x40800000    # 4.0f
 
     invoke-static {v2, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
@@ -846,7 +829,7 @@
 
     invoke-virtual {p0, v0, v2, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 112
+    .line 495
     if-eqz p1, :cond_41
 
     sget-object p1, Lebx/ResultsUi;->act:Landroid/app/Activity;
@@ -867,7 +850,7 @@
     :goto_47
     sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    const/high16 v1, 0x41800000    # 16.0f
+    const/high16 v1, 0x41600000    # 14.0f
 
     invoke-static {v0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
@@ -879,7 +862,7 @@
 
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 113
+    .line 496
     sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
     const/4 v5, 0x6
@@ -898,100 +881,38 @@
 
     move-result-object p1
 
-    .line 114
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 115
-    new-instance p1, Lebx/ResultsUi$3;
+    .line 497
+    new-instance p1, Lebx/ResultsUi$7;
 
-    invoke-direct {p1, p2}, Lebx/ResultsUi$3;-><init>(I)V
+    invoke-direct {p1, p2}, Lebx/ResultsUi$7;-><init>(I)V
 
     invoke-virtual {p0, p1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 118
+    .line 500
     return-object p0
-.end method
-
-.method static chipsHeight()I
-    .registers 2
-
-    .line 662
-    :try_start_0
-    sget-object v0, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
-
-    if-eqz v0, :cond_1f
-
-    sget-object v0, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
-
-    invoke-virtual {v0}, Landroid/widget/HorizontalScrollView;->getVisibility()I
-
-    move-result v0
-
-    if-nez v0, :cond_1f
-
-    .line 663
-    sget-object v0, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
-
-    invoke-virtual {v0}, Landroid/widget/HorizontalScrollView;->getHeight()I
-
-    move-result v0
-
-    .line 664
-    if-lez v0, :cond_15
-
-    :goto_14
-    goto :goto_1e
-
-    :cond_15
-    sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
-
-    const/high16 v1, 0x42200000    # 40.0f
-
-    invoke-static {v0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result v0
-    :try_end_1d
-    .catchall {:try_start_0 .. :try_end_1d} :catchall_20
-
-    goto :goto_14
-
-    :goto_1e
-    return v0
-
-    .line 667
-    :cond_1f
-    goto :goto_21
-
-    .line 666
-    :catchall_20
-    move-exception v0
-
-    .line 668
-    :goto_21
-    const/4 v0, 0x0
-
-    return v0
 .end method
 
 .method public static clear()V
     .registers 1
 
-    .line 338
+    .line 143
     sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 339
+    .line 144
     sget-object v0, Lebx/ResultsUi;->allItems:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 340
+    .line 145
     const/4 v0, 0x0
 
     sput v0, Lebx/ResultsUi;->page:I
 
-    .line 341
+    .line 146
     sget-object v0, Lebx/ResultsUi;->pageBox:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_16
@@ -1000,7 +921,7 @@
 
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 342
+    .line 147
     :cond_16
     return-void
 .end method
@@ -1017,7 +938,7 @@
         }
     .end annotation
 
-    .line 592
+    .line 421
     const/4 v0, 0x0
 
     :goto_1
@@ -1027,12 +948,12 @@
 
     if-ge v0, v1, :cond_21
 
-    .line 593
+    .line 422
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 594
+    .line 423
     instance-of v2, v1, Landroid/widget/TextView;
 
     if-eqz v2, :cond_15
@@ -1043,7 +964,7 @@
 
     goto :goto_1e
 
-    .line 595
+    .line 424
     :cond_15
     instance-of v2, v1, Landroid/view/ViewGroup;
 
@@ -1053,22 +974,22 @@
 
     invoke-static {v1, p1}, Lebx/ResultsUi;->collect(Landroid/view/ViewGroup;Ljava/util/List;)V
 
-    .line 592
+    .line 421
     :cond_1e
     :goto_1e
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 597
+    .line 426
     :cond_21
     return-void
 .end method
 
 .method static compact(Landroid/view/View;)V
-    .registers 12
+    .registers 11
 
-    .line 553
+    .line 375
     :try_start_0
     instance-of v0, p0, Landroid/view/ViewGroup;
 
@@ -1076,58 +997,58 @@
 
     return-void
 
-    .line 554
+    .line 376
     :cond_5
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 555
+    .line 377
     const/high16 v1, 0x41400000    # 12.0f
 
     invoke-static {v0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    move-result v2
+    move-result v1
 
-    const/high16 v3, 0x40c00000    # 6.0f
-
-    invoke-static {v0, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result v4
-
-    const/high16 v5, 0x41000000    # 8.0f
-
-    invoke-static {v0, v5}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    invoke-static {v0, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    invoke-virtual {p0, v2, v4, v5, v6}, Landroid/view/View;->setPadding(IIII)V
-
-    .line 556
-    const/high16 v2, 0x428c0000    # 70.0f
+    const/high16 v2, 0x40a00000    # 5.0f
 
     invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    move-result v2
+    move-result v3
 
-    invoke-virtual {p0, v2}, Landroid/view/View;->setMinimumHeight(I)V
+    const/high16 v4, 0x41000000    # 8.0f
 
-    .line 557
-    new-instance v2, Ljava/util/ArrayList;
+    invoke-static {v0, v4}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+    move-result v4
 
-    .line 558
+    invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-virtual {p0, v1, v3, v4, v5}, Landroid/view/View;->setPadding(IIII)V
+
+    .line 378
+    const/high16 v1, 0x42480000    # 50.0f
+
+    invoke-static {v0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->setMinimumHeight(I)V
+
+    .line 379
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    .line 380
     check-cast p0, Landroid/view/ViewGroup;
 
-    invoke-static {p0, v2}, Lebx/ResultsUi;->collect(Landroid/view/ViewGroup;Ljava/util/List;)V
+    invoke-static {p0, v1}, Lebx/ResultsUi;->collect(Landroid/view/ViewGroup;Ljava/util/List;)V
 
-    .line 559
-    invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
+    .line 381
+    invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result p0
 
@@ -1135,609 +1056,832 @@
 
     return-void
 
-    .line 560
+    .line 382
     :cond_3c
     const/4 p0, 0x0
 
-    invoke-virtual {v2, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Landroid/widget/TextView;
+
+    .line 383
+    const/4 v4, 0x1
+
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 384
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setMaxLines(I)V
+
+    .line 385
+    sget-object v5, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 386
+    const/high16 v5, 0x41600000    # 14.0f
+
+    invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 387
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v5
+
+    const/4 v6, 0x3
+
+    const/high16 v7, 0x41380000    # 11.5f
+
+    if-lt v5, v6, :cond_c8
+
+    .line 388
+    invoke-virtual {v1, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Landroid/widget/TextView;
+
+    .line 389
+    invoke-virtual {v5}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 390
+    const-string v8, ""
+
+    .line 391
+    const-string v9, " \u00b7 "
+
+    invoke-virtual {v6, v9}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
+
+    move-result v9
+
+    .line 392
+    if-ltz v9, :cond_7d
+
+    .line 393
+    invoke-virtual {v6, v9}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 394
+    invoke-virtual {v6, p0, v9}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v6
+
+    .line 396
+    :cond_7d
+    invoke-static {v6}, Lebx/ResultsUi;->shortAuthors(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    new-instance v9, Ljava/lang/StringBuilder;
+
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v9, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 397
+    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+
+    .line 398
+    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setMaxLines(I)V
+
+    .line 399
+    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+
+    .line 400
+    invoke-virtual {v5, v7}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 401
+    invoke-virtual {v5}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v6
+
+    instance-of v6, v6, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    if-eqz v6, :cond_b9
+
+    .line 402
+    invoke-virtual {v5}, Landroid/widget/TextView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v6
+
+    check-cast v6, Landroid/view/ViewGroup$MarginLayoutParams;
+
+    const/high16 v8, 0x3f800000    # 1.0f
+
+    invoke-static {v0, v8}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v8
+
+    iput v8, v6, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
+
+    .line 404
+    :cond_b9
+    invoke-virtual {v5}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
+
+    move-result-object v6
+
+    invoke-interface {v6}, Ljava/lang/CharSequence;->length()I
+
+    move-result v6
+
+    if-nez v6, :cond_c8
+
+    const/16 v6, 0x8
+
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 406
+    :cond_c8
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v5
+
+    sub-int/2addr v5, v4
+
+    invoke-virtual {v1, v5}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v4
 
     check-cast v4, Landroid/widget/TextView;
 
-    .line 561
+    .line 407
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
+
+    move-result v1
+
     const/4 v5, 0x2
 
-    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setMaxLines(I)V
+    if-lt v1, v5, :cond_100
 
-    .line 562
-    sget-object v6, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
+    if-eq v4, v3, :cond_100
 
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
+    .line 408
+    invoke-virtual {v4, v7}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 563
-    const/high16 v6, 0x41700000    # 15.0f
+    .line 409
+    invoke-virtual {v4, p0}, Landroid/widget/TextView;->setMinHeight(I)V
 
-    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setTextSize(F)V
+    .line 410
+    invoke-virtual {v4, p0}, Landroid/widget/TextView;->setMinimumHeight(I)V
 
-    .line 564
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+    .line 411
+    invoke-virtual {v4, p0}, Landroid/widget/TextView;->setMinWidth(I)V
 
-    move-result v6
+    .line 412
+    invoke-virtual {v4, p0}, Landroid/widget/TextView;->setMinimumWidth(I)V
 
-    const/4 v7, 0x3
-
-    const/4 v8, 0x1
-
-    if-lt v6, v7, :cond_ab
-
-    .line 565
-    invoke-virtual {v2, v8}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Landroid/widget/TextView;
-
-    .line 566
-    invoke-virtual {v6}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object v7
-
-    .line 567
-    const-string v9, ""
-
-    .line 568
-    const-string v10, " \u00b7 "
-
-    invoke-virtual {v7, v10}, Ljava/lang/String;->lastIndexOf(Ljava/lang/String;)I
-
-    move-result v10
-
-    .line 569
-    if-ltz v10, :cond_79
-
-    .line 570
-    invoke-virtual {v7, v10}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object v9
-
-    .line 571
-    invoke-virtual {v7, p0, v10}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v7
-
-    .line 573
-    :cond_79
-    invoke-static {v7}, Lebx/ResultsUi;->shortAuthors(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v7
-
-    new-instance v10, Ljava/lang/StringBuilder;
-
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v10, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v7
-
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 574
-    invoke-virtual {v6, v8}, Landroid/widget/TextView;->setSingleLine(Z)V
-
-    .line 575
-    sget-object v7, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
-
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
-
-    .line 576
-    invoke-virtual {v6, v1}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 577
-    invoke-virtual {v6}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
-
-    move-result-object v7
-
-    invoke-interface {v7}, Ljava/lang/CharSequence;->length()I
-
-    move-result v7
-
-    if-nez v7, :cond_ab
-
-    const/16 v7, 0x8
-
-    invoke-virtual {v6, v7}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 579
-    :cond_ab
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
-
-    move-result v6
-
-    sub-int/2addr v6, v8
-
-    invoke-virtual {v2, v6}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Landroid/widget/TextView;
-
-    .line 580
-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
-
-    move-result v2
-
-    if-lt v2, v5, :cond_dc
-
-    if-eq v6, v4, :cond_dc
-
-    .line 581
-    invoke-virtual {v6, v1}, Landroid/widget/TextView;->setTextSize(F)V
-
-    .line 582
-    invoke-virtual {v6, p0}, Landroid/widget/TextView;->setMinimumHeight(I)V
-
-    .line 583
-    invoke-virtual {v6, p0}, Landroid/widget/TextView;->setMinimumWidth(I)V
-
-    .line 584
+    .line 413
     const/high16 p0, 0x41200000    # 10.0f
 
     invoke-static {v0, p0}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    invoke-static {v0, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    move-result v2
+    move-result v3
 
     invoke-static {v0, p0}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result p0
 
-    invoke-static {v0, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result v0
 
-    invoke-virtual {v6, v1, v2, p0, v0}, Landroid/widget/TextView;->setPadding(IIII)V
-    :try_end_dc
-    .catchall {:try_start_0 .. :try_end_dc} :catchall_dd
+    invoke-virtual {v4, v1, v3, p0, v0}, Landroid/widget/TextView;->setPadding(IIII)V
+    :try_end_100
+    .catchall {:try_start_0 .. :try_end_100} :catchall_101
 
-    .line 588
-    :cond_dc
-    goto :goto_e5
+    .line 417
+    :cond_100
+    goto :goto_109
 
-    .line 586
-    :catchall_dd
+    .line 415
+    :catchall_101
     move-exception p0
 
-    .line 587
+    .line 416
     const-string v0, "Ebx"
 
     const-string v1, "results compact"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 589
-    :goto_e5
+    .line 418
+    :goto_109
     return-void
 .end method
 
 .method public static done()V
     .registers 1
 
-    .line 387
-    :try_start_0
-    sget-boolean v0, Lebx/ResultsUi;->active:Z
-
-    if-eqz v0, :cond_b
-
-    sget-boolean v0, Lebx/ResultsUi;->firstShown:Z
-
-    if-nez v0, :cond_b
-
-    invoke-static {}, Lebx/ResultsUi;->showFirst()V
-
-    .line 388
-    :cond_b
+    .line 193
     const/4 v0, 0x0
 
+    :try_start_1
     sput-boolean v0, Lebx/ResultsUi;->busy:Z
 
-    .line 389
+    .line 194
     invoke-static {}, Lebx/ResultsUi;->update()V
-    :try_end_11
-    .catchall {:try_start_0 .. :try_end_11} :catchall_12
+    :try_end_6
+    .catchall {:try_start_1 .. :try_end_6} :catchall_7
 
-    .line 391
-    goto :goto_13
+    .line 196
+    goto :goto_8
 
-    .line 390
-    :catchall_12
+    .line 195
+    :catchall_7
     move-exception v0
 
-    .line 392
-    :goto_13
+    .line 197
+    :goto_8
     return-void
 .end method
 
 .method static ensureBar(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
-    .registers 16
+    .registers 19
 
-    .line 395
-    sget-object v0, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    .line 200
+    move-object/from16 v0, p0
 
-    if-eqz v0, :cond_d
+    move-object/from16 v7, p1
 
-    sget-object v0, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    if-eqz v7, :cond_1b9
 
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v0
+    move-result-object v1
 
-    if-eqz v0, :cond_d
+    instance-of v1, v1, Landroid/view/ViewGroup;
+
+    if-nez v1, :cond_10
+
+    goto/16 :goto_1b9
+
+    .line 201
+    :cond_10
+    sget-object v1, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+
+    if-eqz v1, :cond_25
+
+    sget-object v1, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+
+    invoke-virtual {v1}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    if-ne v1, v0, :cond_25
+
+    sget-object v1, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+
+    invoke-virtual {v1}, Landroid/view/ViewGroup;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_25
 
     return-void
 
-    .line 396
-    :cond_d
-    invoke-virtual {p1}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
+    .line 202
+    :cond_25
+    invoke-virtual {v7}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v0
+    move-result-object v1
 
-    check-cast v0, Landroid/view/ViewGroup;
+    move-object v8, v1
 
-    .line 398
-    new-instance v1, Landroid/widget/FrameLayout;
+    check-cast v8, Landroid/view/ViewGroup;
 
-    invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
+    .line 205
+    new-instance v9, Landroid/widget/FrameLayout;
 
-    .line 399
-    sput-object v1, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    invoke-direct {v9, v0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
 
-    .line 400
-    invoke-static {p0}, Lebx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    .line 206
+    sput-object v9, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
-    move-result-object v2
+    .line 207
+    invoke-static {v0}, Lebx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    .line 401
-    const/16 v3, 0x10
+    move-result-object v10
 
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
+    .line 208
+    const/16 v1, 0x10
 
-    .line 402
-    const-string v3, ""
+    invoke-virtual {v10, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/high16 v4, 0x41400000    # 12.0f
+    .line 209
+    const-string v1, "\u2039"
 
-    const v5, -0x6f6e56
+    invoke-static {v0, v1}, Lebx/ResultsUi;->arrow(Landroid/app/Activity;Ljava/lang/String;)Landroid/widget/TextView;
 
-    invoke-static {p0, v3, v4, v5}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
+    move-result-object v1
 
-    move-result-object v6
+    sput-object v1, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
 
-    sput-object v6, Lebx/ResultsUi;->count:Landroid/widget/TextView;
+    .line 210
+    const-string v11, ""
 
-    .line 403
-    const-string v6, "\u2039"
+    const/high16 v12, 0x41500000    # 13.0f
 
-    invoke-static {p0, v6}, Lebx/ResultsUi;->arrow(Landroid/app/Activity;Ljava/lang/String;)Landroid/widget/TextView;
+    const v13, -0x6f6e56
 
-    move-result-object v6
+    invoke-static {v0, v11, v12, v13}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
 
-    sput-object v6, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
+    move-result-object v1
 
-    .line 404
-    const/high16 v6, 0x41500000    # 13.0f
+    sput-object v1, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
 
-    invoke-static {p0, v3, v6, v5}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
+    .line 211
+    const-string v1, "\u203a"
 
-    move-result-object v6
+    invoke-static {v0, v1}, Lebx/ResultsUi;->arrow(Landroid/app/Activity;Ljava/lang/String;)Landroid/widget/TextView;
 
-    sput-object v6, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
+    move-result-object v1
 
-    .line 405
-    const-string v6, "\u203a"
+    sput-object v1, Lebx/ResultsUi;->next:Landroid/widget/TextView;
 
-    invoke-static {p0, v6}, Lebx/ResultsUi;->arrow(Landroid/app/Activity;Ljava/lang/String;)Landroid/widget/TextView;
+    .line 212
+    sget-object v14, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
 
-    move-result-object v6
+    const/4 v5, 0x0
 
-    sput-object v6, Lebx/ResultsUi;->next:Landroid/widget/TextView;
+    const/4 v6, 0x0
 
-    .line 406
-    sget-object v6, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
+    const/4 v1, -0x2
 
-    const/4 v12, 0x0
+    const/4 v2, -0x2
 
-    const/4 v13, 0x0
+    const/4 v3, 0x0
 
-    const/4 v8, -0x2
+    const/4 v4, 0x0
 
-    const/4 v9, -0x2
+    invoke-static/range {v0 .. v6}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v10, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 213
+    sget-object v14, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
+
+    const/16 v5, 0xa
+
+    const/4 v1, -0x2
+
+    const/16 v3, 0xa
+
+    move-object/from16 v0, p0
+
+    invoke-static/range {v0 .. v6}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v10, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 214
+    sget-object v14, Lebx/ResultsUi;->next:Landroid/widget/TextView;
+
+    const/4 v5, 0x0
+
+    const/4 v1, -0x2
+
+    const/4 v3, 0x0
+
+    invoke-static/range {v0 .. v6}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v10, v14, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 215
+    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/16 v14, 0x11
+
+    invoke-direct {v1, v2, v2, v14}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    invoke-virtual {v9, v10, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 216
+    sget-object v1, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
+
+    new-instance v2, Lebx/ResultsUi$1;
+
+    invoke-direct {v2}, Lebx/ResultsUi$1;-><init>()V
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 219
+    sget-object v1, Lebx/ResultsUi;->next:Landroid/widget/TextView;
+
+    new-instance v2, Lebx/ResultsUi$2;
+
+    invoke-direct {v2}, Lebx/ResultsUi$2;-><init>()V
+
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 223
+    invoke-virtual {v8, v7}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
+
+    move-result v7
+
+    .line 224
+    instance-of v1, v0, Lebx/Screen;
+
+    if-eqz v1, :cond_b0
+
+    move-object v1, v0
+
+    check-cast v1, Lebx/Screen;
+
+    iget-object v1, v1, Lebx/Screen;->body:Landroid/widget/LinearLayout;
+
+    goto :goto_b1
+
+    :cond_b0
+    const/4 v1, 0x0
+
+    .line 225
+    :goto_b1
+    const/4 v9, 0x1
 
     const/4 v10, 0x0
 
-    const/4 v11, 0x0
+    if-eqz v1, :cond_e1
 
-    move-object v7, p0
-
-    invoke-static/range {v7 .. v13}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object p0
-
-    invoke-virtual {v2, v6, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 407
-    sget-object p0, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
-
-    const/16 v12, 0xa
-
-    const/16 v10, 0xa
-
-    invoke-static/range {v7 .. v13}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v6
-
-    invoke-virtual {v2, p0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 408
-    sget-object p0, Lebx/ResultsUi;->next:Landroid/widget/TextView;
-
-    const/4 v12, 0x0
-
-    const/4 v10, 0x0
-
-    invoke-static/range {v7 .. v13}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object v6
-
-    invoke-virtual {v2, p0, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 409
-    new-instance p0, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/16 v6, 0x11
-
-    invoke-direct {p0, v8, v8, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    invoke-virtual {v1, v2, p0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 410
-    sget-object p0, Lebx/ResultsUi;->count:Landroid/widget/TextView;
-
-    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
-
-    const v6, 0x800015
-
-    invoke-direct {v2, v8, v8, v6}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    invoke-virtual {v1, p0, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 411
-    sget-object p0, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
-
-    new-instance v1, Lebx/ResultsUi$7;
-
-    invoke-direct {v1}, Lebx/ResultsUi$7;-><init>()V
-
-    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 414
-    sget-object p0, Lebx/ResultsUi;->next:Landroid/widget/TextView;
-
-    new-instance v1, Lebx/ResultsUi$8;
-
-    invoke-direct {v1}, Lebx/ResultsUi$8;-><init>()V
-
-    invoke-virtual {p0, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 417
-    invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
-
-    move-result p0
-
-    .line 419
-    instance-of p1, v7, Lebx/Screen;
-
-    if-eqz p1, :cond_a9
-
-    move-object p1, v7
-
-    check-cast p1, Lebx/Screen;
-
-    iget-object p1, p1, Lebx/Screen;->body:Landroid/widget/LinearLayout;
-
-    goto :goto_aa
-
-    :cond_a9
-    const/4 p1, 0x0
-
-    .line 420
-    :goto_aa
-    const/4 v1, 0x1
-
-    if-eqz p1, :cond_da
-
-    invoke-virtual {p1}, Landroid/widget/LinearLayout;->getOrientation()I
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getOrientation()I
 
     move-result v2
 
-    if-ne v2, v1, :cond_da
+    if-ne v2, v9, :cond_e1
 
-    .line 421
+    .line 226
     invoke-static {}, Lebx/ResultsUi;->gestureInset()I
 
     move-result v2
 
-    .line 422
-    sget-object v6, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    .line 227
+    sget-object v3, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
-    const/high16 v8, 0x40c00000    # 6.0f
+    const/high16 v4, 0x40c00000    # 6.0f
 
-    invoke-static {v7, v8}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    invoke-static {v0, v4}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    move-result v9
+    move-result v5
 
-    const/4 v10, 0x0
+    invoke-static {v0, v4}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    invoke-static {v7, v8}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    move-result v4
 
-    move-result v8
+    invoke-virtual {v3, v5, v10, v4, v2}, Landroid/view/ViewGroup;->setPadding(IIII)V
 
-    invoke-virtual {v6, v9, v10, v8, v2}, Landroid/view/ViewGroup;->setPadding(IIII)V
+    .line 228
+    sget-object v3, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
-    .line 423
-    sget-object v6, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
-    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
+    const/high16 v5, 0x42200000    # 40.0f
 
-    const/high16 v9, 0x42200000    # 40.0f
+    invoke-static {v0, v5}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
-    invoke-static {v7, v9}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    move-result v5
 
-    move-result v9
-
-    add-int/2addr v9, v2
+    add-int/2addr v5, v2
 
     const/4 v2, -0x1
 
-    invoke-direct {v8, v2, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+    invoke-direct {v4, v2, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    invoke-virtual {p1, v6, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 424
-    goto :goto_e9
+    .line 229
+    goto :goto_fb
 
-    .line 425
-    :cond_da
-    sget-object p1, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    .line 230
+    :cond_e1
+    sget-object v15, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
-    const/4 v12, 0x2
+    invoke-static {v10, v7}, Ljava/lang/Math;->max(II)I
 
-    const/4 v13, 0x4
+    move-result v1
 
-    const/4 v8, -0x1
+    const/4 v5, 0x2
 
-    const/4 v9, -0x2
+    const/4 v6, 0x4
 
-    const/4 v10, 0x2
+    move v2, v1
 
-    const/4 v11, 0x6
+    const/4 v1, -0x1
 
-    invoke-static/range {v7 .. v13}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    move v3, v2
 
-    move-result-object v2
+    const/4 v2, -0x2
 
-    invoke-virtual {v0, p1, p0, v2}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    move v4, v3
 
-    .line 427
-    :goto_e9
-    invoke-static {v7, v3, v4, v5}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
+    const/4 v3, 0x2
 
-    move-result-object p1
+    move/from16 v16, v4
 
-    sput-object p1, Lebx/ResultsUi;->error:Landroid/widget/TextView;
+    const/4 v4, 0x6
 
-    .line 428
-    sget-object p1, Lebx/ResultsUi;->error:Landroid/widget/TextView;
+    move/from16 v10, v16
 
-    const/16 v2, 0x8
-
-    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setVisibility(I)V
-
-    .line 429
-    sget-object p1, Lebx/ResultsUi;->error:Landroid/widget/TextView;
-
-    add-int/2addr p0, v1
-
-    const/4 v12, 0x2
-
-    const/4 v13, 0x4
-
-    const/4 v8, -0x1
-
-    const/4 v9, -0x2
-
-    const/4 v10, 0x2
-
-    const/4 v11, 0x0
-
-    invoke-static/range {v7 .. v13}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static/range {v0 .. v6}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
 
     move-result-object v1
 
-    invoke-virtual {v0, p1, p0, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v8, v15, v10, v1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
-    .line 430
-    sget-object p0, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    .line 234
+    :goto_fb
+    invoke-static {v0}, Lebx/Ui;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    invoke-virtual {p0, v2}, Landroid/view/ViewGroup;->setVisibility(I)V
+    move-result-object v1
 
-    .line 431
+    sput-object v1, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
+
+    .line 235
+    sget-object v1, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v1, v9}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 236
+    sget-object v1, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
+
+    const/high16 v2, 0x41000000    # 8.0f
+
+    invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    const/high16 v4, 0x41600000    # 14.0f
+
+    invoke-static {v0, v4}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v5
+
+    invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    invoke-virtual {v1, v3, v4, v5, v2}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 237
+    invoke-static {v0, v11, v12, v13}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
+
+    move-result-object v1
+
+    sput-object v1, Lebx/ResultsUi;->errorText:Landroid/widget/TextView;
+
+    .line 238
+    sget-object v1, Lebx/ResultsUi;->errorText:Landroid/widget/TextView;
+
+    invoke-virtual {v1, v14}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 239
+    sget-object v10, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
+
+    sget-object v11, Lebx/ResultsUi;->errorText:Landroid/widget/TextView;
+
+    const/4 v5, 0x0
+
+    const/16 v6, 0xa
+
+    const/4 v1, -0x1
+
+    const/4 v2, -0x2
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-static/range {v0 .. v6}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v10, v11, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 240
+    const-string v1, "\u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u044c"
+
+    const-string v2, "Retry"
+
+    const-string v3, "\u041f\u043e\u0432\u0442\u043e\u0440\u0438\u0442\u0438"
+
+    invoke-static {v0, v3, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0}, Lebx/Ui;->text(Landroid/content/Context;)I
+
+    move-result v2
+
+    invoke-static {v0, v1, v12, v2}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
+
+    move-result-object v10
+
+    .line 241
+    invoke-virtual {v10, v14}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 242
+    const/high16 v1, 0x41900000    # 18.0f
+
+    invoke-static {v0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x40e00000    # 7.0f
+
+    invoke-static {v0, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    invoke-static {v0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    invoke-static {v0, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v3
+
+    invoke-virtual {v10, v2, v4, v1, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 243
+    invoke-static {v0}, Lebx/Ui;->panel(Landroid/content/Context;)I
+
+    move-result v1
+
+    const/high16 v2, 0x41800000    # 16.0f
+
+    invoke-static {v0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    invoke-static {v1, v2}, Lebx/Ui;->round(II)Landroid/graphics/drawable/GradientDrawable;
+
+    move-result-object v1
+
+    invoke-virtual {v10, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 244
+    new-instance v1, Lebx/ResultsUi$3;
+
+    invoke-direct {v1}, Lebx/ResultsUi$3;-><init>()V
+
+    invoke-virtual {v10, v1}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 247
+    sget-object v11, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
+
+    const/4 v6, 0x0
+
+    const/4 v1, -0x2
+
+    const/4 v2, -0x2
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-static/range {v0 .. v6}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v1
+
+    invoke-virtual {v11, v10, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 248
+    sget-object v0, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
+
+    const/16 v10, 0x8
+
+    invoke-virtual {v0, v10}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 249
+    sget-object v11, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
+
+    invoke-virtual {v8}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v0
+
+    add-int/2addr v7, v9
+
+    const/4 v1, 0x0
+
+    invoke-static {v1, v7}, Ljava/lang/Math;->max(II)I
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v7
+
+    const/4 v5, 0x2
+
+    const/4 v6, 0x4
+
+    const/4 v1, -0x1
+
+    const/4 v3, 0x2
+
+    move-object/from16 v0, p0
+
+    invoke-static/range {v0 .. v6}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v0
+
+    invoke-virtual {v8, v11, v7, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    .line 250
+    sget-object v0, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+
+    invoke-virtual {v0, v10}, Landroid/view/ViewGroup;->setVisibility(I)V
+
+    .line 251
+    return-void
+
+    .line 200
+    :cond_1b9
+    :goto_1b9
     return-void
 .end method
 
 .method static fitPage()V
     .registers 11
 
-    .line 610
+    .line 588
     :try_start_0
     invoke-static {}, Lebx/ResultsUi;->target()Landroid/widget/LinearLayout;
 
     move-result-object v0
 
-    .line 611
-    if-eqz v0, :cond_fb
+    .line 589
+    if-eqz v0, :cond_101
 
     sget-object v1, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
     if-nez v1, :cond_c
 
-    goto/16 :goto_fb
+    goto/16 :goto_101
 
-    .line 612
+    .line 590
     :cond_c
     sget-object v1, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    const/high16 v2, 0x42980000    # 76.0f
+    const/high16 v2, 0x42680000    # 58.0f
 
     invoke-static {v1, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
     move-result v1
 
-    .line 614
+    .line 591
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->getChildCount()I
 
     move-result v2
 
     if-lez v2, :cond_42
 
-    .line 615
+    .line 592
     const/4 v2, 0x0
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    .line 616
+    .line 593
     invoke-virtual {v2}, Landroid/view/View;->getHeight()I
 
     move-result v3
 
-    .line 617
+    .line 594
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v4
@@ -1746,14 +1890,14 @@
 
     if-eqz v4, :cond_37
 
-    .line 618
+    .line 595
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v2
 
     check-cast v2, Landroid/view/ViewGroup$MarginLayoutParams;
 
-    .line 619
+    .line 596
     iget v4, v2, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
     iget v2, v2, Landroid/view/ViewGroup$MarginLayoutParams;->bottomMargin:I
@@ -1762,7 +1906,7 @@
 
     add-int/2addr v3, v4
 
-    .line 621
+    .line 598
     :cond_37
     sget-object v2, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
@@ -1776,7 +1920,7 @@
 
     move v1, v3
 
-    .line 623
+    .line 600
     :cond_42
     sget-object v2, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
@@ -1788,23 +1932,23 @@
 
     move-result-object v2
 
-    .line 624
+    .line 601
     new-instance v3, Landroid/graphics/Rect;
 
     invoke-direct {v3}, Landroid/graphics/Rect;-><init>()V
 
-    .line 625
+    .line 602
     invoke-virtual {v2, v3}, Landroid/view/View;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V
 
-    .line 626
+    .line 603
     const/4 v4, 0x2
 
     new-array v5, v4, [I
 
-    .line 627
+    .line 604
     invoke-virtual {v2, v5}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    .line 628
+    .line 605
     const/4 v6, 0x1
 
     aget v5, v5, v6
@@ -1815,10 +1959,10 @@
 
     add-int/2addr v5, v2
 
-    .line 630
+    .line 606
     iget v2, v3, Landroid/graphics/Rect;->bottom:I
 
-    .line 631
+    .line 607
     sub-int v7, v5, v2
 
     sget-object v8, Lebx/ResultsUi;->act:Landroid/app/Activity;
@@ -1836,7 +1980,7 @@
     :cond_71
     move v5, v2
 
-    .line 632
+    .line 608
     :goto_72
     if-gtz v5, :cond_80
 
@@ -1852,7 +1996,7 @@
 
     iget v5, v2, Landroid/util/DisplayMetrics;->heightPixels:I
 
-    .line 633
+    .line 609
     :cond_80
     sget-object v2, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
@@ -1868,7 +2012,7 @@
 
     add-int/2addr v2, v8
 
-    .line 634
+    .line 610
     sget-object v8, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
     if-eqz v8, :cond_d6
@@ -1881,15 +2025,15 @@
 
     if-eqz v8, :cond_d6
 
-    .line 635
+    .line 611
     new-array v8, v4, [I
 
-    .line 636
+    .line 612
     sget-object v9, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
     invoke-virtual {v9, v8}, Landroid/view/ViewGroup;->getLocationOnScreen([I)V
 
-    .line 637
+    .line 613
     sget-object v9, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
     invoke-virtual {v9}, Landroid/view/ViewGroup;->getHeight()I
@@ -1913,13 +2057,13 @@
 
     move-result v7
 
-    .line 638
+    .line 614
     :goto_b5
     aget v9, v8, v6
 
     add-int/2addr v9, v7
 
-    .line 639
+    .line 615
     sget-object v7, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
     invoke-virtual {v7}, Landroid/view/ViewGroup;->getVisibility()I
@@ -1948,34 +2092,34 @@
 
     goto :goto_d5
 
-    .line 640
+    .line 616
     :cond_d3
     sub-int v2, v5, v2
 
-    .line 641
+    .line 617
     :goto_d5
     goto :goto_d8
 
-    .line 642
+    .line 618
     :cond_d6
     sub-int v2, v5, v2
 
-    .line 644
+    .line 620
     :goto_d8
     new-array v4, v4, [I
 
-    .line 645
+    .line 621
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->getLocationOnScreen([I)V
 
-    .line 646
+    .line 622
     aget v0, v4, v6
 
-    .line 647
+    .line 623
     if-lez v0, :cond_e3
 
     if-lt v0, v2, :cond_ee
 
-    .line 649
+    .line 624
     :cond_e3
     iget v0, v3, Landroid/graphics/Rect;->top:I
 
@@ -1989,55 +2133,61 @@
 
     add-int/2addr v0, v3
 
-    .line 651
+    .line 626
     :cond_ee
     sub-int/2addr v2, v0
 
-    .line 652
+    .line 627
     div-int/2addr v2, v1
 
-    .line 653
-    const/4 v0, 0x3
+    .line 628
+    const/16 v0, 0x8
 
-    invoke-static {v0, v2}, Ljava/lang/Math;->max(II)I
+    invoke-static {v0, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v0
+
+    const/4 v1, 0x4
+
+    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
     sput v0, Lebx/ResultsUi;->PAGE:I
 
-    .line 654
+    .line 629
     invoke-static {}, Lebx/ResultsUi;->watchLayout()V
-    :try_end_fa
-    .catchall {:try_start_0 .. :try_end_fa} :catchall_fc
+    :try_end_100
+    .catchall {:try_start_0 .. :try_end_100} :catchall_102
 
-    .line 657
-    goto :goto_104
+    .line 632
+    goto :goto_10a
 
-    .line 611
-    :cond_fb
-    :goto_fb
+    .line 589
+    :cond_101
+    :goto_101
     return-void
 
-    .line 655
-    :catchall_fc
+    .line 630
+    :catchall_102
     move-exception v0
 
-    .line 656
+    .line 631
     const-string v1, "Ebx"
 
     const-string v2, "results fit"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 658
-    :goto_104
+    .line 633
+    :goto_10a
     return-void
 .end method
 
 .method static gestureInset()I
     .registers 3
 
-    .line 673
+    .line 637
     :try_start_0
     sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
@@ -2049,22 +2199,22 @@
 
     move-result-object v0
 
-    .line 674
+    .line 638
     invoke-virtual {v0}, Landroid/view/View;->getRootWindowInsets()Landroid/view/WindowInsets;
 
     move-result-object v0
 
-    .line 675
+    .line 639
     if-eqz v0, :cond_26
 
-    .line 676
+    .line 640
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v2, 0x1e
 
     if-lt v1, v2, :cond_21
 
-    .line 677
+    .line 641
     invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
 
     move-result v1
@@ -2077,7 +2227,7 @@
 
     return v0
 
-    .line 679
+    .line 643
     :cond_21
     invoke-virtual {v0}, Landroid/view/WindowInsets;->getSystemWindowInsetBottom()I
 
@@ -2087,15 +2237,15 @@
 
     return v0
 
-    .line 682
+    .line 646
     :cond_26
     goto :goto_28
 
-    .line 681
+    .line 645
     :catchall_27
     move-exception v0
 
-    .line 683
+    .line 647
     :goto_28
     const/4 v0, 0x0
 
@@ -2105,84 +2255,76 @@
 .method static go(I)V
     .registers 3
 
-    .line 463
-    if-ltz p0, :cond_2e
+    .line 283
+    if-ltz p0, :cond_1f
 
     :try_start_2
     invoke-static {}, Lebx/ResultsUi;->pages()I
 
     move-result v0
 
-    if-ge p0, v0, :cond_2e
+    if-ge p0, v0, :cond_1f
 
     sget v0, Lebx/ResultsUi;->page:I
 
     if-ne p0, v0, :cond_d
 
-    goto :goto_2e
+    goto :goto_1f
 
-    .line 464
+    .line 284
     :cond_d
     sput p0, Lebx/ResultsUi;->page:I
 
-    .line 465
-    sget p0, Lebx/ResultsUi;->frozen:I
-
-    sget v0, Lebx/ResultsUi;->page:I
-
-    add-int/lit8 v0, v0, 0x1
-
-    sget v1, Lebx/ResultsUi;->PAGE:I
-
-    mul-int/2addr v0, v1
-
-    invoke-static {p0, v0}, Ljava/lang/Math;->max(II)I
-
-    move-result p0
-
-    sput p0, Lebx/ResultsUi;->frozen:I
-
-    .line 466
+    .line 285
     invoke-static {}, Lebx/ResultsUi;->showPage()V
 
-    .line 467
+    .line 286
     invoke-static {}, Lebx/ResultsUi;->update()V
-    :try_end_24
-    .catchall {:try_start_2 .. :try_end_24} :catchall_25
+    :try_end_15
+    .catchall {:try_start_2 .. :try_end_15} :catchall_16
 
-    .line 470
-    goto :goto_2d
+    .line 289
+    goto :goto_1e
 
-    .line 468
-    :catchall_25
+    .line 287
+    :catchall_16
     move-exception p0
 
-    .line 469
+    .line 288
     const-string v0, "Ebx"
 
     const-string v1, "results page"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 471
-    :goto_2d
+    .line 290
+    :goto_1e
     return-void
 
-    .line 463
-    :cond_2e
-    :goto_2e
+    .line 283
+    :cond_1f
+    :goto_1f
     return-void
 .end method
 
 .method public static installHost(Landroid/app/Activity;Landroid/widget/LinearLayout;)Z
     .registers 14
 
-    .line 219
+    .line 66
     const-string v0, "Ebx"
 
     const/4 v1, 0x0
 
     :try_start_3
+    sget-object v2, Lebx/ResultsUi;->act:Landroid/app/Activity;
+
+    if-eq v2, p0, :cond_a
+
+    .line 67
+    invoke-static {}, Lebx/ResultsUi;->resetActivityViews()V
+
+    .line 69
+    :cond_a
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -2193,30 +2335,30 @@
 
     move-result-object v2
 
-    .line 220
+    .line 70
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 221
+    .line 71
     invoke-virtual {v2, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v4
 
-    .line 222
+    .line 72
     instance-of v5, v4, Lebx/ResultsHost;
 
-    if-eqz v5, :cond_1a
+    if-eqz v5, :cond_21
 
     return v3
 
-    .line 223
-    :cond_1a
+    .line 73
+    :cond_21
     instance-of v5, v4, Landroid/widget/LinearLayout;
 
-    if-nez v5, :cond_39
+    if-nez v5, :cond_40
 
-    .line 224
+    .line 74
     invoke-static {v4}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object p0
@@ -2241,21 +2383,21 @@
 
     invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 225
+    .line 75
     return v1
 
-    .line 227
-    :cond_39
+    .line 77
+    :cond_40
     check-cast v4, Landroid/widget/LinearLayout;
 
-    .line 228
+    .line 78
     invoke-virtual {v4}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
 
     move-result-object v5
 
     instance-of v5, v5, Landroid/view/ViewGroup;
 
-    if-eqz v5, :cond_4a
+    if-eqz v5, :cond_51
 
     invoke-virtual {v4}, Landroid/widget/LinearLayout;->getParent()Landroid/view/ViewParent;
 
@@ -2263,122 +2405,122 @@
 
     check-cast v5, Landroid/view/ViewGroup;
 
-    goto :goto_4b
+    goto :goto_52
 
-    :cond_4a
+    :cond_51
     move-object v5, p1
 
-    .line 229
-    :goto_4b
+    .line 79
+    :goto_52
     invoke-virtual {v5, v4}, Landroid/view/ViewGroup;->indexOfChild(Landroid/view/View;)I
 
     move-result v6
 
-    .line 230
+    .line 80
     new-instance v7, Lebx/ResultsHost;
 
     invoke-direct {v7, p0}, Lebx/ResultsHost;-><init>(Landroid/content/Context;)V
 
-    .line 231
+    .line 81
     invoke-static {p0}, Lebx/Ui;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v8
 
-    .line 232
+    .line 82
     invoke-virtual {v4}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v9
 
-    .line 233
+    .line 83
     const/4 v10, -0x2
 
     const/4 v11, -0x1
 
-    if-ltz v6, :cond_6e
+    if-ltz v6, :cond_75
 
-    .line 234
+    .line 84
     add-int/2addr v6, v3
 
-    if-eqz v9, :cond_64
-
-    :goto_63
-    goto :goto_6a
-
-    :cond_64
-    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-direct {v9, v11, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    goto :goto_63
+    if-eqz v9, :cond_6b
 
     :goto_6a
-    invoke-virtual {v5, v8, v6, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    goto :goto_71
 
-    goto :goto_7a
-
-    .line 236
-    :cond_6e
-    if-eqz v9, :cond_71
-
-    :goto_70
-    goto :goto_77
-
-    :cond_71
+    :cond_6b
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v9, v11, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    goto :goto_70
+    goto :goto_6a
+
+    :goto_71
+    invoke-virtual {v5, v8, v6, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+
+    goto :goto_81
+
+    .line 86
+    :cond_75
+    if-eqz v9, :cond_78
 
     :goto_77
+    goto :goto_7e
+
+    :cond_78
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v9, v11, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    goto :goto_77
+
+    :goto_7e
     invoke-virtual {p1, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 238
-    :goto_7a
+    .line 88
+    :goto_81
     const/16 p1, 0x8
 
     invoke-virtual {v4, p1}, Landroid/widget/LinearLayout;->setVisibility(I)V
 
-    .line 239
+    .line 89
     invoke-virtual {v2, p0, v7}, Ljava/lang/reflect/Field;->set(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    .line 240
+    .line 90
     sput-object p0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    .line 241
+    .line 91
     sput-object v4, Lebx/ResultsUi;->oldResults:Landroid/widget/LinearLayout;
 
-    .line 242
+    .line 92
     sput-object v7, Lebx/ResultsUi;->results:Landroid/widget/LinearLayout;
 
-    .line 243
+    .line 93
     sput-object v8, Lebx/ResultsUi;->pageBox:Landroid/widget/LinearLayout;
-    :try_end_8a
-    .catchall {:try_start_3 .. :try_end_8a} :catchall_8b
+    :try_end_91
+    .catchall {:try_start_3 .. :try_end_91} :catchall_92
 
-    .line 244
+    .line 94
     return v3
 
-    .line 245
-    :catchall_8b
+    .line 95
+    :catchall_92
     move-exception p0
 
-    .line 246
+    .line 96
     const-string p1, "results host install"
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 247
+    .line 97
     return v1
 .end method
 
 .method static loadedCount(Ljava/lang/String;)I
     .registers 6
 
-    .line 178
+    .line 557
     nop
 
-    .line 180
+    .line 559
     const/4 v0, 0x0
 
     :try_start_2
@@ -2386,7 +2528,7 @@
 
     move-result-object p0
 
-    .line 181
+    .line 560
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v1
@@ -2395,7 +2537,7 @@
 
     return v0
 
-    .line 182
+    .line 561
     :cond_d
     sget-object v1, Lebx/ResultsUi;->allItems:Ljava/util/ArrayList;
 
@@ -2416,25 +2558,25 @@
 
     check-cast v2, Landroid/view/View;
 
-    .line 183
+    .line 562
     instance-of v3, v2, Landroid/view/ViewGroup;
 
     if-nez v3, :cond_24
 
     goto :goto_13
 
-    .line 184
+    .line 563
     :cond_24
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 185
+    .line 564
     check-cast v2, Landroid/view/ViewGroup;
 
     invoke-static {v2, v3}, Lebx/ResultsUi;->collect(Landroid/view/ViewGroup;Ljava/util/List;)V
 
-    .line 186
+    .line 565
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
 
     move-result v2
@@ -2445,7 +2587,7 @@
 
     goto :goto_13
 
-    .line 187
+    .line 566
     :cond_36
     const/4 v2, 0x1
 
@@ -2467,7 +2609,7 @@
 
     move-result-object v2
 
-    .line 188
+    .line 567
     invoke-virtual {v2, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v3
@@ -2485,130 +2627,50 @@
     :cond_55
     add-int/lit8 v0, v0, 0x1
 
-    .line 189
+    .line 568
     :cond_57
     goto :goto_13
 
-    .line 191
+    .line 570
     :cond_58
     goto :goto_5a
 
-    .line 190
+    .line 569
     :catchall_59
     move-exception p0
 
-    .line 192
+    .line 571
     :goto_5a
     return v0
 .end method
 
 .method static more()Z
-    .registers 2
+    .registers 1
 
-    .line 447
-    sget-boolean v0, Lebx/ResultsUi;->filtered:Z
-
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_6
-
-    return v1
-
-    .line 449
-    :cond_6
-    :try_start_6
+    .line 269
+    :try_start_0
     invoke-static {}, Lebx/OpdsSearch;->hasMore()Z
 
     move-result v0
-    :try_end_a
-    .catchall {:try_start_6 .. :try_end_a} :catchall_b
+    :try_end_4
+    .catchall {:try_start_0 .. :try_end_4} :catchall_5
 
     return v0
 
-    .line 450
-    :catchall_b
+    .line 270
+    :catchall_5
     move-exception v0
 
-    .line 451
-    return v1
-.end method
-
-.method static multiAuthor(Landroid/view/View;)Z
-    .registers 4
-
-    .line 281
+    .line 271
     const/4 v0, 0x0
 
-    :try_start_1
-    instance-of v1, p0, Landroid/view/ViewGroup;
-
-    if-nez v1, :cond_6
-
-    return v0
-
-    .line 282
-    :cond_6
-    new-instance v1, Ljava/util/ArrayList;
-
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
-
-    .line 283
-    check-cast p0, Landroid/view/ViewGroup;
-
-    invoke-static {p0, v1}, Lebx/ResultsUi;->collect(Landroid/view/ViewGroup;Ljava/util/List;)V
-
-    .line 284
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
-
-    move-result p0
-
-    const/4 v2, 0x3
-
-    if-ge p0, v2, :cond_18
-
-    return v0
-
-    .line 285
-    :cond_18
-    const/4 p0, 0x1
-
-    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object p0
-
-    check-cast p0, Landroid/widget/TextView;
-
-    invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 286
-    const-string v1, ".*\\+\\d+.*"
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result p0
-    :try_end_2d
-    .catchall {:try_start_1 .. :try_end_2d} :catchall_2e
-
-    return p0
-
-    .line 287
-    :catchall_2e
-    move-exception p0
-
-    .line 288
     return v0
 .end method
 
 .method static norm(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 196
+    .line 575
     if-nez p0, :cond_5
 
     const-string p0, ""
@@ -2649,26 +2711,38 @@
 .method static noteStatus(Ljava/lang/String;)V
     .registers 3
 
-    .line 374
-    if-nez p0, :cond_3
+    .line 180
+    if-eqz p0, :cond_66
 
-    return-void
-
-    .line 375
-    :cond_3
-    :try_start_3
-    invoke-virtual {p0}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
+    :try_start_2
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 376
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_d
+
+    goto :goto_66
+
+    .line 181
+    :cond_d
+    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 182
     const-string v1, "\u043f\u043e\u043c\u0438\u043b\u043a\u0430"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    if-nez v1, :cond_1f
+    if-nez v1, :cond_3b
 
     const-string v1, "\u043e\u0448\u0438\u0431\u043a\u0430"
 
@@ -2676,30 +2750,46 @@
 
     move-result v1
 
-    if-nez v1, :cond_1f
+    if-nez v1, :cond_3b
 
     const-string v1, "error"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
+    move-result v1
+
+    if-nez v1, :cond_3b
+
+    const-string v1, "timeout"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3b
+
+    const-string v1, "http "
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
     move-result v0
 
-    if-eqz v0, :cond_44
+    if-eqz v0, :cond_60
 
-    .line 377
-    :cond_1f
+    .line 183
+    :cond_3b
     sget-object v0, Lebx/ResultsUi;->errors:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_28
+    if-eqz v0, :cond_44
 
-    :goto_27
-    goto :goto_42
+    :goto_43
+    goto :goto_5e
 
-    :cond_28
+    :cond_44
     sget-object v0, Lebx/ResultsUi;->errors:Ljava/lang/String;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2724,33 +2814,38 @@
 
     move-result-object p0
 
-    goto :goto_27
+    goto :goto_43
 
-    :goto_42
+    :goto_5e
     sput-object p0, Lebx/ResultsUi;->errors:Ljava/lang/String;
 
-    .line 379
-    :cond_44
+    .line 185
+    :cond_60
     invoke-static {}, Lebx/ResultsUi;->update()V
-    :try_end_47
-    .catchall {:try_start_3 .. :try_end_47} :catchall_48
+    :try_end_63
+    .catchall {:try_start_2 .. :try_end_63} :catchall_64
 
-    .line 381
-    goto :goto_49
+    .line 187
+    goto :goto_65
 
-    .line 380
-    :catchall_48
+    .line 186
+    :catchall_64
     move-exception p0
 
-    .line 382
-    :goto_49
+    .line 188
+    :goto_65
+    return-void
+
+    .line 180
+    :cond_66
+    :goto_66
     return-void
 .end method
 
 .method static onNext()V
-    .registers 4
+    .registers 5
 
-    .line 482
+    .line 305
     :try_start_0
     sget v0, Lebx/ResultsUi;->page:I
 
@@ -2764,106 +2859,118 @@
 
     if-ge v0, v2, :cond_11
 
-    .line 483
+    .line 306
     sget v0, Lebx/ResultsUi;->page:I
 
     add-int/2addr v0, v1
 
     invoke-static {v0}, Lebx/ResultsUi;->go(I)V
 
-    .line 484
+    .line 307
     return-void
 
-    .line 486
+    .line 309
     :cond_11
     invoke-static {}, Lebx/ResultsUi;->more()Z
 
     move-result v0
 
-    if-eqz v0, :cond_35
+    if-eqz v0, :cond_37
 
     sget-boolean v0, Lebx/ResultsUi;->loadingMore:Z
 
     if-eqz v0, :cond_1c
 
-    goto :goto_35
+    goto :goto_37
 
-    .line 487
+    .line 310
     :cond_1c
     sput-boolean v1, Lebx/ResultsUi;->loadingMore:Z
 
-    .line 488
+    .line 311
     invoke-static {}, Lebx/ResultsUi;->update()V
 
-    .line 489
+    .line 312
     sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    .line 490
+    .line 313
     invoke-virtual {v0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 491
-    new-instance v2, Ljava/lang/Thread;
+    .line 314
+    sget v2, Lebx/ResultsUi;->chipGen:I
 
-    new-instance v3, Lebx/ResultsUi$9;
+    .line 315
+    new-instance v3, Ljava/lang/Thread;
 
-    invoke-direct {v3, v1, v0}, Lebx/ResultsUi$9;-><init>(Landroid/content/Context;Landroid/app/Activity;)V
+    new-instance v4, Lebx/ResultsUi$4;
 
-    invoke-direct {v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
+    invoke-direct {v4, v1, v2, v0}, Lebx/ResultsUi$4;-><init>(Landroid/content/Context;ILandroid/app/Activity;)V
 
-    .line 523
-    invoke-virtual {v2}, Ljava/lang/Thread;->start()V
-    :try_end_34
-    .catchall {:try_start_0 .. :try_end_34} :catchall_36
+    invoke-direct {v3, v4}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 526
-    goto :goto_3e
+    .line 347
+    invoke-virtual {v3}, Ljava/lang/Thread;->start()V
+    :try_end_36
+    .catchall {:try_start_0 .. :try_end_36} :catchall_38
 
-    .line 486
-    :cond_35
-    :goto_35
+    .line 350
+    goto :goto_40
+
+    .line 309
+    :cond_37
+    :goto_37
     return-void
 
-    .line 524
-    :catchall_36
+    .line 348
+    :catchall_38
     move-exception v0
 
-    .line 525
+    .line 349
     const-string v1, "Ebx"
 
     const-string v2, "results next"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 527
-    :goto_3e
+    .line 351
+    :goto_40
     return-void
 .end method
 
 .method static pages()I
     .registers 3
 
-    .line 443
-    sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
+    .line 263
+    sget v0, Lebx/ResultsUi;->PAGE:I
 
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
+    if-lez v0, :cond_7
 
-    move-result v0
+    sget v0, Lebx/ResultsUi;->PAGE:I
 
-    sget v1, Lebx/ResultsUi;->PAGE:I
+    goto :goto_9
 
-    add-int/2addr v0, v1
+    :cond_7
+    const/16 v0, 0x8
 
-    const/4 v1, 0x1
+    .line 264
+    :goto_9
+    sget-object v1, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
-    sub-int/2addr v0, v1
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
-    sget v2, Lebx/ResultsUi;->PAGE:I
+    move-result v1
 
-    div-int/2addr v0, v2
+    add-int/2addr v1, v0
 
-    invoke-static {v1, v0}, Ljava/lang/Math;->max(II)I
+    const/4 v2, 0x1
+
+    sub-int/2addr v1, v2
+
+    div-int/2addr v1, v0
+
+    invoke-static {v2, v1}, Ljava/lang/Math;->max(II)I
 
     move-result v0
 
@@ -2873,7 +2980,7 @@
 .method static place(Landroid/view/View;I)V
     .registers 9
 
-    .line 457
+    .line 277
     sget v0, Lebx/ResultsUi;->PAGE:I
 
     div-int/2addr p1, v0
@@ -2884,7 +2991,7 @@
 
     return-void
 
-    .line 458
+    .line 278
     :cond_8
     invoke-static {}, Lebx/ResultsUi;->target()Landroid/widget/LinearLayout;
 
@@ -2894,7 +3001,7 @@
 
     const/4 v5, 0x0
 
-    const/4 v6, 0x6
+    const/4 v6, 0x4
 
     const/4 v1, -0x1
 
@@ -2910,138 +3017,68 @@
 
     invoke-virtual {p1, p0, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 459
+    .line 279
     return-void
 .end method
 
-.method static rankTail()V
-    .registers 6
+.method static resetActivityViews()V
+    .registers 1
 
-    .line 320
-    :try_start_0
-    sget v0, Lebx/ResultsUi;->frozen:I
+    .line 102
+    const/4 v0, 0x0
 
-    sget v1, Lebx/ResultsUi;->page:I
+    sput-object v0, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
-    add-int/lit8 v1, v1, 0x1
+    .line 103
+    sput-object v0, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
 
-    sget v2, Lebx/ResultsUi;->PAGE:I
+    .line 104
+    sput-object v0, Lebx/ResultsUi;->next:Landroid/widget/TextView;
 
-    mul-int/2addr v1, v2
+    .line 105
+    sput-object v0, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(II)I
+    .line 106
+    sput-object v0, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
 
-    move-result v0
+    .line 107
+    sput-object v0, Lebx/ResultsUi;->errorText:Landroid/widget/TextView;
 
-    .line 321
-    sget v1, Lebx/ResultsUi;->page:I
+    .line 108
+    sput-object v0, Lebx/ResultsUi;->chips:Landroid/widget/HorizontalScrollView;
 
-    const/4 v2, 0x0
+    .line 109
+    sput-object v0, Lebx/ResultsUi;->chipRow:Landroid/widget/LinearLayout;
 
-    if-nez v1, :cond_17
+    .line 110
+    sput-object v0, Lebx/ResultsUi;->pageBox:Landroid/widget/LinearLayout;
 
-    sget-boolean v1, Lebx/ResultsUi;->firstShown:Z
+    .line 111
+    sput-object v0, Lebx/ResultsUi;->oldResults:Landroid/widget/LinearLayout;
 
-    if-nez v1, :cond_17
+    .line 112
+    sput-object v0, Lebx/ResultsUi;->results:Landroid/widget/LinearLayout;
 
-    move v0, v2
+    .line 113
+    const/4 v0, 0x0
 
-    .line 322
-    :cond_17
-    sget-object v1, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
+    sput-boolean v0, Lebx/ResultsUi;->watching:Z
 
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
-
-    move-result v1
-
-    if-lt v0, v1, :cond_20
-
-    return-void
-
-    .line 323
-    :cond_20
-    new-instance v1, Ljava/util/ArrayList;
-
-    sget-object v3, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
-
-    sget-object v4, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
-
-    invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
-
-    move-result v4
-
-    invoke-virtual {v3, v0, v4}, Ljava/util/ArrayList;->subList(II)Ljava/util/List;
-
-    move-result-object v3
-
-    invoke-direct {v1, v3}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
-
-    .line 324
-    new-instance v3, Lebx/ResultsUi$6;
-
-    invoke-direct {v3}, Lebx/ResultsUi$6;-><init>()V
-
-    invoke-static {v1, v3}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
-
-    .line 330
-    nop
-
-    :goto_3a
-    invoke-interface {v1}, Ljava/util/List;->size()I
-
-    move-result v3
-
-    if-ge v2, v3, :cond_50
-
-    sget-object v3, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
-
-    add-int v4, v0, v2
-
-    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Landroid/view/View;
-
-    invoke-virtual {v3, v4, v5}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
-    :try_end_4d
-    .catchall {:try_start_0 .. :try_end_4d} :catchall_51
-
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_3a
-
-    .line 333
-    :cond_50
-    goto :goto_59
-
-    .line 331
-    :catchall_51
-    move-exception v0
-
-    .line 332
-    const-string v1, "Ebx"
-
-    const-string v2, "results rank"
-
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 334
-    :goto_59
+    .line 114
     return-void
 .end method
 
 .method static revContains(Ljava/lang/String;Ljava/lang/String;)Z
     .registers 6
 
-    .line 200
+    .line 579
     const-string v0, " "
 
     invoke-virtual {p1, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
 
     move-result-object p1
 
-    .line 201
+    .line 580
     array-length v0, p1
 
     const/4 v1, 0x2
@@ -3052,7 +3089,7 @@
 
     return v2
 
-    .line 202
+    .line 581
     :cond_c
     array-length v0, p1
 
@@ -3076,48 +3113,17 @@
 
     goto :goto_e
 
-    .line 203
+    .line 582
     :cond_1c
     const/4 p0, 0x1
 
     return p0
 .end method
 
-.method static scheduleFirst()V
-    .registers 4
-
-    .line 294
-    sget-boolean v0, Lebx/ResultsUi;->scheduled:Z
-
-    if-eqz v0, :cond_5
-
-    return-void
-
-    .line 295
-    :cond_5
-    const/4 v0, 0x1
-
-    sput-boolean v0, Lebx/ResultsUi;->scheduled:Z
-
-    .line 296
-    sget-object v0, Lebx/Screen;->MAIN:Landroid/os/Handler;
-
-    new-instance v1, Lebx/ResultsUi$5;
-
-    invoke-direct {v1}, Lebx/ResultsUi$5;-><init>()V
-
-    const-wide/16 v2, 0x4b0
-
-    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 306
-    return-void
-.end method
-
 .method static selectChip(I)V
     .registers 5
 
-    .line 123
+    .line 505
     :try_start_0
     sget v0, Lebx/ResultsUi;->chipSel:I
 
@@ -3125,11 +3131,11 @@
 
     return-void
 
-    .line 124
+    .line 506
     :cond_5
     sput p0, Lebx/ResultsUi;->chipSel:I
 
-    .line 125
+    .line 507
     sget v0, Lebx/ResultsUi;->chipGen:I
 
     const/4 v1, 0x1
@@ -3138,69 +3144,60 @@
 
     sput v0, Lebx/ResultsUi;->chipGen:I
 
-    .line 126
+    .line 508
     invoke-static {}, Lebx/ResultsUi;->buildChips()V
 
-    .line 127
+    .line 509
     const/4 v2, 0x0
 
     sput v2, Lebx/ResultsUi;->page:I
 
-    .line 128
-    if-gez p0, :cond_35
+    .line 510
+    if-gez p0, :cond_2d
 
-    .line 129
+    .line 511
     sput-boolean v2, Lebx/ResultsUi;->filtered:Z
 
-    .line 130
+    .line 512
     sget-object p0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {p0}, Ljava/util/ArrayList;->clear()V
 
-    .line 131
+    .line 513
     sget-object p0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     sget-object v0, Lebx/ResultsUi;->allItems:Ljava/util/ArrayList;
 
     invoke-virtual {p0, v0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
-    .line 132
-    sget-object p0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
-
-    invoke-virtual {p0}, Ljava/util/ArrayList;->size()I
-
-    move-result p0
-
-    sput p0, Lebx/ResultsUi;->frozen:I
-
-    .line 133
+    .line 514
     invoke-static {}, Lebx/ResultsUi;->fitPage()V
 
-    .line 134
+    .line 515
     invoke-static {}, Lebx/ResultsUi;->showPage()V
 
-    .line 135
+    .line 516
     invoke-static {}, Lebx/ResultsUi;->update()V
 
-    .line 136
+    .line 517
     return-void
 
-    .line 138
-    :cond_35
+    .line 519
+    :cond_2d
     sput-boolean v1, Lebx/ResultsUi;->filtered:Z
 
-    .line 139
+    .line 520
     sget-object v1, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->clear()V
 
-    .line 140
+    .line 521
     invoke-static {}, Lebx/ResultsUi;->showPage()V
 
-    .line 141
+    .line 522
     invoke-static {}, Lebx/ResultsUi;->update()V
 
-    .line 142
+    .line 523
     sget-object v1, Lebx/ResultsUi;->authorHits:Ljava/util/List;
 
     invoke-interface {v1, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -3209,46 +3206,46 @@
 
     check-cast p0, Lebx/OpdsSearch$AuthorHit;
 
-    .line 143
+    .line 524
     sget-object v1, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    .line 144
+    .line 525
     new-instance v2, Ljava/lang/Thread;
 
-    new-instance v3, Lebx/ResultsUi$4;
+    new-instance v3, Lebx/ResultsUi$8;
 
-    invoke-direct {v3, p0, v0, v1}, Lebx/ResultsUi$4;-><init>(Lebx/OpdsSearch$AuthorHit;ILandroid/app/Activity;)V
+    invoke-direct {v3, p0, v0, v1}, Lebx/ResultsUi$8;-><init>(Lebx/OpdsSearch$AuthorHit;ILandroid/app/Activity;)V
 
     invoke-direct {v2, v3}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 170
+    .line 550
     invoke-virtual {v2}, Ljava/lang/Thread;->start()V
-    :try_end_59
-    .catchall {:try_start_0 .. :try_end_59} :catchall_5a
+    :try_end_51
+    .catchall {:try_start_0 .. :try_end_51} :catchall_52
 
-    .line 173
-    goto :goto_62
+    .line 553
+    goto :goto_5a
 
-    .line 171
-    :catchall_5a
+    .line 551
+    :catchall_52
     move-exception p0
 
-    .line 172
+    .line 552
     const-string v0, "Ebx"
 
     const-string v1, "results chip"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 174
-    :goto_62
+    .line 554
+    :goto_5a
     return-void
 .end method
 
 .method static shortAuthors(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 600
+    .line 429
     if-nez p0, :cond_5
 
     const-string p0, ""
@@ -3260,7 +3257,7 @@
 
     move-result-object p0
 
-    .line 601
+    .line 430
     :goto_9
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
@@ -3270,7 +3267,7 @@
 
     return-object p0
 
-    .line 602
+    .line 431
     :cond_10
     const-string v0, "\\s*,\\s*"
 
@@ -3278,7 +3275,7 @@
 
     move-result-object v0
 
-    .line 603
+    .line 432
     array-length v1, v0
 
     const/4 v2, 0x1
@@ -3287,7 +3284,7 @@
 
     return-object p0
 
-    .line 604
+    .line 433
     :cond_1b
     const/4 p0, 0x0
 
@@ -3326,145 +3323,128 @@
     return-object p0
 .end method
 
-.method static showFirst()V
-    .registers 2
-
-    .line 309
-    const/4 v0, 0x1
-
-    sput-boolean v0, Lebx/ResultsUi;->firstShown:Z
-
-    .line 310
-    invoke-static {}, Lebx/ResultsUi;->fitPage()V
-
-    .line 311
-    invoke-static {}, Lebx/ResultsUi;->rankTail()V
-
-    .line 312
-    sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-    move-result v0
-
-    sget v1, Lebx/ResultsUi;->PAGE:I
-
-    invoke-static {v0, v1}, Ljava/lang/Math;->min(II)I
-
-    move-result v0
-
-    sput v0, Lebx/ResultsUi;->frozen:I
-
-    .line 313
-    invoke-static {}, Lebx/ResultsUi;->showPage()V
-
-    .line 314
-    invoke-static {}, Lebx/ResultsUi;->update()V
-
-    .line 315
-    return-void
-.end method
-
 .method static showPage()V
-    .registers 10
+    .registers 11
 
-    .line 474
+    .line 293
     invoke-static {}, Lebx/ResultsUi;->target()Landroid/widget/LinearLayout;
 
     move-result-object v0
 
+    .line 294
+    if-nez v0, :cond_7
+
+    return-void
+
+    .line 295
+    :cond_7
     invoke-virtual {v0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 475
-    sget v0, Lebx/ResultsUi;->page:I
+    .line 296
+    sget v1, Lebx/ResultsUi;->page:I
 
-    sget v1, Lebx/ResultsUi;->PAGE:I
+    sget v2, Lebx/ResultsUi;->PAGE:I
 
-    mul-int/2addr v0, v1
+    mul-int/2addr v1, v2
 
-    :goto_c
-    sget-object v1, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
-
-    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
-
-    move-result v1
-
-    sget v2, Lebx/ResultsUi;->page:I
-
-    add-int/lit8 v2, v2, 0x1
-
-    sget v3, Lebx/ResultsUi;->PAGE:I
-
-    mul-int/2addr v2, v3
-
-    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
-
-    move-result v1
-
-    if-ge v0, v1, :cond_3d
-
-    .line 476
-    invoke-static {}, Lebx/ResultsUi;->target()Landroid/widget/LinearLayout;
-
-    move-result-object v1
-
+    :goto_f
     sget-object v2, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
-    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    sget v3, Lebx/ResultsUi;->page:I
+
+    add-int/lit8 v3, v3, 0x1
+
+    sget v4, Lebx/ResultsUi;->PAGE:I
+
+    mul-int/2addr v3, v4
+
+    invoke-static {v2, v3}, Ljava/lang/Math;->min(II)I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_4d
+
+    .line 297
+    sget-object v2, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
+
+    invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v2
 
     check-cast v2, Landroid/view/View;
 
-    sget-object v3, Lebx/ResultsUi;->act:Landroid/app/Activity;
-
-    const/4 v8, 0x0
-
-    const/4 v9, 0x6
-
-    const/4 v4, -0x1
-
-    const/4 v5, -0x2
-
-    const/4 v6, 0x0
-
-    const/4 v7, 0x0
-
-    invoke-static/range {v3 .. v9}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    .line 298
+    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
     move-result-object v3
 
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    instance-of v3, v3, Landroid/view/ViewGroup;
 
-    .line 475
-    add-int/lit8 v0, v0, 0x1
+    if-eqz v3, :cond_3b
 
-    goto :goto_c
+    invoke-virtual {v2}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
-    .line 478
-    :cond_3d
+    move-result-object v3
+
+    check-cast v3, Landroid/view/ViewGroup;
+
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    .line 299
+    :cond_3b
+    sget-object v4, Lebx/ResultsUi;->act:Landroid/app/Activity;
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x4
+
+    const/4 v5, -0x1
+
+    const/4 v6, -0x2
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    invoke-static/range {v4 .. v10}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 296
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_f
+
+    .line 301
+    :cond_4d
     return-void
 .end method
 
 .method public static take(Landroid/view/View;)V
-    .registers 3
+    .registers 2
 
-    .line 257
+    .line 122
     sget-boolean v0, Lebx/ResultsUi;->active:Z
 
-    if-eqz v0, :cond_4d
+    if-eqz v0, :cond_48
 
     if-nez p0, :cond_7
 
-    goto :goto_4d
+    goto :goto_48
 
-    .line 258
+    .line 123
     :cond_7
     instance-of v0, p0, Landroid/widget/TextView;
 
     if-eqz v0, :cond_19
 
-    .line 259
+    .line 124
     check-cast p0, Landroid/widget/TextView;
 
     invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
@@ -3477,82 +3457,75 @@
 
     invoke-static {p0}, Lebx/ResultsUi;->noteStatus(Ljava/lang/String;)V
 
-    .line 260
+    .line 125
     return-void
 
-    .line 262
+    .line 127
     :cond_19
     invoke-static {p0}, Lebx/ResultsUi;->compact(Landroid/view/View;)V
 
-    .line 263
-    sget-object v0, Lebx/ResultsUi;->MULTI:Ljava/util/IdentityHashMap;
-
-    invoke-static {p0}, Lebx/ResultsUi;->multiAuthor(Landroid/view/View;)Z
-
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v1
-
-    invoke-virtual {v0, p0, v1}, Ljava/util/IdentityHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 264
+    .line 128
     sget-object v0, Lebx/ResultsUi;->allItems:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 265
+    .line 129
     sget-boolean v0, Lebx/ResultsUi;->filtered:Z
 
-    if-eqz v0, :cond_36
+    if-eqz v0, :cond_29
 
-    .line 266
+    .line 130
     invoke-static {}, Lebx/ResultsUi;->update()V
 
-    .line 267
+    .line 131
     return-void
 
-    .line 269
-    :cond_36
+    .line 133
+    :cond_29
+    sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
+
+    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_34
+
+    .line 134
+    invoke-static {}, Lebx/ResultsUi;->fitPage()V
+
+    .line 136
+    :cond_34
     sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 270
-    sget-boolean p0, Lebx/ResultsUi;->firstShown:Z
+    .line 137
+    sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
-    if-nez p0, :cond_43
+    invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
-    .line 271
-    invoke-static {}, Lebx/ResultsUi;->scheduleFirst()V
+    move-result v0
 
-    goto :goto_49
+    add-int/lit8 v0, v0, -0x1
 
-    .line 273
-    :cond_43
-    invoke-static {}, Lebx/ResultsUi;->rankTail()V
+    invoke-static {p0, v0}, Lebx/ResultsUi;->place(Landroid/view/View;I)V
 
-    .line 274
-    invoke-static {}, Lebx/ResultsUi;->showPage()V
-
-    .line 276
-    :goto_49
+    .line 138
     invoke-static {}, Lebx/ResultsUi;->update()V
 
-    .line 277
+    .line 139
     return-void
 
-    .line 257
-    :cond_4d
-    :goto_4d
+    .line 122
+    :cond_48
+    :goto_48
     return-void
 .end method
 
 .method static target()Landroid/widget/LinearLayout;
     .registers 1
 
-    .line 252
+    .line 117
     sget-object v0, Lebx/ResultsUi;->pageBox:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_7
@@ -3569,16 +3542,16 @@
 .end method
 
 .method static update()V
-    .registers 9
+    .registers 10
 
-    .line 530
+    .line 354
     sget-object v0, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 531
+    .line 355
     :cond_5
     sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
@@ -3586,252 +3559,219 @@
 
     move-result v0
 
-    .line 532
-    sget-object v1, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
+    .line 356
+    invoke-static {}, Lebx/ResultsUi;->pages()I
 
-    sget-boolean v2, Lebx/ResultsUi;->active:Z
+    move-result v1
 
-    const/16 v3, 0x8
+    .line 357
+    const/4 v2, 0x1
 
-    const/4 v4, 0x0
+    const/4 v3, 0x0
 
-    if-eqz v2, :cond_1c
+    if-gt v1, v2, :cond_1c
 
-    sget-boolean v2, Lebx/ResultsUi;->busy:Z
+    invoke-static {}, Lebx/ResultsUi;->more()Z
 
-    if-eqz v2, :cond_1a
+    move-result v4
 
-    if-lez v0, :cond_1c
+    if-eqz v4, :cond_1a
+
+    goto :goto_1c
 
     :cond_1a
-    move v2, v4
+    move v4, v3
 
     goto :goto_1d
 
     :cond_1c
-    move v2, v3
+    :goto_1c
+    move v4, v2
 
+    .line 358
     :goto_1d
-    invoke-virtual {v1, v2}, Landroid/view/ViewGroup;->setVisibility(I)V
+    sget-object v5, Lebx/ResultsUi;->bar:Landroid/view/ViewGroup;
 
-    .line 533
-    invoke-static {}, Lebx/ResultsUi;->more()Z
+    sget-boolean v6, Lebx/ResultsUi;->active:Z
 
-    move-result v1
+    const/16 v7, 0x8
 
-    const-string v2, "+"
+    if-eqz v6, :cond_2b
 
-    const-string v5, ""
+    if-lez v0, :cond_2b
 
-    if-eqz v1, :cond_2c
+    if-eqz v4, :cond_2b
 
-    move-object v1, v2
+    move v6, v3
 
-    goto :goto_2d
+    goto :goto_2c
 
-    :cond_2c
-    move-object v1, v5
+    :cond_2b
+    move v6, v7
 
-    .line 534
-    :goto_2d
-    sget-object v6, Lebx/ResultsUi;->count:Landroid/widget/TextView;
+    :goto_2c
+    invoke-virtual {v5, v6}, Landroid/view/ViewGroup;->setVisibility(I)V
 
-    new-instance v7, Ljava/lang/StringBuilder;
+    .line 359
+    sget-object v5, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
 
-    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+    if-eqz v4, :cond_35
 
-    invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move v6, v3
 
-    move-result-object v0
+    goto :goto_36
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :cond_35
+    move v6, v7
 
-    move-result-object v0
+    :goto_36
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setVisibility(I)V
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    .line 360
+    sget-object v5, Lebx/ResultsUi;->next:Landroid/widget/TextView;
 
-    move-result-object v0
+    if-eqz v4, :cond_3f
 
-    invoke-virtual {v6, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    move v6, v3
 
-    .line 535
-    invoke-static {}, Lebx/ResultsUi;->pages()I
+    goto :goto_40
 
-    move-result v0
+    :cond_3f
+    move v6, v7
 
-    .line 536
-    const/4 v1, 0x1
+    :goto_40
+    invoke-virtual {v5, v6}, Landroid/widget/TextView;->setVisibility(I)V
 
-    if-gt v0, v1, :cond_53
+    .line 361
+    sget-object v5, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
+
+    if-eqz v4, :cond_49
+
+    move v4, v3
+
+    goto :goto_4a
+
+    :cond_49
+    move v4, v7
+
+    :goto_4a
+    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setVisibility(I)V
+
+    .line 362
+    sget-object v4, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
+
+    sget v5, Lebx/ResultsUi;->page:I
+
+    add-int/2addr v5, v2
 
     invoke-static {}, Lebx/ResultsUi;->more()Z
 
     move-result v6
 
-    if-eqz v6, :cond_51
+    const-string v8, ""
 
-    goto :goto_53
+    if-eqz v6, :cond_5d
 
-    :cond_51
-    move v6, v4
+    const-string v6, "+"
 
-    goto :goto_54
+    goto :goto_5e
 
-    :cond_53
-    :goto_53
-    move v6, v1
+    :cond_5d
+    move-object v6, v8
 
-    .line 537
-    :goto_54
-    sget-object v7, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
+    :goto_5e
+    new-instance v9, Ljava/lang/StringBuilder;
 
-    if-eqz v6, :cond_5a
+    invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
 
-    move v8, v4
+    invoke-virtual {v9, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    goto :goto_5b
+    move-result-object v5
 
-    :cond_5a
-    move v8, v3
+    const-string v9, " / "
 
-    :goto_5b
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setVisibility(I)V
+    invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 538
-    sget-object v7, Lebx/ResultsUi;->next:Landroid/widget/TextView;
+    move-result-object v5
 
-    if-eqz v6, :cond_64
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move v8, v4
+    move-result-object v5
 
-    goto :goto_65
+    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :cond_64
-    move v8, v3
+    move-result-object v5
 
-    :goto_65
-    invoke-virtual {v7, v8}, Landroid/widget/TextView;->setVisibility(I)V
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 539
-    sget-object v7, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
+    move-result-object v5
 
-    if-eqz v6, :cond_6e
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    move v6, v4
+    .line 363
+    sget-object v4, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
 
-    goto :goto_6f
+    sget v5, Lebx/ResultsUi;->page:I
 
-    :cond_6e
-    move v6, v3
+    const/high16 v6, 0x3f800000    # 1.0f
 
-    :goto_6f
-    invoke-virtual {v7, v6}, Landroid/widget/TextView;->setVisibility(I)V
+    const v9, 0x3eb33333    # 0.35f
 
-    .line 540
-    sget-object v6, Lebx/ResultsUi;->pageLabel:Landroid/widget/TextView;
+    if-lez v5, :cond_89
 
-    sget v7, Lebx/ResultsUi;->page:I
+    move v5, v6
 
-    add-int/2addr v7, v1
+    goto :goto_8a
 
-    invoke-static {}, Lebx/ResultsUi;->more()Z
+    :cond_89
+    move v5, v9
 
-    move-result v8
+    :goto_8a
+    invoke-virtual {v4, v5}, Landroid/widget/TextView;->setAlpha(F)V
 
-    if-eqz v8, :cond_7e
+    .line 364
+    sget-object v4, Lebx/ResultsUi;->next:Landroid/widget/TextView;
 
-    goto :goto_7f
+    sget v5, Lebx/ResultsUi;->page:I
 
-    :cond_7e
-    move-object v2, v5
+    add-int/2addr v5, v2
 
-    :goto_7f
-    new-instance v8, Ljava/lang/StringBuilder;
-
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    const-string v8, " / "
-
-    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v6, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-
-    .line 541
-    sget-object v2, Lebx/ResultsUi;->prev:Landroid/widget/TextView;
-
-    sget v6, Lebx/ResultsUi;->page:I
-
-    const/high16 v7, 0x3f800000    # 1.0f
-
-    const v8, 0x3eb33333    # 0.35f
-
-    if-lez v6, :cond_aa
-
-    move v6, v7
-
-    goto :goto_ab
-
-    :cond_aa
-    move v6, v8
-
-    :goto_ab
-    invoke-virtual {v2, v6}, Landroid/widget/TextView;->setAlpha(F)V
-
-    .line 542
-    sget-object v2, Lebx/ResultsUi;->next:Landroid/widget/TextView;
-
-    sget v6, Lebx/ResultsUi;->page:I
-
-    add-int/2addr v6, v1
-
-    if-lt v6, v0, :cond_bb
+    if-lt v5, v1, :cond_9a
 
     invoke-static {}, Lebx/ResultsUi;->more()Z
 
-    move-result v0
+    move-result v1
 
-    if-eqz v0, :cond_c0
+    if-eqz v1, :cond_9f
 
-    :cond_bb
-    sget-boolean v0, Lebx/ResultsUi;->loadingMore:Z
+    :cond_9a
+    sget-boolean v1, Lebx/ResultsUi;->loadingMore:Z
 
-    if-nez v0, :cond_c0
+    if-nez v1, :cond_9f
 
-    goto :goto_c1
+    goto :goto_a0
 
-    :cond_c0
-    move v7, v8
+    :cond_9f
+    move v6, v9
 
-    :goto_c1
-    invoke-virtual {v2, v7}, Landroid/widget/TextView;->setAlpha(F)V
+    :goto_a0
+    invoke-virtual {v4, v6}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 543
-    sget-object v0, Lebx/ResultsUi;->error:Landroid/widget/TextView;
+    .line 365
+    sget-object v1, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
 
-    if-eqz v0, :cond_e7
+    if-eqz v1, :cond_cd
 
-    .line 544
-    sget-boolean v0, Lebx/ResultsUi;->busy:Z
+    sget-object v1, Lebx/ResultsUi;->errorText:Landroid/widget/TextView;
 
-    if-nez v0, :cond_d5
+    if-eqz v1, :cond_cd
+
+    .line 366
+    sget-boolean v1, Lebx/ResultsUi;->busy:Z
+
+    if-nez v1, :cond_ba
+
+    if-nez v0, :cond_ba
 
     sget-object v0, Lebx/ResultsUi;->errors:Ljava/lang/String;
 
@@ -3839,43 +3779,46 @@
 
     move-result v0
 
-    if-nez v0, :cond_d5
+    if-nez v0, :cond_ba
 
-    goto :goto_d6
+    goto :goto_bb
 
-    :cond_d5
-    move v1, v4
+    :cond_ba
+    move v2, v3
 
-    .line 545
-    :goto_d6
-    sget-object v0, Lebx/ResultsUi;->error:Landroid/widget/TextView;
+    .line 367
+    :goto_bb
+    sget-object v0, Lebx/ResultsUi;->errorText:Landroid/widget/TextView;
 
-    if-eqz v1, :cond_dc
+    if-eqz v2, :cond_c1
 
-    sget-object v5, Lebx/ResultsUi;->errors:Ljava/lang/String;
+    sget-object v8, Lebx/ResultsUi;->errors:Ljava/lang/String;
 
-    :cond_dc
-    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :cond_c1
+    invoke-virtual {v0, v8}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 546
-    sget-object v0, Lebx/ResultsUi;->error:Landroid/widget/TextView;
+    .line 368
+    sget-object v0, Lebx/ResultsUi;->errorBox:Landroid/widget/LinearLayout;
 
-    if-eqz v1, :cond_e4
+    if-eqz v2, :cond_c9
 
-    move v3, v4
+    goto :goto_ca
 
-    :cond_e4
-    invoke-virtual {v0, v3}, Landroid/widget/TextView;->setVisibility(I)V
+    :cond_c9
+    move v3, v7
 
-    .line 548
-    :cond_e7
+    :goto_ca
+    invoke-virtual {v0, v3}, Landroid/widget/LinearLayout;->setVisibility(I)V
+
+    .line 370
+    :cond_cd
     return-void
 .end method
 
 .method static watchLayout()V
     .registers 2
 
-    .line 690
+    .line 652
     sget-boolean v0, Lebx/ResultsUi;->watching:Z
 
     if-nez v0, :cond_25
@@ -3886,7 +3829,7 @@
 
     goto :goto_25
 
-    .line 692
+    .line 654
     :cond_9
     :try_start_9
     sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
@@ -3899,36 +3842,36 @@
 
     move-result-object v0
 
-    .line 693
+    .line 655
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
 
     move-result-object v0
 
-    new-instance v1, Lebx/ResultsUi$10;
+    new-instance v1, Lebx/ResultsUi$9;
 
-    invoke-direct {v1}, Lebx/ResultsUi$10;-><init>()V
+    invoke-direct {v1}, Lebx/ResultsUi$9;-><init>()V
 
     invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
 
-    .line 709
+    .line 670
     const/4 v0, 0x1
 
     sput-boolean v0, Lebx/ResultsUi;->watching:Z
     :try_end_22
     .catchall {:try_start_9 .. :try_end_22} :catchall_23
 
-    .line 711
+    .line 672
     goto :goto_24
 
-    .line 710
+    .line 671
     :catchall_23
     move-exception v0
 
-    .line 712
+    .line 673
     :goto_24
     return-void
 
-    .line 690
+    .line 652
     :cond_25
     :goto_25
     return-void

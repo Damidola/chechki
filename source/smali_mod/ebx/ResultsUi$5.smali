@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->scheduleFirst()V
+    value = Lebx/ResultsUi;->authors(Ljava/util/List;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,11 +17,22 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$list:Ljava/util/List;
 
-    .line 296
+
+# direct methods
+.method constructor <init>(Ljava/util/List;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 439
+    iput-object p1, p0, Lebx/ResultsUi$5;->val$list:Ljava/util/List;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,44 +43,67 @@
 .method public run()V
     .registers 4
 
-    .line 299
+    .line 442
     :try_start_0
-    sget-boolean v0, Lebx/ResultsUi;->firstShown:Z
-
-    if-nez v0, :cond_d
-
     sget-boolean v0, Lebx/ResultsUi;->active:Z
 
-    if-nez v0, :cond_9
+    if-eqz v0, :cond_23
 
-    goto :goto_d
+    sget-object v0, Lebx/ResultsUi;->act:Landroid/app/Activity;
 
-    .line 300
-    :cond_9
-    invoke-static {}, Lebx/ResultsUi;->showFirst()V
-    :try_end_c
-    .catchall {:try_start_0 .. :try_end_c} :catchall_e
+    if-eqz v0, :cond_23
 
-    .line 303
-    goto :goto_16
+    iget-object v0, p0, Lebx/ResultsUi$5;->val$list:Ljava/util/List;
 
-    .line 299
-    :cond_d
-    :goto_d
+    if-eqz v0, :cond_23
+
+    iget-object v0, p0, Lebx/ResultsUi$5;->val$list:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    if-ge v0, v1, :cond_16
+
+    goto :goto_23
+
+    .line 443
+    :cond_16
+    new-instance v0, Ljava/util/ArrayList;
+
+    iget-object v1, p0, Lebx/ResultsUi$5;->val$list:Ljava/util/List;
+
+    invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    sput-object v0, Lebx/ResultsUi;->authorHits:Ljava/util/List;
+
+    .line 444
+    invoke-static {}, Lebx/ResultsUi;->buildChips()V
+    :try_end_22
+    .catchall {:try_start_0 .. :try_end_22} :catchall_24
+
+    .line 447
+    goto :goto_2c
+
+    .line 442
+    :cond_23
+    :goto_23
     return-void
 
-    .line 301
-    :catchall_e
+    .line 445
+    :catchall_24
     move-exception v0
 
-    .line 302
+    .line 446
     const-string v1, "Ebx"
 
-    const-string v2, "results first"
+    const-string v2, "results authors"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 304
-    :goto_16
+    .line 448
+    :goto_2c
     return-void
 .end method

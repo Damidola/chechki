@@ -191,7 +191,7 @@ public final class Opds {
                 in.close();
             }
         } finally {
-            // v15: keep-alive
+            conn.disconnect();
         }
     }
 
@@ -206,7 +206,7 @@ public final class Opds {
             HttpURLConnection conn = (HttpURLConnection) new URL(cur).openConnection();
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(15000);
-            conn.setReadTimeout(30000);
+            conn.setReadTimeout("*/*".equals(accept) ? 45000 : 25000);
             conn.setRequestProperty("User-Agent", UA);
             if (accept != null) {
                 conn.setRequestProperty("Accept", accept);
@@ -235,29 +235,7 @@ public final class Opds {
         throw new IOException("Too many redirects");
     }
 
-    // v15: in-memory cache of recently fetched feeds (queries, author feeds), 5 minutes.
-    private static final java.util.LinkedHashMap<String, Object[]> FEEDS = new java.util.LinkedHashMap<String, Object[]>();
-    private static final long FEED_TTL = 5 * 60 * 1000L;
-
-    static String feedKey(Catalog cat, String url) {
-        return (cat == null ? "" : cat.id + "\u0000" + cat.user) + "\u0000" + url;
-    }
-
     public static Feed fetchFeed(Catalog cat, String urlStr) throws Exception {
-        String k = feedKey(cat, urlStr);
-        synchronized (FEEDS) {
-            Object[] v = FEEDS.get(k);
-            if (v != null && System.currentTimeMillis() - (Long) v[1] < FEED_TTL) return (Feed) v[0];
-        }
-        Feed f = fetchFeedNet(cat, urlStr);
-        synchronized (FEEDS) {
-            FEEDS.put(k, new Object[]{f, System.currentTimeMillis()});
-            while (FEEDS.size() > 80) FEEDS.remove(FEEDS.keySet().iterator().next());
-        }
-        return f;
-    }
-
-    private static Feed fetchFeedNet(Catalog cat, String urlStr) throws Exception {
         HttpURLConnection conn = open(cat, urlStr, "application/atom+xml, application/xml, text/xml, */*");
         String finalUrl = conn.getURL().toString();
         try {
@@ -268,7 +246,7 @@ public final class Opds {
                 in.close();
             }
         } finally {
-            // v15: keep the connection alive for reuse (stream fully read and closed)
+            conn.disconnect();
         }
     }
 

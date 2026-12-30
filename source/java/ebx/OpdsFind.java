@@ -58,6 +58,7 @@ public final class OpdsFind {
                 curState = state;
                 curResults = results;
             }
+            OpdsSearch.cancelActive();
             ResultsUi.begin(a, results);
             if (state != null) state.setVisibility(View.GONE);
             if (query == null || query.trim().isEmpty()) return;
@@ -379,11 +380,12 @@ public final class OpdsFind {
         if (!button.isEnabled() || "\u2026".contentEquals(button.getText())) return;
         button.setText("\u2026");
         final Context app = a.getApplicationContext();
+        OpdsSearch.cancelActive();
         POOL.execute(new Runnable() {
             @Override
             public void run() {
                 try {
-                    final java.io.File file = Opds.downloadBook(app, cat, e, link);
+                    final java.io.File file = downloadWithFallback(app, cat, e, link);
                     Screen.MAIN.post(new Runnable() {
                         @Override
                         public void run() {
@@ -416,5 +418,37 @@ public final class OpdsFind {
                 }
             }
         });
+    }
+
+    /** v17: retry once after a short pause, then fall back to other available formats of the book. */
+    private static java.io.File downloadWithFallback(Context app, Opds.Catalog cat, Opds.Entry e, Opds.Link first) throws Exception {
+        Exception lastErr = null;
+        // 1. Primary format (with 1 retry)
+        for (int attempt = 0; attempt < 2; attempt++) {
+            try {
+                return Opds.downloadBook(app, cat, e, first);
+            } catch (Exception ex) {
+                lastErr = ex;
+                Log.w("Ebx", "opds download attempt " + (attempt + 1) + " failed: " + ex);
+                if (attempt == 0) {
+                    try { Thread.sleep(600); } catch (InterruptedException ie) { break; }
+                }
+            }
+        }
+        // 2. Fallback to other formats of the same book
+        if (e != null && e.acquisitions != null && e.acquisitions.size() > 1) {
+            for (Opds.Link alt : e.acquisitions) {
+                if (alt == first || (alt.href != null && alt.href.equals(first.href))) continue;
+                try {
+                    Log.i("Ebx", "opds download fallback format: " + alt.formatLabel());
+                    return Opds.downloadBook(app, cat, e, alt);
+                } catch (Exception ex) {
+                    lastErr = ex;
+                    Log.w("Ebx", "opds download fallback failed: " + ex);
+                }
+            }
+        }
+        if (lastErr != null) throw lastErr;
+        throw new java.io.IOException("Download failed");
     }
 }
