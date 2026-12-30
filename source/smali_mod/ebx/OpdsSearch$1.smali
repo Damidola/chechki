@@ -52,7 +52,7 @@
 
     move-result p1
 
-    const/16 v0, 0x12c
+    const/16 v0, 0x320
 
     if-le p1, v0, :cond_a
 

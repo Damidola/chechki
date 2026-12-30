@@ -355,7 +355,7 @@ public final class OpdsSearch {
     private static final String RES_PREFS = "ebx_opds_res25";
     private static final String RES_KEYS = "r23_keys";
     private static final int RES_MAX = 60;
-    private static final long RES_TTL_MS = 7L * 24L * 3600L * 1000L;
+    private static final long RES_TTL_MS = 30L * 24L * 3600L * 1000L;
     private static final long RES_REFRESH_MS = 6L * 3600L * 1000L;
 
     private static SharedPreferences resPrefs(Context c) {
@@ -545,7 +545,7 @@ public final class OpdsSearch {
 
     private static volatile Context FEED_CONTEXT;
     private static final java.util.LinkedHashMap<String, String> AUTHOR_FEEDS = new java.util.LinkedHashMap<String, String>() {
-        @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, String> e) { return size() > 300; }
+        @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, String> e) { return size() > 800; }
     };
     private static boolean feedsLoaded;
 
@@ -772,13 +772,6 @@ public final class OpdsSearch {
                 ArrayList<Opds.Entry> outC = new ArrayList<Opds.Entry>();
                 HashSet<String> seenC = new HashSet<String>();
                 emit(outC, seenC, cached, sink);
-                if (ageOut[0] > RES_REFRESH_MS) {
-                    POOL.execute(new Runnable() {
-                        @Override public void run() {
-                            try { searchCore(app, cat, q, null, sgen, true); } catch (Throwable ignored) {}
-                        }
-                    });
-                }
                 return outC;
             }
         }
@@ -972,40 +965,6 @@ public final class OpdsSearch {
                     throw new java.io.IOException(msg, cause);
                 }
 
-                // Defer extra author page (chips) and 2nd author (if <16 books) to the background.
-                final String bgNext = ap.nextUrl;
-                final ArrayList<Opds.Entry> bgPick = new ArrayList<Opds.Entry>(pick);
-                final boolean needSecond = out.size() < 16 && bgPick.size() > 1;
-                if (!silent && (!bgNext.isEmpty() || needSecond) && alive(sgen, deadline)) {
-                    POOL.execute(new Runnable() {
-                        @Override public void run() {
-                            try {
-                                if (!bgNext.isEmpty() && alive(sgen, deadline)) {
-                                    ArrayList<Opds.Entry> extra = new ArrayList<Opds.Entry>();
-                                    HashSet<String> eseen = new HashSet<String>();
-                                    for (Opds.Entry a : bgPick) eseen.add(a.navUrl);
-                                    try {
-                                        takeAuthors(Opds.fetchFeed(cat, bgNext), extra, eseen);
-                                    } catch (Throwable ignored) {
-                                    }
-                                    if (!extra.isEmpty() && alive(sgen, deadline)) {
-                                        ArrayList<Opds.Entry> morePick = new ArrayList<Opds.Entry>();
-                                        int top = matched(bgPick.get(0).title, ws);
-                                        for (Opds.Entry a : extra) {
-                                            if (matched(a.title, ws) >= top) morePick.add(a);
-                                        }
-                                        if (!morePick.isEmpty()) publishAuthors(cat, morePick);
-                                    }
-                                }
-                                if (needSecond && alive(sgen, deadline)) {
-                                    List<Opds.Entry> b2 = authorBooks9(cat, bgPick.get(1), "", false, sgen, deadline);
-                                    if (alive(sgen, deadline)) emit(out, seen, b2, rawSink);
-                                }
-                            } catch (Throwable ignored) {
-                            }
-                        }
-                    });
-                }
             } else if (authorRan && !ap.any && ap.err != null) {
                 // v28: author lookup failed -> Retry instead of passing off title matches.
                 Opds.trace("author-lookup failed " + Opds.errDesc(ap.err));
@@ -1498,9 +1457,22 @@ public final class OpdsSearch {
             });
             // Prefer "by date added" (/time) when browsing author; prefer alphabet when searching a specific title.
             if (titleFilter.isEmpty()) {
-                for (Opds.Entry s : subs) {
-                    String st = (s.title + " " + s.navUrl).toLowerCase(Locale.ROOT);
-                    if (st.contains("по дате") || st.contains("за датою") || st.contains("/time")) { subs.remove(s); subs.add(0, s); break; }
+                String learnedSuffix = authorFeed(ck(cat) + "|suffix");
+                boolean moved = false;
+                if (learnedSuffix != null && !learnedSuffix.isEmpty()) {
+                    for (Opds.Entry se : subs) {
+                        if (se.navUrl != null && se.navUrl.endsWith(learnedSuffix)) {
+                            subs.remove(se); subs.add(0, se); moved = true; break;
+                        }
+                    }
+                }
+                if (!moved) {
+                    for (Opds.Entry se : subs) {
+                        String st = (se.title + " " + se.navUrl).toLowerCase(Locale.ROOT);
+                        if (st.contains("по дате") || st.contains("за датою") || st.contains("/time") || st.contains("date")) {
+                            subs.remove(se); subs.add(0, se); break;
+                        }
+                    }
                 }
             }
             if (failedUrls != null && !failedUrls.isEmpty()) {
