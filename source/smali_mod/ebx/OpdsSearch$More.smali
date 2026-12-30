@@ -24,7 +24,7 @@
 .method constructor <init>(Lebx/Opds$Catalog;Lebx/Opds$Entry;)V
     .registers 3
 
-    .line 1286
+    .line 1250
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lebx/OpdsSearch$More;->cat:Lebx/Opds$Catalog;

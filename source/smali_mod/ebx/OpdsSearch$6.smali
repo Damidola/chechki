@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 1046
+    .line 1010
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
     .registers 8
 
-    .line 1049
+    .line 1013
     iget-object v0, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object p1, p1, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -85,7 +85,7 @@
     :cond_25
     move p1, v0
 
-    .line 1050
+    .line 1014
     :goto_26
     iget-object v3, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
@@ -119,7 +119,7 @@
 
     move v0, v2
 
-    .line 1051
+    .line 1015
     :cond_46
     sub-int/2addr p1, v0
 
@@ -129,7 +129,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 1046
+    .line 1010
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;

@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 410
+    .line 402
     iput-object p1, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
 
     iput-object p2, p0, Lebx/OpdsSearch$1;->val$tq:Ljava/lang/String;
@@ -59,20 +59,20 @@
         }
     .end annotation
 
-    .line 412
+    .line 404
     iget-object v0, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 413
+    .line 405
     :cond_5
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 414
+    .line 406
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -107,7 +107,7 @@
 
     goto :goto_e
 
-    .line 415
+    .line 407
     :cond_29
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -119,7 +119,7 @@
 
     invoke-interface {p1, v0}, Lebx/OpdsSearch$Sink;->onBooks(Ljava/util/List;)V
 
-    .line 416
+    .line 408
     :cond_34
     return-void
 .end method
