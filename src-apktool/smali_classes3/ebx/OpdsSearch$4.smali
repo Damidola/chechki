@@ -3,12 +3,12 @@
 .source "OpdsSearch.java"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Lebx/OpdsSearch$Sink;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->emit(Ljava/util/List;Ljava/util/HashSet;Ljava/util/List;Lebx/OpdsSearch$Sink;)V
+    value = Lebx/OpdsSearch;->search(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;)Ljava/util/List;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,21 +16,23 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/Comparator<",
-        "Lebx/Opds$Entry;",
-        ">;"
-    }
-.end annotation
+
+# instance fields
+.field final synthetic val$rawSink:Lebx/OpdsSearch$Sink;
 
 
 # direct methods
-.method constructor <init>()V
-    .registers 1
+.method constructor <init>(Lebx/OpdsSearch$Sink;)V
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 840
+    .line 892
+    iput-object p1, p0, Lebx/OpdsSearch$4;->val$rawSink:Lebx/OpdsSearch$Sink;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -38,72 +40,24 @@
 
 
 # virtual methods
-.method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
-    .registers 7
-
-    .line 842
-    iget-object v0, p1, Lebx/Opds$Entry;->author:Ljava/lang/String;
-
-    const/4 v1, 0x1
-
-    const-string v2, ","
-
-    const/4 v3, 0x0
-
-    if-eqz v0, :cond_12
-
-    iget-object p1, p1, Lebx/Opds$Entry;->author:Ljava/lang/String;
-
-    invoke-virtual {p1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_12
-
-    move p1, v1
-
-    goto :goto_13
-
-    :cond_12
-    move p1, v3
-
-    .line 843
-    :goto_13
-    iget-object v0, p2, Lebx/Opds$Entry;->author:Ljava/lang/String;
-
-    if-eqz v0, :cond_20
-
-    iget-object p2, p2, Lebx/Opds$Entry;->author:Ljava/lang/String;
-
-    invoke-virtual {p2, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result p2
-
-    if-eqz p2, :cond_20
-
-    goto :goto_21
-
-    :cond_20
-    move v1, v3
-
-    .line 844
-    :goto_21
-    sub-int/2addr p1, v1
-
-    return p1
-.end method
-
-.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
+.method public onBooks(Ljava/util/List;)V
     .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lebx/Opds$Entry;",
+            ">;)V"
+        }
+    .end annotation
 
-    .line 840
-    check-cast p1, Lebx/Opds$Entry;
+    .line 894
+    iget-object v0, p0, Lebx/OpdsSearch$4;->val$rawSink:Lebx/OpdsSearch$Sink;
 
-    check-cast p2, Lebx/Opds$Entry;
+    check-cast v0, Lebx/OpdsSearch$ReplacingSink;
 
-    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$4;->compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
+    invoke-interface {v0, p1}, Lebx/OpdsSearch$ReplacingSink;->onProvisional(Ljava/util/List;)V
 
-    move-result p1
-
-    return p1
+    .line 895
+    return-void
 .end method

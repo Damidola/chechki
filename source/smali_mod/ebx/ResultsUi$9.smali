@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 781
+    .line 805
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public onGlobalLayout()V
     .registers 4
 
-    .line 784
+    .line 808
     :try_start_0
     sget-boolean v0, Lebx/ResultsUi;->active:Z
 
@@ -46,17 +46,17 @@
 
     goto :goto_35
 
-    .line 785
+    .line 809
     :cond_b
     sget v0, Lebx/ResultsUi;->PAGE:I
 
-    .line 786
+    .line 810
     sget v1, Lebx/ResultsUi;->cardH:I
 
-    .line 787
+    .line 811
     invoke-static {}, Lebx/ResultsUi;->fitPage()V
 
-    .line 788
+    .line 812
     sget v2, Lebx/ResultsUi;->PAGE:I
 
     if-ne v2, v0, :cond_20
@@ -73,7 +73,7 @@
 
     if-le v0, v1, :cond_34
 
-    .line 789
+    .line 813
     :cond_20
     sget v0, Lebx/ResultsUi;->page:I
 
@@ -89,28 +89,28 @@
 
     sput v0, Lebx/ResultsUi;->page:I
 
-    .line 790
+    .line 814
     invoke-static {}, Lebx/ResultsUi;->showPage()V
 
-    .line 791
+    .line 815
     invoke-static {}, Lebx/ResultsUi;->update()V
     :try_end_34
     .catchall {:try_start_0 .. :try_end_34} :catchall_36
 
-    .line 794
+    .line 818
     :cond_34
     goto :goto_37
 
-    .line 784
+    .line 808
     :cond_35
     :goto_35
     return-void
 
-    .line 793
+    .line 817
     :catchall_36
     move-exception v0
 
-    .line 795
+    .line 819
     :goto_37
     return-void
 .end method

@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;IJ)V
+    value = Lebx/OpdsSearch;->search(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;)Ljava/util/List;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -27,9 +27,9 @@
 
 
 # instance fields
-.field final synthetic val$fws:Ljava/util/List;
-
 .field final synthetic val$idx:Ljava/util/IdentityHashMap;
+
+.field final synthetic val$ws:Ljava/util/List;
 
 
 # direct methods
@@ -41,8 +41,8 @@
         }
     .end annotation
 
-    .line 1022
-    iput-object p1, p0, Lebx/OpdsSearch$5;->val$fws:Ljava/util/List;
+    .line 930
+    iput-object p1, p0, Lebx/OpdsSearch$5;->val$ws:Ljava/util/List;
 
     iput-object p2, p0, Lebx/OpdsSearch$5;->val$idx:Ljava/util/IdentityHashMap;
 
@@ -56,10 +56,10 @@
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
     .registers 6
 
-    .line 1024
+    .line 932
     iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    iget-object v1, p0, Lebx/OpdsSearch$5;->val$fws:Ljava/util/List;
+    iget-object v1, p0, Lebx/OpdsSearch$5;->val$ws:Ljava/util/List;
 
     invoke-static {v0, v1}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
@@ -67,7 +67,7 @@
 
     iget-object v1, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    iget-object v2, p0, Lebx/OpdsSearch$5;->val$fws:Ljava/util/List;
+    iget-object v2, p0, Lebx/OpdsSearch$5;->val$ws:Ljava/util/List;
 
     invoke-static {v1, v2}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
@@ -75,12 +75,12 @@
 
     sub-int/2addr v0, v1
 
-    .line 1025
+    .line 933
     if-eqz v0, :cond_14
 
     return v0
 
-    .line 1026
+    .line 934
     :cond_14
     invoke-static {p1}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
 
@@ -90,14 +90,14 @@
 
     move-result v1
 
-    .line 1027
+    .line 935
     if-eq v0, v1, :cond_20
 
     sub-int/2addr v1, v0
 
     return v1
 
-    .line 1028
+    .line 936
     :cond_20
     iget-object v0, p0, Lebx/OpdsSearch$5;->val$idx:Ljava/util/IdentityHashMap;
 
@@ -131,7 +131,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 1022
+    .line 930
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;

@@ -3,12 +3,12 @@
 .source "OpdsSearch.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/Comparator;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->check(Landroid/app/Activity;Lebx/Opds$Catalog;)V
+    value = Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;IJ)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,34 +16,35 @@
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/Comparator<",
+        "Lebx/Opds$Entry;",
+        ">;"
+    }
+.end annotation
+
 
 # instance fields
-.field final synthetic val$a:Landroid/app/Activity;
+.field final synthetic val$fws:Ljava/util/List;
 
-.field final synthetic val$app:Landroid/content/Context;
-
-.field final synthetic val$cat:Lebx/Opds$Catalog;
-
-.field final synthetic val$wait:Landroid/app/AlertDialog;
+.field final synthetic val$idx:Ljava/util/IdentityHashMap;
 
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Lebx/Opds$Catalog;Landroid/app/Activity;Landroid/app/AlertDialog;)V
-    .registers 5
+.method constructor <init>(Ljava/util/List;Ljava/util/IdentityHashMap;)V
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 1486
-    iput-object p1, p0, Lebx/OpdsSearch$9;->val$app:Landroid/content/Context;
+    .line 1321
+    iput-object p1, p0, Lebx/OpdsSearch$9;->val$fws:Ljava/util/List;
 
-    iput-object p2, p0, Lebx/OpdsSearch$9;->val$cat:Lebx/Opds$Catalog;
-
-    iput-object p3, p0, Lebx/OpdsSearch$9;->val$a:Landroid/app/Activity;
-
-    iput-object p4, p0, Lebx/OpdsSearch$9;->val$wait:Landroid/app/AlertDialog;
+    iput-object p2, p0, Lebx/OpdsSearch$9;->val$idx:Ljava/util/IdentityHashMap;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,245 +53,92 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 8
+.method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
+    .registers 6
 
-    .line 1491
-    const-string v0, "\n"
+    .line 1323
+    iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    :try_start_2
-    iget-object v1, p0, Lebx/OpdsSearch$9;->val$app:Landroid/content/Context;
+    iget-object v1, p0, Lebx/OpdsSearch$9;->val$fws:Ljava/util/List;
 
-    iget-object v2, p0, Lebx/OpdsSearch$9;->val$cat:Lebx/Opds$Catalog;
+    invoke-static {v0, v1}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
-    const/4 v3, 0x1
+    move-result v0
 
-    invoke-static {v1, v2, v3}, Lebx/OpdsSearch;->options(Landroid/content/Context;Lebx/Opds$Catalog;Z)Ljava/util/List;
+    iget-object v1, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    move-result-object v1
+    iget-object v2, p0, Lebx/OpdsSearch$9;->val$fws:Ljava/util/List;
 
-    .line 1492
-    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+    invoke-static {v1, v2}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
 
-    move-result v2
+    move-result v1
 
-    if-eqz v2, :cond_1f
+    sub-int/2addr v0, v1
 
-    .line 1493
-    iget-object v0, p0, Lebx/OpdsSearch$9;->val$a:Landroid/app/Activity;
+    .line 1324
+    if-eqz v0, :cond_14
 
-    const-string v1, "\u041f\u043e\u0448\u0443\u043a \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e: \u0443 \u043a\u0430\u0442\u0430\u043b\u043e\u0437\u0456 \u043d\u0435\u043c\u0430\u0454 \u043f\u043e\u0441\u0438\u043b\u0430\u043d\u043d\u044f rel=\"search\"."
+    return v0
 
-    const-string v2, "\u041f\u043e\u0438\u0441\u043a \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d: \u0443 \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0430 \u043d\u0435\u0442 \u0441\u0441\u044b\u043b\u043a\u0438 rel=\"search\"."
+    .line 1325
+    :cond_14
+    invoke-static {p1}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
 
-    const-string v3, "No search found: the catalog has no rel=\"search\" link."
+    move-result v0
 
-    invoke-static {v0, v1, v2, v3}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p2}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
 
-    move-result-object v0
+    move-result v1
 
-    goto/16 :goto_9e
+    .line 1326
+    if-eq v0, v1, :cond_20
 
-    .line 1497
-    :cond_1f
-    new-instance v2, Ljava/lang/StringBuilder;
+    sub-int/2addr v1, v0
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    return v1
 
-    .line 1498
-    iget-object v3, p0, Lebx/OpdsSearch$9;->val$a:Landroid/app/Activity;
+    .line 1327
+    :cond_20
+    iget-object v0, p0, Lebx/OpdsSearch$9;->val$idx:Ljava/util/IdentityHashMap;
 
-    const-string v4, "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0432\u0430\u0440\u0456\u0430\u043d\u0442\u0456\u0432 \u043f\u043e\u0448\u0443\u043a\u0443: "
+    invoke-virtual {v0, p1}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    const-string v5, "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u043e\u0432 \u043f\u043e\u0438\u0441\u043a\u0430: "
+    move-result-object p1
 
-    const-string v6, "Search options found: "
+    check-cast p1, Ljava/lang/Integer;
 
-    invoke-static {v3, v4, v5, v6}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
 
-    move-result-object v3
+    move-result p1
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v0, p0, Lebx/OpdsSearch$9;->val$idx:Ljava/util/IdentityHashMap;
 
-    move-result-object v3
+    invoke-virtual {v0, p2}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-interface {v1}, Ljava/util/List;->size()I
+    move-result-object p2
 
-    move-result v4
+    check-cast p2, Ljava/lang/Integer;
 
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
-    move-result-object v3
+    move-result p2
 
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    sub-int/2addr p1, p2
 
-    .line 1499
-    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    return p1
+.end method
 
-    move-result-object v1
+.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    .registers 3
 
-    :goto_43
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+    .line 1321
+    check-cast p1, Lebx/Opds$Entry;
 
-    move-result v3
+    check-cast p2, Lebx/Opds$Entry;
 
-    if-eqz v3, :cond_87
+    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$9;->compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
 
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result p1
 
-    move-result-object v3
-
-    check-cast v3, Lebx/OpdsSearch$Opt;
-
-    .line 1500
-    const-string v4, "\n\u2022 "
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    iget-object v5, p0, Lebx/OpdsSearch$9;->val$a:Landroid/app/Activity;
-
-    iget v6, v3, Lebx/OpdsSearch$Opt;->kind:I
-
-    invoke-static {v5, v6}, Lebx/OpdsSearch;->kindName(Landroid/content/Context;I)Ljava/lang/String;
-
-    move-result-object v5
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 1501
-    iget-object v4, v3, Lebx/OpdsSearch$Opt;->label:Ljava/lang/String;
-
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v4
-
-    if-nez v4, :cond_79
-
-    const-string v4, " ("
-
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    iget-object v5, v3, Lebx/OpdsSearch$Opt;->label:Ljava/lang/String;
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, ")"
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 1502
-    :cond_79
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    iget-object v3, v3, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
-
-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 1503
-    goto :goto_43
-
-    .line 1504
-    :cond_87
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v1, p0, Lebx/OpdsSearch$9;->val$a:Landroid/app/Activity;
-
-    const-string v3, "\u0423 \u00ab\u0417\u043d\u0430\u0439\u0442\u0438\u00bb \u043f\u043e\u0448\u0443\u043a \u0437\u0430 \u043a\u043d\u0438\u0433\u0430\u043c\u0438 \u0439 \u0437\u0430 \u0430\u0432\u0442\u043e\u0440\u0430\u043c\u0438 \u0432\u0438\u043a\u043e\u043d\u0443\u0454\u0442\u044c\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u043e."
-
-    const-string v4, "\u0412 \u00ab\u041d\u0430\u0439\u0442\u0438\u00bb \u043f\u043e\u0438\u0441\u043a \u043f\u043e \u043a\u043d\u0438\u0433\u0430\u043c \u0438 \u043f\u043e \u0430\u0432\u0442\u043e\u0440\u0430\u043c \u0432\u044b\u043f\u043e\u043b\u043d\u044f\u0435\u0442\u0441\u044f \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438."
-
-    const-string v5, "In Find, book and author searches run automatically."
-
-    invoke-static {v1, v3, v4, v5}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 1507
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-    :try_end_9e
-    .catchall {:try_start_2 .. :try_end_9e} :catchall_9f
-
-    .line 1512
-    :goto_9e
-    goto :goto_ca
-
-    .line 1509
-    :catchall_9f
-    move-exception v0
-
-    .line 1510
-    const-string v1, "Ebx"
-
-    const-string v2, "opds check"
-
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 1511
-    iget-object v1, p0, Lebx/OpdsSearch$9;->val$a:Landroid/app/Activity;
-
-    const-string v2, "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c: "
-
-    const-string v3, "Check failed: "
-
-    const-string v4, "\u041d\u0435 \u0432\u0434\u0430\u043b\u043e\u0441\u044f \u043f\u0435\u0440\u0435\u0432\u0456\u0440\u0438\u0442\u0438: "
-
-    invoke-static {v1, v4, v2, v3}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    iget-object v2, p0, Lebx/OpdsSearch$9;->val$a:Landroid/app/Activity;
-
-    invoke-static {v2, v0}, Lebx/OpdsSearch;->reason(Landroid/content/Context;Ljava/lang/Throwable;)Ljava/lang/String;
-
-    move-result-object v0
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 1513
-    :goto_ca
-    nop
-
-    .line 1514
-    sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
-
-    new-instance v2, Lebx/OpdsSearch$9$1;
-
-    invoke-direct {v2, p0, v0}, Lebx/OpdsSearch$9$1;-><init>(Lebx/OpdsSearch$9;Ljava/lang/String;)V
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 1525
-    return-void
+    return p1
 .end method

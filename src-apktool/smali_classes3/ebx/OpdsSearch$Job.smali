@@ -28,21 +28,21 @@
 .method constructor <init>(Lebx/Opds$Catalog;Lebx/OpdsSearch$Opt;Ljava/lang/String;I)V
     .registers 5
 
-    .line 1248
+    .line 1549
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 1249
+    .line 1550
     iput-object p1, p0, Lebx/OpdsSearch$Job;->cat:Lebx/Opds$Catalog;
 
-    .line 1250
+    .line 1551
     iput-object p2, p0, Lebx/OpdsSearch$Job;->opt:Lebx/OpdsSearch$Opt;
 
-    .line 1251
+    .line 1552
     iput-object p3, p0, Lebx/OpdsSearch$Job;->query:Ljava/lang/String;
 
-    .line 1252
+    .line 1553
     iput p4, p0, Lebx/OpdsSearch$Job;->kind:I
 
-    .line 1253
+    .line 1554
     return-void
 .end method

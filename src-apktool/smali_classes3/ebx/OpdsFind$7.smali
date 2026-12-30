@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 343
+    .line 404
     iput-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lebx/OpdsFind$7;->val$cat:Lebx/Opds$Catalog;
@@ -55,7 +55,7 @@
 .method public onLongClick(Landroid/view/View;)Z
     .registers 5
 
-    .line 347
+    .line 408
     :try_start_0
     iget-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
@@ -69,21 +69,21 @@
     :try_end_b
     .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 350
+    .line 411
     goto :goto_14
 
-    .line 348
+    .line 409
     :catchall_c
     move-exception p1
 
-    .line 349
+    .line 410
     const-string v0, "Ebx"
 
     const-string v1, "opds find long"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 351
+    .line 412
     :goto_14
     const/4 p1, 0x1
 

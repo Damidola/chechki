@@ -354,6 +354,30 @@ public final class ResultsUi {
         return lp;
     }
 
+    /** v24: put the books of a late-arriving author ahead of (in place of) provisional title results. */
+    static void replaceFirst(List<View> previous, List<View> first) {
+        try {
+            if (!active) return;
+            for (View v : first) compact(v);
+            int at = 0;
+            for (int i = 0; i < allItems.size(); i++) {
+                if (previous.contains(allItems.get(i))) { at = i; break; }
+            }
+            allItems.removeAll(previous);
+            allItems.addAll(Math.min(at, allItems.size()), first);
+            if (!filtered) {
+                items.removeAll(previous);
+                items.addAll(Math.min(at, items.size()), first);
+                page = 0;
+                fitPage();
+                showPage();
+            }
+            update();
+        } catch (Throwable th) {
+            Log.w("Ebx", "results replace first", th);
+        }
+    }
+
     static void place(View child, int index) {
         if (index / PAGE != page) return;
         if (child instanceof LinearLayout) ((LinearLayout) child).setGravity(Gravity.CENTER_VERTICAL);

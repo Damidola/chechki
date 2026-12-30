@@ -1,14 +1,11 @@
 .class Lebx/OpdsSearch$1;
-.super Ljava/lang/Object;
+.super Ljava/util/LinkedHashMap;
 .source "OpdsSearch.java"
-
-# interfaces
-.implements Ljava/util/concurrent/Callable;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->search(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;)Ljava/util/List;
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lebx/OpdsSearch;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,101 +15,54 @@
 
 .annotation system Ldalvik/annotation/Signature;
     value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/concurrent/Callable<",
-        "Ljava/util/List<",
-        "Lebx/Opds$Entry;",
-        ">;>;"
+        "Ljava/util/LinkedHashMap<",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        ">;"
     }
 .end annotation
 
 
-# instance fields
-.field final synthetic val$cat:Lebx/Opds$Catalog;
-
-.field final synthetic val$deadline:J
-
-.field final synthetic val$fBookTmpl:Ljava/lang/String;
-
-.field final synthetic val$q:Ljava/lang/String;
-
-.field final synthetic val$sgen:I
-
-
 # direct methods
-.method constructor <init>(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;IJ)V
-    .registers 7
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 600
-    iput-object p1, p0, Lebx/OpdsSearch$1;->val$cat:Lebx/Opds$Catalog;
-
-    iput-object p2, p0, Lebx/OpdsSearch$1;->val$fBookTmpl:Ljava/lang/String;
-
-    iput-object p3, p0, Lebx/OpdsSearch$1;->val$q:Ljava/lang/String;
-
-    iput p4, p0, Lebx/OpdsSearch$1;->val$sgen:I
-
-    iput-wide p5, p0, Lebx/OpdsSearch$1;->val$deadline:J
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    .line 543
+    invoke-direct {p0}, Ljava/util/LinkedHashMap;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public bridge synthetic call()Ljava/lang/Object;
-    .registers 2
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Exception;
-        }
-    .end annotation
-
-    .line 600
-    invoke-virtual {p0}, Lebx/OpdsSearch$1;->call()Ljava/util/List;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method public call()Ljava/util/List;
-    .registers 7
+.method protected removeEldestEntry(Ljava/util/Map$Entry;)Z
+    .registers 3
     .annotation system Ldalvik/annotation/Signature;
         value = {
-            "()",
-            "Ljava/util/List<",
-            "Lebx/Opds$Entry;",
-            ">;"
+            "(",
+            "Ljava/util/Map$Entry<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)Z"
         }
     .end annotation
 
-    .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Exception;
-        }
-    .end annotation
+    .line 544
+    invoke-virtual {p0}, Lebx/OpdsSearch$1;->size()I
 
-    .line 602
-    iget-object v0, p0, Lebx/OpdsSearch$1;->val$cat:Lebx/Opds$Catalog;
+    move-result p1
 
-    iget-object v1, p0, Lebx/OpdsSearch$1;->val$fBookTmpl:Ljava/lang/String;
+    const/16 v0, 0x12c
 
-    iget-object v2, p0, Lebx/OpdsSearch$1;->val$q:Ljava/lang/String;
+    if-le p1, v0, :cond_a
 
-    iget v3, p0, Lebx/OpdsSearch$1;->val$sgen:I
+    const/4 p1, 0x1
 
-    iget-wide v4, p0, Lebx/OpdsSearch$1;->val$deadline:J
+    goto :goto_b
 
-    invoke-static/range {v0 .. v5}, Lebx/OpdsSearch;->-$$Nest$smtitleBooks(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;IJ)Ljava/util/List;
+    :cond_a
+    const/4 p1, 0x0
 
-    move-result-object v0
-
-    return-object v0
+    :goto_b
+    return p1
 .end method
