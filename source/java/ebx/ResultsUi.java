@@ -91,6 +91,9 @@ public final class ResultsUi {
             oldResults = old;
             results = host;
             pageBox = box;
+            if (box.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+                ((ViewGroup.MarginLayoutParams) box.getLayoutParams()).topMargin = Ui.dp(a, 4.0f);
+            }
             return true;
         } catch (Throwable th) {
             Log.w("Ebx", "results host install", th);
@@ -201,7 +204,7 @@ public final class ResultsUi {
         if (bar != null && bar.getContext() == a && bar.getParent() != null) return;
         ViewGroup parent = (ViewGroup) res.getParent();
 
-        // v17: centered pager only, no count in the bottom-right corner
+        // v19: slim centered pager right under the search field
         FrameLayout fb = new FrameLayout(a);
         bar = fb;
         LinearLayout pg = Ui.row(a);
@@ -209,9 +212,9 @@ public final class ResultsUi {
         prev = arrow(a, "‹");
         pageLabel = Ui.label(a, "", 13.0f, -7302742);
         next = arrow(a, "›");
-        pg.addView(prev, Ui.lp(a, -2, -2, 0, 0, 0, 0));
+        pg.addView(prev, Ui.lp(a, -2, -1, 0, 0, 0, 0));
         pg.addView(pageLabel, Ui.lp(a, -2, -2, 10, 0, 10, 0));
-        pg.addView(next, Ui.lp(a, -2, -2, 0, 0, 0, 0));
+        pg.addView(next, Ui.lp(a, -2, -1, 0, 0, 0, 0));
         fb.addView(pg, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
         prev.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { go(page - 1); }
@@ -221,14 +224,14 @@ public final class ResultsUi {
         });
 
         int at = parent.indexOfChild(res);
-        LinearLayout body = a instanceof Screen ? ((Screen) a).body : null;
-        if (body != null && body.getOrientation() == LinearLayout.VERTICAL) {
-            int gi = gestureInset();
-            bar.setPadding(Ui.dp(a, 6.0f), 0, Ui.dp(a, 6.0f), gi);
-            body.addView(bar, new LinearLayout.LayoutParams(-1, Ui.dp(a, 36.0f) + gi));
-        } else {
-            parent.addView(bar, Math.max(0, at), Ui.lp(a, -1, -2, 2, 6, 2, 4));
-        }
+        View searchRow = searchRow(parent);
+        int pagerAt = searchRow != null ? parent.indexOfChild(searchRow) + 1 : Math.max(0, at);
+        bar.setPadding(0, 0, 0, 0);
+        LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(-1, Ui.dp(a, 30.0f));
+        barLp.topMargin = Ui.dp(a, 4.0f);
+        barLp.bottomMargin = Ui.dp(a, 2.0f);
+        parent.addView(bar, pagerAt, barLp);
+        at = parent.indexOfChild(res);
 
         // v17: error line + small Retry button (shown ONLY on failure with 0 results)
         errorBox = Ui.column(a);
@@ -250,11 +253,30 @@ public final class ResultsUi {
         bar.setVisibility(View.GONE);
     }
 
+    static View searchRow(ViewGroup parent) {
+        View v = OnlineUi.titleField;
+        while (v != null) {
+            if (v.getParent() == parent) return v;
+            v = v.getParent() instanceof View ? (View) v.getParent() : null;
+        }
+        return null;
+    }
+
+    static int topMargin(View v) {
+        return v.getLayoutParams() instanceof ViewGroup.MarginLayoutParams
+                ? ((ViewGroup.MarginLayoutParams) v.getLayoutParams()).topMargin : 0;
+    }
+
+    static int bottomMargin(View v) {
+        return v.getLayoutParams() instanceof ViewGroup.MarginLayoutParams
+                ? ((ViewGroup.MarginLayoutParams) v.getLayoutParams()).bottomMargin : 0;
+    }
+
     static TextView arrow(Activity a, String s) {
-        TextView t = Ui.label(a, s, 22.0f, Ui.text(a));
+        TextView t = Ui.label(a, s, 20.0f, Ui.text(a));
         t.setGravity(Gravity.CENTER);
-        int p = Ui.dp(a, 6.0f);
-        t.setPadding(Ui.dp(a, 14.0f), 0, Ui.dp(a, 14.0f), p / 2);
+        t.setIncludeFontPadding(false);
+        t.setPadding(Ui.dp(a, 14.0f), 0, Ui.dp(a, 14.0f), 0);
         t.setBackground(Ui.round(Ui.panel(a), Ui.dp(a, 10.0f)));
         return t;
     }
@@ -590,45 +612,87 @@ public final class ResultsUi {
         return true;
     }
 
-    /** v17: rows per page from full window height minus chrome above and bottom bar, capped at 8. */
+    static boolean keyboardOpen() {
+        try {
+            android.view.WindowInsets in = act.getWindow().getDecorView().getRootWindowInsets();
+            if (in == null) return false;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                return in.isVisible(android.view.WindowInsets.Type.ime());
+            }
+            return in.getSystemWindowInsetBottom() > in.getStableInsetBottom();
+        } catch (Throwable th) {
+            return false;
+        }
+    }
+
+    /** v19: rows fill the full window down to the navigation area; the keyboard is ignored. */
     static void fitPage() {
         try {
             LinearLayout box = target();
             if (box == null || act == null) return;
 
             View decor = act.getWindow().getDecorView();
-            android.graphics.Rect vis = new android.graphics.Rect();
-            decor.getWindowVisibleDisplayFrame(vis);
-            int[] dl = new int[2];
-            decor.getLocationOnScreen(dl);
-            int fullBottom = dl[1] + decor.getHeight();
-            int bottom = vis.bottom;
-            if (fullBottom - bottom > Ui.dp(act, 120.0f)) bottom = fullBottom;
-            if (bottom <= 0) bottom = act.getResources().getDisplayMetrics().heightPixels;
-            int barH = Ui.dp(act, 36.0f) + gestureInset();
-            if (bar != null && bar.getParent() != null) {
-                int[] b = new int[2];
-                bar.getLocationOnScreen(b);
-                int h = bar.getHeight() > 0 ? bar.getHeight() : Ui.dp(act, 36.0f);
-                int bb = b[1] + h;
-                if (bar.getVisibility() == View.VISIBLE && b[1] > 0 && bottom - bb < Ui.dp(act, 80.0f)) bottom = b[1];
-                else bottom -= barH;
-            } else {
-                bottom -= barH;
+            int bottom = 0;
+            LinearLayout body = act instanceof Screen ? ((Screen) act).body : null;
+            int nav = gestureInset();
+            if (body != null && body.getHeight() > 0) {
+                int[] bl = new int[2];
+                body.getLocationOnScreen(bl);
+                bottom = bl[1] + body.getHeight() - nav;
             }
+            if (bottom <= 0) {
+                int[] dl = new int[2];
+                decor.getLocationOnScreen(dl);
+                bottom = dl[1] + decor.getHeight() - nav;
+            }
+            if (bottom <= 0) bottom = act.getResources().getDisplayMetrics().heightPixels;
+
             int[] loc = new int[2];
             box.getLocationOnScreen(loc);
             int top = loc[1];
+            View parent = box.getParent() instanceof View ? (View) box.getParent() : null;
+            if (parent instanceof ViewGroup) {
+                ViewGroup pg = (ViewGroup) parent;
+                bottom -= pg.getPaddingBottom();
+                View search = searchRow(pg);
+                if (search != null && search.getHeight() > 0) {
+                    // Sum the views between the search field and the list, including a pager
+                    // or chips row that has just become visible but is not laid out yet.
+                    int[] sl = new int[2];
+                    search.getLocationOnScreen(sl);
+                    int y = sl[1] + search.getHeight() + bottomMargin(search);
+                    int from = pg.indexOfChild(search) + 1;
+                    int to = pg.indexOfChild(box);
+                    boolean pagerWanted = bar != null && (bar.getVisibility() == View.VISIBLE
+                            || (active && items.isEmpty() && busy));
+                    if (bar != null && bar.getVisibility() == View.GONE && !items.isEmpty()) pagerWanted = false;
+                    for (int i = from; i < to; i++) {
+                        View v = pg.getChildAt(i);
+                        if (v == bar) {
+                            if (pagerWanted) y += Ui.dp(act, 30.0f) + topMargin(v) + bottomMargin(v);
+                            continue;
+                        }
+                        if (v.getVisibility() == View.GONE) continue;
+                        int h = v.getHeight();
+                        if (v == chips) {
+                            int w = Math.max(0, pg.getWidth() - pg.getPaddingLeft() - pg.getPaddingRight());
+                            v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.AT_MOST),
+                                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                            h = v.getMeasuredHeight();
+                        }
+                        y += topMargin(v) + h + bottomMargin(v);
+                    }
+                    if (to >= from) top = y + topMargin(box);
+                }
+            }
             if (top <= 0 || top >= bottom) {
-                top = vis.top + Ui.dp(act, 56.0f + 48.0f + 56.0f + 8.0f);
+                top = Ui.dp(act, 56.0f + 48.0f + 56.0f + 8.0f);
             }
             int avail = bottom - top;
             int baseRowH = Ui.dp(act, ROW_DP);
-            int n = Math.max(MIN_PAGE, avail / baseRowH);
-            PAGE = n;
+            PAGE = Math.max(MIN_PAGE, avail / baseRowH);
             int gap = Ui.dp(act, 4.0f);
-            int slot = avail / PAGE;
-            cardH = Math.max(Ui.dp(act, 48.0f), slot - gap);
+            cardH = Math.max(Ui.dp(act, 48.0f), avail / PAGE - gap);
             watchLayout();
         } catch (Throwable th) {
             Log.w("Ebx", "results fit", th);
@@ -650,7 +714,7 @@ public final class ResultsUi {
         return 0;
     }
 
-    /** Recompute the page size after layout / keyboard hide. */
+    /** Recompute the page size after layout; ignore layout passes while the keyboard is open. */
     static void watchLayout() {
         if (watching || act == null) return;
         try {
@@ -658,7 +722,7 @@ public final class ResultsUi {
             decor.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
                 @Override public void onGlobalLayout() {
                     try {
-                        if (!active) return;
+                        if (!active || keyboardOpen()) return;
                         int oldP = PAGE;
                         int oldH = cardH;
                         fitPage();

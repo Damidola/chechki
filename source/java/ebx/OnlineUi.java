@@ -267,6 +267,8 @@ public final class OnlineUi {
             }
             findButton = find;
             focusSink = scroller;
+            keyboardOverlay(a, scroller);
+            smallFind(a, find);
             scroller.setFocusable(true);
             scroller.setFocusableInTouchMode(true);
             title.setOnTouchListener(new View.OnTouchListener() {
@@ -344,6 +346,95 @@ public final class OnlineUi {
             Log.w("Ebx", "online ui", th);
         }
         ResultsUi.installHost(a, scroller);
+    }
+
+    /** v19: the keyboard overlays the list and does not change the Online book layout. */
+    static void keyboardOverlay(final Activity a, LinearLayout scroller) {
+        try {
+            a.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+            if (!(a instanceof Screen)) return;
+            final LinearLayout body = ((Screen) a).body;
+            if (body == null || !(body.getParent() instanceof ViewGroup)) return;
+            ViewGroup root = (ViewGroup) body.getParent();
+            final View header = root.getChildCount() > 0 ? root.getChildAt(0) : null;
+            root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets in) {
+                    try {
+                        int l = in.getSystemWindowInsetLeft();
+                        int r = in.getSystemWindowInsetRight();
+                        int bottom;
+                        if (android.os.Build.VERSION.SDK_INT >= 30) {
+                            bottom = in.getInsets(android.view.WindowInsets.Type.navigationBars()
+                                    | android.view.WindowInsets.Type.displayCutout()).bottom;
+                        } else {
+                            bottom = in.getStableInsetBottom();
+                        }
+                        if (header != null) header.setPadding(l, in.getSystemWindowInsetTop(), r, 0);
+                        body.setPadding(l, 0, r, bottom);
+                    } catch (Throwable th) {
+                        Log.w("Ebx", "online insets", th);
+                    }
+                    return in.consumeSystemWindowInsets();
+                }
+            });
+            scroller.setPadding(scroller.getPaddingLeft(), scroller.getPaddingTop(), scroller.getPaddingRight(), Ui.dp(a, 4.0f));
+            root.requestApplyInsets();
+        } catch (Throwable th) {
+            Log.w("Ebx", "online keyboard", th);
+        }
+    }
+
+    /** v19: smaller Find button with haptic feedback and a pressed state only while touched. */
+    static void smallFind(Activity a, TextView find) {
+        if (find == null) return;
+        try {
+            find.setTextSize(13.0f);
+            find.setSingleLine(true);
+            find.setMinHeight(0);
+            find.setMinimumHeight(0);
+            find.setMinWidth(0);
+            find.setMinimumWidth(0);
+            find.setPadding(Ui.dp(a, 12.0f), 0, Ui.dp(a, 12.0f), 0);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, Ui.dp(a, 34.0f));
+            lp.leftMargin = Ui.dp(a, 8.0f);
+            lp.gravity = android.view.Gravity.CENTER_VERTICAL;
+            find.setLayoutParams(lp);
+            find.setGravity(android.view.Gravity.CENTER);
+
+            int radius = Ui.dp(a, 10.0f);
+            android.graphics.drawable.Drawable bg = find.getBackground();
+            android.graphics.drawable.StateListDrawable states = new android.graphics.drawable.StateListDrawable();
+            if (bg instanceof android.graphics.drawable.GradientDrawable) {
+                radius = (int) ((android.graphics.drawable.GradientDrawable) bg).getCornerRadius();
+            }
+            android.graphics.drawable.Drawable base = Ui.round(Ui.accent(a), radius);
+            android.graphics.drawable.LayerDrawable pressed = new android.graphics.drawable.LayerDrawable(
+                    new android.graphics.drawable.Drawable[]{base, Ui.round(0x30000000, radius)});
+            states.addState(new int[]{android.R.attr.state_pressed}, pressed);
+            states.addState(new int[]{}, bg != null ? bg : Ui.round(Ui.accent(a), radius));
+            find.setBackground(states);
+            find.setHapticFeedbackEnabled(true);
+            find.setOnTouchListener(new View.OnTouchListener() {
+                @Override public boolean onTouch(View v, android.view.MotionEvent e) {
+                    try {
+                        int action = e.getActionMasked();
+                        if (action == android.view.MotionEvent.ACTION_DOWN) {
+                            v.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY);
+                            v.setScaleX(0.95f);
+                            v.setScaleY(0.95f);
+                        } else if (action == android.view.MotionEvent.ACTION_UP
+                                || action == android.view.MotionEvent.ACTION_CANCEL) {
+                            v.setScaleX(1.0f);
+                            v.setScaleY(1.0f);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    return false;
+                }
+            });
+        } catch (Throwable th) {
+            Log.w("Ebx", "online find button", th);
+        }
     }
 
     static LinearLayout.LayoutParams weight() {

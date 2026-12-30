@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 219
+    .line 222
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 220
+    .line 223
     invoke-static {}, Lebx/ResultsUi;->onNext()V
 
     return-void

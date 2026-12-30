@@ -571,7 +571,7 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Turns chapters the user has chosen into audio files on the phone itself, at night on the charger"/>
         </service>
         <service android:exported="false" android:foregroundServiceType="dataSync" android:name="ebx.Fetch"/>
-        <activity android:exported="false" android:name="ebx.LinksScreen" android:theme="@style/EbxScreen" android:windowSoftInputMode="adjustResize"/>
+        <activity android:exported="false" android:name="ebx.LinksScreen" android:theme="@style/EbxScreen" android:windowSoftInputMode="adjustNothing"/>
         <service android:exported="false" android:name="ebx.Night" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <service android:exported="false" android:name="ebx.ChargeCount" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <activity android:exported="false" android:name="ebx.InBrowser" android:theme="@style/EbxScreen" android:windowSoftInputMode="adjustResize"/>
