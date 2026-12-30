@@ -1,3 +1,8 @@
+# 23
+Швидша перша сторінка пошуку в OPDS-каталогах: пошук за автором і назвою запускається разом, одразу показуються книги найбільшого автора, а недавні результати кешуються на пристрої|Более быстрая первая страница поиска в OPDS-каталогах: поиск по автору и названию запускается вместе, сразу показываются книги самого большого автора, а недавние результаты кешируются на устройстве|Faster first page of OPDS catalog search: author and title searches start together, books of the matching author with the most books appear first, and recent results are cached on device
+Виправлено стрілки сторінок результатів: рівні намальовані шеврони по центру кнопок без обрізання|Исправлены стрелки страниц результатов: ровные нарисованные шевроны по центру кнопок без обрезания|Fixed result page arrows: crisp drawn chevrons centered inside the buttons without clipping
+Прибрано смугу прокрутки праворуч і прокручування сторінки результатів; рядки точно вміщуються на екран|Убрана полоса прокрутки справа и прокрутка страницы результатов; строки точно помещаются на экран|Removed the right scrollbar and scrolling of the results page; rows fit the screen exactly
+
 # 22
 Повернуто попередній пошук в OPDS-каталогах: «роальд даль» знову показує книги цього автора|Возвращён прежний поиск в OPDS-каталогах: «роальд даль» снова показывает книги этого автора|Restored the previous OPDS catalog search: "роальд даль" again shows that author's books
 

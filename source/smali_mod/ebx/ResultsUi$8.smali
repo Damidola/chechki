@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 560
+    .line 608
     iput-object p1, p0, Lebx/ResultsUi$8;->val$h:Lebx/OpdsSearch$AuthorHit;
 
     iput p2, p0, Lebx/ResultsUi$8;->val$g:I
@@ -51,14 +51,14 @@
 .method public run()V
     .registers 4
 
-    .line 562
+    .line 610
     iget-object v0, p0, Lebx/ResultsUi$8;->val$h:Lebx/OpdsSearch$AuthorHit;
 
     invoke-static {v0}, Lebx/OpdsSearch;->booksOfAuthor(Lebx/OpdsSearch$AuthorHit;)Ljava/util/List;
 
     move-result-object v0
 
-    .line 563
+    .line 611
     sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lebx/ResultsUi$8$1;
@@ -67,6 +67,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 584
+    .line 632
     return-void
 .end method

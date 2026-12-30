@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 537
+    .line 561
     iput-object p1, p0, Lebx/OnlineUi$8;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 541
+    .line 565
     :try_start_0
     iget-object p1, p0, Lebx/OnlineUi$8;->val$a:Landroid/app/Activity;
 
@@ -51,21 +51,21 @@
     :try_end_5
     .catchall {:try_start_0 .. :try_end_5} :catchall_6
 
-    .line 544
+    .line 568
     goto :goto_e
 
-    .line 542
+    .line 566
     :catchall_6
     move-exception p1
 
-    .line 543
+    .line 567
     const-string v0, "Ebx"
 
     const-string v1, "sources entry"
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 545
+    .line 569
     :goto_e
     return-void
 .end method

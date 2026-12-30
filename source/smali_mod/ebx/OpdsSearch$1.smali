@@ -3,7 +3,7 @@
 .source "OpdsSearch.java"
 
 # interfaces
-.implements Lebx/OpdsSearch$Sink;
+.implements Ljava/util/concurrent/Callable;
 
 
 # annotations
@@ -16,30 +16,48 @@
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/concurrent/Callable<",
+        "Ljava/util/List<",
+        "Lebx/Opds$Entry;",
+        ">;>;"
+    }
+.end annotation
+
 
 # instance fields
-.field final synthetic val$aq:Ljava/lang/String;
+.field final synthetic val$cat:Lebx/Opds$Catalog;
 
-.field final synthetic val$rawSink:Lebx/OpdsSearch$Sink;
+.field final synthetic val$deadline:J
 
-.field final synthetic val$tq:Ljava/lang/String;
+.field final synthetic val$fBookTmpl:Ljava/lang/String;
+
+.field final synthetic val$q:Ljava/lang/String;
+
+.field final synthetic val$sgen:I
 
 
 # direct methods
-.method constructor <init>(Lebx/OpdsSearch$Sink;Ljava/lang/String;Ljava/lang/String;)V
-    .registers 4
+.method constructor <init>(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;IJ)V
+    .registers 7
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 402
-    iput-object p1, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
+    .line 600
+    iput-object p1, p0, Lebx/OpdsSearch$1;->val$cat:Lebx/Opds$Catalog;
 
-    iput-object p2, p0, Lebx/OpdsSearch$1;->val$tq:Ljava/lang/String;
+    iput-object p2, p0, Lebx/OpdsSearch$1;->val$fBookTmpl:Ljava/lang/String;
 
-    iput-object p3, p0, Lebx/OpdsSearch$1;->val$aq:Ljava/lang/String;
+    iput-object p3, p0, Lebx/OpdsSearch$1;->val$q:Ljava/lang/String;
+
+    iput p4, p0, Lebx/OpdsSearch$1;->val$sgen:I
+
+    iput-wide p5, p0, Lebx/OpdsSearch$1;->val$deadline:J
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -48,78 +66,53 @@
 
 
 # virtual methods
-.method public onBooks(Ljava/util/List;)V
-    .registers 7
-    .annotation system Ldalvik/annotation/Signature;
+.method public bridge synthetic call()Ljava/lang/Object;
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
         value = {
-            "(",
-            "Ljava/util/List<",
-            "Lebx/Opds$Entry;",
-            ">;)V"
+            Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 404
-    iget-object v0, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
+    .line 600
+    invoke-virtual {p0}, Lebx/OpdsSearch$1;->call()Ljava/util/List;
 
-    if-nez v0, :cond_5
+    move-result-object v0
 
-    return-void
+    return-object v0
+.end method
 
-    .line 405
-    :cond_5
-    new-instance v0, Ljava/util/ArrayList;
+.method public call()Ljava/util/List;
+    .registers 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lebx/Opds$Entry;",
+            ">;"
+        }
+    .end annotation
 
-    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
 
-    .line 406
-    invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    .line 602
+    iget-object v0, p0, Lebx/OpdsSearch$1;->val$cat:Lebx/Opds$Catalog;
 
-    move-result-object p1
+    iget-object v1, p0, Lebx/OpdsSearch$1;->val$fBookTmpl:Ljava/lang/String;
 
-    :cond_e
-    :goto_e
-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+    iget-object v2, p0, Lebx/OpdsSearch$1;->val$q:Ljava/lang/String;
 
-    move-result v1
+    iget v3, p0, Lebx/OpdsSearch$1;->val$sgen:I
 
-    if-eqz v1, :cond_29
+    iget-wide v4, p0, Lebx/OpdsSearch$1;->val$deadline:J
 
-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-static/range {v0 .. v5}, Lebx/OpdsSearch;->-$$Nest$smtitleBooks(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;IJ)Ljava/util/List;
 
-    move-result-object v1
+    move-result-object v0
 
-    check-cast v1, Lebx/Opds$Entry;
-
-    iget-object v2, p0, Lebx/OpdsSearch$1;->val$tq:Ljava/lang/String;
-
-    iget-object v3, p0, Lebx/OpdsSearch$1;->val$aq:Ljava/lang/String;
-
-    const/4 v4, 0x0
-
-    invoke-static {v1, v2, v3, v4}, Lebx/OpdsSearch;->keep(Lebx/Opds$Entry;Ljava/lang/String;Ljava/lang/String;Z)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_e
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    goto :goto_e
-
-    .line 407
-    :cond_29
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result p1
-
-    if-nez p1, :cond_34
-
-    iget-object p1, p0, Lebx/OpdsSearch$1;->val$rawSink:Lebx/OpdsSearch$Sink;
-
-    invoke-interface {p1, v0}, Lebx/OpdsSearch$Sink;->onBooks(Ljava/util/List;)V
-
-    .line 408
-    :cond_34
-    return-void
+    return-object v0
 .end method

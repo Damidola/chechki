@@ -26,24 +26,13 @@
 # direct methods
 .method constructor <init>(Lebx/ResultsUi$8;Ljava/util/List;)V
     .registers 3
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 563
+    .line 611
     iput-object p1, p0, Lebx/ResultsUi$8$1;->this$0:Lebx/ResultsUi$8;
 
     iput-object p2, p0, Lebx/ResultsUi$8$1;->val$books:Ljava/util/List;
@@ -58,7 +47,7 @@
 .method public run()V
     .registers 7
 
-    .line 566
+    .line 614
     :try_start_0
     iget-object v0, p0, Lebx/ResultsUi$8$1;->this$0:Lebx/ResultsUi$8;
 
@@ -74,18 +63,18 @@
 
     goto :goto_76
 
-    .line 567
+    .line 615
     :cond_d
     sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 568
+    .line 616
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 569
+    .line 617
     iget-object v1, p0, Lebx/ResultsUi$8$1;->val$books:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -105,7 +94,7 @@
 
     check-cast v2, Lebx/Opds$Entry;
 
-    .line 570
+    .line 618
     iget-object v3, v2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v4, v2, Lebx/Opds$Entry;->author:Ljava/lang/String;
@@ -142,7 +131,7 @@
 
     move-result-object v3
 
-    .line 571
+    .line 619
     invoke-virtual {v0, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v3
@@ -151,7 +140,7 @@
 
     goto :goto_1d
 
-    .line 572
+    .line 620
     :cond_55
     iget-object v3, p0, Lebx/ResultsUi$8$1;->this$0:Lebx/ResultsUi$8;
 
@@ -167,49 +156,49 @@
 
     move-result-object v2
 
-    .line 573
+    .line 621
     invoke-static {v2}, Lebx/ResultsUi;->compact(Landroid/view/View;)V
 
-    .line 574
+    .line 622
     sget-object v3, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v3, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 575
+    .line 623
     goto :goto_1d
 
-    .line 576
+    .line 624
     :cond_6c
     invoke-static {}, Lebx/ResultsUi;->fitPage()V
 
-    .line 577
+    .line 625
     invoke-static {}, Lebx/ResultsUi;->showPage()V
 
-    .line 578
+    .line 626
     invoke-static {}, Lebx/ResultsUi;->update()V
     :try_end_75
     .catchall {:try_start_0 .. :try_end_75} :catchall_77
 
-    .line 581
+    .line 629
     goto :goto_7f
 
-    .line 566
+    .line 614
     :cond_76
     :goto_76
     return-void
 
-    .line 579
+    .line 627
     :catchall_77
     move-exception v0
 
-    .line 580
+    .line 628
     const-string v1, "Ebx"
 
     const-string v2, "results author chip"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 582
+    .line 630
     :goto_7f
     return-void
 .end method

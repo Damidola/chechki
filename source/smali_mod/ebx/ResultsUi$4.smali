@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 350
+    .line 398
     iput-object p1, p0, Lebx/ResultsUi$4;->val$app:Landroid/content/Context;
 
     iput p2, p0, Lebx/ResultsUi$4;->val$g:I
@@ -51,10 +51,10 @@
 .method public run()V
     .registers 4
 
-    .line 352
+    .line 400
     nop
 
-    .line 354
+    .line 402
     :try_start_1
     iget-object v0, p0, Lebx/ResultsUi$4;->val$app:Landroid/content/Context;
 
@@ -64,14 +64,14 @@
     :try_end_7
     .catchall {:try_start_1 .. :try_end_7} :catchall_8
 
-    .line 357
+    .line 405
     goto :goto_11
 
-    .line 355
+    .line 403
     :catchall_8
     move-exception v0
 
-    .line 356
+    .line 404
     const-string v1, "Ebx"
 
     const-string v2, "results more"
@@ -80,11 +80,11 @@
 
     const/4 v0, 0x0
 
-    .line 358
+    .line 406
     :goto_11
     nop
 
-    .line 359
+    .line 407
     sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
 
     new-instance v2, Lebx/ResultsUi$4$1;
@@ -93,6 +93,6 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 381
+    .line 429
     return-void
 .end method

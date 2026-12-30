@@ -4,6 +4,14 @@ import android.app.Activity;
 import android.content.Context;
 import android.text.TextUtils;
 import android.util.Log;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -209,13 +217,15 @@ public final class ResultsUi {
         bar = fb;
         LinearLayout pg = Ui.row(a);
         pg.setGravity(Gravity.CENTER_VERTICAL);
-        prev = arrow(a, "‹");
+        prev = arrow(a, true);
         pageLabel = Ui.label(a, "", 13.0f, -7302742);
-        next = arrow(a, "›");
-        pg.addView(prev, Ui.lp(a, -2, -1, 0, 0, 0, 0));
-        pg.addView(pageLabel, Ui.lp(a, -2, -2, 10, 0, 10, 0));
-        pg.addView(next, Ui.lp(a, -2, -1, 0, 0, 0, 0));
-        fb.addView(pg, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        next = arrow(a, false);
+        int aw = Ui.dp(a, 44.0f);
+        int ah = Ui.dp(a, 38.0f);
+        pg.addView(prev, new LinearLayout.LayoutParams(aw, ah));
+        pg.addView(pageLabel, Ui.lp(a, -2, -2, 12, 0, 12, 0));
+        pg.addView(next, new LinearLayout.LayoutParams(aw, ah));
+        fb.addView(pg, new FrameLayout.LayoutParams(-2, -1, Gravity.CENTER));
         prev.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { go(page - 1); }
         });
@@ -272,17 +282,55 @@ public final class ResultsUi {
                 ? ((ViewGroup.MarginLayoutParams) v.getLayoutParams()).bottomMargin : 0;
     }
 
-    static TextView arrow(Activity a, String s) {
-        TextView t = Ui.label(a, s, 28.0f, Ui.text(a));
+    /** v23: crisp vector chevron centered mathematically in its button, never clipped by font metrics. */
+    static final class ChevronDrawable extends Drawable {
+        private final boolean left;
+        private final Paint paint;
+
+        ChevronDrawable(boolean left, int color, float strokePx) {
+            this.left = left;
+            this.paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            this.paint.setStyle(Paint.Style.STROKE);
+            this.paint.setStrokeCap(Paint.Cap.ROUND);
+            this.paint.setStrokeJoin(Paint.Join.ROUND);
+            this.paint.setColor(color);
+            this.paint.setStrokeWidth(strokePx);
+        }
+
+        @Override public void draw(Canvas canvas) {
+            Rect b = getBounds();
+            if (b.isEmpty()) return;
+            float cx = b.exactCenterX();
+            float cy = b.exactCenterY();
+            float r = Math.min(b.width(), b.height()) * 0.24f;
+            float dx = r * 0.62f;
+            Path p = new Path();
+            if (left) {
+                p.moveTo(cx + dx, cy - r);
+                p.lineTo(cx - dx, cy);
+                p.lineTo(cx + dx, cy + r);
+            } else {
+                p.moveTo(cx - dx, cy - r);
+                p.lineTo(cx + dx, cy);
+                p.lineTo(cx - dx, cy + r);
+            }
+            canvas.drawPath(p, paint);
+        }
+
+        @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+        @Override public void setColorFilter(ColorFilter cf) { paint.setColorFilter(cf); }
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    static TextView arrow(Activity a, boolean left) {
+        TextView t = Ui.label(a, "", 14.0f, Ui.text(a));
         t.setGravity(Gravity.CENTER);
-        t.setIncludeFontPadding(false);
-        int side = Ui.dp(a, 44.0f);
-        t.setMinWidth(side);
-        t.setMinimumWidth(side);
-        t.setMinHeight(side);
-        t.setMinimumHeight(side);
-        t.setPadding(0, 0, 0, Ui.dp(a, 2.0f));
-        t.setBackground(Ui.round(Ui.panel(a), side / 2));
+        t.setPadding(0, 0, 0, 0);
+        t.setContentDescription(left ? "Previous page" : "Next page");
+        int radius = Ui.dp(a, 19.0f);
+        Drawable bg = Ui.round(Ui.panel(a), radius);
+        Drawable chev = new ChevronDrawable(left, Ui.text(a), Math.max(2.0f, Ui.dp(a, 2.2f)));
+        t.setBackground(new LayerDrawable(new Drawable[]{bg, chev}));
         return t;
     }
 
@@ -643,7 +691,8 @@ public final class ResultsUi {
             if (body != null && body.getHeight() > 0) {
                 int[] bl = new int[2];
                 body.getLocationOnScreen(bl);
-                bottom = bl[1] + body.getHeight() - nav;
+                int padB = Math.max(body.getPaddingBottom(), nav);
+                bottom = bl[1] + body.getHeight() - padB;
             }
             if (bottom <= 0) {
                 int[] dl = new int[2];
@@ -693,11 +742,16 @@ public final class ResultsUi {
             if (top <= 0 || top >= bottom) {
                 top = Ui.dp(act, 56.0f + 48.0f + 56.0f + 8.0f);
             }
-            int avail = bottom - top;
-            int baseRowH = Ui.dp(act, ROW_DP);
-            PAGE = Math.max(MIN_PAGE, avail / baseRowH);
+            int avail = bottom - top - box.getPaddingTop() - box.getPaddingBottom() - Ui.dp(act, 2.0f);
+            if (avail < Ui.dp(act, 120.0f)) avail = Ui.dp(act, 120.0f);
             int gap = Ui.dp(act, 4.0f);
-            cardH = Math.max(Ui.dp(act, 48.0f), avail / PAGE - gap);
+            int minCardH = Ui.dp(act, 48.0f);
+            int baseRowH = Ui.dp(act, ROW_DP);
+            int p = Math.max(1, avail / baseRowH);
+            while (p > 1 && p * (minCardH + gap) > avail) p--;
+            PAGE = p;
+            int h = (avail - PAGE * gap) / PAGE;
+            cardH = Math.max(Ui.dp(act, 40.0f), h);
             watchLayout();
         } catch (Throwable th) {
             Log.w("Ebx", "results fit", th);

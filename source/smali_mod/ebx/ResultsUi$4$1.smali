@@ -26,24 +26,13 @@
 # direct methods
 .method constructor <init>(Lebx/ResultsUi$4;Ljava/util/List;)V
     .registers 3
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 359
+    .line 407
     iput-object p1, p0, Lebx/ResultsUi$4$1;->this$0:Lebx/ResultsUi$4;
 
     iput-object p2, p0, Lebx/ResultsUi$4$1;->val$res:Ljava/util/List;
@@ -58,13 +47,13 @@
 .method public run()V
     .registers 6
 
-    .line 362
+    .line 410
     const/4 v0, 0x0
 
     :try_start_1
     sput-boolean v0, Lebx/ResultsUi;->loadingMore:Z
 
-    .line 363
+    .line 411
     iget-object v0, p0, Lebx/ResultsUi$4$1;->this$0:Lebx/ResultsUi$4;
 
     iget v0, v0, Lebx/ResultsUi$4;->val$g:I
@@ -79,7 +68,7 @@
 
     goto :goto_77
 
-    .line 364
+    .line 412
     :cond_10
     sget-object v0, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
@@ -87,12 +76,12 @@
 
     move-result v0
 
-    .line 365
+    .line 413
     iget-object v1, p0, Lebx/ResultsUi$4$1;->val$res:Ljava/util/List;
 
     if-eqz v1, :cond_55
 
-    .line 366
+    .line 414
     iget-object v1, p0, Lebx/ResultsUi$4$1;->val$res:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -112,7 +101,7 @@
 
     check-cast v2, Lebx/OpdsSearch$More;
 
-    .line 367
+    .line 415
     iget-object v3, p0, Lebx/ResultsUi$4$1;->this$0:Lebx/ResultsUi$4;
 
     iget-object v3, v3, Lebx/ResultsUi$4;->val$a:Landroid/app/Activity;
@@ -125,10 +114,10 @@
 
     move-result-object v2
 
-    .line 368
+    .line 416
     invoke-static {v2}, Lebx/ResultsUi;->compact(Landroid/view/View;)V
 
-    .line 369
+    .line 417
     sget-boolean v3, Lebx/ResultsUi;->filtered:Z
 
     if-nez v3, :cond_44
@@ -137,13 +126,13 @@
 
     invoke-virtual {v3, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 370
+    .line 418
     :cond_44
     sget-object v3, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v3, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 371
+    .line 419
     sget-object v3, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->size()I
@@ -154,10 +143,10 @@
 
     invoke-static {v2, v3}, Lebx/ResultsUi;->place(Landroid/view/View;I)V
 
-    .line 372
+    .line 420
     goto :goto_20
 
-    .line 374
+    .line 422
     :cond_55
     sget-object v1, Lebx/ResultsUi;->items:Ljava/util/ArrayList;
 
@@ -189,14 +178,14 @@
 
     invoke-static {v0}, Lebx/ResultsUi;->go(I)V
 
-    .line 375
+    .line 423
     :cond_73
     invoke-static {}, Lebx/ResultsUi;->update()V
 
-    .line 378
+    .line 426
     goto :goto_83
 
-    .line 363
+    .line 411
     :cond_77
     :goto_77
     invoke-static {}, Lebx/ResultsUi;->update()V
@@ -205,18 +194,18 @@
 
     return-void
 
-    .line 376
+    .line 424
     :catchall_7b
     move-exception v0
 
-    .line 377
+    .line 425
     const-string v1, "Ebx"
 
     const-string v2, "results more show"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 379
+    .line 427
     :goto_83
     return-void
 .end method

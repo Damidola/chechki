@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 423
+    .line 447
     iput-object p1, p0, Lebx/OnlineUi$4;->val$last:[J
 
     iput-object p2, p0, Lebx/OnlineUi$4;->val$find:Landroid/widget/TextView;
@@ -47,12 +47,12 @@
 .method public run()V
     .registers 9
 
-    .line 425
+    .line 449
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
     move-result-wide v0
 
-    .line 426
+    .line 450
     iget-object v2, p0, Lebx/OnlineUi$4;->val$last:[J
 
     const/4 v3, 0x0
@@ -69,13 +69,13 @@
 
     return-void
 
-    .line 427
+    .line 451
     :cond_12
     iget-object v2, p0, Lebx/OnlineUi$4;->val$last:[J
 
     aput-wide v0, v2, v3
 
-    .line 428
+    .line 452
     iget-object v0, p0, Lebx/OnlineUi$4;->val$find:Landroid/widget/TextView;
 
     if-eqz v0, :cond_1f
@@ -84,7 +84,7 @@
 
     invoke-virtual {v0}, Landroid/widget/TextView;->performClick()Z
 
-    .line 429
+    .line 453
     :cond_1f
     return-void
 .end method

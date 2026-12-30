@@ -267,6 +267,7 @@ public final class OnlineUi {
             }
             findButton = find;
             focusSink = scroller;
+            disableScroll(scroller);
             keyboardOverlay(a, scroller);
             smallFind(a, find);
             bindEnter(title, find);
@@ -347,6 +348,29 @@ public final class OnlineUi {
             Log.w("Ebx", "online ui", th);
         }
         ResultsUi.installHost(a, scroller);
+    }
+
+    /** v23: unwrap the Screen ScrollView so the Online book page has no scrollbar and never scrolls. */
+    static void disableScroll(LinearLayout scroller) {
+        if (scroller == null) return;
+        try {
+            android.view.ViewParent vp = scroller.getParent();
+            if (vp instanceof android.widget.ScrollView) {
+                android.widget.ScrollView sv = (android.widget.ScrollView) vp;
+                sv.setVerticalScrollBarEnabled(false);
+                sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+                if (sv.getParent() instanceof ViewGroup) {
+                    ViewGroup body = (ViewGroup) sv.getParent();
+                    int idx = body.indexOfChild(sv);
+                    ViewGroup.LayoutParams svLp = sv.getLayoutParams();
+                    sv.removeView(scroller);
+                    body.removeView(sv);
+                    body.addView(scroller, idx, svLp != null ? svLp : new LinearLayout.LayoutParams(-1, 0, 1.0f));
+                }
+            }
+        } catch (Throwable th) {
+            Log.w("Ebx", "online disable scroll", th);
+        }
     }
 
     /** v19: the keyboard overlays the list and does not change the Online book layout. */
