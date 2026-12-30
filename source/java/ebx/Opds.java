@@ -151,9 +151,56 @@ public final class Opds {
         return s;
     }
 
+    /** v25: compact, credential-free URL summary for diagnostic traces. */
+    static String safeUrl(String urlStr) {
+        try {
+            URL u = new URL(urlStr);
+            String p = u.getPath();
+            String q = u.getQuery();
+            if (p == null || p.isEmpty()) p = "/";
+            String out = p + (q != null && !q.isEmpty() ? "?" + q : "");
+            if (out.length() > 140) out = out.substring(0, 140) + "...";
+            return out;
+        } catch (Throwable th) {
+            if (urlStr == null) return "";
+            String s = urlStr.replaceAll("://[^/@]+@", "://");
+            return s.length() > 140 ? s.substring(0, 140) + "..." : s;
+        }
+    }
+
+    /** v25: explicit exception summary (never hidden by Android Log.w for UnknownHostException). */
+    static String errDesc(Throwable th) {
+        if (th == null) return "unknown";
+        String m = th.getMessage();
+        String s = th.getClass().getSimpleName() + (m != null && !m.isEmpty() ? ": " + m : "");
+        if (th.getCause() != null && th.getCause() != th) {
+            Throwable c = th.getCause();
+            String cm = c.getMessage();
+            s += " <- " + c.getClass().getSimpleName() + (cm != null && !cm.isEmpty() ? ": " + cm : "");
+        }
+        return s.length() > 160 ? s.substring(0, 160) + "..." : s;
+    }
+
+    /** v25: record a compact search trace line into Report.TRACE (appears in the shareable txt report). */
+    static void trace(String msg) {
+        try {
+            Report.step("opds " + msg);
+        } catch (Throwable ignored) {
+        }
+    }
+
     /** v7: raw document (feed or OpenSearch description) with its final URL after redirects. */
     public static String[] fetchText(Catalog cat, String urlStr) throws Exception {
-        HttpURLConnection conn = open(cat, urlStr, "application/atom+xml, application/opensearchdescription+xml, application/xml, text/xml, */*");
+        long t0 = System.currentTimeMillis();
+        HttpURLConnection conn;
+        try {
+            conn = open(cat, urlStr, "application/atom+xml, application/opensearchdescription+xml, application/xml, text/xml, */*");
+        } catch (Exception e) {
+            String d = errDesc(e);
+            trace("TXT-ERR " + (System.currentTimeMillis() - t0) + "ms " + safeUrl(urlStr) + " " + d);
+            Log.w("Ebx", "opds txt fail " + safeUrl(urlStr) + " " + d);
+            throw e;
+        }
         String finalUrl = conn.getURL().toString();
         try {
             InputStream in = new BufferedInputStream(conn.getInputStream());
@@ -186,6 +233,7 @@ public final class Opds {
                 } catch (Throwable th) {
                     text = new String(data, "UTF-8");
                 }
+                trace("TXT " + (System.currentTimeMillis() - t0) + "ms 200 " + safeUrl(urlStr) + " len=" + text.length());
                 return new String[]{finalUrl, text};
             } finally {
                 in.close();
@@ -206,7 +254,7 @@ public final class Opds {
             HttpURLConnection conn = (HttpURLConnection) new URL(cur).openConnection();
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(15000);
-            conn.setReadTimeout("*/*".equals(accept) ? 45000 : 25000);
+            conn.setReadTimeout("*/*".equals(accept) ? 45000 : 15000);
             conn.setRequestProperty("User-Agent", UA);
             if (accept != null) {
                 conn.setRequestProperty("Accept", accept);
@@ -236,12 +284,29 @@ public final class Opds {
     }
 
     public static Feed fetchFeed(Catalog cat, String urlStr) throws Exception {
-        HttpURLConnection conn = open(cat, urlStr, "application/atom+xml, application/xml, text/xml, */*");
+        long t0 = System.currentTimeMillis();
+        HttpURLConnection conn;
+        try {
+            conn = open(cat, urlStr, "application/atom+xml, application/xml, text/xml, */*");
+        } catch (Exception e) {
+            String d = errDesc(e);
+            trace("ERR " + (System.currentTimeMillis() - t0) + "ms " + safeUrl(urlStr) + " " + d);
+            Log.w("Ebx", "opds req fail " + safeUrl(urlStr) + " " + d);
+            throw e;
+        }
         String finalUrl = conn.getURL().toString();
         try {
             InputStream in = new BufferedInputStream(conn.getInputStream());
             try {
-                return parseFeed(in, finalUrl);
+                Feed feed = parseFeed(in, finalUrl);
+                trace("GET " + (System.currentTimeMillis() - t0) + "ms 200 " + safeUrl(urlStr)
+                        + " n=" + feed.entries.size() + (feed.nextUrl.isEmpty() ? "" : " +next"));
+                return feed;
+            } catch (Exception e) {
+                String d = errDesc(e);
+                trace("PARSE-ERR " + (System.currentTimeMillis() - t0) + "ms " + safeUrl(urlStr) + " " + d);
+                Log.w("Ebx", "opds parse fail " + safeUrl(urlStr) + " " + d);
+                throw e;
             } finally {
                 in.close();
             }

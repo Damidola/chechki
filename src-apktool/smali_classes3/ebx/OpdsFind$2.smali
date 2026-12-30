@@ -30,7 +30,7 @@
 
 # virtual methods
 .method public run()V
-    .registers 5
+    .registers 6
 
     .line 120
     :try_start_0
@@ -38,7 +38,7 @@
 
     monitor-enter v0
     :try_end_3
-    .catchall {:try_start_0 .. :try_end_3} :catchall_45
+    .catchall {:try_start_0 .. :try_end_3} :catchall_4e
 
     .line 121
     :try_start_3
@@ -54,7 +54,7 @@
 
     move-result v2
 
-    if-ne v1, v2, :cond_40
+    if-ne v1, v2, :cond_49
 
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetcurState()Landroid/widget/TextView;
 
@@ -62,7 +62,7 @@
 
     if-nez v1, :cond_18
 
-    goto :goto_40
+    goto :goto_49
 
     .line 122
     :cond_18
@@ -84,68 +84,79 @@
     .line 126
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetshown()I
 
+    move-result v3
+
     .line 127
     invoke-static {}, Lebx/OpdsFind;->-$$Nest$sfgetpending()I
 
-    move-result v3
+    move-result v4
 
-    if-lez v3, :cond_31
+    if-lez v4, :cond_32
 
-    const/4 v3, 0x1
+    const/4 v4, 0x1
 
-    goto :goto_32
+    goto :goto_33
 
-    :cond_31
-    const/4 v3, 0x0
+    :cond_32
+    const/4 v4, 0x0
 
     .line 128
-    :goto_32
+    :goto_33
     monitor-exit v0
-    :try_end_33
-    .catchall {:try_start_3 .. :try_end_33} :catchall_42
+    :try_end_34
+    .catchall {:try_start_3 .. :try_end_34} :catchall_4b
 
     .line 129
     const/16 v0, 0x8
 
-    :try_start_35
+    :try_start_36
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
     .line 130
-    if-nez v3, :cond_3f
+    if-nez v4, :cond_48
 
-    if-eqz v2, :cond_3f
+    if-nez v2, :cond_45
 
+    if-nez v3, :cond_48
+
+    invoke-static {}, Lebx/ResultsUi;->hasErrors()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_48
+
+    :cond_45
     invoke-static {}, Lebx/ResultsUi;->done()V
-    :try_end_3f
-    .catchall {:try_start_35 .. :try_end_3f} :catchall_45
+    :try_end_48
+    .catchall {:try_start_36 .. :try_end_48} :catchall_4e
 
     .line 133
-    :cond_3f
-    goto :goto_4d
+    :cond_48
+    goto :goto_56
 
     .line 121
-    :cond_40
-    :goto_40
-    :try_start_40
+    :cond_49
+    :goto_49
+    :try_start_49
     monitor-exit v0
 
     return-void
 
     .line 128
-    :catchall_42
+    :catchall_4b
     move-exception v1
 
     monitor-exit v0
-    :try_end_44
-    .catchall {:try_start_40 .. :try_end_44} :catchall_42
+    :try_end_4d
+    .catchall {:try_start_49 .. :try_end_4d} :catchall_4b
 
-    :try_start_44
+    :try_start_4d
     throw v1
-    :try_end_45
-    .catchall {:try_start_44 .. :try_end_45} :catchall_45
+    :try_end_4e
+    .catchall {:try_start_4d .. :try_end_4e} :catchall_4e
 
     .line 131
-    :catchall_45
+    :catchall_4e
     move-exception v0
 
     .line 132
@@ -156,6 +167,6 @@
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     .line 134
-    :goto_4d
+    :goto_56
     return-void
 .end method

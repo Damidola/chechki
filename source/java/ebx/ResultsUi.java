@@ -198,6 +198,10 @@ public final class ResultsUi {
         }
     }
 
+    static boolean hasErrors() {
+        return errors != null && !errors.isEmpty();
+    }
+
     /** Search finished (catalogs done). */
     public static void done() {
         try {
@@ -352,30 +356,6 @@ public final class ResultsUi {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, cardH > 0 ? cardH : -2);
         lp.bottomMargin = Ui.dp(act, 4.0f);
         return lp;
-    }
-
-    /** v24: put the books of a late-arriving author ahead of (in place of) provisional title results. */
-    static void replaceFirst(List<View> previous, List<View> first) {
-        try {
-            if (!active) return;
-            for (View v : first) compact(v);
-            int at = 0;
-            for (int i = 0; i < allItems.size(); i++) {
-                if (previous.contains(allItems.get(i))) { at = i; break; }
-            }
-            allItems.removeAll(previous);
-            allItems.addAll(Math.min(at, allItems.size()), first);
-            if (!filtered) {
-                items.removeAll(previous);
-                items.addAll(Math.min(at, items.size()), first);
-                page = 0;
-                fitPage();
-                showPage();
-            }
-            update();
-        } catch (Throwable th) {
-            Log.w("Ebx", "results replace first", th);
-        }
     }
 
     static void place(View child, int index) {
@@ -624,6 +604,8 @@ public final class ResultsUi {
                 return;
             }
             filtered = true;
+            busy = true;
+            errors = "";
             items.clear();
             showPage();
             update();
@@ -636,6 +618,7 @@ public final class ResultsUi {
                         @Override public void run() {
                             try {
                                 if (g != chipGen || !active) return;
+                                busy = false;
                                 items.clear();
                                 HashSet<String> seen = new HashSet<String>();
                                 for (Opds.Entry e : books) {
@@ -644,6 +627,9 @@ public final class ResultsUi {
                                     View v = OpdsFind.cardFor(a, h.cat, e);
                                     compact(v);
                                     items.add(v);
+                                }
+                                if (items.isEmpty()) {
+                                    errors = L.t(a, "Не вдалося завантажити книги автора", "Не удалось загрузить книги автора", "Could not load author's books");
                                 }
                                 fitPage();
                                 showPage();

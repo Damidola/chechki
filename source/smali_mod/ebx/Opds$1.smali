@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 364
+    .line 429
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Lebx/Opds$Link;Lebx/Opds$Link;)I
     .registers 3
 
-    .line 367
+    .line 432
     invoke-static {p1}, Lebx/Opds;->-$$Nest$smformatRank(Lebx/Opds$Link;)I
 
     move-result p1
@@ -60,7 +60,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 364
+    .line 429
     check-cast p1, Lebx/Opds$Link;
 
     check-cast p2, Lebx/Opds$Link;

@@ -52,7 +52,7 @@
         }
     .end annotation
 
-    .line 792
+    .line 820
     iput-object p1, p0, Lebx/OpdsSearch$2;->val$titleProbe:Lebx/OpdsSearch$TitleProbe;
 
     iput-object p2, p0, Lebx/OpdsSearch$2;->val$tq:Ljava/lang/String;
@@ -82,7 +82,7 @@
         }
     .end annotation
 
-    .line 792
+    .line 820
     invoke-virtual {p0}, Lebx/OpdsSearch$2;->call()Ljava/util/List;
 
     move-result-object v0
@@ -107,7 +107,7 @@
         }
     .end annotation
 
-    .line 794
+    .line 822
     invoke-static {}, Lebx/OpdsSearch;->-$$Nest$sfgetTITLE_PROBE()Ljava/lang/ThreadLocal;
 
     move-result-object v0
@@ -116,7 +116,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
 
-    .line 795
+    .line 823
     invoke-static {}, Lebx/OpdsSearch;->-$$Nest$sfgetCUR_TQ()Ljava/lang/ThreadLocal;
 
     move-result-object v0
@@ -125,7 +125,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
 
-    .line 797
+    .line 825
     :try_start_12
     iget-object v2, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
 
@@ -143,24 +143,24 @@
     :try_end_20
     .catchall {:try_start_12 .. :try_end_20} :catchall_2f
 
-    .line 799
+    .line 827
     invoke-static {}, Lebx/OpdsSearch;->-$$Nest$sfgetTITLE_PROBE()Ljava/lang/ThreadLocal;
 
     move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/ThreadLocal;->remove()V
 
-    .line 800
+    .line 828
     invoke-static {}, Lebx/OpdsSearch;->-$$Nest$sfgetCUR_TQ()Ljava/lang/ThreadLocal;
 
     move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/ThreadLocal;->remove()V
 
-    .line 797
+    .line 825
     return-object v0
 
-    .line 799
+    .line 827
     :catchall_2f
     move-exception v0
 
@@ -170,13 +170,13 @@
 
     invoke-virtual {v1}, Ljava/lang/ThreadLocal;->remove()V
 
-    .line 800
+    .line 828
     invoke-static {}, Lebx/OpdsSearch;->-$$Nest$sfgetCUR_TQ()Ljava/lang/ThreadLocal;
 
     move-result-object v1
 
     invoke-virtual {v1}, Ljava/lang/ThreadLocal;->remove()V
 
-    .line 801
+    .line 829
     throw v0
 .end method

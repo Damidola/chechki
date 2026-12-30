@@ -127,7 +127,7 @@ public final class OpdsFind {
                         busy = pending > 0;
                     }
                     state.setVisibility(View.GONE);
-                    if (!busy && fd) ResultsUi.done();
+                    if (!busy && (fd || (sh == 0 && ResultsUi.hasErrors()))) ResultsUi.done();
                 } catch (Throwable th) {
                     Log.w("Ebx", "opds find state", th);
                 }
@@ -145,9 +145,7 @@ public final class OpdsFind {
             f = POOL.submit(new Callable<List<Opds.Entry>>() {
                 @Override
                 public List<Opds.Entry> call() throws Exception {
-                    return OpdsSearch.search(app, cat, query, new OpdsSearch.ReplacingSink() {
-                        private final ArrayList<View> provisional = new ArrayList<View>();
-
+                    return OpdsSearch.search(app, cat, query, new OpdsSearch.Sink() {
                         @Override
                         public void onBooks(List<Opds.Entry> books) {
                             synchronized (streamed) {
@@ -155,72 +153,13 @@ public final class OpdsFind {
                             }
                             showBooks(a, results, cat, books, gen);
                         }
-
-                        @Override
-                        public void onProvisional(final List<Opds.Entry> books) {
-                            synchronized (streamed) {
-                                streamed[0] += books.size();
-                            }
-                            Screen.MAIN.post(new Runnable() {
-                                @Override public void run() {
-                                    try {
-                                        if (!current(a, gen)) return;
-                                        for (Opds.Entry e : books) {
-                                            String k = cat.id + "\u0000" + (e.title + "\u0000" + e.author).trim().toLowerCase(java.util.Locale.ROOT);
-                                            synchronized (OpdsFind.class) {
-                                                if (!SHOWN.add(k)) continue;
-                                            }
-                                            View v = card(a, cat, e);
-                                            v.setTag(k);
-                                            results.addView(v, Ui.lp(a, -1, -2, 0, 0, 0, 10));
-                                            provisional.add(v);
-                                        }
-                                        updateState(a);
-                                    } catch (Throwable th) {
-                                        android.util.Log.w("Ebx", "opds provisional", th);
-                                    }
-                                }
-                            });
-                        }
-
-                        @Override
-                        public void onReplace(final List<Opds.Entry> books) {
-                            synchronized (streamed) {
-                                streamed[0] += books.size();
-                            }
-                            Screen.MAIN.post(new Runnable() {
-                                @Override public void run() {
-                                    try {
-                                        if (!current(a, gen)) return;
-                                        ArrayList<View> prev = new ArrayList<View>(provisional);
-                                        provisional.clear();
-                                        ArrayList<View> first = new ArrayList<View>();
-                                        synchronized (OpdsFind.class) {
-                                            for (View v : prev) {
-                                                Object k = v.getTag();
-                                                if (k instanceof String) SHOWN.remove((String) k);
-                                            }
-                                            for (Opds.Entry e : books) {
-                                                String k = cat.id + "\u0000" + (e.title + "\u0000" + e.author).trim().toLowerCase(java.util.Locale.ROOT);
-                                                if (!SHOWN.add(k)) continue;
-                                                first.add(card(a, cat, e));
-                                            }
-                                        }
-                                        ResultsUi.replaceFirst(prev, first);
-                                        updateState(a);
-                                    } catch (Throwable th) {
-                                        android.util.Log.w("Ebx", "opds replace provisional", th);
-                                    }
-                                }
-                            });
-                        }
                     });
                 }
             });
             found = f.get(45, TimeUnit.SECONDS);
         } catch (Throwable th) {
             if (f != null) f.cancel(true);
-            Log.w("Ebx", "opds find " + cat.name, th);
+            Log.w("Ebx", "opds find " + cat.name + " " + Opds.errDesc(th), th);
             Throwable t = th;
             if (t instanceof java.util.concurrent.ExecutionException && t.getCause() != null) t = t.getCause();
             if (t instanceof OpdsSearch.NoSearch) {

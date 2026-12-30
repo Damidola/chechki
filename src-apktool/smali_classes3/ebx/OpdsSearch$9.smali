@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;IJ)V
+    value = Lebx/OpdsSearch;->collect(Lebx/Opds$Catalog;Lebx/Opds$Feed;II)Ljava/util/List;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -26,26 +26,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$fws:Ljava/util/List;
-
-.field final synthetic val$idx:Ljava/util/IdentityHashMap;
-
-
 # direct methods
-.method constructor <init>(Ljava/util/List;Ljava/util/IdentityHashMap;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 1321
-    iput-object p1, p0, Lebx/OpdsSearch$9;->val$fws:Ljava/util/List;
-
-    iput-object p2, p0, Lebx/OpdsSearch$9;->val$idx:Ljava/util/IdentityHashMap;
-
+    .line 1574
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -54,76 +39,89 @@
 
 # virtual methods
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
-    .registers 6
+    .registers 8
 
-    .line 1323
-    iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
+    .line 1577
+    iget-object v0, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    iget-object v1, p0, Lebx/OpdsSearch$9;->val$fws:Ljava/util/List;
+    iget-object p1, p1, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
-    invoke-static {v0, v1}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    move-result v0
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    iget-object v1, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, p0, Lebx/OpdsSearch$9;->val$fws:Ljava/util/List;
+    move-result-object v0
 
-    invoke-static {v1, v2}, Lebx/OpdsSearch;->-$$Nest$smmatched(Ljava/lang/String;Ljava/util/List;)I
+    const-string v1, " "
 
-    move-result v1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    sub-int/2addr v0, v1
+    move-result-object v0
 
-    .line 1324
-    if-eqz v0, :cond_14
-
-    return v0
-
-    .line 1325
-    :cond_14
-    invoke-static {p1}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
-
-    move-result v0
-
-    invoke-static {p2}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
-
-    move-result v1
-
-    .line 1326
-    if-eq v0, v1, :cond_20
-
-    sub-int/2addr v1, v0
-
-    return v1
-
-    .line 1327
-    :cond_20
-    iget-object v0, p0, Lebx/OpdsSearch$9;->val$idx:Ljava/util/IdentityHashMap;
-
-    invoke-virtual {v0, p1}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p1
 
-    check-cast p1, Ljava/lang/Integer;
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+    move-result-object p1
+
+    invoke-static {p1}, Lebx/OpdsSearch;->classify(Ljava/lang/String;)I
 
     move-result p1
 
-    iget-object v0, p0, Lebx/OpdsSearch$9;->val$idx:Ljava/util/IdentityHashMap;
+    const/4 v0, 0x0
 
-    invoke-virtual {v0, p2}, Ljava/util/IdentityHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    const/4 v2, 0x1
+
+    if-ne p1, v2, :cond_25
+
+    move p1, v2
+
+    goto :goto_26
+
+    :cond_25
+    move p1, v0
+
+    .line 1578
+    :goto_26
+    iget-object v3, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
+
+    iget-object p2, p2, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p2
 
-    check-cast p2, Ljava/lang/Integer;
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
+    move-result-object p2
+
+    invoke-static {p2}, Lebx/OpdsSearch;->classify(Ljava/lang/String;)I
 
     move-result p2
 
-    sub-int/2addr p1, p2
+    if-ne p2, v2, :cond_46
+
+    move v0, v2
+
+    .line 1579
+    :cond_46
+    sub-int/2addr p1, v0
 
     return p1
 .end method
@@ -131,7 +129,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 1321
+    .line 1574
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;
