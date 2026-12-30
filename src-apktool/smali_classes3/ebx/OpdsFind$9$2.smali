@@ -1,4 +1,4 @@
-.class Lebx/OpdsFind$8$2;
+.class Lebx/OpdsFind$9$2;
 .super Ljava/lang/Object;
 .source "OpdsFind.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsFind$8;->run()V
+    value = Lebx/OpdsFind$9;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,35 +18,24 @@
 
 
 # instance fields
-.field final synthetic this$0:Lebx/OpdsFind$8;
+.field final synthetic this$0:Lebx/OpdsFind$9;
 
 .field final synthetic val$th:Ljava/lang/Throwable;
 
 
 # direct methods
-.method constructor <init>(Lebx/OpdsFind$8;Ljava/lang/Throwable;)V
+.method constructor <init>(Lebx/OpdsFind$9;Ljava/lang/Throwable;)V
     .registers 3
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 298
-    iput-object p1, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
+    .line 409
+    iput-object p1, p0, Lebx/OpdsFind$9$2;->this$0:Lebx/OpdsFind$9;
 
-    iput-object p2, p0, Lebx/OpdsFind$8$2;->val$th:Ljava/lang/Throwable;
+    iput-object p2, p0, Lebx/OpdsFind$9$2;->val$th:Ljava/lang/Throwable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,15 +47,15 @@
 .method public run()V
     .registers 6
 
-    .line 302
+    .line 413
     :try_start_0
-    iget-object v0, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
+    iget-object v0, p0, Lebx/OpdsFind$9$2;->this$0:Lebx/OpdsFind$9;
 
-    iget-object v0, v0, Lebx/OpdsFind$8;->val$button:Landroid/widget/TextView;
+    iget-object v0, v0, Lebx/OpdsFind$9;->val$button:Landroid/widget/TextView;
 
-    iget-object v1, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
+    iget-object v1, p0, Lebx/OpdsFind$9$2;->this$0:Lebx/OpdsFind$9;
 
-    iget-object v1, v1, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
+    iget-object v1, v1, Lebx/OpdsFind$9;->val$a:Landroid/app/Activity;
 
     const-string v2, "\u0429\u0435 \u0440\u0430\u0437"
 
@@ -80,14 +69,14 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 303
-    iget-object v0, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
+    .line 414
+    iget-object v0, p0, Lebx/OpdsFind$9$2;->this$0:Lebx/OpdsFind$9;
 
-    iget-object v0, v0, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
+    iget-object v0, v0, Lebx/OpdsFind$9;->val$a:Landroid/app/Activity;
 
-    iget-object v1, p0, Lebx/OpdsFind$8$2;->this$0:Lebx/OpdsFind$8;
+    iget-object v1, p0, Lebx/OpdsFind$9$2;->this$0:Lebx/OpdsFind$9;
 
-    iget-object v1, v1, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
+    iget-object v1, v1, Lebx/OpdsFind$9;->val$a:Landroid/app/Activity;
 
     const-string v2, "\u041d\u0435 \u0432\u0434\u0430\u043b\u043e\u0441\u044f \u0437\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0438\u0442\u0438"
 
@@ -99,8 +88,8 @@
 
     move-result-object v1
 
-    .line 304
-    iget-object v2, p0, Lebx/OpdsFind$8$2;->val$th:Ljava/lang/Throwable;
+    .line 415
+    iget-object v2, p0, Lebx/OpdsFind$9$2;->val$th:Ljava/lang/Throwable;
 
     invoke-virtual {v2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
@@ -108,7 +97,7 @@
 
     if-eqz v2, :cond_49
 
-    iget-object v2, p0, Lebx/OpdsFind$8$2;->val$th:Ljava/lang/Throwable;
+    iget-object v2, p0, Lebx/OpdsFind$9$2;->val$th:Ljava/lang/Throwable;
 
     invoke-virtual {v2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
@@ -154,26 +143,26 @@
 
     move-result-object v1
 
-    .line 303
+    .line 414
     invoke-static {v0, v1}, Lebx/Links;->say(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_5f
     .catchall {:try_start_0 .. :try_end_5f} :catchall_60
 
-    .line 307
+    .line 418
     goto :goto_68
 
-    .line 305
+    .line 416
     :catchall_60
     move-exception v0
 
-    .line 306
+    .line 417
     const-string v1, "Ebx"
 
     const-string v2, "opds find fail"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 308
+    .line 419
     :goto_68
     return-void
 .end method

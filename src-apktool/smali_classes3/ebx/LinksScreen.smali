@@ -1232,6 +1232,8 @@
     goto :goto_2
 
     :cond_3
+    invoke-static {p0}, Lebx/OpdsFind;->freeDone(Landroid/app/Activity;)V
+
     return-void
 .end method
 

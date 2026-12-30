@@ -3,12 +3,12 @@
 .source "OpdsFind.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Ljava/util/concurrent/Callable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsFind;->one(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/widget/TextView;Lebx/Opds$Catalog;Ljava/lang/String;I)V
+    value = Lebx/OpdsFind;->one(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Lebx/Opds$Catalog;Ljava/lang/String;I)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,34 +16,56 @@
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/concurrent/Callable<",
+        "Ljava/util/List<",
+        "Lebx/Opds$Entry;",
+        ">;>;"
+    }
+.end annotation
+
 
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
+.field final synthetic val$app:Landroid/content/Context;
+
+.field final synthetic val$cat:Lebx/Opds$Catalog;
+
 .field final synthetic val$gen:I
 
-.field final synthetic val$line:Ljava/lang/String;
+.field final synthetic val$query:Ljava/lang/String;
 
 .field final synthetic val$results:Landroid/widget/LinearLayout;
 
+.field final synthetic val$streamed:[I
+
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;ILjava/lang/String;Landroid/widget/LinearLayout;)V
-    .registers 5
+.method constructor <init>(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;[ILandroid/app/Activity;Landroid/widget/LinearLayout;I)V
+    .registers 8
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 97
-    iput-object p1, p0, Lebx/OpdsFind$3;->val$a:Landroid/app/Activity;
+    .line 154
+    iput-object p1, p0, Lebx/OpdsFind$3;->val$app:Landroid/content/Context;
 
-    iput p2, p0, Lebx/OpdsFind$3;->val$gen:I
+    iput-object p2, p0, Lebx/OpdsFind$3;->val$cat:Lebx/Opds$Catalog;
 
-    iput-object p3, p0, Lebx/OpdsFind$3;->val$line:Ljava/lang/String;
+    iput-object p3, p0, Lebx/OpdsFind$3;->val$query:Ljava/lang/String;
 
-    iput-object p4, p0, Lebx/OpdsFind$3;->val$results:Landroid/widget/LinearLayout;
+    iput-object p4, p0, Lebx/OpdsFind$3;->val$streamed:[I
+
+    iput-object p5, p0, Lebx/OpdsFind$3;->val$a:Landroid/app/Activity;
+
+    iput-object p6, p0, Lebx/OpdsFind$3;->val$results:Landroid/widget/LinearLayout;
+
+    iput p7, p0, Lebx/OpdsFind$3;->val$gen:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,77 +74,53 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 10
+.method public bridge synthetic call()Ljava/lang/Object;
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
 
-    .line 101
-    :try_start_0
-    iget-object v0, p0, Lebx/OpdsFind$3;->val$a:Landroid/app/Activity;
-
-    iget v1, p0, Lebx/OpdsFind$3;->val$gen:I
-
-    invoke-static {v0, v1}, Lebx/OpdsFind;->-$$Nest$smcurrent(Landroid/app/Activity;I)Z
-
-    move-result v0
-
-    if-nez v0, :cond_b
-
-    return-void
-
-    .line 102
-    :cond_b
-    iget-object v0, p0, Lebx/OpdsFind$3;->val$a:Landroid/app/Activity;
-
-    iget-object v1, p0, Lebx/OpdsFind$3;->val$line:Ljava/lang/String;
-
-    const/high16 v2, 0x41500000    # 13.0f
-
-    const v3, -0x6f6e56
-
-    invoke-static {v0, v1, v2, v3}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
+    .line 154
+    invoke-virtual {p0}, Lebx/OpdsFind$3;->call()Ljava/util/List;
 
     move-result-object v0
 
-    .line 103
-    iget-object v1, p0, Lebx/OpdsFind$3;->val$results:Landroid/widget/LinearLayout;
+    return-object v0
+.end method
 
-    iget-object v2, p0, Lebx/OpdsFind$3;->val$a:Landroid/app/Activity;
+.method public call()Ljava/util/List;
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lebx/Opds$Entry;",
+            ">;"
+        }
+    .end annotation
 
-    const/4 v7, 0x0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
 
-    const/16 v8, 0x8
+    .line 157
+    iget-object v0, p0, Lebx/OpdsFind$3;->val$app:Landroid/content/Context;
 
-    const/4 v3, -0x1
+    iget-object v1, p0, Lebx/OpdsFind$3;->val$cat:Lebx/Opds$Catalog;
 
-    const/4 v4, -0x2
+    iget-object v2, p0, Lebx/OpdsFind$3;->val$query:Ljava/lang/String;
 
-    const/4 v5, 0x4
+    new-instance v3, Lebx/OpdsFind$3$1;
 
-    const/4 v6, 0x0
+    invoke-direct {v3, p0}, Lebx/OpdsFind$3$1;-><init>(Lebx/OpdsFind$3;)V
 
-    invoke-static/range {v2 .. v8}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v0, v1, v2, v3}, Lebx/OpdsSearch;->search(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;)Ljava/util/List;
 
-    move-result-object v2
+    move-result-object v0
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    :try_end_2a
-    .catchall {:try_start_0 .. :try_end_2a} :catchall_2b
-
-    .line 106
-    goto :goto_33
-
-    .line 104
-    :catchall_2b
-    move-exception v0
-
-    .line 105
-    const-string v1, "Ebx"
-
-    const-string v2, "opds find err line"
-
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 107
-    :goto_33
-    return-void
+    return-object v0
 .end method

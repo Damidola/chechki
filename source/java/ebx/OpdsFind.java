@@ -31,10 +31,33 @@ public final class OpdsFind {
     private OpdsFind() {
     }
 
+    // v9: coordination between the built-in sources (Free) and the OPDS catalogs of one Find.
+    private static int curGen;
+    private static int pending;
+    private static boolean freeDone;
+    private static boolean freeEmpty;
+    private static String freeMsg = "";
+    private static int shown;
+    private static Activity curA;
+    private static TextView curState;
+    private static LinearLayout curResults;
+    private static final HashSet<String> SHOWN = new HashSet<String>();
+
     /** Hooked from LinksScreen.find (only for non-link queries). */
     public static void start(final Activity a, final LinearLayout results, final TextView state, final String query) {
+        final int gen = GEN.incrementAndGet();
         try {
-            final int gen = GEN.incrementAndGet();
+            synchronized (OpdsFind.class) {
+                curGen = gen;
+                pending = 0;
+                freeDone = false;
+                freeEmpty = false;
+                shown = 0;
+                SHOWN.clear();
+                curA = a;
+                curState = state;
+                curResults = results;
+            }
             if (query == null || query.trim().isEmpty()) return;
             if (Net.off()) return;
             final Context app = a.getApplicationContext();
@@ -42,17 +65,38 @@ public final class OpdsFind {
             for (Opds.Catalog c : Opds.list(app)) {
                 if (Sources.catalog(app, c.id)) cats.add(c);
             }
-            if (cats.isEmpty()) return;
+            synchronized (OpdsFind.class) {
+                pending = cats.size();
+            }
             for (final Opds.Catalog cat : cats) {
                 POOL.execute(new Runnable() {
                     @Override
                     public void run() {
-                        one(a, app, results, state, cat, query.trim(), gen);
+                        one(a, app, results, cat, query.trim(), gen);
                     }
                 });
             }
         } catch (Throwable th) {
             Log.w("Ebx", "opds find start", th);
+            synchronized (OpdsFind.class) {
+                pending = 0;
+            }
+        }
+    }
+
+    /** Hooked at the end of LinksScreen's handler for the built-in sources' answer. */
+    public static void freeDone(Activity a) {
+        try {
+            synchronized (OpdsFind.class) {
+                if (curState == null) return;
+                freeDone = true;
+                CharSequence t = curState.getText();
+                freeMsg = t == null ? "" : t.toString();
+                freeEmpty = curState.getVisibility() == View.VISIBLE && !freeMsg.endsWith("\u2026");
+            }
+            updateState(a);
+        } catch (Throwable th) {
+            Log.w("Ebx", "opds find free done", th);
         }
     }
 
@@ -60,69 +104,136 @@ public final class OpdsFind {
         return gen == GEN.get() && !a.isFinishing() && !a.isDestroyed();
     }
 
-    private static void one(final Activity a, final Context app, final LinearLayout results, final TextView state,
+    /** UI thread: "Searching…" while catalogs are still working; afterwards the built-in message if nothing was found. */
+    private static void updateState(final Activity a) {
+        Screen.MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final TextView state;
+                    final boolean fd, fe, busy;
+                    final int sh;
+                    final String fm;
+                    synchronized (OpdsFind.class) {
+                        if (curGen != GEN.get() || curState == null) return;
+                        state = curState;
+                        fd = freeDone;
+                        fe = freeEmpty;
+                        fm = freeMsg;
+                        sh = shown;
+                        busy = pending > 0;
+                    }
+                    if (busy) {
+                        if (fd && fe) {
+                            state.setText(L.t(a, "Шукаю в каталогах…", "Ищу в каталогах…", "Searching catalogs…"));
+                            state.setVisibility(View.VISIBLE);
+                        }
+                        return;
+                    }
+                    if (!fd) return;
+                    if (sh > 0) {
+                        if (fe) state.setVisibility(View.GONE);
+                    } else if (fe) {
+                        state.setText(fm);
+                        state.setVisibility(View.VISIBLE);
+                    }
+                } catch (Throwable th) {
+                    Log.w("Ebx", "opds find state", th);
+                }
+            }
+        });
+    }
+
+    private static void one(final Activity a, final Context app, final LinearLayout results,
                             final Opds.Catalog cat, final String query, final int gen) {
         Future<List<Opds.Entry>> f = null;
-        List<Opds.Entry> found;
-        String why = "";
+        List<Opds.Entry> found = null;
+        String why = null;
+        final int[] streamed = new int[1];
         try {
             f = POOL.submit(new Callable<List<Opds.Entry>>() {
                 @Override
                 public List<Opds.Entry> call() throws Exception {
-                    try {
-                        return OpdsSearch.search(app, cat, query);
-                    } catch (OpdsSearch.NoSearch ns) {
-                        return null;
-                    } catch (Throwable t7) {
-                        // Fall back to the v6 single-template search.
-                        Log.w("Ebx", "opds find v7 " + cat.name, t7);
-                        try {
-                            return search(app, cat, query);
-                        } catch (Throwable e6) {
-                            if (t7 instanceof Exception) throw (Exception) t7;
-                            throw new Exception(t7);
+                    return OpdsSearch.search(app, cat, query, new OpdsSearch.Sink() {
+                        @Override
+                        public void onBooks(List<Opds.Entry> books) {
+                            synchronized (streamed) {
+                                streamed[0] += books.size();
+                            }
+                            showBooks(a, results, cat, books, gen);
                         }
-                    }
+                    });
                 }
             });
-            found = f.get(28, TimeUnit.SECONDS);
+            found = f.get(60, TimeUnit.SECONDS);
         } catch (Throwable th) {
             if (f != null) f.cancel(true);
             Log.w("Ebx", "opds find " + cat.name, th);
-            try {
-                why = OpdsSearch.reason(a, th);
-            } catch (Throwable ignored) {
-            }
-            final String line = cat.name + L.t(a, ": недоступний", ": недоступен", ": unavailable") + (why.isEmpty() ? "" : " (" + why + ")");
-            Screen.MAIN.post(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        if (!current(a, gen)) return;
-                        TextView t = Ui.label(a, line, 13.0f, -7302742);
-                        results.addView(t, Ui.lp(a, -1, -2, 4, 0, 0, 8));
-                    } catch (Throwable e) {
-                        Log.w("Ebx", "opds find err line", e);
-                    }
+            Throwable t = th;
+            if (t instanceof java.util.concurrent.ExecutionException && t.getCause() != null) t = t.getCause();
+            if (t instanceof OpdsSearch.NoSearch) {
+                why = L.t(a, "немає пошуку", "нет поиска", "no search");
+            } else {
+                try {
+                    why = OpdsSearch.reason(a, t);
+                } catch (Throwable ignored) {
+                    why = t.getClass().getSimpleName();
                 }
-            });
-            return;
+            }
         }
-        if (found == null) return; // no search support: silent
-        final List<Opds.Entry> list = found;
+        int n;
+        synchronized (streamed) {
+            n = streamed[0];
+        }
+        if (found != null && n == 0 && !found.isEmpty()) {
+            showBooks(a, results, cat, found, gen);
+            n = found.size();
+        }
+        final String line;
+        if (why != null && n == 0) {
+            line = cat.name + L.t(a, ": помилка", ": ошибка", ": error") + (why.isEmpty() ? "" : " (" + why + ")");
+        } else {
+            line = cat.name + L.t(a, ": знайдено ", ": найдено ", ": found ") + n
+                    + (why != null && !why.isEmpty() ? L.t(a, " (не все: ", " (не всё: ", " (partial: ") + why + ")" : "");
+        }
         Screen.MAIN.post(new Runnable() {
             @Override
             public void run() {
                 try {
                     if (!current(a, gen)) return;
-                    for (final Opds.Entry e : list) {
+                    TextView t = Ui.label(a, line, 13.0f, -7302742);
+                    results.addView(t, Ui.lp(a, -1, -2, 4, 0, 0, 8));
+                } catch (Throwable e) {
+                    Log.w("Ebx", "opds find status line", e);
+                }
+            }
+        });
+        synchronized (OpdsFind.class) {
+            if (gen == curGen && pending > 0) pending--;
+        }
+        updateState(a);
+    }
+
+    private static void showBooks(final Activity a, final LinearLayout results, final Opds.Catalog cat,
+                                  final List<Opds.Entry> books, final int gen) {
+        Screen.MAIN.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (!current(a, gen)) return;
+                    int added = 0;
+                    for (final Opds.Entry e : books) {
+                        String k = cat.id + "\u0000" + (e.title + "\u0000" + e.author).trim().toLowerCase(Locale.ROOT);
+                        synchronized (OpdsFind.class) {
+                            if (!SHOWN.add(k)) continue;
+                        }
                         results.addView(card(a, cat, e), Ui.lp(a, -1, -2, 0, 0, 0, 10));
+                        added++;
                     }
-                    if (!list.isEmpty() && state != null && state.getVisibility() == View.VISIBLE) {
-                        CharSequence s = state.getText();
-                        String txt = s == null ? "" : s.toString();
-                        if (!txt.endsWith("\u2026")) state.setVisibility(View.GONE);
+                    synchronized (OpdsFind.class) {
+                        shown += added;
                     }
+                    updateState(a);
                 } catch (Throwable e) {
                     Log.w("Ebx", "opds find show", e);
                 }

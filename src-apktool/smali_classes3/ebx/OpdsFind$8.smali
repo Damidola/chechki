@@ -3,12 +3,12 @@
 .source "OpdsFind.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsFind;->download(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;Lebx/Opds$Link;Landroid/widget/TextView;)V
+    value = Lebx/OpdsFind;->pick(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;Landroid/widget/TextView;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -20,38 +20,30 @@
 # instance fields
 .field final synthetic val$a:Landroid/app/Activity;
 
-.field final synthetic val$app:Landroid/content/Context;
-
 .field final synthetic val$button:Landroid/widget/TextView;
 
 .field final synthetic val$cat:Lebx/Opds$Catalog;
 
 .field final synthetic val$e:Lebx/Opds$Entry;
 
-.field final synthetic val$link:Lebx/Opds$Link;
-
 
 # direct methods
-.method constructor <init>(Landroid/content/Context;Lebx/Opds$Catalog;Lebx/Opds$Entry;Lebx/Opds$Link;Landroid/widget/TextView;Landroid/app/Activity;)V
-    .registers 7
+.method constructor <init>(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;Landroid/widget/TextView;)V
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 276
-    iput-object p1, p0, Lebx/OpdsFind$8;->val$app:Landroid/content/Context;
+    .line 371
+    iput-object p1, p0, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lebx/OpdsFind$8;->val$cat:Lebx/Opds$Catalog;
 
     iput-object p3, p0, Lebx/OpdsFind$8;->val$e:Lebx/Opds$Entry;
 
-    iput-object p4, p0, Lebx/OpdsFind$8;->val$link:Lebx/Opds$Link;
-
-    iput-object p5, p0, Lebx/OpdsFind$8;->val$button:Landroid/widget/TextView;
-
-    iput-object p6, p0, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
+    iput-object p4, p0, Lebx/OpdsFind$8;->val$button:Landroid/widget/TextView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -60,58 +52,48 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 5
+.method public onClick(Landroid/content/DialogInterface;I)V
+    .registers 6
 
-    .line 280
+    .line 375
     :try_start_0
-    iget-object v0, p0, Lebx/OpdsFind$8;->val$app:Landroid/content/Context;
+    iget-object p1, p0, Lebx/OpdsFind$8;->val$a:Landroid/app/Activity;
 
-    iget-object v1, p0, Lebx/OpdsFind$8;->val$cat:Lebx/Opds$Catalog;
+    iget-object v0, p0, Lebx/OpdsFind$8;->val$cat:Lebx/Opds$Catalog;
+
+    iget-object v1, p0, Lebx/OpdsFind$8;->val$e:Lebx/Opds$Entry;
 
     iget-object v2, p0, Lebx/OpdsFind$8;->val$e:Lebx/Opds$Entry;
 
-    iget-object v3, p0, Lebx/OpdsFind$8;->val$link:Lebx/Opds$Link;
+    iget-object v2, v2, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
-    invoke-static {v0, v1, v2, v3}, Lebx/Opds;->downloadBook(Landroid/content/Context;Lebx/Opds$Catalog;Lebx/Opds$Entry;Lebx/Opds$Link;)Ljava/io/File;
+    invoke-interface {v2, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object p2
 
-    .line 281
-    sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
+    check-cast p2, Lebx/Opds$Link;
 
-    new-instance v2, Lebx/OpdsFind$8$1;
+    iget-object v2, p0, Lebx/OpdsFind$8;->val$button:Landroid/widget/TextView;
 
-    invoke-direct {v2, p0, v0}, Lebx/OpdsFind$8$1;-><init>(Lebx/OpdsFind$8;Ljava/io/File;)V
+    invoke-static {p1, v0, v1, p2, v2}, Lebx/OpdsFind;->-$$Nest$smdownload(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;Lebx/Opds$Link;Landroid/widget/TextView;)V
+    :try_end_15
+    .catchall {:try_start_0 .. :try_end_15} :catchall_16
 
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-    :try_end_16
-    .catchall {:try_start_0 .. :try_end_16} :catchall_17
+    .line 378
+    goto :goto_1e
 
-    .line 310
-    goto :goto_29
+    .line 376
+    :catchall_16
+    move-exception p1
 
-    .line 296
-    :catchall_17
-    move-exception v0
+    .line 377
+    const-string p2, "Ebx"
 
-    .line 297
-    const-string v1, "Ebx"
+    const-string v0, "opds find pick"
 
-    const-string v2, "opds find download"
+    invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    .line 298
-    sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
-
-    new-instance v2, Lebx/OpdsFind$8$2;
-
-    invoke-direct {v2, p0, v0}, Lebx/OpdsFind$8$2;-><init>(Lebx/OpdsFind$8;Ljava/lang/Throwable;)V
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
-
-    .line 311
-    :goto_29
+    .line 379
+    :goto_1e
     return-void
 .end method

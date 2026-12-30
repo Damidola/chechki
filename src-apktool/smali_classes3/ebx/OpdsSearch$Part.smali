@@ -44,11 +44,3 @@
 
     return-void
 .end method
-
-.method synthetic constructor <init>(Lebx/OpdsSearch-IA;)V
-    .registers 2
-
-    invoke-direct {p0}, Lebx/OpdsSearch$Part;-><init>()V
-
-    return-void
-.end method

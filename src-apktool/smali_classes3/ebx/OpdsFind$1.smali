@@ -30,32 +30,28 @@
 
 .field final synthetic val$results:Landroid/widget/LinearLayout;
 
-.field final synthetic val$state:Landroid/widget/TextView;
-
 
 # direct methods
-.method constructor <init>(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/widget/TextView;Lebx/Opds$Catalog;Ljava/lang/String;I)V
-    .registers 8
+.method constructor <init>(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Lebx/Opds$Catalog;Ljava/lang/String;I)V
+    .registers 7
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 47
+    .line 72
     iput-object p1, p0, Lebx/OpdsFind$1;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lebx/OpdsFind$1;->val$app:Landroid/content/Context;
 
     iput-object p3, p0, Lebx/OpdsFind$1;->val$results:Landroid/widget/LinearLayout;
 
-    iput-object p4, p0, Lebx/OpdsFind$1;->val$state:Landroid/widget/TextView;
+    iput-object p4, p0, Lebx/OpdsFind$1;->val$cat:Lebx/Opds$Catalog;
 
-    iput-object p5, p0, Lebx/OpdsFind$1;->val$cat:Lebx/Opds$Catalog;
+    iput-object p5, p0, Lebx/OpdsFind$1;->val$query:Ljava/lang/String;
 
-    iput-object p6, p0, Lebx/OpdsFind$1;->val$query:Ljava/lang/String;
-
-    iput p7, p0, Lebx/OpdsFind$1;->val$gen:I
+    iput p6, p0, Lebx/OpdsFind$1;->val$gen:I
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -65,29 +61,27 @@
 
 # virtual methods
 .method public run()V
-    .registers 8
+    .registers 7
 
-    .line 50
+    .line 75
     iget-object v0, p0, Lebx/OpdsFind$1;->val$a:Landroid/app/Activity;
 
     iget-object v1, p0, Lebx/OpdsFind$1;->val$app:Landroid/content/Context;
 
     iget-object v2, p0, Lebx/OpdsFind$1;->val$results:Landroid/widget/LinearLayout;
 
-    iget-object v3, p0, Lebx/OpdsFind$1;->val$state:Landroid/widget/TextView;
+    iget-object v3, p0, Lebx/OpdsFind$1;->val$cat:Lebx/Opds$Catalog;
 
-    iget-object v4, p0, Lebx/OpdsFind$1;->val$cat:Lebx/Opds$Catalog;
+    iget-object v4, p0, Lebx/OpdsFind$1;->val$query:Ljava/lang/String;
 
-    iget-object v5, p0, Lebx/OpdsFind$1;->val$query:Ljava/lang/String;
+    invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
-    invoke-virtual {v5}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v4
 
-    move-result-object v5
+    iget v5, p0, Lebx/OpdsFind$1;->val$gen:I
 
-    iget v6, p0, Lebx/OpdsFind$1;->val$gen:I
+    invoke-static/range {v0 .. v5}, Lebx/OpdsFind;->-$$Nest$smone(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Lebx/Opds$Catalog;Ljava/lang/String;I)V
 
-    invoke-static/range {v0 .. v6}, Lebx/OpdsFind;->-$$Nest$smone(Landroid/app/Activity;Landroid/content/Context;Landroid/widget/LinearLayout;Landroid/widget/TextView;Lebx/Opds$Catalog;Ljava/lang/String;I)V
-
-    .line 51
+    .line 76
     return-void
 .end method

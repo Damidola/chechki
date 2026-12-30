@@ -204,7 +204,7 @@ public final class Opds {
             HttpURLConnection conn = (HttpURLConnection) new URL(cur).openConnection();
             conn.setInstanceFollowRedirects(false);
             conn.setConnectTimeout(15000);
-            conn.setReadTimeout(20000);
+            conn.setReadTimeout(30000);
             conn.setRequestProperty("User-Agent", UA);
             if (accept != null) {
                 conn.setRequestProperty("Accept", accept);

@@ -1,4 +1,4 @@
-.class Lebx/OpdsSearch$3$1;
+.class Lebx/OpdsSearch$7$1;
 .super Ljava/lang/Object;
 .source "OpdsSearch.java"
 
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch$3;->run()V
+    value = Lebx/OpdsSearch$7;->run()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,35 +18,24 @@
 
 
 # instance fields
-.field final synthetic this$0:Lebx/OpdsSearch$3;
+.field final synthetic this$0:Lebx/OpdsSearch$7;
 
 .field final synthetic val$msg:Ljava/lang/String;
 
 
 # direct methods
-.method constructor <init>(Lebx/OpdsSearch$3;Ljava/lang/String;)V
+.method constructor <init>(Lebx/OpdsSearch$7;Ljava/lang/String;)V
     .registers 3
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x8010,
-            0x1010
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 695
-    iput-object p1, p0, Lebx/OpdsSearch$3$1;->this$0:Lebx/OpdsSearch$3;
+    .line 1024
+    iput-object p1, p0, Lebx/OpdsSearch$7$1;->this$0:Lebx/OpdsSearch$7;
 
-    iput-object p2, p0, Lebx/OpdsSearch$3$1;->val$msg:Ljava/lang/String;
+    iput-object p2, p0, Lebx/OpdsSearch$7$1;->val$msg:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,11 +47,11 @@
 .method public run()V
     .registers 4
 
-    .line 699
+    .line 1028
     :try_start_0
-    iget-object v0, p0, Lebx/OpdsSearch$3$1;->this$0:Lebx/OpdsSearch$3;
+    iget-object v0, p0, Lebx/OpdsSearch$7$1;->this$0:Lebx/OpdsSearch$7;
 
-    iget-object v0, v0, Lebx/OpdsSearch$3;->val$a:Landroid/app/Activity;
+    iget-object v0, v0, Lebx/OpdsSearch$7;->val$a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
 
@@ -70,9 +59,9 @@
 
     if-nez v0, :cond_1f
 
-    iget-object v0, p0, Lebx/OpdsSearch$3$1;->this$0:Lebx/OpdsSearch$3;
+    iget-object v0, p0, Lebx/OpdsSearch$7$1;->this$0:Lebx/OpdsSearch$7;
 
-    iget-object v0, v0, Lebx/OpdsSearch$3;->val$a:Landroid/app/Activity;
+    iget-object v0, v0, Lebx/OpdsSearch$7;->val$a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
 
@@ -82,38 +71,38 @@
 
     goto :goto_1f
 
-    .line 700
+    .line 1029
     :cond_15
-    iget-object v0, p0, Lebx/OpdsSearch$3$1;->this$0:Lebx/OpdsSearch$3;
+    iget-object v0, p0, Lebx/OpdsSearch$7$1;->this$0:Lebx/OpdsSearch$7;
 
-    iget-object v0, v0, Lebx/OpdsSearch$3;->val$wait:Landroid/app/AlertDialog;
+    iget-object v0, v0, Lebx/OpdsSearch$7;->val$wait:Landroid/app/AlertDialog;
 
-    iget-object v1, p0, Lebx/OpdsSearch$3$1;->val$msg:Ljava/lang/String;
+    iget-object v1, p0, Lebx/OpdsSearch$7$1;->val$msg:Ljava/lang/String;
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog;->setMessage(Ljava/lang/CharSequence;)V
     :try_end_1e
     .catchall {:try_start_0 .. :try_end_1e} :catchall_20
 
-    .line 703
+    .line 1032
     goto :goto_28
 
-    .line 699
+    .line 1028
     :cond_1f
     :goto_1f
     return-void
 
-    .line 701
+    .line 1030
     :catchall_20
     move-exception v0
 
-    .line 702
+    .line 1031
     const-string v1, "Ebx"
 
     const-string v2, "opds check show"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 704
+    .line 1033
     :goto_28
     return-void
 .end method

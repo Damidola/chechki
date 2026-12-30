@@ -2260,7 +2260,7 @@
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
     .line 207
-    const/16 v3, 0x4e20
+    const/16 v3, 0x7530
 
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 

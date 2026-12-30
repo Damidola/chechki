@@ -3,12 +3,12 @@
 .source "OpdsSearch.java"
 
 # interfaces
-.implements Ljava/util/Comparator;
+.implements Ljava/util/concurrent/Callable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->collect(Lebx/Opds$Catalog;Lebx/Opds$Feed;II)Ljava/util/List;
+    value = Lebx/OpdsSearch;->search(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;)Ljava/util/List;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -19,18 +19,65 @@
 .annotation system Ldalvik/annotation/Signature;
     value = {
         "Ljava/lang/Object;",
-        "Ljava/util/Comparator<",
-        "Lebx/Opds$Entry;",
+        "Ljava/util/concurrent/Callable<",
+        "Ljava/lang/Object;",
         ">;"
     }
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$authorTmpls:Ljava/util/ArrayList;
 
-    .line 474
+.field final synthetic val$bookTmpls:Ljava/util/ArrayList;
+
+.field final synthetic val$cat:Lebx/Opds$Catalog;
+
+.field final synthetic val$deadline:J
+
+.field final synthetic val$firstError:[Ljava/lang/Exception;
+
+.field final synthetic val$ok:[I
+
+.field final synthetic val$out:Ljava/util/ArrayList;
+
+.field final synthetic val$query:Ljava/lang/String;
+
+.field final synthetic val$seen:Ljava/util/HashSet;
+
+.field final synthetic val$sink:Lebx/OpdsSearch$Sink;
+
+
+# direct methods
+.method constructor <init>(Lebx/Opds$Catalog;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/lang/String;Ljava/util/ArrayList;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J[I[Ljava/lang/Exception;)V
+    .registers 12
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 388
+    iput-object p1, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
+
+    iput-object p2, p0, Lebx/OpdsSearch$2;->val$bookTmpls:Ljava/util/ArrayList;
+
+    iput-object p3, p0, Lebx/OpdsSearch$2;->val$authorTmpls:Ljava/util/ArrayList;
+
+    iput-object p4, p0, Lebx/OpdsSearch$2;->val$query:Ljava/lang/String;
+
+    iput-object p5, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
+
+    iput-object p6, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
+
+    iput-object p7, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
+
+    iput-wide p8, p0, Lebx/OpdsSearch$2;->val$deadline:J
+
+    iput-object p10, p0, Lebx/OpdsSearch$2;->val$ok:[I
+
+    iput-object p11, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -38,115 +85,143 @@
 
 
 # virtual methods
-.method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
-    .registers 8
+.method public call()Ljava/lang/Object;
+    .registers 12
 
-    .line 477
-    iget-object v0, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
+    .line 391
+    const/4 v1, 0x0
 
-    iget-object p1, p1, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
+    :try_start_1
+    iget-object v2, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    iget-object v3, p0, Lebx/OpdsSearch$2;->val$bookTmpls:Ljava/util/ArrayList;
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    iget-object v4, p0, Lebx/OpdsSearch$2;->val$authorTmpls:Ljava/util/ArrayList;
 
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v5, p0, Lebx/OpdsSearch$2;->val$query:Ljava/lang/String;
 
-    move-result-object v0
+    iget-object v6, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
 
-    const-string v1, " "
+    iget-object v7, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    iget-object v8, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
 
-    move-result-object v0
+    iget-wide v9, p0, Lebx/OpdsSearch$2;->val$deadline:J
 
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static/range {v2 .. v10}, Lebx/OpdsSearch;->-$$Nest$smauthorBooksAll(Lebx/Opds$Catalog;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
 
-    move-result-object p1
+    .line 392
+    iget-object v2, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    monitor-enter v2
+    :try_end_17
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_17} :catch_3c
+    .catchall {:try_start_1 .. :try_end_17} :catchall_24
 
-    move-result-object p1
+    :try_start_17
+    iget-object v0, p0, Lebx/OpdsSearch$2;->val$ok:[I
 
-    invoke-static {p1}, Lebx/OpdsSearch;->classify(Ljava/lang/String;)I
+    aget v3, v0, v1
 
-    move-result p1
+    add-int/lit8 v3, v3, 0x1
 
+    aput v3, v0, v1
+
+    monitor-exit v2
+
+    goto :goto_4b
+
+    :catchall_21
+    move-exception v0
+
+    monitor-exit v2
+    :try_end_23
+    .catchall {:try_start_17 .. :try_end_23} :catchall_21
+
+    :try_start_23
+    throw v0
+    :try_end_24
+    .catch Ljava/lang/Exception; {:try_start_23 .. :try_end_24} :catch_3c
+    .catchall {:try_start_23 .. :try_end_24} :catchall_24
+
+    .line 395
+    :catchall_24
+    move-exception v0
+
+    .line 396
+    iget-object v2, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
+
+    monitor-enter v2
+
+    :try_start_28
+    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+
+    aget-object v3, v3, v1
+
+    if-nez v3, :cond_37
+
+    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+
+    new-instance v4, Ljava/lang/Exception;
+
+    invoke-direct {v4, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
+
+    aput-object v4, v3, v1
+
+    :cond_37
+    monitor-exit v2
+
+    goto :goto_4c
+
+    :catchall_39
+    move-exception v0
+
+    monitor-exit v2
+    :try_end_3b
+    .catchall {:try_start_28 .. :try_end_3b} :catchall_39
+
+    throw v0
+
+    .line 393
+    :catch_3c
+    move-exception v0
+
+    .line 394
+    iget-object v2, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
+
+    monitor-enter v2
+
+    :try_start_40
+    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+
+    aget-object v3, v3, v1
+
+    if-nez v3, :cond_4a
+
+    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+
+    aput-object v0, v3, v1
+
+    :cond_4a
+    monitor-exit v2
+
+    .line 397
+    :goto_4b
+    nop
+
+    .line 398
+    :goto_4c
     const/4 v0, 0x0
 
-    const/4 v2, 0x1
+    return-object v0
 
-    if-ne p1, v2, :cond_25
+    .line 394
+    :catchall_4e
+    move-exception v0
 
-    move p1, v2
+    monitor-exit v2
+    :try_end_50
+    .catchall {:try_start_40 .. :try_end_50} :catchall_4e
 
-    goto :goto_26
-
-    :cond_25
-    move p1, v0
-
-    .line 478
-    :goto_26
-    iget-object v3, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
-
-    iget-object p2, p2, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
-
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v3
-
-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v1
-
-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p2
-
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-static {p2}, Lebx/OpdsSearch;->classify(Ljava/lang/String;)I
-
-    move-result p2
-
-    if-ne p2, v2, :cond_46
-
-    move v0, v2
-
-    .line 479
-    :cond_46
-    sub-int/2addr p1, v0
-
-    return p1
-.end method
-
-.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .registers 3
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x1000,
-            0x1000
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
-
-    .line 474
-    check-cast p1, Lebx/Opds$Entry;
-
-    check-cast p2, Lebx/Opds$Entry;
-
-    invoke-virtual {p0, p1, p2}, Lebx/OpdsSearch$2;->compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
-
-    move-result p1
-
-    return p1
+    throw v0
 .end method

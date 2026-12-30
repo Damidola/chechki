@@ -3,12 +3,12 @@
 .source "OpdsFind.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnClickListener;
+.implements Landroid/view/View$OnLongClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsFind;->pick(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;Landroid/widget/TextView;)V
+    value = Lebx/OpdsFind;->card(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;)Landroid/view/View;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 260
+    .line 347
     iput-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
     iput-object p2, p0, Lebx/OpdsFind$7;->val$cat:Lebx/Opds$Catalog;
@@ -52,10 +52,10 @@
 
 
 # virtual methods
-.method public onClick(Landroid/content/DialogInterface;I)V
-    .registers 6
+.method public onLongClick(Landroid/view/View;)Z
+    .registers 5
 
-    .line 264
+    .line 351
     :try_start_0
     iget-object p1, p0, Lebx/OpdsFind$7;->val$a:Landroid/app/Activity;
 
@@ -63,37 +63,29 @@
 
     iget-object v1, p0, Lebx/OpdsFind$7;->val$e:Lebx/Opds$Entry;
 
-    iget-object v2, p0, Lebx/OpdsFind$7;->val$e:Lebx/Opds$Entry;
-
-    iget-object v2, v2, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
-
-    invoke-interface {v2, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object p2
-
-    check-cast p2, Lebx/Opds$Link;
-
     iget-object v2, p0, Lebx/OpdsFind$7;->val$button:Landroid/widget/TextView;
 
-    invoke-static {p1, v0, v1, p2, v2}, Lebx/OpdsFind;->-$$Nest$smdownload(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;Lebx/Opds$Link;Landroid/widget/TextView;)V
-    :try_end_15
-    .catchall {:try_start_0 .. :try_end_15} :catchall_16
+    invoke-static {p1, v0, v1, v2}, Lebx/OpdsFind;->-$$Nest$smpick(Landroid/app/Activity;Lebx/Opds$Catalog;Lebx/Opds$Entry;Landroid/widget/TextView;)V
+    :try_end_b
+    .catchall {:try_start_0 .. :try_end_b} :catchall_c
 
-    .line 267
-    goto :goto_1e
+    .line 354
+    goto :goto_14
 
-    .line 265
-    :catchall_16
+    .line 352
+    :catchall_c
     move-exception p1
 
-    .line 266
-    const-string p2, "Ebx"
+    .line 353
+    const-string v0, "Ebx"
 
-    const-string v0, "opds find pick"
+    const-string v1, "opds find long"
 
-    invoke-static {p2, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+    invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 268
-    :goto_1e
-    return-void
+    .line 355
+    :goto_14
+    const/4 p1, 0x1
+
+    return p1
 .end method
