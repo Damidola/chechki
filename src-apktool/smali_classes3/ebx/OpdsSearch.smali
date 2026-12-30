@@ -120,6 +120,14 @@
     return p0
 .end method
 
+.method static bridge synthetic -$$Nest$smrelatedAuthorBooks(Lebx/Opds$Catalog;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
+    .registers 9
+
+    invoke-static/range {p0 .. p8}, Lebx/OpdsSearch;->relatedAuthorBooks(Lebx/Opds$Catalog;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
+
+    return-void
+.end method
+
 .method static bridge synthetic -$$Nest$smsubScore(Lebx/Opds$Entry;)I
     .registers 1
 
@@ -178,28 +186,28 @@
 
     sput-object v0, Lebx/OpdsSearch;->PARAM:Ljava/util/regex/Pattern;
 
-    .line 1065
+    .line 1083
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lebx/OpdsSearch;->NEXT:Ljava/util/HashMap;
 
-    .line 1066
+    .line 1084
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
 
     sput-object v0, Lebx/OpdsSearch;->NEXTQ:Ljava/util/HashMap;
 
-    .line 1067
+    .line 1085
     new-instance v0, Ljava/lang/ThreadLocal;
 
     invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
 
     sput-object v0, Lebx/OpdsSearch;->CUR_TQ:Ljava/lang/ThreadLocal;
 
-    .line 1068
+    .line 1086
     new-instance v0, Ljava/util/LinkedHashMap;
 
     invoke-direct {v0}, Ljava/util/LinkedHashMap;-><init>()V
@@ -234,7 +242,7 @@
         }
     .end annotation
 
-    .line 962
+    .line 980
     iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v1, p2, Lebx/Opds$Entry;->author:Ljava/lang/String;
@@ -271,7 +279,7 @@
 
     move-result-object v0
 
-    .line 963
+    .line 981
     iget-object v1, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -284,7 +292,7 @@
 
     move-result-object v1
 
-    .line 964
+    .line 982
     invoke-virtual {p1, v0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
     move-result v3
@@ -307,11 +315,11 @@
 
     goto :goto_70
 
-    .line 965
+    .line 983
     :cond_46
     invoke-virtual {p1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    .line 966
+    .line 984
     iget-object v0, p2, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
@@ -346,7 +354,7 @@
 
     invoke-virtual {p1, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
-    .line 967
+    .line 985
     invoke-interface {p0, p2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
     :cond_70
@@ -629,7 +637,7 @@
         }
     .end annotation
 
-    .line 888
+    .line 906
     :try_start_0
     iget-object v0, p1, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -637,7 +645,7 @@
 
     move-result-object v0
 
-    .line 889
+    .line 907
     iget-object p1, p1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     invoke-static {p0, v0, p1}, Lebx/OpdsSearch;->authorBooksFrom(Lebx/Opds$Catalog;Lebx/Opds$Feed;Ljava/lang/String;)Ljava/util/List;
@@ -651,14 +659,14 @@
     :catchall_d
     move-exception p0
 
-    .line 891
+    .line 909
     const-string p1, "Ebx"
 
     const-string v0, "opds search author"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 892
+    .line 910
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
@@ -684,19 +692,19 @@
 
     move-object/from16 v2, p1
 
-    .line 675
+    .line 693
     const-string v3, "Ebx"
 
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 676
+    .line 694
     new-instance v5, Ljava/util/HashSet;
 
     invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
 
-    .line 678
+    .line 696
     :try_start_10
     iget-object v0, v2, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -704,7 +712,7 @@
 
     move-result-object v0
 
-    .line 679
+    .line 697
     iget-object v6, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -725,7 +733,7 @@
 
     check-cast v7, Lebx/Opds$Entry;
 
-    .line 680
+    .line 698
     iget-object v8, v7, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v8}, Ljava/util/List;->isEmpty()Z
@@ -742,7 +750,7 @@
 
     goto :goto_1c
 
-    .line 681
+    .line 699
     :cond_37
     iget-object v8, v7, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
@@ -766,7 +774,7 @@
 
     goto :goto_1c
 
-    .line 682
+    .line 700
     :cond_4c
     iget-object v8, v7, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -780,13 +788,13 @@
 
     iput-object v8, v7, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 683
+    .line 701
     :cond_58
     invoke-static {v4, v5, v7}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
     goto :goto_1c
 
-    .line 685
+    .line 703
     :cond_5c
     invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -796,13 +804,13 @@
 
     goto/16 :goto_228
 
-    .line 686
+    .line 704
     :cond_64
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 687
+    .line 705
     iget-object v0, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -823,7 +831,7 @@
 
     check-cast v7, Lebx/Opds$Entry;
 
-    .line 688
+    .line 706
     iget-object v8, v7, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
     invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
@@ -844,7 +852,7 @@
 
     goto :goto_6f
 
-    .line 689
+    .line 707
     :cond_8f
     iget-object v8, v7, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -864,15 +872,15 @@
 
     goto :goto_6f
 
-    .line 691
+    .line 709
     :cond_a1
-    new-instance v0, Lebx/OpdsSearch$4;
+    new-instance v0, Lebx/OpdsSearch$5;
 
-    invoke-direct {v0}, Lebx/OpdsSearch$4;-><init>()V
+    invoke-direct {v0}, Lebx/OpdsSearch$5;-><init>()V
 
     invoke-static {v6, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 696
+    .line 714
     invoke-virtual {v6}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -892,7 +900,7 @@
 
     check-cast v7, Lebx/Opds$Entry;
 
-    .line 697
+    .line 715
     iget-object v9, v7, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v10, v7, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -925,7 +933,7 @@
 
     move-result-object v9
 
-    .line 698
+    .line 716
     const-string v10, "\u043f\u043e \u0434\u0430\u0442\u0435"
 
     invoke-virtual {v9, v10}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -955,7 +963,7 @@
 
     invoke-virtual {v6, v8, v7}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
 
-    .line 700
+    .line 718
     :cond_f9
     invoke-virtual {v6}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -976,7 +984,7 @@
 
     check-cast v7, Lebx/Opds$Entry;
 
-    .line 701
+    .line 719
     invoke-static {v7}, Lebx/OpdsSearch;->subScore(Lebx/Opds$Entry;)I
 
     move-result v9
@@ -1008,7 +1016,7 @@
     :cond_123
     add-int/lit8 v10, v0, 0x1
 
-    .line 704
+    .line 722
     :try_start_125
     iget-object v0, v7, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -1016,12 +1024,12 @@
 
     move-result-object v0
 
-    .line 705
+    .line 723
     new-instance v7, Ljava/util/ArrayList;
 
     invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
-    .line 706
+    .line 724
     iget-object v11, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v11}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1042,7 +1050,7 @@
 
     check-cast v12, Lebx/Opds$Entry;
 
-    .line 707
+    .line 725
     iget-object v13, v12, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v13}, Ljava/util/List;->isEmpty()Z
@@ -1057,7 +1065,7 @@
 
     if-eqz v13, :cond_160
 
-    .line 708
+    .line 726
     iget-object v13, v12, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
     invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
@@ -1070,13 +1078,13 @@
 
     iput-object v13, v12, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 709
+    .line 727
     :cond_15c
     invoke-static {v4, v5, v12}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
     goto :goto_136
 
-    .line 710
+    .line 728
     :cond_160
     iget-object v13, v12, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -1086,12 +1094,12 @@
 
     if-nez v13, :cond_136
 
-    .line 711
+    .line 729
     invoke-virtual {v7, v12}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_136
 
-    .line 714
+    .line 732
     :cond_16c
     iget-object v0, v0, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
@@ -1104,7 +1112,7 @@
 
     if-eqz v0, :cond_1c3
 
-    .line 715
+    .line 733
     invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
 
     move-result v13
@@ -1127,13 +1135,13 @@
 
     if-gez v15, :cond_1c3
 
-    .line 717
+    .line 735
     :try_start_189
     invoke-static {v1, v0}, Lebx/Opds;->fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
 
     move-result-object v0
 
-    .line 718
+    .line 736
     iget-object v13, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v13}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1154,7 +1162,7 @@
 
     check-cast v14, Lebx/Opds$Entry;
 
-    .line 719
+    .line 737
     iget-object v15, v14, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v15}, Ljava/util/List;->isEmpty()Z
@@ -1171,7 +1179,7 @@
 
     goto :goto_193
 
-    .line 720
+    .line 738
     :cond_1ae
     iget-object v15, v14, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -1185,13 +1193,13 @@
 
     iput-object v15, v14, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 721
+    .line 739
     :cond_1ba
     invoke-static {v4, v5, v14}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
     goto :goto_193
 
-    .line 723
+    .line 741
     :cond_1be
     iget-object v0, v0, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
     :try_end_1c0
@@ -1201,7 +1209,7 @@
 
     goto :goto_16f
 
-    .line 727
+    .line 745
     :catchall_1c3
     :cond_1c3
     :try_start_1c3
@@ -1230,7 +1238,7 @@
 
     if-ge v7, v13, :cond_21f
 
-    .line 728
+    .line 746
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
 
     move-result v7
@@ -1241,7 +1249,7 @@
 
     goto :goto_21f
 
-    .line 730
+    .line 748
     :cond_1e0
     :try_start_1e0
     iget-object v7, v9, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -1250,7 +1258,7 @@
 
     move-result-object v7
 
-    .line 731
+    .line 749
     iget-object v7, v7, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v7}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1271,7 +1279,7 @@
 
     check-cast v9, Lebx/Opds$Entry;
 
-    .line 732
+    .line 750
     iget-object v13, v9, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v13}, Ljava/util/List;->isEmpty()Z
@@ -1288,7 +1296,7 @@
 
     goto :goto_1ec
 
-    .line 733
+    .line 751
     :cond_207
     iget-object v13, v9, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -1302,7 +1310,7 @@
 
     iput-object v13, v9, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 734
+    .line 752
     :cond_213
     invoke-static {v4, v5, v9}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
     :try_end_216
@@ -1319,7 +1327,7 @@
     :catchall_219
     move-exception v0
 
-    .line 739
+    .line 757
     :try_start_21a
     const-string v7, "opds author sub"
 
@@ -1336,7 +1344,7 @@
     :catchall_222
     move-exception v0
 
-    .line 743
+    .line 761
     const-string v1, "opds author"
 
     invoke-static {v3, v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -1380,47 +1388,47 @@
 
     move-object/from16 v1, p2
 
-    .line 550
+    .line 568
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 551
+    .line 569
     new-instance v4, Ljava/util/HashSet;
 
     invoke-direct {v4}, Ljava/util/HashSet;-><init>()V
 
-    .line 552
+    .line 570
     invoke-static/range {p3 .. p3}, Lebx/OpdsSearch;->words(Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v5
 
-    .line 553
+    .line 571
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 554
+    .line 572
     invoke-virtual/range {p3 .. p3}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v6
 
     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 558
+    .line 576
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 559
+    .line 577
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
-    .line 560
+    .line 578
     invoke-virtual {v6, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
-    .line 561
+    .line 579
     invoke-interface/range {p1 .. p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
@@ -1449,7 +1457,7 @@
 
     goto :goto_2f
 
-    .line 562
+    .line 580
     :cond_45
     invoke-virtual {v6}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -1482,13 +1490,13 @@
 
     goto :goto_49
 
-    .line 563
+    .line 581
     :cond_63
     new-instance v7, Ljava/util/ArrayList;
 
     invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
-    .line 564
+    .line 582
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v7
@@ -1517,7 +1525,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 566
+    .line 584
     :try_start_7e
     invoke-static {v3, v0}, Lebx/Opds;->fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
 
@@ -1525,7 +1533,7 @@
     :try_end_82
     .catch Ljava/lang/Exception; {:try_start_7e .. :try_end_82} :catch_116
 
-    .line 569
+    .line 587
     :try_start_82
     iget-object v10, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
@@ -1562,7 +1570,7 @@
     :cond_9d
     if-eqz v13, :cond_ea
 
-    .line 571
+    .line 589
     iget-object v0, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1583,7 +1591,7 @@
 
     check-cast v0, Lebx/Opds$Entry;
 
-    .line 572
+    .line 590
     invoke-static {v0}, Lebx/OpdsSearch;->isMenuEntry(Lebx/Opds$Entry;)Z
 
     move-result v13
@@ -1624,7 +1632,7 @@
 
     goto :goto_a5
 
-    .line 573
+    .line 591
     :cond_d7
     :try_start_d7
     iget-object v0, v0, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -1651,11 +1659,11 @@
 
     goto :goto_a5
 
-    .line 576
+    .line 594
     :cond_ea
     invoke-static {v0, v2, v4}, Lebx/OpdsSearch;->takeAuthors(Lebx/Opds$Feed;Ljava/util/List;Ljava/util/HashSet;)V
 
-    .line 577
+    .line 595
     iget-object v10, v0, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
     invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
@@ -1676,7 +1684,7 @@
 
     if-eqz v10, :cond_108
 
-    .line 578
+    .line 596
     :try_start_ff
     iget-object v0, v0, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
@@ -1688,7 +1696,7 @@
     :try_end_108
     .catchall {:try_start_ff .. :try_end_108} :catchall_108
 
-    .line 581
+    .line 599
     :catchall_108
     :cond_108
     :try_start_108
@@ -1726,7 +1734,7 @@
 
     goto/16 :goto_6f
 
-    .line 587
+    .line 605
     :cond_11c
     :goto_11c
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -1760,7 +1768,7 @@
 
     goto :goto_121
 
-    .line 588
+    .line 606
     :cond_138
     invoke-interface {v5}, Ljava/util/List;->size()I
 
@@ -1776,17 +1784,17 @@
 
     if-le v0, v12, :cond_27f
 
-    .line 589
+    .line 607
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 590
+    .line 608
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 591
+    .line 609
     invoke-interface {v5}, Ljava/util/List;->size()I
 
     move-result v13
@@ -1826,7 +1834,7 @@
 
     goto :goto_155
 
-    .line 592
+    .line 610
     :cond_171
     invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1834,7 +1842,7 @@
 
     invoke-virtual {v0, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 593
+    .line 611
     invoke-interface {v5}, Ljava/util/List;->size()I
 
     move-result v7
@@ -1856,7 +1864,7 @@
 
     goto :goto_17d
 
-    .line 594
+    .line 612
     :cond_18b
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -1877,7 +1885,7 @@
 
     check-cast v13, Ljava/lang/String;
 
-    .line 595
+    .line 613
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v14
@@ -1888,7 +1896,7 @@
 
     goto/16 :goto_27f
 
-    .line 596
+    .line 614
     :cond_1a6
     invoke-virtual {v6}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -1907,7 +1915,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    .line 598
+    .line 616
     :try_start_1b6
     invoke-interface {v1, v0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
 
@@ -1917,14 +1925,14 @@
 
     move-result-object v0
 
-    .line 599
+    .line 617
     invoke-static {v3, v0}, Lebx/Opds;->fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
 
     move-result-object v0
     :try_end_1c2
     .catch Ljava/lang/Exception; {:try_start_1b6 .. :try_end_1c2} :catch_22b
 
-    .line 602
+    .line 620
     :try_start_1c2
     iget-object v10, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
@@ -1961,7 +1969,7 @@
     :cond_1dd
     if-eqz v15, :cond_223
 
-    .line 604
+    .line 622
     iget-object v0, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -1982,7 +1990,7 @@
 
     check-cast v10, Lebx/Opds$Entry;
 
-    .line 605
+    .line 623
     invoke-static {v10}, Lebx/OpdsSearch;->isMenuEntry(Lebx/Opds$Entry;)Z
 
     move-result v15
@@ -2025,7 +2033,7 @@
 
     goto :goto_1e5
 
-    .line 606
+    .line 624
     :cond_218
     :try_start_218
     iget-object v8, v10, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -2043,7 +2051,7 @@
 
     goto :goto_1e5
 
-    .line 609
+    .line 627
     :cond_223
     :try_start_223
     invoke-static {v0, v2, v4}, Lebx/OpdsSearch;->takeAuthors(Lebx/Opds$Feed;Ljava/util/List;Ljava/util/HashSet;)V
@@ -2070,7 +2078,7 @@
 
     move-object v9, v0
 
-    .line 615
+    .line 633
     :cond_22f
     :goto_22f
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -2104,7 +2112,7 @@
 
     goto :goto_234
 
-    .line 616
+    .line 634
     :cond_24b
     invoke-interface {v5}, Ljava/util/List;->size()I
 
@@ -2121,7 +2129,7 @@
 
     goto/16 :goto_1aa
 
-    .line 619
+    .line 637
     :cond_257
     :goto_257
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
@@ -2155,7 +2163,7 @@
 
     goto :goto_25c
 
-    .line 620
+    .line 638
     :cond_273
     invoke-interface {v5}, Ljava/util/List;->size()I
 
@@ -2180,11 +2188,11 @@
 
     goto :goto_285
 
-    .line 623
+    .line 641
     :cond_284
     throw v9
 
-    .line 624
+    .line 642
     :cond_285
     :goto_285
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
@@ -2195,7 +2203,7 @@
 
     goto/16 :goto_34a
 
-    .line 628
+    .line 646
     :cond_28d
     new-instance v0, Ljava/util/IdentityHashMap;
 
@@ -2203,7 +2211,7 @@
 
     const/4 v1, 0x0
 
-    .line 629
+    .line 647
     :goto_293
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
@@ -2227,17 +2235,17 @@
 
     goto :goto_293
 
-    .line 630
+    .line 648
     :cond_2a9
-    new-instance v1, Lebx/OpdsSearch$2;
+    new-instance v1, Lebx/OpdsSearch$3;
 
-    invoke-direct {v1, v5, v0}, Lebx/OpdsSearch$2;-><init>(Ljava/util/List;Ljava/util/IdentityHashMap;)V
+    invoke-direct {v1, v5, v0}, Lebx/OpdsSearch$3;-><init>(Ljava/util/List;Ljava/util/IdentityHashMap;)V
 
     invoke-static {v2, v1}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
     const/4 v1, 0x0
 
-    .line 637
+    .line 655
     invoke-virtual {v2, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v0
@@ -2250,12 +2258,12 @@
 
     move-result v0
 
-    .line 638
+    .line 656
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 639
+    .line 657
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -2273,7 +2281,7 @@
 
     check-cast v4, Lebx/Opds$Entry;
 
-    .line 640
+    .line 658
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v6
@@ -2287,7 +2295,7 @@
     :cond_2dc
     if-lez v0, :cond_2e7
 
-    .line 641
+    .line 659
     iget-object v6, v4, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     invoke-static {v6, v5}, Lebx/OpdsSearch;->matched(Ljava/lang/String;Ljava/util/List;)I
@@ -2298,7 +2306,7 @@
 
     goto :goto_2eb
 
-    .line 642
+    .line 660
     :cond_2e7
     invoke-virtual {v1, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -2308,18 +2316,18 @@
     :goto_2eb
     const/4 v0, 0x3
 
-    .line 646
+    .line 664
     invoke-static {v0}, Ljava/util/concurrent/Executors;->newFixedThreadPool(I)Ljava/util/concurrent/ExecutorService;
 
     move-result-object v9
 
-    .line 648
+    .line 666
     :try_start_2f0
     new-instance v10, Ljava/util/ArrayList;
 
     invoke-direct {v10}, Ljava/util/ArrayList;-><init>()V
 
-    .line 649
+    .line 667
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v11
@@ -2339,8 +2347,8 @@
 
     check-cast v4, Lebx/Opds$Entry;
 
-    .line 650
-    new-instance v0, Lebx/OpdsSearch$3;
+    .line 668
+    new-instance v0, Lebx/OpdsSearch$4;
 
     move-object/from16 v6, p4
 
@@ -2352,7 +2360,7 @@
 
     move-wide/from16 v1, p7
 
-    invoke-direct/range {v0 .. v8}, Lebx/OpdsSearch$3;-><init>(JLebx/Opds$Catalog;Lebx/Opds$Entry;Ljava/util/ArrayList;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;)V
+    invoke-direct/range {v0 .. v8}, Lebx/OpdsSearch$4;-><init>(JLebx/Opds$Catalog;Lebx/Opds$Entry;Ljava/util/ArrayList;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;)V
 
     invoke-interface {v9, v0}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
 
@@ -2366,7 +2374,7 @@
 
     goto :goto_2f9
 
-    .line 660
+    .line 678
     :cond_31f
     invoke-virtual {v10}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -2387,7 +2395,7 @@
     :try_end_32f
     .catchall {:try_start_2f0 .. :try_end_32f} :catchall_34b
 
-    .line 662
+    .line 680
     :try_start_32f
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -2415,7 +2423,7 @@
     :catch_342
     const/4 v12, 0x1
 
-    .line 664
+    .line 682
     :try_start_343
     invoke-interface {v1, v12}, Ljava/util/concurrent/Future;->cancel(Z)Z
     :try_end_346
@@ -2423,7 +2431,7 @@
 
     goto :goto_323
 
-    .line 668
+    .line 686
     :cond_347
     invoke-interface {v9}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
 
@@ -2435,7 +2443,7 @@
 
     invoke-interface {v9}, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;
 
-    .line 669
+    .line 687
     throw v0
 .end method
 
@@ -2454,19 +2462,19 @@
         }
     .end annotation
 
-    .line 898
+    .line 916
     const-string v0, "Ebx"
 
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 899
+    .line 917
     new-instance v2, Ljava/util/HashSet;
 
     invoke-direct {v2}, Ljava/util/HashSet;-><init>()V
 
-    .line 900
+    .line 918
     iget-object v3, p1, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2487,7 +2495,7 @@
 
     check-cast v4, Lebx/Opds$Entry;
 
-    .line 901
+    .line 919
     iget-object v5, v4, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
@@ -2498,7 +2506,7 @@
 
     goto :goto_12
 
-    .line 902
+    .line 920
     :cond_27
     iget-object v5, v4, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
@@ -2522,7 +2530,7 @@
 
     goto :goto_12
 
-    .line 903
+    .line 921
     :cond_3c
     iget-object v5, v4, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -2534,13 +2542,13 @@
 
     iput-object p2, v4, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 904
+    .line 922
     :cond_46
     invoke-static {v1, v2, v4}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
     goto :goto_12
 
-    .line 906
+    .line 924
     :cond_4a
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -2550,13 +2558,13 @@
 
     goto/16 :goto_1b1
 
-    .line 907
+    .line 925
     :cond_52
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 908
+    .line 926
     iget-object p1, p1, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2577,7 +2585,7 @@
 
     check-cast v4, Lebx/Opds$Entry;
 
-    .line 909
+    .line 927
     iget-object v5, v4, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
@@ -2596,13 +2604,13 @@
 
     goto :goto_5d
 
-    .line 910
+    .line 928
     :cond_7a
     invoke-virtual {v3, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_5d
 
-    .line 915
+    .line 933
     :cond_7e
     invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -2628,7 +2636,7 @@
 
     check-cast v5, Lebx/Opds$Entry;
 
-    .line 916
+    .line 934
     iget-object v7, v5, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v8, v5, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -2661,7 +2669,7 @@
 
     move-result-object v7
 
-    .line 918
+    .line 936
     const-string v8, "\u0432\u043d\u0435 \u0441\u0435\u0440\u0438\u0439"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -2688,7 +2696,7 @@
 
     goto :goto_f8
 
-    .line 919
+    .line 937
     :cond_cb
     const-string v8, "\u0430\u043b\u0444\u0430\u0432\u0438\u0442"
 
@@ -2716,7 +2724,7 @@
 
     goto :goto_f6
 
-    .line 920
+    .line 938
     :cond_e4
     const-string v8, "\u043a\u043d\u0438\u0433"
 
@@ -2749,7 +2757,7 @@
     :goto_f8
     const/4 v6, 0x3
 
-    .line 921
+    .line 939
     :cond_f9
     :goto_f9
     const-string v8, "\u043e\u0431 \u0430\u0432\u0442\u043e\u0440\u0435"
@@ -2787,7 +2795,7 @@
 
     goto/16 :goto_1b1
 
-    .line 929
+    .line 947
     :cond_116
     :try_start_116
     iget-object p1, v3, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -2796,12 +2804,12 @@
 
     move-result-object p1
 
-    .line 930
+    .line 948
     new-instance v3, Ljava/util/ArrayList;
 
     invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
 
-    .line 931
+    .line 949
     iget-object p1, p1, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2822,7 +2830,7 @@
 
     check-cast v4, Lebx/Opds$Entry;
 
-    .line 932
+    .line 950
     iget-object v5, v4, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v5}, Ljava/util/List;->isEmpty()Z
@@ -2831,7 +2839,7 @@
 
     if-nez v5, :cond_149
 
-    .line 933
+    .line 951
     iget-object v5, v4, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
@@ -2842,13 +2850,13 @@
 
     iput-object p2, v4, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 934
+    .line 952
     :cond_145
     invoke-static {v1, v2, v4}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
     goto :goto_127
 
-    .line 935
+    .line 953
     :cond_149
     iget-object v5, v4, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -2858,12 +2866,12 @@
 
     if-nez v5, :cond_127
 
-    .line 936
+    .line 954
     invoke-virtual {v3, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_127
 
-    .line 941
+    .line 959
     :cond_155
     invoke-virtual {v3}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -2882,7 +2890,7 @@
 
     check-cast v3, Lebx/Opds$Entry;
 
-    .line 942
+    .line 960
     invoke-virtual {v1}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v4
@@ -2904,7 +2912,7 @@
 
     goto :goto_1b1
 
-    .line 945
+    .line 963
     :cond_174
     :try_start_174
     iget-object v3, v3, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -2913,7 +2921,7 @@
 
     move-result-object v3
 
-    .line 946
+    .line 964
     iget-object v3, v3, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -2933,7 +2941,7 @@
 
     check-cast v5, Lebx/Opds$Entry;
 
-    .line 947
+    .line 965
     iget-object v6, v5, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
@@ -2944,7 +2952,7 @@
 
     goto :goto_180
 
-    .line 948
+    .line 966
     :cond_195
     iget-object v6, v5, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -2956,7 +2964,7 @@
 
     iput-object p2, v5, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 949
+    .line 967
     :cond_19f
     invoke-static {v1, v2, v5}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
     :try_end_1a2
@@ -2967,7 +2975,7 @@
     :catchall_1a3
     move-exception v3
 
-    .line 952
+    .line 970
     :try_start_1a4
     const-string v5, "opds search series"
 
@@ -2983,7 +2991,7 @@
     :catchall_1ab
     move-exception p0
 
-    .line 956
+    .line 974
     const-string p1, "opds search author sub"
 
     invoke-static {v0, p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -3001,7 +3009,7 @@
         }
     .end annotation
 
-    .line 507
+    .line 525
     invoke-static {p0, p2}, Lebx/OpdsSearch;->fill(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -3010,7 +3018,7 @@
 
     return-object p0
 
-    .line 508
+    .line 526
     :cond_7
     const-string p1, "authors"
 
@@ -3024,7 +3032,7 @@
 .method private static bookish(Lebx/Opds$Entry;)Z
     .registers 3
 
-    .line 760
+    .line 778
     iget-object p0, p0, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3044,7 +3052,7 @@
 
     check-cast v0, Lebx/Opds$Link;
 
-    .line 761
+    .line 779
     iget-object v1, v0, Lebx/Opds$Link;->type:Ljava/lang/String;
 
     if-nez v1, :cond_19
@@ -3062,7 +3070,7 @@
 
     move-result-object v0
 
-    .line 762
+    .line 780
     :goto_21
     const-string v1, "html"
 
@@ -3094,7 +3102,7 @@
 .method public static check(Landroid/app/Activity;Lebx/Opds$Catalog;)V
     .registers 6
 
-    .line 1010
+    .line 1028
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
@@ -3103,7 +3111,7 @@
 
     const-string v2, "Search check"
 
-    .line 1011
+    .line 1029
     const-string v3, "\u041f\u0435\u0440\u0435\u0432\u0456\u0440\u043a\u0430 \u043f\u043e\u0448\u0443\u043a\u0443"
 
     invoke-static {p0, v3, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3142,7 +3150,7 @@
 
     const-string v2, "Checking\u2026"
 
-    .line 1012
+    .line 1030
     const-string v3, "\u041f\u0435\u0440\u0435\u0432\u0456\u0440\u044f\u044e\u2026"
 
     invoke-static {p0, v3, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -3157,27 +3165,27 @@
 
     const/4 v2, 0x0
 
-    .line 1013
+    .line 1031
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
-    .line 1014
+    .line 1032
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     move-result-object v0
 
-    .line 1015
+    .line 1033
     invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 1016
+    .line 1034
     sget-object v2, Lebx/OpdsSearch;->POOL:Ljava/util/concurrent/ExecutorService;
 
-    new-instance v3, Lebx/OpdsSearch$6;
+    new-instance v3, Lebx/OpdsSearch$7;
 
-    invoke-direct {v3, v1, p1, p0, v0}, Lebx/OpdsSearch$6;-><init>(Landroid/content/Context;Lebx/Opds$Catalog;Landroid/app/Activity;Landroid/app/AlertDialog;)V
+    invoke-direct {v3, v1, p1, p0, v0}, Lebx/OpdsSearch$7;-><init>(Landroid/content/Context;Lebx/Opds$Catalog;Landroid/app/Activity;Landroid/app/AlertDialog;)V
 
     invoke-interface {v2, v3}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
@@ -3187,7 +3195,7 @@
 .method private static ck(Lebx/Opds$Catalog;)Ljava/lang/String;
     .registers 3
 
-    .line 1076
+    .line 1094
     iget-object v0, p0, Lebx/Opds$Catalog;->id:Ljava/lang/String;
 
     iget-object p0, p0, Lebx/Opds$Catalog;->url:Ljava/lang/String;
@@ -3457,7 +3465,7 @@
 .method private static clearCache(Landroid/content/Context;Lebx/Opds$Catalog;)V
     .registers 2
 
-    .line 439
+    .line 457
     :try_start_0
     invoke-static {p0}, Lebx/OpdsSearch;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -3503,29 +3511,29 @@
 
     move/from16 v3, p3
 
-    .line 801
+    .line 819
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 802
+    .line 820
     new-instance v5, Ljava/util/HashSet;
 
     invoke-direct {v5}, Ljava/util/HashSet;-><init>()V
 
-    .line 803
+    .line 821
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 804
+    .line 822
     new-instance v6, Ljava/util/ArrayList;
 
     invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
 
     move-object/from16 v7, p1
 
-    .line 805
+    .line 823
     iget-object v7, v7, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v7}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3545,7 +3553,7 @@
 
     check-cast v8, Lebx/Opds$Entry;
 
-    .line 806
+    .line 824
     iget-object v9, v8, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v9}, Ljava/util/List;->isEmpty()Z
@@ -3554,12 +3562,12 @@
 
     if-nez v9, :cond_3a
 
-    .line 807
+    .line 825
     invoke-static {v4, v5, v8}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
     goto :goto_22
 
-    .line 810
+    .line 828
     :cond_3a
     iget-object v9, v8, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -3571,7 +3579,7 @@
 
     goto :goto_22
 
-    .line 811
+    .line 829
     :cond_43
     invoke-static {v8}, Lebx/OpdsSearch;->isMenuEntry(Lebx/Opds$Entry;)Z
 
@@ -3583,13 +3591,13 @@
 
     goto :goto_22
 
-    .line 812
+    .line 830
     :cond_4d
     invoke-virtual {v6, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_22
 
-    .line 815
+    .line 833
     :cond_51
     const-string v7, "Ebx"
 
@@ -3613,12 +3621,12 @@
 
     if-eqz v11, :cond_10a
 
-    .line 816
+    .line 834
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 817
+    .line 835
     invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v6
@@ -3639,7 +3647,7 @@
 
     check-cast v8, Lebx/Opds$Entry;
 
-    .line 818
+    .line 836
     iget-object v12, v8, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v13, v8, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -3672,13 +3680,13 @@
 
     if-ne v11, v10, :cond_6d
 
-    .line 819
+    .line 837
     :cond_9c
     invoke-virtual {v2, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_6d
 
-    .line 821
+    .line 839
     :cond_a0
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -3688,15 +3696,15 @@
 
     invoke-virtual {v2, v0}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
-    .line 823
+    .line 841
     :cond_a9
-    new-instance v0, Lebx/OpdsSearch$5;
+    new-instance v0, Lebx/OpdsSearch$6;
 
-    invoke-direct {v0}, Lebx/OpdsSearch$5;-><init>()V
+    invoke-direct {v0}, Lebx/OpdsSearch$6;-><init>()V
 
     invoke-static {v2, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 831
+    .line 849
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -3715,7 +3723,7 @@
 
     check-cast v0, Lebx/Opds$Entry;
 
-    .line 833
+    .line 851
     :try_start_c1
     iget-object v6, v0, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
@@ -3745,7 +3753,7 @@
 
     move-result v6
 
-    .line 834
+    .line 852
     iget-object v0, v0, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
     invoke-static {v1, v0}, Lebx/Opds;->fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
@@ -3764,7 +3772,7 @@
     :goto_e9
     add-int/lit8 v8, v3, 0x1
 
-    .line 835
+    .line 853
     invoke-static {v1, v0, v6, v8}, Lebx/OpdsSearch;->collect(Lebx/Opds$Catalog;Lebx/Opds$Feed;II)Ljava/util/List;
 
     move-result-object v0
@@ -3795,7 +3803,7 @@
     :catchall_103
     move-exception v0
 
-    .line 837
+    .line 855
     const-string v6, "opds search menu"
 
     invoke-static {v7, v6, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -3807,7 +3815,7 @@
 
     if-ne v2, v10, :cond_143
 
-    .line 845
+    .line 863
     invoke-virtual {v6}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
@@ -3829,7 +3837,7 @@
 
     if-ge v9, v6, :cond_1d6
 
-    .line 846
+    .line 864
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
 
     move-result v6
@@ -3841,7 +3849,7 @@
     :cond_129
     add-int/lit8 v9, v9, 0x1
 
-    .line 848
+    .line 866
     invoke-static {v1, v2}, Lebx/OpdsSearch;->authorBooks(Lebx/Opds$Catalog;Lebx/Opds$Entry;)Ljava/util/List;
 
     move-result-object v2
@@ -3867,7 +3875,7 @@
 
     goto :goto_133
 
-    .line 854
+    .line 872
     :cond_143
     invoke-virtual {v6}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -3888,7 +3896,7 @@
 
     check-cast v11, Lebx/Opds$Entry;
 
-    .line 855
+    .line 873
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
 
     move-result v12
@@ -3904,7 +3912,7 @@
     :cond_160
     add-int/lit8 v12, v0, 0x1
 
-    .line 858
+    .line 876
     :try_start_162
     iget-object v0, v11, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -3912,7 +3920,7 @@
 
     move-result-object v0
 
-    .line 860
+    .line 878
     iget-object v13, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v13}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -3934,7 +3942,7 @@
 
     check-cast v15, Lebx/Opds$Entry;
 
-    .line 861
+    .line 879
     iget-object v3, v15, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v3}, Ljava/util/List;->isEmpty()Z
@@ -3947,7 +3955,7 @@
 
     goto :goto_16f
 
-    .line 862
+    .line 880
     :cond_186
     iget-object v3, v15, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
@@ -3961,7 +3969,7 @@
 
     iput-object v3, v15, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    .line 863
+    .line 881
     :cond_192
     iget-object v3, v15, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -3975,7 +3983,7 @@
 
     iput-object v3, v15, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 864
+    .line 882
     :cond_19e
     invoke-static {v4, v5, v15}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
@@ -3996,14 +4004,14 @@
     :goto_1a9
     if-nez v14, :cond_1d1
 
-    .line 868
+    .line 886
     invoke-static {v0}, Lebx/OpdsSearch;->looksLikeAuthorPage(Lebx/Opds$Feed;)Z
 
     move-result v3
 
     if-eqz v3, :cond_1d1
 
-    .line 869
+    .line 887
     iget-object v3, v11, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     invoke-static {v1, v0, v3}, Lebx/OpdsSearch;->authorBooksFrom(Lebx/Opds$Catalog;Lebx/Opds$Feed;Ljava/lang/String;)Ljava/util/List;
@@ -4036,7 +4044,7 @@
     :catchall_1cb
     move-exception v0
 
-    .line 872
+    .line 890
     const-string v3, "opds search nav"
 
     invoke-static {v7, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -4590,15 +4598,15 @@
         }
     .end annotation
 
-    .line 446
+    .line 464
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 447
+    .line 465
     monitor-enter p0
 
-    .line 448
+    .line 466
     :try_start_6
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -4618,7 +4626,7 @@
 
     check-cast v1, Lebx/Opds$Entry;
 
-    .line 449
+    .line 467
     invoke-interface {p0}, Ljava/util/List;->size()I
 
     move-result v2
@@ -4629,16 +4637,16 @@
 
     goto :goto_30
 
-    .line 450
+    .line 468
     :cond_1f
     invoke-interface {p0}, Ljava/util/List;->size()I
 
     move-result v2
 
-    .line 451
+    .line 469
     invoke-static {p0, p1, v1}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
 
-    .line 452
+    .line 470
     invoke-interface {p0}, Ljava/util/List;->size()I
 
     move-result v3
@@ -4649,7 +4657,7 @@
 
     goto :goto_a
 
-    .line 454
+    .line 472
     :cond_30
     :goto_30
     monitor-exit p0
@@ -4658,14 +4666,14 @@
 
     if-eqz p3, :cond_3c
 
-    .line 455
+    .line 473
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result p0
 
     if-nez p0, :cond_3c
 
-    .line 456
+    .line 474
     :try_start_39
     invoke-interface {p3, v0}, Lebx/OpdsSearch$Sink;->onBooks(Ljava/util/List;)V
     :try_end_3c
@@ -4678,7 +4686,7 @@
     :catchall_3d
     move-exception p1
 
-    .line 454
+    .line 472
     :try_start_3e
     monitor-exit p0
     :try_end_3f
@@ -5209,7 +5217,7 @@
 
     monitor-enter v0
 
-    .line 1093
+    .line 1111
     :try_start_3
     sget-object v1, Lebx/OpdsSearch;->NEXT:Ljava/util/HashMap;
 
@@ -5239,7 +5247,7 @@
 .method private static isMenuEntry(Lebx/Opds$Entry;)Z
     .registers 4
 
-    .line 793
+    .line 811
     iget-object v0, p0, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
@@ -5260,7 +5268,7 @@
 
     goto :goto_46
 
-    .line 794
+    .line 812
     :cond_12
     iget-object v0, p0, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -5270,7 +5278,7 @@
 
     move-result-object v0
 
-    .line 795
+    .line 813
     iget-object p0, p0, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -5279,7 +5287,7 @@
 
     move-result-object p0
 
-    .line 796
+    .line 814
     const-string v2, "searchtype="
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -5333,7 +5341,7 @@
 
     const/4 v0, 0x1
 
-    .line 426
+    .line 444
     :try_start_1
     invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
 
@@ -5353,7 +5361,7 @@
 
     return p0
 
-    .line 427
+    .line 445
     :cond_11
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
@@ -5361,7 +5369,7 @@
 
     if-nez p1, :cond_2e
 
-    .line 428
+    .line 446
     iget-object p1, p0, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
     if-eqz p1, :cond_2e
@@ -5449,7 +5457,7 @@
 
     if-eq p1, v0, :cond_13
 
-    .line 1004
+    .line 1022
     const-string p1, "\u043e\u0431\u0449\u0438\u0439"
 
     const-string v0, "generic"
@@ -5462,7 +5470,7 @@
 
     return-object p0
 
-    .line 1002
+    .line 1020
     :cond_13
     const-string p1, "\u0434\u0440\u0443\u0433\u043e\u0435"
 
@@ -5476,7 +5484,7 @@
 
     return-object p0
 
-    .line 1000
+    .line 1018
     :cond_1e
     const-string p1, "\u0430\u0432\u0442\u043e\u0440\u044b"
 
@@ -5490,7 +5498,7 @@
 
     return-object p0
 
-    .line 998
+    .line 1016
     :cond_29
     const-string p1, "books"
 
@@ -5516,32 +5524,32 @@
         }
     .end annotation
 
-    .line 1098
+    .line 1116
     new-instance p0, Ljava/util/ArrayList;
 
     invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1099
+    .line 1117
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1100
+    .line 1118
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1101
+    .line 1119
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 1102
+    .line 1120
     const-class v3, Lebx/OpdsSearch;
 
     monitor-enter v3
 
-    .line 1103
+    .line 1121
     :try_start_17
     new-instance v4, Ljava/util/ArrayList;
 
@@ -5570,7 +5578,7 @@
 
     check-cast v5, Lebx/Opds$Catalog;
 
-    .line 1104
+    .line 1122
     sget-object v6, Lebx/OpdsSearch;->NEXT:Ljava/util/HashMap;
 
     invoke-static {v5}, Lebx/OpdsSearch;->ck(Lebx/Opds$Catalog;)Ljava/lang/String;
@@ -5583,7 +5591,7 @@
 
     check-cast v6, Ljava/lang/String;
 
-    .line 1105
+    .line 1123
     sget-object v7, Lebx/OpdsSearch;->NEXTC:Ljava/util/LinkedHashMap;
 
     invoke-static {v5}, Lebx/OpdsSearch;->ck(Lebx/Opds$Catalog;)Ljava/lang/String;
@@ -5596,14 +5604,14 @@
 
     goto :goto_26
 
-    .line 1107
+    .line 1125
     :cond_4a
     invoke-virtual {v0, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 1108
+    .line 1126
     invoke-virtual {v1, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 1109
+    .line 1127
     sget-object v6, Lebx/OpdsSearch;->NEXTQ:Ljava/util/HashMap;
 
     invoke-static {v5}, Lebx/OpdsSearch;->ck(Lebx/Opds$Catalog;)Ljava/lang/String;
@@ -5618,7 +5626,7 @@
 
     if-nez v5, :cond_60
 
-    .line 1110
+    .line 1128
     const-string v5, ""
 
     :cond_60
@@ -5626,20 +5634,20 @@
 
     goto :goto_26
 
-    .line 1112
+    .line 1130
     :cond_64
     monitor-exit v3
     :try_end_65
     .catchall {:try_start_17 .. :try_end_65} :catchall_dc
 
-    .line 1113
+    .line 1131
     invoke-static {}, Lebx/OnlineUi;->authorQ()Ljava/lang/String;
 
     move-result-object v3
 
     const/4 v4, 0x0
 
-    .line 1114
+    .line 1132
     :goto_6a
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
 
@@ -5647,14 +5655,14 @@
 
     if-ge v4, v5, :cond_db
 
-    .line 1115
+    .line 1133
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v5
 
     check-cast v5, Lebx/Opds$Catalog;
 
-    .line 1117
+    .line 1135
     :try_start_76
     invoke-virtual {v1, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -5666,7 +5674,7 @@
 
     move-result-object v6
 
-    .line 1118
+    .line 1136
     iget-object v7, v6, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
     if-eqz v7, :cond_9f
@@ -5679,14 +5687,14 @@
 
     if-nez v7, :cond_9f
 
-    .line 1119
+    .line 1137
     const-class v7, Lebx/OpdsSearch;
 
     monitor-enter v7
     :try_end_8f
     .catchall {:try_start_76 .. :try_end_8f} :catchall_d0
 
-    .line 1120
+    .line 1138
     :try_start_8f
     sget-object v8, Lebx/OpdsSearch;->NEXT:Ljava/util/HashMap;
 
@@ -5698,7 +5706,7 @@
 
     invoke-virtual {v8, v9, v10}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1121
+    .line 1139
     monitor-exit v7
 
     goto :goto_9f
@@ -5713,7 +5721,7 @@
     :try_start_9e
     throw v5
 
-    .line 1123
+    .line 1141
     :cond_9f
     :goto_9f
     iget-object v6, v6, Lebx/Opds$Feed;->entries:Ljava/util/List;
@@ -5735,7 +5743,7 @@
 
     check-cast v7, Lebx/Opds$Entry;
 
-    .line 1124
+    .line 1142
     iget-object v8, v7, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v8}, Ljava/util/List;->isEmpty()Z
@@ -5746,7 +5754,7 @@
 
     goto :goto_a5
 
-    .line 1125
+    .line 1143
     :cond_ba
     invoke-virtual {v2, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -5762,7 +5770,7 @@
 
     goto :goto_a5
 
-    .line 1126
+    .line 1144
     :cond_c7
     new-instance v8, Lebx/OpdsSearch$More;
 
@@ -5777,7 +5785,7 @@
     :catchall_d0
     move-exception v5
 
-    .line 1129
+    .line 1147
     const-string v6, "Ebx"
 
     const-string v7, "opds more"
@@ -5795,7 +5803,7 @@
     :catchall_dc
     move-exception p0
 
-    .line 1112
+    .line 1130
     :try_start_dd
     monitor-exit v3
     :try_end_de
@@ -5807,7 +5815,7 @@
 .method private static looksLikeAuthorPage(Lebx/Opds$Feed;)Z
     .registers 3
 
-    .line 879
+    .line 897
     iget-object p0, p0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -5827,7 +5835,7 @@
 
     check-cast v0, Lebx/Opds$Entry;
 
-    .line 880
+    .line 898
     iget-object v0, v0, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
@@ -5836,7 +5844,7 @@
 
     move-result-object v0
 
-    .line 881
+    .line 899
     const-string v1, "\u043f\u043e \u0430\u043b\u0444\u0430\u0432\u0438\u0442\u0443"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -5892,14 +5900,14 @@
         }
     .end annotation
 
-    .line 523
+    .line 541
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 524
+    .line 542
     new-instance v0, Ljava/util/HashSet;
 
     invoke-static {p0}, Lebx/OpdsSearch;->words(Ljava/lang/String;)Ljava/util/List;
@@ -5908,7 +5916,7 @@
 
     invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 526
+    .line 544
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -5929,7 +5937,7 @@
 
     check-cast v2, Ljava/lang/String;
 
-    .line 527
+    .line 545
     invoke-virtual {v0, v2}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
 
     move-result v3
@@ -5940,7 +5948,7 @@
 
     goto :goto_14
 
-    .line 528
+    .line 546
     :cond_29
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -5971,7 +5979,7 @@
 
     monitor-enter v0
 
-    .line 1085
+    .line 1103
     :try_start_3
     sget-object v1, Lebx/OpdsSearch;->NEXT:Ljava/util/HashMap;
 
@@ -5985,14 +5993,14 @@
 
     if-nez v2, :cond_28
 
-    .line 1086
+    .line 1104
     invoke-static {p0}, Lebx/OpdsSearch;->ck(Lebx/Opds$Catalog;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2, p1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1087
+    .line 1105
     sget-object p1, Lebx/OpdsSearch;->NEXTQ:Ljava/util/HashMap;
 
     invoke-static {p0}, Lebx/OpdsSearch;->ck(Lebx/Opds$Catalog;)Ljava/lang/String;
@@ -6001,7 +6009,7 @@
 
     invoke-virtual {p1, v1, p2}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1088
+    .line 1106
     sget-object p1, Lebx/OpdsSearch;->NEXTC:Ljava/util/LinkedHashMap;
 
     invoke-static {p0}, Lebx/OpdsSearch;->ck(Lebx/Opds$Catalog;)Ljava/lang/String;
@@ -6012,7 +6020,7 @@
     :try_end_28
     .catchall {:try_start_3 .. :try_end_28} :catchall_2a
 
-    .line 1090
+    .line 1108
     :cond_28
     monitor-exit v0
 
@@ -6147,7 +6155,7 @@
         }
     .end annotation
 
-    .line 768
+    .line 786
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -6436,7 +6444,7 @@
 .method public static reason(Landroid/content/Context;Ljava/lang/Throwable;)Ljava/lang/String;
     .registers 7
 
-    .line 975
+    .line 993
     const-string v0, "\u043d\u0435 OPDS"
 
     const-string v1, "\u0442\u0430\u0439\u043c\u0430\u0443\u0442"
@@ -6446,7 +6454,7 @@
     .line 0
     const-string v3, "HTTP "
 
-    .line 976
+    .line 994
     :try_start_8
     instance-of v4, p1, Ljava/util/concurrent/ExecutionException;
 
@@ -6462,7 +6470,7 @@
 
     move-result-object p1
 
-    .line 977
+    .line 995
     :cond_16
     instance-of v4, p1, Lebx/OpdsSearch$NoSearch;
 
@@ -6480,7 +6488,7 @@
 
     return-object p0
 
-    .line 978
+    .line 996
     :cond_25
     instance-of v4, p1, Ljava/net/SocketTimeoutException;
 
@@ -6496,7 +6504,7 @@
 
     goto :goto_9a
 
-    .line 981
+    .line 999
     :cond_32
     instance-of v1, p1, Ljava/net/UnknownHostException;
 
@@ -6514,7 +6522,7 @@
 
     return-object p0
 
-    .line 982
+    .line 1000
     :cond_41
     instance-of v1, p1, Ljavax/net/ssl/SSLException;
 
@@ -6524,7 +6532,7 @@
 
     return-object p0
 
-    .line 983
+    .line 1001
     :cond_48
     invoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
@@ -6541,7 +6549,7 @@
 
     move-result-object v1
 
-    .line 984
+    .line 1002
     :goto_54
     const-string v4, "HTTP (\\d{3})"
 
@@ -6553,7 +6561,7 @@
 
     move-result-object v1
 
-    .line 985
+    .line 1003
     invoke-virtual {v1}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v4
@@ -6580,7 +6588,7 @@
 
     return-object p0
 
-    .line 986
+    .line 1004
     :cond_77
     instance-of v1, p1, Lorg/xmlpull/v1/XmlPullParserException;
 
@@ -6594,7 +6602,7 @@
 
     return-object p0
 
-    .line 987
+    .line 1005
     :cond_82
     instance-of v0, p1, Ljava/io/IOException;
 
@@ -6612,7 +6620,7 @@
 
     return-object p0
 
-    .line 988
+    .line 1006
     :cond_91
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -6624,7 +6632,7 @@
 
     return-object p0
 
-    .line 980
+    .line 998
     :cond_9a
     :goto_9a
     const-string p1, "timeout"
@@ -6641,6 +6649,474 @@
     return-object v2
 .end method
 
+.method private static relatedAuthorBooks(Lebx/Opds$Catalog;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
+    .registers 25
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lebx/Opds$Catalog;",
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Lebx/Opds$Entry;",
+            ">;",
+            "Ljava/util/HashSet<",
+            "Ljava/lang/String;",
+            ">;",
+            "Lebx/OpdsSearch$Sink;",
+            "J)V"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p2
+
+    move-wide/from16 v3, p7
+
+    .line 1156
+    new-instance v5, Ljava/util/ArrayList;
+
+    invoke-direct {v5}, Ljava/util/ArrayList;-><init>()V
+
+    .line 1157
+    new-instance v6, Ljava/util/HashSet;
+
+    invoke-direct {v6}, Ljava/util/HashSet;-><init>()V
+
+    .line 1159
+    invoke-interface/range {p1 .. p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v7
+
+    const/4 v8, 0x0
+
+    const/4 v0, 0x0
+
+    :goto_16
+    invoke-interface {v7}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v9
+
+    const-string v10, "Ebx"
+
+    if-eqz v9, :cond_fa
+
+    invoke-interface {v7}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Ljava/lang/String;
+
+    add-int/lit8 v11, v0, 0x1
+
+    const/4 v12, 0x2
+
+    if-ge v0, v12, :cond_fa
+
+    .line 1160
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v12
+
+    cmp-long v0, v12, v3
+
+    if-lez v0, :cond_33
+
+    goto/16 :goto_fa
+
+    .line 1162
+    :cond_33
+    :try_start_33
+    invoke-static {v9, v2}, Lebx/OpdsSearch;->fill(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v1, v0}, Lebx/Opds;->fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
+
+    move-result-object v0
+
+    .line 1163
+    new-instance v9, Ljava/util/ArrayList;
+
+    invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
+
+    .line 1164
+    invoke-virtual {v9, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 1165
+    iget-object v0, v0, Lebx/Opds$Feed;->entries:Ljava/util/List;
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :catchall_49
+    :cond_49
+    :goto_49
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v12
+
+    if-eqz v12, :cond_97
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v12
+
+    check-cast v12, Lebx/Opds$Entry;
+
+    .line 1166
+    iget-object v13, v12, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
+
+    invoke-interface {v13}, Ljava/util/List;->isEmpty()Z
+
+    move-result v13
+
+    if-eqz v13, :cond_49
+
+    iget-object v13, v12, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
+
+    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v13
+
+    if-nez v13, :cond_49
+
+    invoke-static {v12}, Lebx/OpdsSearch;->isMenuEntry(Lebx/Opds$Entry;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_49
+
+    iget-object v13, v12, Lebx/Opds$Entry;->title:Ljava/lang/String;
+
+    iget-object v14, v12, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
+
+    new-instance v15, Ljava/lang/StringBuilder;
+
+    invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v15, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v13
+
+    const-string v15, " "
+
+    invoke-virtual {v13, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v13
+
+    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v13
+
+    invoke-virtual {v13}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-static {v13}, Lebx/OpdsSearch;->classify(Ljava/lang/String;)I
+
+    move-result v13
+    :try_end_8a
+    .catchall {:try_start_33 .. :try_end_8a} :catchall_f1
+
+    const/4 v14, 0x1
+
+    if-eq v13, v14, :cond_49
+
+    .line 1167
+    :try_start_8d
+    iget-object v12, v12, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
+
+    invoke-static {v1, v12}, Lebx/Opds;->fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
+
+    move-result-object v12
+
+    invoke-virtual {v9, v12}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_96
+    .catchall {:try_start_8d .. :try_end_96} :catchall_49
+
+    goto :goto_49
+
+    .line 1170
+    :cond_97
+    :try_start_97
+    invoke-virtual {v9}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_9b
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v9
+
+    if-eqz v9, :cond_ea
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v9
+
+    check-cast v9, Lebx/Opds$Feed;
+
+    .line 1171
+    iget-object v9, v9, Lebx/Opds$Feed;->entries:Ljava/util/List;
+
+    invoke-interface {v9}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v9
+
+    :cond_ad
+    :goto_ad
+    invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v12
+
+    if-eqz v12, :cond_9b
+
+    invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v12
+
+    check-cast v12, Lebx/Opds$Entry;
+
+    .line 1172
+    iget-object v13, v12, Lebx/Opds$Entry;->author:Ljava/lang/String;
+
+    if-eqz v13, :cond_ad
+
+    iget-object v13, v12, Lebx/Opds$Entry;->author:Ljava/lang/String;
+
+    invoke-virtual {v13}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v13
+
+    if-nez v13, :cond_ad
+
+    iget-object v13, v12, Lebx/Opds$Entry;->author:Ljava/lang/String;
+
+    invoke-static {v13, v2}, Lebx/OnlineUi;->hasAll(Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v13
+
+    if-nez v13, :cond_ce
+
+    goto :goto_ad
+
+    .line 1173
+    :cond_ce
+    iget-object v12, v12, Lebx/Opds$Entry;->relatedAuthors:Ljava/util/List;
+
+    invoke-interface {v12}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v12
+
+    :cond_d4
+    :goto_d4
+    invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v13
+
+    if-eqz v13, :cond_ad
+
+    invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v13
+
+    check-cast v13, Ljava/lang/String;
+
+    invoke-virtual {v6, v13}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    move-result v14
+
+    if-eqz v14, :cond_d4
+
+    invoke-virtual {v5, v13}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_d4
+
+    .line 1176
+    :cond_ea
+    invoke-virtual {v5}, Ljava/util/ArrayList;->isEmpty()Z
+
+    move-result v0
+    :try_end_ee
+    .catchall {:try_start_97 .. :try_end_ee} :catchall_f1
+
+    if-nez v0, :cond_f7
+
+    goto :goto_fa
+
+    :catchall_f1
+    move-exception v0
+
+    .line 1178
+    const-string v9, "opds related probe"
+
+    invoke-static {v10, v9, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_f7
+    move v0, v11
+
+    goto/16 :goto_16
+
+    .line 1182
+    :cond_fa
+    :goto_fa
+    invoke-virtual {v5}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :goto_fe
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_164
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/String;
+
+    add-int/lit8 v6, v8, 0x1
+
+    const/4 v7, 0x6
+
+    if-ge v8, v7, :cond_164
+
+    .line 1183
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v7
+
+    cmp-long v9, v7, v3
+
+    if-lez v9, :cond_118
+
+    goto :goto_164
+
+    .line 1185
+    :cond_118
+    :try_start_118
+    new-instance v7, Lebx/Opds$Entry;
+
+    invoke-direct {v7}, Lebx/Opds$Entry;-><init>()V
+
+    .line 1186
+    iput-object v0, v7, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
+
+    .line 1187
+    invoke-static {v1, v7, v3, v4}, Lebx/OpdsSearch;->authorBooks9(Lebx/Opds$Catalog;Lebx/Opds$Entry;J)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 1188
+    new-instance v7, Ljava/util/ArrayList;
+
+    invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
+
+    .line 1189
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_12c
+    :goto_12c
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_146
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Lebx/Opds$Entry;
+    :try_end_138
+    .catchall {:try_start_118 .. :try_end_138} :catchall_154
+
+    move-object/from16 v9, p3
+
+    :try_start_13a
+    invoke-static {v8, v9, v2}, Lebx/OpdsSearch;->keep(Lebx/Opds$Entry;Ljava/lang/String;Ljava/lang/String;)Z
+
+    move-result v11
+
+    if-eqz v11, :cond_12c
+
+    invoke-virtual {v7, v8}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    :try_end_143
+    .catchall {:try_start_13a .. :try_end_143} :catchall_144
+
+    goto :goto_12c
+
+    :catchall_144
+    move-exception v0
+
+    goto :goto_157
+
+    :cond_146
+    move-object/from16 v9, p3
+
+    move-object/from16 v8, p4
+
+    move-object/from16 v11, p5
+
+    move-object/from16 v12, p6
+
+    .line 1190
+    :try_start_14e
+    invoke-static {v8, v11, v7, v12}, Lebx/OpdsSearch;->emit(Ljava/util/List;Ljava/util/HashSet;Ljava/util/List;Lebx/OpdsSearch$Sink;)V
+    :try_end_151
+    .catchall {:try_start_14e .. :try_end_151} :catchall_152
+
+    goto :goto_162
+
+    :catchall_152
+    move-exception v0
+
+    goto :goto_15d
+
+    :catchall_154
+    move-exception v0
+
+    move-object/from16 v9, p3
+
+    :goto_157
+    move-object/from16 v8, p4
+
+    move-object/from16 v11, p5
+
+    move-object/from16 v12, p6
+
+    .line 1192
+    :goto_15d
+    const-string v7, "opds related author"
+
+    invoke-static {v10, v7, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :goto_162
+    move v8, v6
+
+    goto :goto_fe
+
+    :cond_164
+    :goto_164
+    return-void
+.end method
+
 .method static declared-synchronized resetMore(Lebx/Opds$Catalog;)V
     .registers 4
 
@@ -6648,7 +7124,7 @@
 
     monitor-enter v0
 
-    .line 1080
+    .line 1098
     :try_start_3
     sget-object v1, Lebx/OpdsSearch;->NEXT:Ljava/util/HashMap;
 
@@ -6658,7 +7134,7 @@
 
     invoke-virtual {v1, v2}, Ljava/util/HashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 1081
+    .line 1099
     sget-object v1, Lebx/OpdsSearch;->NEXTC:Ljava/util/LinkedHashMap;
 
     invoke-static {p0}, Lebx/OpdsSearch;->ck(Lebx/Opds$Catalog;)Ljava/lang/String;
@@ -6669,7 +7145,7 @@
     :try_end_15
     .catchall {:try_start_3 .. :try_end_15} :catchall_17
 
-    .line 1082
+    .line 1100
     monitor-exit v0
 
     return-void
@@ -6704,7 +7180,7 @@
         }
     .end annotation
 
-    .line 787
+    .line 805
     iget-object v0, p0, Lebx/OpdsSearch$Job;->opt:Lebx/OpdsSearch$Opt;
 
     iget-object v0, v0, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
@@ -6715,14 +7191,14 @@
 
     move-result-object v0
 
-    .line 788
+    .line 806
     iget-object v1, p0, Lebx/OpdsSearch$Job;->cat:Lebx/Opds$Catalog;
 
     invoke-static {v1, v0}, Lebx/Opds;->fetchFeed(Lebx/Opds$Catalog;Ljava/lang/String;)Lebx/Opds$Feed;
 
     move-result-object v0
 
-    .line 789
+    .line 807
     iget-object v1, p0, Lebx/OpdsSearch$Job;->cat:Lebx/Opds$Catalog;
 
     iget p0, p0, Lebx/OpdsSearch$Job;->kind:I
@@ -6801,14 +7277,14 @@
 
     move-result-object v0
     :try_end_9
-    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_9} :catch_1ae
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_9} :catch_1e2
 
     .line 351
     invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
 
     move-result v2
 
-    if-nez v2, :cond_1a8
+    if-nez v2, :cond_1dc
 
     .line 354
     new-instance v2, Ljava/util/ArrayList;
@@ -6816,53 +7292,53 @@
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
     .line 355
-    new-instance v3, Ljava/util/ArrayList;
+    new-instance v12, Ljava/util/ArrayList;
 
-    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v12}, Ljava/util/ArrayList;-><init>()V
 
     .line 356
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    move-result-object v4
+    move-result-object v3
 
     :cond_1d
     :goto_1d
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v5
+    move-result v4
 
-    const/4 v12, 0x1
+    const/4 v13, 0x1
 
-    if-eqz v5, :cond_3f
+    if-eqz v4, :cond_3f
 
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v5
+    move-result-object v4
 
-    check-cast v5, Lebx/OpdsSearch$Opt;
+    check-cast v4, Lebx/OpdsSearch$Opt;
 
     .line 357
-    iget v6, v5, Lebx/OpdsSearch$Opt;->kind:I
+    iget v5, v4, Lebx/OpdsSearch$Opt;->kind:I
 
-    if-ne v6, v12, :cond_34
+    if-ne v5, v13, :cond_34
 
-    iget-object v5, v5, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
+    iget-object v4, v4, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
 
-    invoke-virtual {v3, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v12, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_1d
 
     .line 358
     :cond_34
-    iget v6, v5, Lebx/OpdsSearch$Opt;->kind:I
+    iget v5, v4, Lebx/OpdsSearch$Opt;->kind:I
 
-    const/4 v7, 0x3
+    const/4 v6, 0x3
 
-    if-eq v6, v7, :cond_1d
+    if-eq v5, v6, :cond_1d
 
-    iget-object v5, v5, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
+    iget-object v4, v4, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
 
-    invoke-virtual {v2, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_1d
 
@@ -6870,35 +7346,35 @@
     :cond_3f
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
+    move-result v3
+
+    if-eqz v3, :cond_5f
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v3
+
+    :cond_49
+    :goto_49
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
     move-result v4
 
     if-eqz v4, :cond_5f
 
-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
 
-    :cond_49
-    :goto_49
-    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+    check-cast v4, Lebx/OpdsSearch$Opt;
 
-    move-result v5
+    iget v5, v4, Lebx/OpdsSearch$Opt;->kind:I
 
-    if-eqz v5, :cond_5f
+    if-eq v5, v13, :cond_49
 
-    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    iget-object v4, v4, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
 
-    move-result-object v5
-
-    check-cast v5, Lebx/OpdsSearch$Opt;
-
-    iget v6, v5, Lebx/OpdsSearch$Opt;->kind:I
-
-    if-eq v6, v12, :cond_49
-
-    iget-object v5, v5, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
-
-    invoke-virtual {v2, v5}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_49
 
@@ -6906,9 +7382,9 @@
     :cond_5f
     invoke-virtual {v2}, Ljava/util/ArrayList;->isEmpty()Z
 
-    move-result v4
+    move-result v3
 
-    if-eqz v4, :cond_7b
+    if-eqz v3, :cond_7b
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -6917,19 +7393,19 @@
     :goto_69
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v4
+    move-result v3
 
-    if-eqz v4, :cond_7b
+    if-eqz v3, :cond_7b
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v4
+    move-result-object v3
 
-    check-cast v4, Lebx/OpdsSearch$Opt;
+    check-cast v3, Lebx/OpdsSearch$Opt;
 
-    iget-object v4, v4, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
+    iget-object v3, v3, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
 
-    invoke-virtual {v2, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_69
 
@@ -6945,19 +7421,19 @@
     invoke-direct {v6}, Ljava/util/HashSet;-><init>()V
 
     .line 365
-    new-array v13, v12, [Ljava/lang/Exception;
+    new-array v14, v13, [Ljava/lang/Exception;
 
     .line 366
-    new-array v14, v12, [I
+    new-array v15, v13, [I
 
     .line 367
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v7
+    move-result-wide v3
 
-    const-wide/16 v15, 0x7530
+    const-wide/16 v7, 0x7530
 
-    add-long/2addr v7, v15
+    add-long/2addr v3, v7
 
     .line 370
     invoke-static {v1}, Lebx/OpdsSearch;->resetMore(Lebx/Opds$Catalog;)V
@@ -6967,81 +7443,79 @@
 
     invoke-static {}, Lebx/OnlineUi;->titleQ()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-virtual {v0, v4}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
+    invoke-virtual {v0, v7}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
+
+    move-wide v8, v3
 
     .line 372
     invoke-static {}, Lebx/OnlineUi;->titleQ()Ljava/lang/String;
 
-    move-result-object v15
+    move-result-object v4
 
     .line 373
     invoke-static {}, Lebx/OnlineUi;->authorQ()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v3
 
     .line 374
-    invoke-virtual {v15}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_b3
-
     invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_b1
+    if-eqz v0, :cond_b4
 
-    goto :goto_b3
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
-    :cond_b1
-    const/4 v0, 0x0
+    move-result v0
+
+    if-eqz v0, :cond_b2
 
     goto :goto_b4
 
-    :cond_b3
-    :goto_b3
+    :cond_b2
+    const/4 v0, 0x0
+
+    goto :goto_b5
+
+    :cond_b4
+    :goto_b4
     const/4 v0, 0x1
 
     .line 375
-    :goto_b4
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
+    :goto_b5
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v9
-
-    move/from16 v16, v9
-
-    move-wide v8, v7
+    move-result v16
 
     .line 377
     new-instance v7, Lebx/OpdsSearch$1;
 
-    move-object/from16 v12, p3
+    move-object/from16 v10, p3
 
-    const/16 v17, 0x1
+    const/16 v17, 0x0
 
-    invoke-direct {v7, v12, v15, v4}, Lebx/OpdsSearch$1;-><init>(Lebx/OpdsSearch$Sink;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v7, v10, v4, v3}, Lebx/OpdsSearch$1;-><init>(Lebx/OpdsSearch$Sink;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 386
-    new-instance v12, Ljava/util/HashSet;
+    new-instance v10, Ljava/util/HashSet;
 
-    invoke-direct {v12}, Ljava/util/HashSet;-><init>()V
+    invoke-direct {v10}, Ljava/util/HashSet;-><init>()V
 
-    if-eqz v0, :cond_12b
+    if-eqz v0, :cond_129
 
     .line 387
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v18
 
-    :goto_cf
+    :goto_cd
     invoke-interface/range {v18 .. v18}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_12b
+    if-eqz v0, :cond_129
 
     invoke-interface/range {v18 .. v18}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -7050,201 +7524,291 @@
     check-cast v0, Ljava/lang/String;
 
     .line 388
-    invoke-virtual {v12, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v10, v0}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v19
 
-    if-nez v19, :cond_e2
+    if-nez v19, :cond_e0
 
-    goto :goto_cf
+    goto :goto_cd
 
     .line 389
-    :cond_e2
+    :cond_e0
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v19
 
     cmp-long v21, v19, v8
 
-    if-lez v21, :cond_eb
+    if-lez v21, :cond_e9
 
-    goto :goto_12b
+    goto :goto_129
 
     .line 391
-    :cond_eb
-    :try_start_eb
-    invoke-virtual {v15}, Ljava/lang/String;->isEmpty()Z
+    :cond_e9
+    :try_start_e9
+    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
 
     move-result v19
-    :try_end_ef
-    .catch Ljava/lang/Exception; {:try_start_eb .. :try_end_ef} :catch_118
-    .catchall {:try_start_eb .. :try_end_ef} :catchall_109
+    :try_end_ed
+    .catch Ljava/lang/Exception; {:try_start_e9 .. :try_end_ed} :catch_116
+    .catchall {:try_start_e9 .. :try_end_ed} :catchall_107
 
-    if-eqz v19, :cond_f4
+    if-eqz v19, :cond_f2
 
-    move-object/from16 v10, p2
+    move-object/from16 v13, p2
 
-    goto :goto_f5
+    goto :goto_f3
 
-    :cond_f4
-    move-object v10, v15
+    :cond_f2
+    move-object v13, v4
 
-    :goto_f5
-    const/16 v19, 0x0
+    :goto_f3
+    const/16 v19, 0x1
 
-    :try_start_f7
-    invoke-static {v1, v0, v10}, Lebx/OpdsSearch;->titleBooks(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+    :try_start_f5
+    invoke-static {v1, v0, v13}, Lebx/OpdsSearch;->titleBooks(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v0
 
     .line 392
-    aget v10, v14, v19
+    aget v13, v15, v17
 
-    add-int/lit8 v10, v10, 0x1
+    add-int/lit8 v13, v13, 0x1
 
-    aput v10, v14, v19
+    aput v13, v15, v17
 
     .line 393
     invoke-static {v5, v6, v0, v7}, Lebx/OpdsSearch;->emit(Ljava/util/List;Ljava/util/HashSet;Ljava/util/List;Lebx/OpdsSearch$Sink;)V
-    :try_end_104
-    .catch Ljava/lang/Exception; {:try_start_f7 .. :try_end_104} :catch_107
-    .catchall {:try_start_f7 .. :try_end_104} :catchall_105
+    :try_end_102
+    .catch Ljava/lang/Exception; {:try_start_f5 .. :try_end_102} :catch_105
+    .catchall {:try_start_f5 .. :try_end_102} :catchall_103
 
-    goto :goto_121
+    goto :goto_11f
 
-    :catchall_105
+    :catchall_103
     move-exception v0
 
-    goto :goto_10c
+    goto :goto_10a
 
-    :catch_107
+    :catch_105
     move-exception v0
 
-    goto :goto_11b
+    goto :goto_119
 
-    :catchall_109
+    :catchall_107
     move-exception v0
 
-    const/16 v19, 0x0
+    const/16 v19, 0x1
 
     .line 397
-    :goto_10c
-    aget-object v10, v13, v19
+    :goto_10a
+    aget-object v13, v14, v17
 
-    if-nez v10, :cond_121
+    if-nez v13, :cond_11f
 
-    new-instance v10, Ljava/lang/Exception;
+    new-instance v13, Ljava/lang/Exception;
 
-    invoke-direct {v10, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
+    invoke-direct {v13, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
 
-    aput-object v10, v13, v19
+    aput-object v13, v14, v17
 
-    goto :goto_121
+    goto :goto_11f
 
-    :catch_118
+    :catch_116
     move-exception v0
 
-    const/16 v19, 0x0
+    const/16 v19, 0x1
 
     .line 395
-    :goto_11b
-    aget-object v10, v13, v19
+    :goto_119
+    aget-object v13, v14, v17
 
-    if-nez v10, :cond_121
+    if-nez v13, :cond_11f
 
-    aput-object v0, v13, v19
+    aput-object v0, v14, v17
 
     .line 399
-    :cond_121
-    :goto_121
-    invoke-virtual {v12}, Ljava/util/HashSet;->size()I
+    :cond_11f
+    :goto_11f
+    invoke-virtual {v10}, Ljava/util/HashSet;->size()I
 
     move-result v0
 
-    const/4 v10, 0x2
+    const/4 v13, 0x2
 
-    if-lt v0, v10, :cond_129
+    if-lt v0, v13, :cond_127
 
-    goto :goto_12d
+    goto :goto_12b
+
+    :cond_127
+    const/4 v13, 0x1
+
+    goto :goto_cd
 
     :cond_129
-    const/4 v10, 0x0
+    :goto_129
+    const/16 v19, 0x1
 
-    goto :goto_cf
-
-    :cond_12b
     :goto_12b
-    const/16 v19, 0x0
-
-    :goto_12d
-    if-nez v16, :cond_155
-
-    .line 401
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v20
-
-    cmp-long v0, v20, v8
-
-    if-gez v0, :cond_155
+    if-nez v16, :cond_13a
 
     .line 403
-    :try_start_137
-    invoke-static/range {v1 .. v9}, Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
+    sget-object v10, Lebx/OpdsSearch;->POOL:Ljava/util/concurrent/ExecutorService;
 
-    .line 404
-    aget v0, v14, v19
+    new-instance v0, Lebx/OpdsSearch$2;
+
+    invoke-direct/range {v0 .. v9}, Lebx/OpdsSearch$2;-><init>(Lebx/Opds$Catalog;Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
+
+    move-object v13, v4
+
+    invoke-interface {v10, v0}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+
+    move-result-object v0
+
+    goto :goto_13c
+
+    :cond_13a
+    move-object v13, v4
+
+    const/4 v0, 0x0
+
+    :goto_13c
+    move-object v10, v0
+
+    if-nez v16, :cond_170
+
+    .line 412
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    cmp-long v4, v0, v8
+
+    if-gez v4, :cond_170
+
+    move-object/from16 v1, p1
+
+    move-object v4, v3
+
+    move-object v3, v12
+
+    .line 414
+    :try_start_14b
+    invoke-static/range {v1 .. v9}, Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
+    :try_end_14e
+    .catch Ljava/lang/Exception; {:try_start_14b .. :try_end_14e} :catch_168
+    .catchall {:try_start_14b .. :try_end_14e} :catchall_15a
+
+    move-object v3, v4
+
+    .line 415
+    :try_start_14f
+    aget v0, v15, v17
 
     add-int/lit8 v0, v0, 0x1
 
-    aput v0, v14, v19
-    :try_end_140
-    .catch Ljava/lang/Exception; {:try_start_137 .. :try_end_140} :catch_14e
-    .catchall {:try_start_137 .. :try_end_140} :catchall_141
+    aput v0, v15, v17
+    :try_end_155
+    .catch Ljava/lang/Exception; {:try_start_14f .. :try_end_155} :catch_158
+    .catchall {:try_start_14f .. :try_end_155} :catchall_156
 
-    goto :goto_155
+    goto :goto_170
 
-    :catchall_141
+    :catchall_156
     move-exception v0
 
-    .line 408
-    aget-object v1, v13, v19
+    goto :goto_15c
 
-    if-nez v1, :cond_155
+    :catch_158
+    move-exception v0
+
+    goto :goto_16a
+
+    :catchall_15a
+    move-exception v0
+
+    move-object v3, v4
+
+    .line 419
+    :goto_15c
+    aget-object v1, v14, v17
+
+    if-nez v1, :cond_170
 
     new-instance v1, Ljava/lang/Exception;
 
     invoke-direct {v1, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
 
-    aput-object v1, v13, v19
+    aput-object v1, v14, v17
 
-    goto :goto_155
+    goto :goto_170
 
-    :catch_14e
+    :catch_168
     move-exception v0
 
-    .line 406
-    aget-object v1, v13, v19
+    move-object v3, v4
 
-    if-nez v1, :cond_155
+    .line 417
+    :goto_16a
+    aget-object v1, v14, v17
 
-    aput-object v0, v13, v19
+    if-nez v1, :cond_170
 
-    .line 411
-    :cond_155
-    :goto_155
+    aput-object v0, v14, v17
+
+    :cond_170
+    :goto_170
+    if-eqz v10, :cond_189
+
+    .line 424
+    :try_start_172
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    sub-long v0, v8, v0
+
+    const-wide/16 v6, 0x1
+
+    invoke-static {v6, v7, v0, v1}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v0
+
+    sget-object v2, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+
+    invoke-interface {v10, v0, v1, v2}, Ljava/util/concurrent/Future;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+    :try_end_183
+    .catchall {:try_start_172 .. :try_end_183} :catchall_184
+
+    goto :goto_189
+
+    :catchall_184
+    const/4 v1, 0x1
+
+    .line 426
+    invoke-interface {v10, v1}, Ljava/util/concurrent/Future;->cancel(Z)Z
+
+    goto :goto_18a
+
+    :cond_189
+    :goto_189
+    const/4 v1, 0x1
+
+    .line 429
+    :goto_18a
     monitor-enter v5
 
-    .line 412
-    :try_start_156
+    .line 430
+    :try_start_18b
     invoke-virtual {v5}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
-    add-int/lit8 v0, v0, -0x1
+    sub-int/2addr v0, v1
 
-    :goto_15c
-    if-ltz v0, :cond_170
+    :goto_190
+    if-ltz v0, :cond_1a4
 
     invoke-virtual {v5, v0}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -7252,65 +7816,65 @@
 
     check-cast v1, Lebx/Opds$Entry;
 
-    invoke-static {v1, v15, v4}, Lebx/OpdsSearch;->keep(Lebx/Opds$Entry;Ljava/lang/String;Ljava/lang/String;)Z
+    invoke-static {v1, v13, v3}, Lebx/OpdsSearch;->keep(Lebx/Opds$Entry;Ljava/lang/String;Ljava/lang/String;)Z
 
     move-result v1
 
-    if-nez v1, :cond_16d
+    if-nez v1, :cond_1a1
 
     invoke-virtual {v5, v0}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
 
-    :cond_16d
+    :cond_1a1
     add-int/lit8 v0, v0, -0x1
 
-    goto :goto_15c
+    goto :goto_190
 
-    .line 413
-    :cond_170
+    .line 431
+    :cond_1a4
     monitor-exit v5
-    :try_end_171
-    .catchall {:try_start_156 .. :try_end_171} :catchall_1a5
+    :try_end_1a5
+    .catchall {:try_start_18b .. :try_end_1a5} :catchall_1d9
 
-    .line 414
+    .line 432
     monitor-enter v5
 
-    .line 415
-    :try_start_172
-    aget v0, v14, v19
+    .line 433
+    :try_start_1a6
+    aget v0, v15, v17
 
-    if-nez v0, :cond_187
+    if-nez v0, :cond_1bb
 
     invoke-virtual {v5}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v0
 
-    if-eqz v0, :cond_187
+    if-eqz v0, :cond_1bb
 
-    aget-object v0, v13, v19
+    aget-object v0, v14, v17
 
-    if-nez v0, :cond_181
+    if-nez v0, :cond_1b5
 
-    goto :goto_187
+    goto :goto_1bb
 
-    .line 416
-    :cond_181
+    .line 434
+    :cond_1b5
     invoke-static/range {p0 .. p1}, Lebx/OpdsSearch;->clearCache(Landroid/content/Context;Lebx/Opds$Catalog;)V
 
-    .line 417
-    aget-object v0, v13, v19
+    .line 435
+    aget-object v0, v14, v17
 
     throw v0
 
-    .line 419
-    :cond_187
-    :goto_187
+    .line 437
+    :cond_1bb
+    :goto_1bb
     invoke-virtual {v5}, Ljava/util/ArrayList;->size()I
 
     move-result v0
 
     const/16 v1, 0x78
 
-    if-le v0, v1, :cond_19b
+    if-le v0, v1, :cond_1cf
 
     new-instance v0, Ljava/util/ArrayList;
 
@@ -7326,8 +7890,8 @@
 
     return-object v0
 
-    .line 420
-    :cond_19b
+    .line 438
+    :cond_1cf
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0, v5}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
@@ -7336,36 +7900,36 @@
 
     return-object v0
 
-    :catchall_1a2
+    :catchall_1d6
     move-exception v0
 
-    .line 421
+    .line 439
     monitor-exit v5
-    :try_end_1a4
-    .catchall {:try_start_172 .. :try_end_1a4} :catchall_1a2
+    :try_end_1d8
+    .catchall {:try_start_1a6 .. :try_end_1d8} :catchall_1d6
 
     throw v0
 
-    :catchall_1a5
+    :catchall_1d9
     move-exception v0
 
-    .line 413
-    :try_start_1a6
+    .line 431
+    :try_start_1da
     monitor-exit v5
-    :try_end_1a7
-    .catchall {:try_start_1a6 .. :try_end_1a7} :catchall_1a5
+    :try_end_1db
+    .catchall {:try_start_1da .. :try_end_1db} :catchall_1d9
 
     throw v0
 
     .line 351
-    :cond_1a8
+    :cond_1dc
     new-instance v0, Lebx/OpdsSearch$NoSearch;
 
     invoke-direct {v0}, Lebx/OpdsSearch$NoSearch;-><init>()V
 
     throw v0
 
-    :catch_1ae
+    :catch_1e2
     move-exception v0
 
     .line 348
@@ -7378,7 +7942,7 @@
 .method private static subScore(Lebx/Opds$Entry;)I
     .registers 3
 
-    .line 749
+    .line 767
     iget-object v0, p0, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object p0, p0, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -7411,7 +7975,7 @@
 
     move-result-object p0
 
-    .line 750
+    .line 768
     const-string v0, "\u043e\u0431 \u0430\u0432\u0442\u043e\u0440\u0435"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -7430,7 +7994,7 @@
 
     goto/16 :goto_a9
 
-    .line 751
+    .line 769
     :cond_33
     const-string v0, "\u0430\u043b\u0444\u0430\u0432\u0438\u0442"
 
@@ -7482,7 +8046,7 @@
 
     goto :goto_a7
 
-    .line 752
+    .line 770
     :cond_64
     const-string v0, "\u0432\u043d\u0435 \u0441\u0435\u0440\u0438\u0439"
 
@@ -7510,7 +8074,7 @@
 
     goto :goto_a5
 
-    .line 753
+    .line 771
     :cond_7d
     const-string v0, "\u043f\u043e \u0441\u0435\u0440\u0438\u044f\u043c"
 
@@ -7530,7 +8094,7 @@
 
     goto :goto_a3
 
-    .line 754
+    .line 772
     :cond_8e
     const-string v0, "\u043a\u043d\u0438\u0433"
 
@@ -7601,7 +8165,7 @@
         }
     .end annotation
 
-    .line 535
+    .line 553
     iget-object p0, p0, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -7622,7 +8186,7 @@
 
     check-cast v0, Lebx/Opds$Entry;
 
-    .line 536
+    .line 554
     iget-object v1, v0, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
@@ -7647,11 +8211,11 @@
 
     goto :goto_6
 
-    .line 537
+    .line 555
     :cond_29
     iget-object v1, v0, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
-    .line 538
+    .line 556
     invoke-virtual {p2, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
 
     move-result v1
@@ -7687,7 +8251,7 @@
         }
     .end annotation
 
-    .line 462
+    .line 480
     invoke-static {p1, p2}, Lebx/OpdsSearch;->fill(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
@@ -7696,7 +8260,7 @@
 
     move-result-object p1
 
-    .line 463
+    .line 481
     iget-object p2, p1, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
     if-eqz p2, :cond_1d
@@ -7717,28 +8281,28 @@
 
     invoke-static {p0, p2, v0}, Lebx/OpdsSearch;->noteNext(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 464
+    .line 482
     :cond_1d
     new-instance p2, Ljava/util/ArrayList;
 
     invoke-direct {p2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 465
+    .line 483
     new-instance v0, Ljava/util/HashSet;
 
     invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
 
-    .line 466
+    .line 484
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 467
+    .line 485
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 468
+    .line 486
     iget-object p1, p1, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -7758,7 +8322,7 @@
 
     check-cast v3, Lebx/Opds$Entry;
 
-    .line 469
+    .line 487
     iget-object v4, v3, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v4}, Ljava/util/List;->isEmpty()Z
@@ -7771,7 +8335,7 @@
 
     goto :goto_37
 
-    .line 470
+    .line 488
     :cond_4f
     iget-object v4, v3, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -7783,7 +8347,7 @@
 
     goto :goto_37
 
-    .line 471
+    .line 489
     :cond_58
     invoke-static {v3}, Lebx/OpdsSearch;->isMenuEntry(Lebx/Opds$Entry;)Z
 
@@ -7800,7 +8364,7 @@
 
     goto :goto_37
 
-    .line 473
+    .line 491
     :cond_66
     invoke-virtual {p2}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -7816,7 +8380,7 @@
 
     if-nez p1, :cond_e7
 
-    .line 474
+    .line 492
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
@@ -7835,7 +8399,7 @@
 
     check-cast v1, Lebx/Opds$Entry;
 
-    .line 475
+    .line 493
     iget-object v2, v1, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v4, v1, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -7872,7 +8436,7 @@
 
     goto :goto_78
 
-    .line 477
+    .line 495
     :cond_a7
     :try_start_a7
     iget-object v1, v1, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
@@ -7881,7 +8445,7 @@
 
     move-result-object v1
 
-    .line 478
+    .line 496
     iget-object v2, v1, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
     if-eqz v2, :cond_c2
@@ -7902,7 +8466,7 @@
 
     invoke-static {p0, v2, v4}, Lebx/OpdsSearch;->noteNext(Lebx/Opds$Catalog;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 479
+    .line 497
     :cond_c2
     iget-object v1, v1, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
@@ -7941,14 +8505,14 @@
     :catchall_e0
     move-exception v1
 
-    .line 481
+    .line 499
     const-string v2, "opds title menu"
 
     invoke-static {v3, v2, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     goto :goto_78
 
-    .line 488
+    .line 506
     :cond_e7
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -7970,7 +8534,7 @@
 
     check-cast v2, Lebx/Opds$Entry;
 
-    .line 489
+    .line 507
     invoke-virtual {p2}, Ljava/util/ArrayList;->size()I
 
     move-result v4
@@ -7988,7 +8552,7 @@
     :cond_104
     add-int/lit8 v1, v1, 0x1
 
-    .line 492
+    .line 510
     :try_start_106
     iget-object v4, v2, Lebx/Opds$Entry;->navUrl:Ljava/lang/String;
 
@@ -7996,7 +8560,7 @@
 
     move-result-object v4
 
-    .line 493
+    .line 511
     iget-object v4, v4, Lebx/Opds$Feed;->entries:Ljava/util/List;
 
     invoke-interface {v4}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -8016,7 +8580,7 @@
 
     check-cast v5, Lebx/Opds$Entry;
 
-    .line 494
+    .line 512
     iget-object v6, v5, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
 
     invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
@@ -8027,7 +8591,7 @@
 
     goto :goto_112
 
-    .line 495
+    .line 513
     :cond_127
     iget-object v6, v5, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
@@ -8041,7 +8605,7 @@
 
     iput-object v6, v5, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
-    .line 496
+    .line 514
     :cond_133
     iget-object v6, v5, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
@@ -8055,7 +8619,7 @@
 
     iput-object v6, v5, Lebx/Opds$Entry;->author:Ljava/lang/String;
 
-    .line 497
+    .line 515
     :cond_13f
     invoke-static {p2, v0, v5}, Lebx/OpdsSearch;->add(Ljava/util/List;Ljava/util/HashSet;Lebx/Opds$Entry;)V
     :try_end_142
@@ -8066,7 +8630,7 @@
     :catchall_143
     move-exception v2
 
-    .line 500
+    .line 518
     const-string v4, "opds title nav"
 
     invoke-static {v3, v4, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
@@ -8162,7 +8726,7 @@
 .method private static tqOf()Ljava/lang/String;
     .registers 1
 
-    .line 1071
+    .line 1089
     sget-object v0, Lebx/OpdsSearch;->CUR_TQ:Ljava/lang/ThreadLocal;
 
     invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
@@ -8173,7 +8737,7 @@
 
     if-nez v0, :cond_c
 
-    .line 1072
+    .line 1090
     const-string v0, ""
 
     :cond_c
@@ -8251,7 +8815,7 @@
 .method private static withType(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 512
+    .line 530
     const-string v0, ".*[?&]searchType=[^&]*.*"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -8282,7 +8846,7 @@
 
     return-object p0
 
-    .line 513
+    .line 531
     :cond_1e
     const-string v0, "?"
 
@@ -8337,12 +8901,12 @@
         }
     .end annotation
 
-    .line 517
+    .line 535
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 518
+    .line 536
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
     invoke-virtual {p0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;

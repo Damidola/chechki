@@ -1182,7 +1182,7 @@
 
     .line 88
     :goto_0
-    invoke-direct {p0, v0}, Lebx/LinksScreen;->say(Ljava/lang/String;)V
+    # v15: no "Nothing found" status text; the count indicator shows 0
 
     .line 90
     :goto_1

@@ -29,6 +29,16 @@
 
 .field public navUrl:Ljava/lang/String;
 
+.field public final relatedAuthors:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field public summary:Ljava/lang/String;
 
 .field public thumbUrl:Ljava/lang/String;
@@ -66,6 +76,13 @@
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lebx/Opds$Entry;->acquisitions:Ljava/util/List;
+
+    .line 90
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    iput-object v0, p0, Lebx/Opds$Entry;->relatedAuthors:Ljava/util/List;
 
     return-void
 .end method

@@ -40,27 +40,27 @@
 .method public constructor <init>()V
     .registers 2
 
-    .line 91
+    .line 93
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 92
+    .line 94
     const-string v0, ""
 
     iput-object v0, p0, Lebx/Opds$Feed;->title:Ljava/lang/String;
 
-    .line 93
+    .line 95
     iput-object v0, p0, Lebx/Opds$Feed;->url:Ljava/lang/String;
 
-    .line 94
+    .line 96
     iput-object v0, p0, Lebx/Opds$Feed;->searchHref:Ljava/lang/String;
 
-    .line 95
+    .line 97
     iput-object v0, p0, Lebx/Opds$Feed;->searchType:Ljava/lang/String;
 
-    .line 96
+    .line 98
     iput-object v0, p0, Lebx/Opds$Feed;->nextUrl:Ljava/lang/String;
 
-    .line 97
+    .line 99
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V

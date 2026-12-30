@@ -3,12 +3,12 @@
 .source "ResultsUi.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->onNext()V
+    value = Lebx/ResultsUi;->ensureBar(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,26 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$a:Landroid/app/Activity;
-
-.field final synthetic val$app:Landroid/content/Context;
-
-
 # direct methods
-.method constructor <init>(Landroid/content/Context;Landroid/app/Activity;)V
-    .registers 3
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 230
-    iput-object p1, p0, Lebx/ResultsUi$3;->val$app:Landroid/content/Context;
-
-    iput-object p2, p0, Lebx/ResultsUi$3;->val$a:Landroid/app/Activity;
-
+    .line 232
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -44,42 +29,15 @@
 
 
 # virtual methods
-.method public run()V
-    .registers 4
+.method public onClick(Landroid/view/View;)V
+    .registers 2
 
-    .line 234
-    :try_start_0
-    iget-object v0, p0, Lebx/ResultsUi$3;->val$app:Landroid/content/Context;
+    .line 233
+    sget p1, Lebx/ResultsUi;->page:I
 
-    invoke-static {v0}, Lebx/OpdsSearch;->loadMore(Landroid/content/Context;)Ljava/util/List;
+    add-int/lit8 p1, p1, -0x1
 
-    move-result-object v0
-    :try_end_6
-    .catchall {:try_start_0 .. :try_end_6} :catchall_7
-
-    goto :goto_10
-
-    :catchall_7
-    move-exception v0
-
-    .line 236
-    const-string v1, "Ebx"
-
-    const-string v2, "results more"
-
-    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
-
-    const/4 v0, 0x0
-
-    .line 239
-    :goto_10
-    sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
-
-    new-instance v2, Lebx/ResultsUi$3$1;
-
-    invoke-direct {v2, p0, v0}, Lebx/ResultsUi$3$1;-><init>(Lebx/ResultsUi$3;Ljava/util/List;)V
-
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    invoke-static {p1}, Lebx/ResultsUi;->go(I)V
 
     return-void
 .end method

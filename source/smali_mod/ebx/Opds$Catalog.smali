@@ -52,14 +52,13 @@
     :cond_e
     iput-object p4, p0, Lebx/Opds$Catalog;->user:Ljava/lang/String;
 
-    .line 50
     if-nez p5, :cond_13
 
     move-object p5, p1
 
+    .line 50
     :cond_13
     iput-object p5, p0, Lebx/Opds$Catalog;->pass:Ljava/lang/String;
 
-    .line 51
     return-void
 .end method

@@ -18,7 +18,12 @@ import java.util.List;
  * so the visible page is never cleared while results stream in.
  */
 public final class ResultsUi {
-    static final int PAGE = 9;
+    static int PAGE = 6; // v15: computed from the available height
+    static final int ROW_DP = 76;
+    static final java.util.IdentityHashMap<View, Boolean> MULTI = new java.util.IdentityHashMap<View, Boolean>();
+    static boolean firstShown;
+    static int frozen;
+    static boolean scheduled;
 
     static Activity act;
     static LinearLayout results;
@@ -92,9 +97,72 @@ public final class ResultsUi {
             return;
         }
         compact(child);
+        MULTI.put(child, multiAuthor(child));
         items.add(child);
-        place(child, items.size() - 1);
+        if (!firstShown) {
+            scheduleFirst();
+        } else {
+            rankTail();
+            showPage();
+        }
         update();
+    }
+
+    static boolean multiAuthor(View card) {
+        try {
+            if (!(card instanceof ViewGroup)) return false;
+            ArrayList<TextView> t = new ArrayList<TextView>();
+            collect((ViewGroup) card, t);
+            if (t.size() < 3) return false;
+            String s = t.get(1).getText().toString();
+            return s.matches(".*\\+\\d+.*");
+        } catch (Throwable th) {
+            return false;
+        }
+    }
+
+    /** First results: wait briefly so the first page can be ranked before anything is shown. */
+    static void scheduleFirst() {
+        if (scheduled) return;
+        scheduled = true;
+        Screen.MAIN.postDelayed(new Runnable() {
+            @Override public void run() {
+                try {
+                    if (firstShown || !active) return;
+                    showFirst();
+                } catch (Throwable th) {
+                    Log.w("Ebx", "results first", th);
+                }
+            }
+        }, 1200);
+    }
+
+    static void showFirst() {
+        firstShown = true;
+        fitPage();
+        rankTail();
+        frozen = Math.min(items.size(), PAGE);
+        showPage();
+        update();
+    }
+
+    /** Single-author books before multi-author anthologies, only among rows not yet shown. */
+    static void rankTail() {
+        try {
+            int from = Math.max(frozen, (page + 1) * PAGE);
+            if (page == 0 && !firstShown) from = 0;
+            if (from >= items.size()) return;
+            List<View> tail = new ArrayList<View>(items.subList(from, items.size()));
+            java.util.Collections.sort(tail, new java.util.Comparator<View>() {
+                @Override public int compare(View a, View b) {
+                    boolean ma = Boolean.TRUE.equals(MULTI.get(a)), mb = Boolean.TRUE.equals(MULTI.get(b));
+                    return (ma ? 1 : 0) - (mb ? 1 : 0);
+                }
+            });
+            for (int i = 0; i < tail.size(); i++) items.set(from + i, tail.get(i));
+        } catch (Throwable th) {
+            Log.w("Ebx", "results rank", th);
+        }
     }
 
     /** LinksScreen clears its results list when a new Find starts. */
@@ -111,6 +179,9 @@ public final class ResultsUi {
             if (pageBox == null) results = res; // host not installed: fall back to the old list
             items.clear();
             page = 0;
+            firstShown = false;
+            frozen = 0;
+            scheduled = false;
             busy = true;
             loadingMore = false;
             active = true;
@@ -138,6 +209,7 @@ public final class ResultsUi {
     /** Search finished (catalogs done). */
     public static void done() {
         try {
+            if (active && !firstShown) showFirst();
             busy = false;
             update();
         } catch (Throwable ignored) {
@@ -164,7 +236,14 @@ public final class ResultsUi {
             @Override public void onClick(View v) { onNext(); }
         });
         int at = parent.indexOfChild(res);
-        parent.addView(bar, at, Ui.lp(a, -1, -2, 2, 6, 2, 4));
+        // v15: slim bar pinned at the bottom of the screen (below the scroll area).
+        LinearLayout body = a instanceof Screen ? ((Screen) a).body : null;
+        if (body != null && body.getOrientation() == LinearLayout.VERTICAL) {
+            bar.setPadding(Ui.dp(a, 6.0f), 0, Ui.dp(a, 6.0f), 0);
+            body.addView(bar, new LinearLayout.LayoutParams(-1, Ui.dp(a, 40.0f)));
+        } else {
+            parent.addView(bar, at, Ui.lp(a, -1, -2, 2, 6, 2, 4));
+        }
         error = Ui.label(a, "", 12.0f, -7302742);
         error.setVisibility(View.GONE);
         parent.addView(error, at + 1, Ui.lp(a, -1, -2, 2, 0, 2, 4));
@@ -202,6 +281,7 @@ public final class ResultsUi {
         try {
             if (p < 0 || p >= pages() || p == page) return;
             page = p;
+            frozen = Math.max(frozen, (page + 1) * PAGE);
             showPage();
             update();
         } catch (Throwable th) {
@@ -289,7 +369,8 @@ public final class ResultsUi {
         try {
             if (!(card instanceof ViewGroup)) return;
             Context c = card.getContext();
-            card.setPadding(Ui.dp(c, 12.0f), Ui.dp(c, 7.0f), Ui.dp(c, 8.0f), Ui.dp(c, 7.0f));
+            card.setPadding(Ui.dp(c, 12.0f), Ui.dp(c, 6.0f), Ui.dp(c, 8.0f), Ui.dp(c, 6.0f));
+            card.setMinimumHeight(Ui.dp(c, ROW_DP - 6));
             ArrayList<TextView> texts = new ArrayList<TextView>();
             collect((ViewGroup) card, texts);
             if (texts.isEmpty()) return;
@@ -338,5 +419,46 @@ public final class ResultsUi {
         String[] parts = t.split("\\s*,\\s*");
         if (parts.length <= 1) return t;
         return parts[0].trim() + " +" + (parts.length - 1);
+    }
+
+    /** v15: rows per page = what fits between the results top and the bottom bar. */
+    static void fitPage() {
+        try {
+            LinearLayout box = target();
+            if (box == null || act == null) return;
+            int rowH = Ui.dp(act, ROW_DP);
+            int[] loc = new int[2];
+            box.getLocationOnScreen(loc);
+            int bottom;
+            if (bar != null && bar.getParent() != null && bar.getParent() != box.getParent()) {
+                bar.getLocationOnScreen(new int[2]);
+                int[] b = new int[2];
+                bar.getLocationOnScreen(b);
+                bottom = b[1];
+            } else {
+                bottom = loc[1] + box.getRootView().getHeight() - loc[1];
+            }
+            if (bottom <= loc[1]) {
+                View root = box.getRootView();
+                bottom = root.getHeight() - Ui.dp(act, 48.0f);
+            }
+            int avail = bottom - loc[1];
+            int n = avail / rowH;
+            boolean expandedCatalog = false;
+            ViewGroup par = box.getParent() instanceof ViewGroup ? (ViewGroup) box.getParent() : null;
+            if (par != null) {
+                for (int i = 0; i < par.getChildCount(); i++) {
+                    View v = par.getChildAt(i);
+                    if (v instanceof LinearLayout && v != box && v.getVisibility() == View.VISIBLE && v.getHeight() > Ui.dp(act, 120.0f)) expandedCatalog = true;
+                }
+            }
+            if (n < 2 || expandedCatalog) {
+                PAGE = Math.max(3, n);
+            } else {
+                PAGE = n;
+            }
+        } catch (Throwable th) {
+            Log.w("Ebx", "results fit", th);
+        }
     }
 }

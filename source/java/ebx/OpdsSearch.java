@@ -398,6 +398,17 @@ public final class OpdsSearch {
             }
             if (bt.size() >= 2) break;
         }
+        // v15: author fast path runs in parallel with the author search: a quick book search for the
+        // author text, then the rel="related" author links of entries whose author matches.
+        final Future<?> fast = byAuthor ? POOL.submit(new Runnable() {
+            @Override public void run() {
+                try {
+                    relatedAuthorBooks(cat, bookTmpls, aq, tq, out, seen, fsink, deadline);
+                } catch (Throwable th) {
+                    Log.w("Ebx", "opds related authors", th);
+                }
+            }
+        }) : null;
         if (byAuthor && System.currentTimeMillis() < deadline) {
             try {
                 authorBooksAll(cat, bookTmpls, authorTmpls, aq, out, seen, fsink, deadline);
@@ -406,6 +417,13 @@ public final class OpdsSearch {
                 if (firstError[0] == null) firstError[0] = e;
             } catch (Throwable e) {
                 if (firstError[0] == null) firstError[0] = new Exception(e);
+            }
+        }
+        if (fast != null) {
+            try {
+                fast.get(Math.max(1, deadline - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
+            } catch (Throwable th) {
+                fast.cancel(true);
             }
         }
         synchronized (out) {
@@ -1130,5 +1148,49 @@ public final class OpdsSearch {
             }
         }
         return out;
+    }
+
+    /** v15: follow rel="related" author links from a book search for the author text. */
+    private static void relatedAuthorBooks(Opds.Catalog cat, List<String> bookTmpls, String aq, String tq,
+                                           List<Opds.Entry> out, HashSet<String> seen, Sink sink, long deadline) throws Exception {
+        ArrayList<String> links = new ArrayList<String>();
+        HashSet<String> lseen = new HashSet<String>();
+        int tried = 0;
+        for (String t : bookTmpls) {
+            if (tried++ >= 2 || System.currentTimeMillis() > deadline) break;
+            try {
+                Opds.Feed f = Opds.fetchFeed(cat, fill(t, aq));
+                ArrayList<Opds.Feed> feeds = new ArrayList<Opds.Feed>();
+                feeds.add(f);
+                for (Opds.Entry e : f.entries) {
+                    if (e.acquisitions.isEmpty() && !e.navUrl.isEmpty() && isMenuEntry(e) && classify(e.title + " " + e.navUrl) != AUTHORS) {
+                        try { feeds.add(Opds.fetchFeed(cat, e.navUrl)); } catch (Throwable ignored) { }
+                    }
+                }
+                for (Opds.Feed g : feeds) {
+                    for (Opds.Entry e : g.entries) {
+                        if (e.author == null || e.author.isEmpty() || !OnlineUi.hasAll(e.author, aq)) continue;
+                        for (String l : e.relatedAuthors) if (lseen.add(l)) links.add(l);
+                    }
+                }
+                if (!links.isEmpty()) break;
+            } catch (Throwable th) {
+                Log.w("Ebx", "opds related probe", th);
+            }
+        }
+        int n = 0;
+        for (String l : links) {
+            if (n++ >= 6 || System.currentTimeMillis() > deadline) break;
+            try {
+                Opds.Entry a = new Opds.Entry();
+                a.navUrl = l;
+                List<Opds.Entry> b = authorBooks9(cat, a, deadline);
+                ArrayList<Opds.Entry> k = new ArrayList<Opds.Entry>();
+                for (Opds.Entry e : b) if (keep(e, tq, aq)) k.add(e);
+                emit(out, seen, k, sink);
+            } catch (Throwable th) {
+                Log.w("Ebx", "opds related author", th);
+            }
+        }
     }
 }

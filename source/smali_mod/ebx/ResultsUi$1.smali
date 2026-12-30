@@ -3,12 +3,12 @@
 .source "ResultsUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->ensureBar(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+    value = Lebx/ResultsUi;->scheduleFirst()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 160
+    .line 128
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,15 +29,40 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 2
+.method public run()V
+    .registers 4
 
-    .line 161
-    sget p1, Lebx/ResultsUi;->page:I
+    .line 131
+    :try_start_0
+    sget-boolean v0, Lebx/ResultsUi;->firstShown:Z
 
-    add-int/lit8 p1, p1, -0x1
+    if-nez v0, :cond_15
 
-    invoke-static {p1}, Lebx/ResultsUi;->go(I)V
+    sget-boolean v0, Lebx/ResultsUi;->active:Z
 
+    if-nez v0, :cond_9
+
+    goto :goto_15
+
+    .line 132
+    :cond_9
+    invoke-static {}, Lebx/ResultsUi;->showFirst()V
+    :try_end_c
+    .catchall {:try_start_0 .. :try_end_c} :catchall_d
+
+    return-void
+
+    :catchall_d
+    move-exception v0
+
+    .line 134
+    const-string v1, "Ebx"
+
+    const-string v2, "results first"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :cond_15
+    :goto_15
     return-void
 .end method
