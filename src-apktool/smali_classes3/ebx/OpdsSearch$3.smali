@@ -41,7 +41,7 @@
         }
     .end annotation
 
-    .line 774
+    .line 775
     iput-object p1, p0, Lebx/OpdsSearch$3;->val$fws:Ljava/util/List;
 
     iput-object p2, p0, Lebx/OpdsSearch$3;->val$idx:Ljava/util/IdentityHashMap;
@@ -56,7 +56,7 @@
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
     .registers 6
 
-    .line 776
+    .line 777
     iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v1, p0, Lebx/OpdsSearch$3;->val$fws:Ljava/util/List;
@@ -75,12 +75,12 @@
 
     sub-int/2addr v0, v1
 
-    .line 777
+    .line 778
     if-eqz v0, :cond_14
 
     return v0
 
-    .line 778
+    .line 779
     :cond_14
     invoke-static {p1}, Lebx/OpdsSearch;->summaryCount(Lebx/Opds$Entry;)I
 
@@ -90,14 +90,14 @@
 
     move-result v1
 
-    .line 779
+    .line 780
     if-eq v0, v1, :cond_20
 
     sub-int/2addr v1, v0
 
     return v1
 
-    .line 780
+    .line 781
     :cond_20
     iget-object v0, p0, Lebx/OpdsSearch$3;->val$idx:Ljava/util/IdentityHashMap;
 
@@ -130,18 +130,8 @@
 
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
-    .annotation system Ldalvik/annotation/MethodParameters;
-        accessFlags = {
-            0x1000,
-            0x1000
-        }
-        names = {
-            null,
-            null
-        }
-    .end annotation
 
-    .line 774
+    .line 775
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;
