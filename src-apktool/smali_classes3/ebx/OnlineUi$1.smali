@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 221
+    .line 226
     iput-object p1, p0, Lebx/OnlineUi$1;->val$findBtn:Landroid/widget/TextView;
 
     iput-object p2, p0, Lebx/OnlineUi$1;->val$a:Landroid/app/Activity;
@@ -47,7 +47,7 @@
 .method public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
     .registers 4
 
-    .line 225
+    .line 230
     :try_start_0
     iget-object p2, p0, Lebx/OnlineUi$1;->val$findBtn:Landroid/widget/TextView;
 
@@ -55,7 +55,7 @@
 
     invoke-virtual {p2}, Landroid/widget/TextView;->performClick()Z
 
-    .line 226
+    .line 231
     :cond_7
     iget-object p2, p0, Lebx/OnlineUi$1;->val$a:Landroid/app/Activity;
 
@@ -67,7 +67,7 @@
 
     check-cast p2, Landroid/view/inputmethod/InputMethodManager;
 
-    .line 227
+    .line 232
     invoke-virtual {p1}, Landroid/widget/TextView;->getWindowToken()Landroid/os/IBinder;
 
     move-result-object p1
@@ -83,7 +83,7 @@
     :catchall_1a
     move-exception p1
 
-    .line 229
+    .line 234
     const-string p2, "Ebx"
 
     const-string p3, "online author action"

@@ -158,11 +158,16 @@ public final class OnlineUi {
     }
 
     static TextView findText(ViewGroup g, String[] labels) {
+        return findText(g, labels, false);
+    }
+
+    /** prefix = true: the text may continue after the label (e.g. "OPDS catalogs  ▾"). */
+    static TextView findText(ViewGroup g, String[] labels, boolean prefix) {
         for (int i = 0; i < g.getChildCount(); i++) {
             View v = g.getChildAt(i);
             if (v instanceof TextView && !(v instanceof EditText)) {
                 String s = ((TextView) v).getText().toString().trim();
-                for (String l : labels) if (s.equals(l)) return (TextView) v;
+                for (String l : labels) if (s.equals(l) || (prefix && s.startsWith(l))) return (TextView) v;
             }
             if (v instanceof ViewGroup) {
                 TextView t = findText((ViewGroup) v, labels);
@@ -262,13 +267,16 @@ public final class OnlineUi {
 
             // Compact row: Search in the browser (+ pencil) and OPDS catalogs.
             TextView browser = findText(scroller, new String[]{"Шукати в браузері", "Искать в браузере", "Search in the browser"});
-            TextView opds = findText(scroller, new String[]{"OPDS-каталоги", "OPDS catalogs"});
+            // v14: the OPDS button text is "OPDS catalogs  ▾" / "▴", so match by prefix.
+            TextView opds = findText(scroller, new String[]{"OPDS-каталоги", "OPDS catalogs"}, true);
+            if (browser == null || opds == null) Log.w("Ebx", "online top row: browser=" + browser + " opds=" + opds);
             if (browser != null && opds != null) {
                 View bBlock = browser;
                 while (bBlock.getParent() != scroller && bBlock.getParent() instanceof View) bBlock = (View) bBlock.getParent();
                 View oBlock = opds;
                 while (oBlock.getParent() != scroller && oBlock.getParent() instanceof View) oBlock = (View) oBlock.getParent();
                 if (bBlock.getParent() == scroller && oBlock.getParent() == scroller && bBlock != oBlock) {
+
                     View panel = null;
                     {
                         int oi = scroller.indexOfChild(oBlock);
@@ -305,11 +313,14 @@ public final class OnlineUi {
                     op.weight = 0f;
                     line.removeView(opds);
                     line.addView(opds, op);
+                } else {
+                    Log.w("Ebx", "online top row: unexpected parents");
                 }
             }
         } catch (Throwable th) {
             Log.w("Ebx", "online ui", th);
         }
+        ResultsUi.installHost(a, scroller);
     }
 
     static LinearLayout.LayoutParams weight() {

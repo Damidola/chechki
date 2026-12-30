@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 234
+    .line 239
     iput-object p1, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
 
     iput-object p2, p0, Lebx/OnlineUi$2;->val$title:Landroid/widget/EditText;
@@ -51,7 +51,7 @@
 .method public afterTextChanged(Landroid/text/Editable;)V
     .registers 6
 
-    .line 239
+    .line 244
     :try_start_0
     iget-object p1, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
 
@@ -59,7 +59,7 @@
 
     goto :goto_3a
 
-    .line 240
+    .line 245
     :cond_5
     iget-object p1, p0, Lebx/OnlineUi$2;->val$title:Landroid/widget/EditText;
 
@@ -71,7 +71,7 @@
 
     move-result-object p1
 
-    .line 241
+    .line 246
     invoke-static {p1}, Lebx/LinksScreen;->link(Ljava/lang/String;)Z
 
     move-result v0
@@ -98,7 +98,7 @@
 
     if-nez p1, :cond_3a
 
-    .line 242
+    .line 247
     iget-object p1, p0, Lebx/OnlineUi$2;->val$findBtn:Landroid/widget/TextView;
 
     iget-object v0, p0, Lebx/OnlineUi$2;->val$a:Landroid/app/Activity;

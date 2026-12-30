@@ -38,43 +38,85 @@ public final class ResultsUi {
     private ResultsUi() {
     }
 
+    static LinearLayout pageBox;
+    static LinearLayout oldResults;
+
+    /**
+     * v14: called from OnlineUi.install. Swaps LinksScreen.results for a ResultsHost, so cards are
+     * handed to us directly, and creates our own page box where the rows are shown.
+     * Returns true if the swap happened.
+     */
+    public static boolean installHost(Activity a, LinearLayout scroller) {
+        try {
+            java.lang.reflect.Field f = a.getClass().getDeclaredField("results");
+            f.setAccessible(true);
+            Object cur = f.get(a);
+            if (cur instanceof ResultsHost) return true;
+            if (!(cur instanceof LinearLayout)) {
+                Log.w("Ebx", "results host: unexpected results field " + cur);
+                return false;
+            }
+            LinearLayout old = (LinearLayout) cur;
+            ViewGroup parent = old.getParent() instanceof ViewGroup ? (ViewGroup) old.getParent() : scroller;
+            int at = parent.indexOfChild(old);
+            ResultsHost host = new ResultsHost(a);
+            LinearLayout box = Ui.column(a);
+            ViewGroup.LayoutParams lp = old.getLayoutParams();
+            if (at >= 0) {
+                parent.addView(box, at + 1, lp != null ? lp : new LinearLayout.LayoutParams(-1, -2));
+            } else {
+                scroller.addView(box, lp != null ? lp : new LinearLayout.LayoutParams(-1, -2));
+            }
+            old.setVisibility(View.GONE);
+            f.set(a, host);
+            act = a;
+            oldResults = old;
+            results = host;
+            pageBox = box;
+            return true;
+        } catch (Throwable th) {
+            Log.w("Ebx", "results host install", th);
+            return false;
+        }
+    }
+
+    static LinearLayout target() {
+        return pageBox != null ? pageBox : results;
+    }
+
+    /** A card (or status text) that LinksScreen / OpdsFind tried to add to the results list. */
+    public static void take(View child) {
+        if (!active || child == null) return;
+        if (child instanceof TextView) {
+            noteStatus(((TextView) child).getText().toString());
+            return;
+        }
+        compact(child);
+        items.add(child);
+        place(child, items.size() - 1);
+        update();
+    }
+
+    /** LinksScreen clears its results list when a new Find starts. */
+    public static void clear() {
+        items.clear();
+        page = 0;
+        if (pageBox != null) pageBox.removeAllViews();
+    }
+
     /** New Find: reset and start collecting result cards. */
     public static void begin(Activity a, LinearLayout res) {
         try {
             act = a;
-            results = res;
+            if (pageBox == null) results = res; // host not installed: fall back to the old list
             items.clear();
             page = 0;
             busy = true;
             loadingMore = false;
             active = true;
             errors = "";
-            ensureBar(a, res);
-            res.setOnHierarchyChangeListener(new ViewGroup.OnHierarchyChangeListener() {
-                @Override
-                public void onChildViewAdded(View parent, final View child) {
-                    try {
-                        if (!active || child == bar) return;
-                        // Take the card out right away so it never flashes in the column.
-                        ((ViewGroup) parent).removeView(child);
-                        if (child instanceof TextView) {
-                            noteStatus(((TextView) child).getText().toString());
-                            return;
-                        }
-                        compact(child);
-                        items.add(child);
-                        place(child, items.size() - 1);
-                        update();
-                    } catch (Throwable th) {
-                        Log.w("Ebx", "results add", th);
-                    }
-                }
-
-                @Override
-                public void onChildViewRemoved(View parent, View child) {
-                }
-            });
-            res.removeAllViews();
+            ensureBar(a, target());
+            target().removeAllViews();
             update();
         } catch (Throwable th) {
             Log.w("Ebx", "results begin", th);
@@ -153,7 +195,7 @@ public final class ResultsUi {
     /** Adds a card to the column only if it belongs to the current page. */
     static void place(View child, int index) {
         if (index / PAGE != page) return;
-        results.addView(child, Ui.lp(act, -1, -2, 0, 0, 0, 6));
+        target().addView(child, Ui.lp(act, -1, -2, 0, 0, 0, 6));
     }
 
     static void go(int p) {
@@ -168,9 +210,9 @@ public final class ResultsUi {
     }
 
     static void showPage() {
-        results.removeAllViews();
+        target().removeAllViews();
         for (int i = page * PAGE; i < Math.min(items.size(), (page + 1) * PAGE); i++) {
-            results.addView(items.get(i), Ui.lp(act, -1, -2, 0, 0, 0, 6));
+            target().addView(items.get(i), Ui.lp(act, -1, -2, 0, 0, 0, 6));
         }
     }
 
