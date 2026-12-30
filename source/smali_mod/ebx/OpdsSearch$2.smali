@@ -3,12 +3,12 @@
 .source "OpdsSearch.java"
 
 # interfaces
-.implements Ljava/util/concurrent/Callable;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/OpdsSearch;->search(Landroid/content/Context;Lebx/Opds$Catalog;Ljava/lang/String;Lebx/OpdsSearch$Sink;)Ljava/util/List;
+    value = Lebx/OpdsSearch;->authorBooksAll(Lebx/Opds$Catalog;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -16,32 +16,17 @@
     name = null
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/concurrent/Callable<",
-        "Ljava/lang/Object;",
-        ">;"
-    }
-.end annotation
-
 
 # instance fields
-.field final synthetic val$authorTmpls:Ljava/util/ArrayList;
-
-.field final synthetic val$bookTmpls:Ljava/util/ArrayList;
+.field final synthetic val$a:Lebx/Opds$Entry;
 
 .field final synthetic val$cat:Lebx/Opds$Catalog;
 
 .field final synthetic val$deadline:J
 
-.field final synthetic val$firstError:[Ljava/lang/Exception;
+.field final synthetic val$out:Ljava/util/List;
 
-.field final synthetic val$ok:[I
-
-.field final synthetic val$out:Ljava/util/ArrayList;
-
-.field final synthetic val$query:Ljava/lang/String;
+.field final synthetic val$pick:Ljava/util/ArrayList;
 
 .field final synthetic val$seen:Ljava/util/HashSet;
 
@@ -49,34 +34,28 @@
 
 
 # direct methods
-.method constructor <init>(Lebx/Opds$Catalog;Ljava/util/ArrayList;Ljava/util/ArrayList;Ljava/lang/String;Ljava/util/ArrayList;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J[I[Ljava/lang/Exception;)V
-    .registers 12
+.method constructor <init>(JLebx/Opds$Catalog;Lebx/Opds$Entry;Ljava/util/ArrayList;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;)V
+    .registers 9
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 388
-    iput-object p1, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
+    .line 616
+    iput-wide p1, p0, Lebx/OpdsSearch$2;->val$deadline:J
 
-    iput-object p2, p0, Lebx/OpdsSearch$2;->val$bookTmpls:Ljava/util/ArrayList;
+    iput-object p3, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
 
-    iput-object p3, p0, Lebx/OpdsSearch$2;->val$authorTmpls:Ljava/util/ArrayList;
+    iput-object p4, p0, Lebx/OpdsSearch$2;->val$a:Lebx/Opds$Entry;
 
-    iput-object p4, p0, Lebx/OpdsSearch$2;->val$query:Ljava/lang/String;
+    iput-object p5, p0, Lebx/OpdsSearch$2;->val$pick:Ljava/util/ArrayList;
 
-    iput-object p5, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
+    iput-object p6, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/List;
 
-    iput-object p6, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
+    iput-object p7, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
 
-    iput-object p7, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
-
-    iput-wide p8, p0, Lebx/OpdsSearch$2;->val$deadline:J
-
-    iput-object p10, p0, Lebx/OpdsSearch$2;->val$ok:[I
-
-    iput-object p11, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+    iput-object p8, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -85,143 +64,75 @@
 
 
 # virtual methods
-.method public call()Ljava/lang/Object;
-    .registers 12
+.method public run()V
+    .registers 5
 
-    .line 391
-    const/4 v1, 0x0
+    .line 618
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    :try_start_1
-    iget-object v2, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
+    move-result-wide v0
 
-    iget-object v3, p0, Lebx/OpdsSearch$2;->val$bookTmpls:Ljava/util/ArrayList;
+    iget-wide v2, p0, Lebx/OpdsSearch$2;->val$deadline:J
 
-    iget-object v4, p0, Lebx/OpdsSearch$2;->val$authorTmpls:Ljava/util/ArrayList;
+    cmp-long v0, v0, v2
 
-    iget-object v5, p0, Lebx/OpdsSearch$2;->val$query:Ljava/lang/String;
+    if-lez v0, :cond_b
 
-    iget-object v6, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
+    return-void
 
-    iget-object v7, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
+    .line 619
+    :cond_b
+    iget-object v0, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
 
-    iget-object v8, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
+    iget-object v1, p0, Lebx/OpdsSearch$2;->val$a:Lebx/Opds$Entry;
 
-    iget-wide v9, p0, Lebx/OpdsSearch$2;->val$deadline:J
+    iget-wide v2, p0, Lebx/OpdsSearch$2;->val$deadline:J
 
-    invoke-static/range {v2 .. v10}, Lebx/OpdsSearch;->-$$Nest$smauthorBooksAll(Lebx/Opds$Catalog;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/util/List;Ljava/util/HashSet;Lebx/OpdsSearch$Sink;J)V
+    invoke-static {v0, v1, v2, v3}, Lebx/OpdsSearch;->-$$Nest$smauthorBooks9(Lebx/Opds$Catalog;Lebx/Opds$Entry;J)Ljava/util/List;
 
-    .line 392
-    iget-object v2, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
+    move-result-object v0
 
-    monitor-enter v2
-    :try_end_17
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_17} :catch_3c
-    .catchall {:try_start_1 .. :try_end_17} :catchall_24
+    .line 621
+    iget-object v1, p0, Lebx/OpdsSearch$2;->val$pick:Ljava/util/ArrayList;
 
-    :try_start_17
-    iget-object v0, p0, Lebx/OpdsSearch$2;->val$ok:[I
+    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
-    aget v3, v0, v1
+    move-result v1
 
-    add-int/lit8 v3, v3, 0x1
+    const/4 v2, 0x3
 
-    aput v3, v0, v1
+    if-le v1, v2, :cond_30
 
-    monitor-exit v2
+    invoke-interface {v0}, Ljava/util/List;->size()I
 
-    goto :goto_4b
+    move-result v1
 
-    :catchall_21
-    move-exception v0
+    const/4 v2, 0x6
 
-    monitor-exit v2
-    :try_end_23
-    .catchall {:try_start_17 .. :try_end_23} :catchall_21
+    if-le v1, v2, :cond_30
 
-    :try_start_23
-    throw v0
-    :try_end_24
-    .catch Ljava/lang/Exception; {:try_start_23 .. :try_end_24} :catch_3c
-    .catchall {:try_start_23 .. :try_end_24} :catchall_24
+    new-instance v1, Ljava/util/ArrayList;
 
-    .line 395
-    :catchall_24
-    move-exception v0
+    const/4 v3, 0x0
 
-    .line 396
-    iget-object v2, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
+    invoke-interface {v0, v3, v2}, Ljava/util/List;->subList(II)Ljava/util/List;
 
-    monitor-enter v2
+    move-result-object v0
 
-    :try_start_28
-    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+    invoke-direct {v1, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
 
-    aget-object v3, v3, v1
+    move-object v0, v1
 
-    if-nez v3, :cond_37
+    .line 622
+    :cond_30
+    iget-object v1, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/List;
 
-    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
+    iget-object v2, p0, Lebx/OpdsSearch$2;->val$seen:Ljava/util/HashSet;
 
-    new-instance v4, Ljava/lang/Exception;
+    iget-object v3, p0, Lebx/OpdsSearch$2;->val$sink:Lebx/OpdsSearch$Sink;
 
-    invoke-direct {v4, v0}, Ljava/lang/Exception;-><init>(Ljava/lang/Throwable;)V
+    invoke-static {v1, v2, v0, v3}, Lebx/OpdsSearch;->-$$Nest$smemit(Ljava/util/List;Ljava/util/HashSet;Ljava/util/List;Lebx/OpdsSearch$Sink;)V
 
-    aput-object v4, v3, v1
-
-    :cond_37
-    monitor-exit v2
-
-    goto :goto_4c
-
-    :catchall_39
-    move-exception v0
-
-    monitor-exit v2
-    :try_end_3b
-    .catchall {:try_start_28 .. :try_end_3b} :catchall_39
-
-    throw v0
-
-    .line 393
-    :catch_3c
-    move-exception v0
-
-    .line 394
-    iget-object v2, p0, Lebx/OpdsSearch$2;->val$out:Ljava/util/ArrayList;
-
-    monitor-enter v2
-
-    :try_start_40
-    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
-
-    aget-object v3, v3, v1
-
-    if-nez v3, :cond_4a
-
-    iget-object v3, p0, Lebx/OpdsSearch$2;->val$firstError:[Ljava/lang/Exception;
-
-    aput-object v0, v3, v1
-
-    :cond_4a
-    monitor-exit v2
-
-    .line 397
-    :goto_4b
-    nop
-
-    .line 398
-    :goto_4c
-    const/4 v0, 0x0
-
-    return-object v0
-
-    .line 394
-    :catchall_4e
-    move-exception v0
-
-    monitor-exit v2
-    :try_end_50
-    .catchall {:try_start_40 .. :try_end_50} :catchall_4e
-
-    throw v0
+    .line 623
+    return-void
 .end method

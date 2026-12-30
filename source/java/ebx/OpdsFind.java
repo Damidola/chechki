@@ -124,8 +124,9 @@ public final class OpdsFind {
                         busy = pending > 0;
                     }
                     if (busy) {
+                        // v10: no "Searching catalogs…" label; keep the normal "Searching…" until the catalogs finish.
                         if (fd && fe) {
-                            state.setText(L.t(a, "Шукаю в каталогах…", "Ищу в каталогах…", "Searching catalogs…"));
+                            state.setText(L.t(a, "Шукаю…", "Ищу…", "Searching…"));
                             state.setVisibility(View.VISIBLE);
                         }
                         return;
@@ -165,7 +166,7 @@ public final class OpdsFind {
                     });
                 }
             });
-            found = f.get(60, TimeUnit.SECONDS);
+            found = f.get(45, TimeUnit.SECONDS);
         } catch (Throwable th) {
             if (f != null) f.cancel(true);
             Log.w("Ebx", "opds find " + cat.name, th);
@@ -192,11 +193,12 @@ public final class OpdsFind {
         final String line;
         if (why != null && n == 0) {
             line = cat.name + L.t(a, ": помилка", ": ошибка", ": error") + (why.isEmpty() ? "" : " (" + why + ")");
+        } else if (n == 0) {
+            line = cat.name + L.t(a, ": нічого не знайдено", ": ничего не найдено", ": nothing found");
         } else {
-            line = cat.name + L.t(a, ": знайдено ", ": найдено ", ": found ") + n
-                    + (why != null && !why.isEmpty() ? L.t(a, " (не все: ", " (не всё: ", " (partial: ") + why + ")" : "");
+            line = null; // v10: no "found N" line on success
         }
-        Screen.MAIN.post(new Runnable() {
+        if (line != null) Screen.MAIN.post(new Runnable() {
             @Override
             public void run() {
                 try {

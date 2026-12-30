@@ -35,7 +35,7 @@ public final class OpdsSearch {
     static final ExecutorService POOL = Executors.newCachedThreadPool();
     private static final int LIMIT = 20;
     private static final int MAX_AUTHORS = 3;
-    private static final String CACHE_PREFIX = "search7_";
+    private static final String CACHE_PREFIX = "search10_";
 
     public static final int BOOKS = 0;
     public static final int AUTHORS = 1;
@@ -327,9 +327,9 @@ public final class OpdsSearch {
         void onBooks(List<Opds.Entry> books);
     }
 
-    private static final int LIMIT9 = 50;
-    private static final int MAX_AUTHORS9 = 30;
-    private static final long BUDGET_MS = 40000;
+    private static final int LIMIT9 = 120;
+    private static final int MAX_AUTHORS9 = 20;
+    private static final long BUDGET_MS = 30000;
 
     /** Books found in the catalog. Throws NoSearch if the catalog has no search, or the failure. */
     public static List<Opds.Entry> search(final Context app, final Opds.Catalog cat, final String query) throws Exception {
@@ -366,47 +366,30 @@ public final class OpdsSearch {
         final int[] ok = new int[1];
         final long deadline = System.currentTimeMillis() + BUDGET_MS;
 
-        ArrayList<Future<?>> fs = new ArrayList<Future<?>>();
+        // v10: no thread pool at all. Title search first (streamed), then the author search on this same thread.
         final HashSet<String> bt = new HashSet<String>();
         for (final String t : bookTmpls) {
             if (!bt.add(t)) continue;
-            fs.add(POOL.submit(new Callable<Object>() {
-                @Override public Object call() {
-                    try {
-                        List<Opds.Entry> b = titleBooks(cat, t, query);
-                        synchronized (out) { ok[0]++; }
-                        emit(out, seen, b, sink);
-                    } catch (Exception e) {
-                        synchronized (out) { if (firstError[0] == null) firstError[0] = e; }
-                    } catch (Throwable e) {
-                        synchronized (out) { if (firstError[0] == null) firstError[0] = new Exception(e); }
-                    }
-                    return null;
-                }
-            }));
-        }
-        fs.add(POOL.submit(new Callable<Object>() {
-            @Override public Object call() {
-                try {
-                    authorBooksAll(cat, bookTmpls, authorTmpls, query, out, seen, sink, deadline);
-                    synchronized (out) { ok[0]++; }
-                } catch (Exception e) {
-                    synchronized (out) { if (firstError[0] == null) firstError[0] = e; }
-                } catch (Throwable e) {
-                    synchronized (out) { if (firstError[0] == null) firstError[0] = new Exception(e); }
-                }
-                return null;
-            }
-        }));
-        for (Future<?> f : fs) {
+            if (System.currentTimeMillis() > deadline) break;
             try {
-                f.get(Math.max(1, deadline - System.currentTimeMillis() + 3000), TimeUnit.MILLISECONDS);
+                List<Opds.Entry> b = titleBooks(cat, t, query);
+                ok[0]++;
+                emit(out, seen, b, sink);
             } catch (Exception e) {
-                f.cancel(true);
-                synchronized (out) {
-                    if (firstError[0] == null) firstError[0] = e instanceof java.util.concurrent.TimeoutException
-                            ? new SocketTimeoutException("timeout") : e;
-                }
+                if (firstError[0] == null) firstError[0] = e;
+            } catch (Throwable e) {
+                if (firstError[0] == null) firstError[0] = new Exception(e);
+            }
+            if (bt.size() >= 2) break;
+        }
+        if (System.currentTimeMillis() < deadline) {
+            try {
+                authorBooksAll(cat, bookTmpls, authorTmpls, query, out, seen, sink, deadline);
+                ok[0]++;
+            } catch (Exception e) {
+                if (firstError[0] == null) firstError[0] = e;
+            } catch (Throwable e) {
+                if (firstError[0] == null) firstError[0] = new Exception(e);
             }
         }
         synchronized (out) {
@@ -624,34 +607,37 @@ public final class OpdsSearch {
             if (top > 0 && matched(a.title, ws) < top) break;
             pick.add(a);
         }
-        ArrayList<Future<List<Opds.Entry>>> fs = new ArrayList<Future<List<Opds.Entry>>>();
-        for (final Opds.Entry a : pick) {
-            fs.add(POOL.submit(new Callable<List<Opds.Entry>>() {
-                @Override public List<Opds.Entry> call() {
-                    return authorBooks9(cat, a);
-                }
-            }));
-        }
-        ArrayList<List<Opds.Entry>> got = new ArrayList<List<Opds.Entry>>();
-        for (Future<List<Opds.Entry>> f : fs) {
-            try {
-                got.add(f.get(Math.max(1, deadline - System.currentTimeMillis()), TimeUnit.MILLISECONDS));
-            } catch (Exception e) {
-                f.cancel(true);
+        // v10: up to 3 authors at a time in a pool of its own (workers never wait on other tasks),
+        // each author's books are shown as soon as they are loaded. Best-ranked authors go first.
+        ExecutorService ap = Executors.newFixedThreadPool(3);
+        try {
+            ArrayList<Future<?>> af = new ArrayList<Future<?>>();
+            for (final Opds.Entry a : pick) {
+                af.add(ap.submit(new Runnable() {
+                    @Override public void run() {
+                        if (System.currentTimeMillis() > deadline) return;
+                        List<Opds.Entry> b = authorBooks9(cat, a, deadline);
+                        // Several matching authors: keep a few books per author so one prolific author cannot fill the cap.
+                        if (pick.size() > 3 && b.size() > 6) b = new ArrayList<Opds.Entry>(b.subList(0, 6));
+                        emit(out, seen, b, sink);
+                    }
+                }));
             }
+            for (Future<?> f : af) {
+                try {
+                    f.get(Math.max(1, deadline - System.currentTimeMillis()), TimeUnit.MILLISECONDS);
+                } catch (Exception e) {
+                    f.cancel(true);
+                }
+            }
+        } finally {
+            ap.shutdownNow();
         }
-        // Round-robin across authors so the last author is not cut off by the cap.
-        ArrayList<Opds.Entry> rr = new ArrayList<Opds.Entry>();
-        for (int i = 0; ; i++) {
-            boolean left = false;
-            for (List<Opds.Entry> g : got) if (i < g.size()) { left = true; rr.add(g.get(i)); }
-            if (!left) break;
-        }
-        emit(out, seen, rr, sink);
     }
 
+
     /** One author: open the author feed and follow "alphabet" (then "without series", then anything). */
-    private static List<Opds.Entry> authorBooks9(Opds.Catalog cat, Opds.Entry author) {
+    private static List<Opds.Entry> authorBooks9(Opds.Catalog cat, Opds.Entry author, long deadline) {
         ArrayList<Opds.Entry> out = new ArrayList<Opds.Entry>();
         HashSet<String> seen = new HashSet<String>();
         try {
@@ -678,7 +664,7 @@ public final class OpdsSearch {
                 if (st.contains("по дате") || st.contains("за датою") || st.contains("/time")) { subs.remove(s); subs.add(0, s); break; }
             }
             for (Opds.Entry s : subs) {
-                if (subScore(s) < 0 || tried >= 3 || !out.isEmpty()) break;
+                if (subScore(s) < 0 || tried >= 2 || !out.isEmpty() || System.currentTimeMillis() > deadline) break;
                 tried++;
                 try {
                     Opds.Feed f = Opds.fetchFeed(cat, s.navUrl);
@@ -692,7 +678,7 @@ public final class OpdsSearch {
                         }
                     }
                     String nx = f.nextUrl;
-                    for (int pg = 0; pg < 3 && nx != null && !nx.isEmpty() && out.size() < LIMIT9; pg++) {
+                    for (int pg = 0; pg < 2 && nx != null && !nx.isEmpty() && out.size() < LIMIT9 && System.currentTimeMillis() < deadline; pg++) {
                         try {
                             Opds.Feed nf = Opds.fetchFeed(cat, nx);
                             for (Opds.Entry x : nf.entries) {

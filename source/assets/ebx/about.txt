@@ -1,3 +1,6 @@
+# 10
+Пошук в «Книзі онлайн» швидше показує книги автора з OPDS-каталогу; прибрано напис «Searching catalogs…»|Поиск в «Книге онлайн» быстрее показывает книги автора из OPDS-каталога; убрана надпись «Searching catalogs…»|Search in "Online book" shows an author's books from an OPDS catalog faster; the "Searching catalogs…" label was removed
+
 # 9
 Пошук в «Книзі онлайн» чекає на всі результати з OPDS-каталогів, знаходить і книги автора через пошук за авторами та завжди показує підсумок по кожному каталогу|Поиск в «Книге онлайн» ждёт все результаты из OPDS-каталогов, находит и книги автора через поиск по авторам и всегда показывает итог по каждому каталогу|Search in "Online book" waits for all results from OPDS catalogs, also finds an author's books via author search, and always shows a summary for each catalog
 

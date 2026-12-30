@@ -126,20 +126,20 @@
     .line 126
     if-eqz v6, :cond_50
 
-    .line 127
+    .line 128
     if-eqz v2, :cond_4f
 
     if-eqz v3, :cond_4f
 
-    .line 128
+    .line 129
     :try_start_3d
     iget-object v0, p0, Lebx/OpdsFind$2;->val$a:Landroid/app/Activity;
 
-    const-string v2, "\u0428\u0443\u043a\u0430\u044e \u0432 \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0430\u0445\u2026"
+    const-string v2, "\u0428\u0443\u043a\u0430\u044e\u2026"
 
-    const-string v3, "\u0418\u0449\u0443 \u0432 \u043a\u0430\u0442\u0430\u043b\u043e\u0433\u0430\u0445\u2026"
+    const-string v3, "\u0418\u0449\u0443\u2026"
 
-    const-string v4, "Searching catalogs\u2026"
+    const-string v4, "Searching\u2026"
 
     invoke-static {v0, v2, v3, v4}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
@@ -147,24 +147,24 @@
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 129
+    .line 130
     invoke-virtual {v1, v7}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 131
+    .line 132
     :cond_4f
     return-void
 
-    .line 133
+    .line 134
     :cond_50
     if-nez v2, :cond_53
 
     return-void
 
-    .line 134
+    .line 135
     :cond_53
     if-lez v5, :cond_5d
 
-    .line 135
+    .line 136
     if-eqz v3, :cond_65
 
     const/16 v0, 0x8
@@ -173,19 +173,19 @@
 
     goto :goto_65
 
-    .line 136
+    .line 137
     :cond_5d
     if-eqz v3, :cond_65
 
-    .line 137
+    .line 138
     invoke-virtual {v1, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 138
+    .line 139
     invoke-virtual {v1, v7}, Landroid/widget/TextView;->setVisibility(I)V
     :try_end_65
     .catchall {:try_start_3d .. :try_end_65} :catchall_6b
 
-    .line 142
+    .line 143
     :cond_65
     :goto_65
     goto :goto_73
@@ -211,18 +211,18 @@
     :try_end_6b
     .catchall {:try_start_6a .. :try_end_6b} :catchall_6b
 
-    .line 140
+    .line 141
     :catchall_6b
     move-exception v0
 
-    .line 141
+    .line 142
     const-string v1, "Ebx"
 
     const-string v2, "opds find state"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 143
+    .line 144
     :goto_73
     return-void
 .end method
