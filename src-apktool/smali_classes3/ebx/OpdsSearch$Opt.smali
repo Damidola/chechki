@@ -32,9 +32,9 @@
     .line 60
     iput-object p1, p0, Lebx/OpdsSearch$Opt;->template:Ljava/lang/String;
 
+    .line 61
     if-nez p2, :cond_9
 
-    .line 61
     const-string p2, ""
 
     :cond_9
@@ -43,5 +43,6 @@
     .line 62
     iput p3, p0, Lebx/OpdsSearch$Opt;->kind:I
 
+    .line 63
     return-void
 .end method

@@ -368,6 +368,7 @@ public final class OpdsSearch {
 
         // v11: Title field -> title search only; Author field -> author search only; both -> books matching both.
         resetMore(cat);
+        resetAuthors();
         CUR_TQ.set(OnlineUi.titleQ());
         final String tq = OnlineUi.titleQ();
         final String aq = OnlineUi.authorQ();
@@ -659,6 +660,12 @@ public final class OpdsSearch {
             if (top > 0 && matched(a.title, ws) < top) break;
             pick.add(a);
         }
+        // v16: several matching authors -> offer author chips (ordered by book count), without waiting.
+        try {
+            if (pick.size() > 1) publishAuthors(cat, pick);
+        } catch (Throwable th) {
+            Log.w("Ebx", "opds author chips", th);
+        }
         // v10: up to 3 authors at a time in a pool of its own (workers never wait on other tasks),
         // each author's books are shown as soon as they are loaded. Best-ranked authors go first.
         ExecutorService ap = Executors.newFixedThreadPool(3);
@@ -689,6 +696,66 @@ public final class OpdsSearch {
 
 
     /** One author: open the author feed and follow "alphabet" (then "without series", then anything). */
+
+    /** v16: an author matching the author query, with its book count. */
+    public static final class AuthorHit {
+        public final Opds.Catalog cat;
+        public final Opds.Entry author;
+        public final String name;
+        public final int count;
+        AuthorHit(Opds.Catalog c, Opds.Entry a, int n) { cat = c; author = a; name = a.title; count = n; }
+    }
+
+    static final ArrayList<AuthorHit> AHITS = new ArrayList<AuthorHit>();
+
+    static int summaryCount(Opds.Entry a) {
+        try {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d+)").matcher(a.summary == null ? "" : a.summary);
+            if (m.find()) return Integer.parseInt(m.group(1));
+        } catch (Throwable ignored) {
+        }
+        return -1;
+    }
+
+    static void publishAuthors(Opds.Catalog cat, List<Opds.Entry> pick) {
+        ArrayList<AuthorHit> list = new ArrayList<AuthorHit>();
+        for (Opds.Entry a : pick) {
+            int n = summaryCount(a);
+            list.add(new AuthorHit(cat, a, Math.max(0, n)));
+        }
+        synchronized (AHITS) {
+            for (AuthorHit h : list) {
+                boolean dup = false;
+                for (AuthorHit o : AHITS) if (o.name.equalsIgnoreCase(h.name)) dup = true;
+                if (!dup) AHITS.add(h);
+            }
+            final java.util.IdentityHashMap<AuthorHit, Integer> i2 = new java.util.IdentityHashMap<AuthorHit, Integer>();
+            for (int i = 0; i < AHITS.size(); i++) i2.put(AHITS.get(i), i);
+            java.util.Collections.sort(AHITS, new Comparator<AuthorHit>() {
+                @Override public int compare(AuthorHit x, AuthorHit y) {
+                    if (x.count != y.count) return y.count - x.count;
+                    return i2.get(x) - i2.get(y);
+                }
+            });
+            list = new ArrayList<AuthorHit>(AHITS);
+        }
+        ResultsUi.authors(list);
+    }
+
+    public static void resetAuthors() {
+        synchronized (AHITS) { AHITS.clear(); }
+    }
+
+    /** v16: books of one author chip. */
+    public static List<Opds.Entry> booksOfAuthor(AuthorHit h) {
+        try {
+            return authorBooks9(h.cat, h.author, System.currentTimeMillis() + 30000);
+        } catch (Throwable th) {
+            Log.w("Ebx", "opds author books", th);
+            return new ArrayList<Opds.Entry>();
+        }
+    }
+
     private static List<Opds.Entry> authorBooks9(Opds.Catalog cat, Opds.Entry author, long deadline) {
         ArrayList<Opds.Entry> out = new ArrayList<Opds.Entry>();
         HashSet<String> seen = new HashSet<String>();

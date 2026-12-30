@@ -27,18 +27,181 @@ public final class ResultsUi {
 
     static Activity act;
     static LinearLayout results;
-    static LinearLayout bar;
+    static ViewGroup bar;
     static TextView count;
     static TextView prev;
     static TextView next;
     static TextView pageLabel;
     static TextView error;
+    static android.widget.HorizontalScrollView chips;
+    static LinearLayout chipRow;
     static final ArrayList<View> items = new ArrayList<View>();
+    // v16: every result of the search ("All"), kept while an author chip filters the view
+    static final ArrayList<View> allItems = new ArrayList<View>();
+    static boolean filtered;
+    static int chipSel = -1;
+    static int chipGen;
+    static List<OpdsSearch.AuthorHit> authorHits = new ArrayList<OpdsSearch.AuthorHit>();
     static int page;
     static boolean busy;
     static boolean loadingMore;
     static boolean active;
     static String errors = "";
+
+
+    /** v16: matching authors (sorted by book count) -> one horizontal row of chips above the results. */
+    public static void authors(final List<OpdsSearch.AuthorHit> list) {
+        try {
+            Screen.MAIN.post(new Runnable() {
+                @Override public void run() {
+                    try {
+                        if (!active || act == null || list == null || list.size() < 2) return;
+                        authorHits = new ArrayList<OpdsSearch.AuthorHit>(list);
+                        buildChips();
+                    } catch (Throwable th) {
+                        Log.w("Ebx", "results authors", th);
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    static void buildChips() {
+        LinearLayout box = target();
+        if (box == null || !(box.getParent() instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) box.getParent();
+        if (chips == null || chips.getParent() != parent) {
+            if (chips != null && chips.getParent() instanceof ViewGroup) ((ViewGroup) chips.getParent()).removeView(chips);
+            chips = new android.widget.HorizontalScrollView(act);
+            chips.setHorizontalScrollBarEnabled(false);
+            chipRow = Ui.row(act);
+            chipRow.setGravity(Gravity.CENTER_VERTICAL);
+            chips.addView(chipRow, new ViewGroup.LayoutParams(-2, -2));
+            int at = parent.indexOfChild(box);
+            parent.addView(chips, Math.max(0, at), Ui.lp(act, -1, -2, 0, 2, 0, 4));
+        }
+        chipRow.removeAllViews();
+        chipRow.addView(chip(L.t(act, "Всі", "Все", "All"), chipSel < 0, -1));
+        // order: summary book count if present, otherwise books loaded so far; most first
+        final int[] cnt = new int[authorHits.size()];
+        ArrayList<Integer> order = new ArrayList<Integer>();
+        for (int i = 0; i < authorHits.size(); i++) {
+            cnt[i] = authorHits.get(i).count > 0 ? authorHits.get(i).count : loadedCount(authorHits.get(i).name);
+            order.add(i);
+        }
+        java.util.Collections.sort(order, new java.util.Comparator<Integer>() {
+            @Override public int compare(Integer x, Integer y) {
+                if (cnt[x] != cnt[y]) return cnt[y] - cnt[x];
+                return x - y;
+            }
+        });
+        for (int oi = 0; oi < order.size(); oi++) {
+            int i = order.get(oi);
+            OpdsSearch.AuthorHit h = authorHits.get(i);
+            String label = h.name + (cnt[i] > 0 ? "  " + cnt[i] : "");
+            chipRow.addView(chip(label, chipSel == i, i));
+        }
+        chips.setVisibility(View.VISIBLE);
+    }
+
+    static TextView chip(String text, boolean sel, final int idx) {
+        TextView t = Ui.label(act, text, 13.0f, sel ? Ui.back(act) : Ui.text(act));
+        t.setSingleLine(true);
+        t.setPadding(Ui.dp(act, 12.0f), Ui.dp(act, 5.0f), Ui.dp(act, 12.0f), Ui.dp(act, 5.0f));
+        t.setBackground(Ui.round(sel ? Ui.accent(act) : Ui.panel(act), Ui.dp(act, 16.0f)));
+        LinearLayout.LayoutParams lp = Ui.lp(act, -2, -2, 0, 0, 6, 0);
+        t.setLayoutParams(lp);
+        t.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { selectChip(idx); }
+        });
+        return t;
+    }
+
+    static void selectChip(final int idx) {
+        try {
+            if (idx == chipSel) return;
+            chipSel = idx;
+            final int g = ++chipGen;
+            buildChips();
+            page = 0;
+            if (idx < 0) {
+                filtered = false;
+                items.clear();
+                items.addAll(allItems);
+                frozen = items.size();
+                fitPage();
+                showPage();
+                update();
+                return;
+            }
+            filtered = true;
+            items.clear();
+            showPage();
+            update();
+            final OpdsSearch.AuthorHit h = authorHits.get(idx);
+            final Activity a = act;
+            new Thread(new Runnable() {
+                @Override public void run() {
+                    final List<Opds.Entry> books = OpdsSearch.booksOfAuthor(h);
+                    Screen.MAIN.post(new Runnable() {
+                        @Override public void run() {
+                            try {
+                                if (g != chipGen || !active) return;
+                                items.clear();
+                                java.util.HashSet<String> seen = new java.util.HashSet<String>();
+                                for (Opds.Entry e : books) {
+                                    String k = (e.title + "\u0000" + e.author).trim().toLowerCase(java.util.Locale.ROOT);
+                                    if (!seen.add(k)) continue;
+                                    View v = OpdsFind.cardFor(a, h.cat, e);
+                                    compact(v);
+                                    items.add(v);
+                                }
+                                frozen = items.size();
+                                fitPage();
+                                showPage();
+                                update();
+                            } catch (Throwable th) {
+                                Log.w("Ebx", "results author chip", th);
+                            }
+                        }
+                    });
+                }
+            }).start();
+        } catch (Throwable th) {
+            Log.w("Ebx", "results chip", th);
+        }
+    }
+
+
+    static int loadedCount(String name) {
+        int n = 0;
+        try {
+            String want = norm(name);
+            if (want.isEmpty()) return 0;
+            for (View c : allItems) {
+                if (!(c instanceof ViewGroup)) continue;
+                ArrayList<TextView> t = new ArrayList<TextView>();
+                collect((ViewGroup) c, t);
+                if (t.size() < 3) continue;
+                String a = norm(t.get(1).getText().toString());
+                if (a.contains(want) || revContains(a, want)) n++;
+            }
+        } catch (Throwable ignored) {
+        }
+        return n;
+    }
+
+    static String norm(String s) {
+        return s == null ? "" : s.toLowerCase(java.util.Locale.ROOT).replace('ё', 'е').replaceAll("[^\\p{L}\\p{N}]+", " ").trim();
+    }
+
+    static boolean revContains(String authors, String name) {
+        String[] w = name.split(" ");
+        if (w.length < 2) return false;
+        for (String x : w) if (!authors.contains(x)) return false;
+        return true;
+    }
 
     private ResultsUi() {
     }
@@ -98,6 +261,11 @@ public final class ResultsUi {
         }
         compact(child);
         MULTI.put(child, multiAuthor(child));
+        allItems.add(child);
+        if (filtered) {
+            update();
+            return;
+        }
         items.add(child);
         if (!firstShown) {
             scheduleFirst();
@@ -168,6 +336,7 @@ public final class ResultsUi {
     /** LinksScreen clears its results list when a new Find starts. */
     public static void clear() {
         items.clear();
+        allItems.clear();
         page = 0;
         if (pageBox != null) pageBox.removeAllViews();
     }
@@ -178,6 +347,12 @@ public final class ResultsUi {
             act = a;
             if (pageBox == null) results = res; // host not installed: fall back to the old list
             items.clear();
+            allItems.clear();
+            filtered = false;
+            chipSel = -1;
+            chipGen++;
+            authorHits = new ArrayList<OpdsSearch.AuthorHit>();
+            if (chips != null) chips.setVisibility(View.GONE);
             page = 0;
             firstShown = false;
             frozen = 0;
@@ -217,18 +392,22 @@ public final class ResultsUi {
     }
 
     static void ensureBar(Activity a, LinearLayout res) {
-        if (bar != null && bar.getParent() == res.getParent()) return;
+        if (bar != null && bar.getParent() != null) return;
         ViewGroup parent = (ViewGroup) res.getParent();
-        bar = Ui.row(a);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        count = Ui.label(a, "", 14.0f, Ui.text(a));
-        bar.addView(count, new LinearLayout.LayoutParams(0, -2, 1.0f));
-        prev = arrow(a, "\u2039");
+        // v16: pager arrows exactly centered; small muted count to the right of the pager
+        android.widget.FrameLayout fb = new android.widget.FrameLayout(a);
+        bar = fb;
+        LinearLayout pg = Ui.row(a);
+        pg.setGravity(Gravity.CENTER_VERTICAL);
+        count = Ui.label(a, "", 12.0f, -7302742);
+        prev = arrow(a, "‹");
         pageLabel = Ui.label(a, "", 13.0f, -7302742);
-        next = arrow(a, "\u203a");
-        bar.addView(prev, Ui.lp(a, -2, -2, 0, 0, 0, 0));
-        bar.addView(pageLabel, Ui.lp(a, -2, -2, 10, 0, 10, 0));
-        bar.addView(next, Ui.lp(a, -2, -2, 0, 0, 0, 0));
+        next = arrow(a, "›");
+        pg.addView(prev, Ui.lp(a, -2, -2, 0, 0, 0, 0));
+        pg.addView(pageLabel, Ui.lp(a, -2, -2, 10, 0, 10, 0));
+        pg.addView(next, Ui.lp(a, -2, -2, 0, 0, 0, 0));
+        fb.addView(pg, new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+        fb.addView(count, new android.widget.FrameLayout.LayoutParams(-2, -2, Gravity.END | Gravity.CENTER_VERTICAL));
         prev.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { go(page - 1); }
         });
@@ -239,8 +418,9 @@ public final class ResultsUi {
         // v15: slim bar pinned at the bottom of the screen (below the scroll area).
         LinearLayout body = a instanceof Screen ? ((Screen) a).body : null;
         if (body != null && body.getOrientation() == LinearLayout.VERTICAL) {
-            bar.setPadding(Ui.dp(a, 6.0f), 0, Ui.dp(a, 6.0f), 0);
-            body.addView(bar, new LinearLayout.LayoutParams(-1, Ui.dp(a, 40.0f)));
+            int gi = gestureInset();
+            bar.setPadding(Ui.dp(a, 6.0f), 0, Ui.dp(a, 6.0f), gi);
+            body.addView(bar, new LinearLayout.LayoutParams(-1, Ui.dp(a, 40.0f) + gi));
         } else {
             parent.addView(bar, at, Ui.lp(a, -1, -2, 2, 6, 2, 4));
         }
@@ -264,6 +444,7 @@ public final class ResultsUi {
     }
 
     static boolean more() {
+        if (filtered) return false;
         try {
             return OpdsSearch.hasMore();
         } catch (Throwable th) {
@@ -325,6 +506,8 @@ public final class ResultsUi {
                                     for (OpdsSearch.More m : res) {
                                         View v = OpdsFind.cardFor(a, m.cat, m.entry);
                                         compact(v);
+                                        allItems.add(v);
+                                        if (filtered) continue;
                                         items.add(v);
                                         place(v, items.size() - 1);
                                     }
@@ -421,44 +604,110 @@ public final class ResultsUi {
         return parts[0].trim() + " +" + (parts.length - 1);
     }
 
-    /** v15: rows per page = what fits between the results top and the bottom bar. */
+    /** v16: rows per page from the full window height minus the fixed chrome above and below. */
     static void fitPage() {
         try {
             LinearLayout box = target();
             if (box == null || act == null) return;
             int rowH = Ui.dp(act, ROW_DP);
-            int[] loc = new int[2];
-            box.getLocationOnScreen(loc);
-            int bottom;
-            if (bar != null && bar.getParent() != null && bar.getParent() != box.getParent()) {
-                bar.getLocationOnScreen(new int[2]);
+            // actual row height once a row is laid out
+            if (box.getChildCount() > 0) {
+                View c = box.getChildAt(0);
+                int h = c.getHeight();
+                if (c.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+                    ViewGroup.MarginLayoutParams m = (ViewGroup.MarginLayoutParams) c.getLayoutParams();
+                    h += m.topMargin + m.bottomMargin;
+                }
+                if (h > Ui.dp(act, 30.0f)) rowH = h;
+            }
+            View decor = act.getWindow().getDecorView();
+            android.graphics.Rect vis = new android.graphics.Rect();
+            decor.getWindowVisibleDisplayFrame(vis);
+            int[] dl = new int[2];
+            decor.getLocationOnScreen(dl);
+            int fullBottom = dl[1] + decor.getHeight();
+            // keyboard open shrinks the visible frame: use the full window then
+            int bottom = vis.bottom;
+            if (fullBottom - bottom > Ui.dp(act, 120.0f)) bottom = fullBottom;
+            if (bottom <= 0) bottom = act.getResources().getDisplayMetrics().heightPixels;
+            int barH = Ui.dp(act, 40.0f) + gestureInset();
+            if (bar != null && bar.getParent() != null) {
                 int[] b = new int[2];
                 bar.getLocationOnScreen(b);
-                bottom = b[1];
+                int h = bar.getHeight() > 0 ? bar.getHeight() : Ui.dp(act, 40.0f);
+                int bb = b[1] + h;
+                if (bar.getVisibility() == View.VISIBLE && b[1] > 0 && bottom - bb < Ui.dp(act, 80.0f)) bottom = b[1];
+                else bottom -= barH;
             } else {
-                bottom = loc[1] + box.getRootView().getHeight() - loc[1];
+                bottom -= barH;
             }
-            if (bottom <= loc[1]) {
-                View root = box.getRootView();
-                bottom = root.getHeight() - Ui.dp(act, 48.0f);
+            int[] loc = new int[2];
+            box.getLocationOnScreen(loc);
+            int top = loc[1];
+            if (top <= 0 || top >= bottom) {
+                // not laid out yet: estimate chrome above the list
+                top = vis.top + Ui.dp(act, 56.0f + 48.0f + 2 * 52.0f + 8.0f);
             }
-            int avail = bottom - loc[1];
+            int avail = bottom - top; // chips sit above the list, so the list top already includes them
             int n = avail / rowH;
-            boolean expandedCatalog = false;
-            ViewGroup par = box.getParent() instanceof ViewGroup ? (ViewGroup) box.getParent() : null;
-            if (par != null) {
-                for (int i = 0; i < par.getChildCount(); i++) {
-                    View v = par.getChildAt(i);
-                    if (v instanceof LinearLayout && v != box && v.getVisibility() == View.VISIBLE && v.getHeight() > Ui.dp(act, 120.0f)) expandedCatalog = true;
-                }
-            }
-            if (n < 2 || expandedCatalog) {
-                PAGE = Math.max(3, n);
-            } else {
-                PAGE = n;
-            }
+            PAGE = Math.max(3, n);
+            watchLayout();
         } catch (Throwable th) {
             Log.w("Ebx", "results fit", th);
+        }
+    }
+
+    static int chipsHeight() {
+        try {
+            if (chips != null && chips.getVisibility() == View.VISIBLE) {
+                int h = chips.getHeight();
+                return h > 0 ? h : Ui.dp(act, 40.0f);
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0;
+    }
+
+    static int gestureInset() {
+        try {
+            View decor = act.getWindow().getDecorView();
+            android.view.WindowInsets in = decor.getRootWindowInsets();
+            if (in != null) {
+                if (android.os.Build.VERSION.SDK_INT >= 30) {
+                    return in.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom;
+                }
+                return in.getSystemWindowInsetBottom();
+            }
+        } catch (Throwable ignored) {
+        }
+        return 0;
+    }
+
+    static boolean watching;
+
+    /** Recompute the page size after layout / keyboard hide. */
+    static void watchLayout() {
+        if (watching || act == null) return;
+        try {
+            final View decor = act.getWindow().getDecorView();
+            decor.getViewTreeObserver().addOnGlobalLayoutListener(new android.view.ViewTreeObserver.OnGlobalLayoutListener() {
+                @Override public void onGlobalLayout() {
+                    try {
+                        if (!active || !firstShown) return;
+                        int old = PAGE;
+                        fitPage();
+                        if (PAGE != old) {
+                            page = Math.min(page, pages() - 1);
+                            frozen = Math.max(frozen, Math.min(items.size(), PAGE));
+                            showPage();
+                            update();
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+            watching = true;
+        } catch (Throwable ignored) {
         }
     }
 }

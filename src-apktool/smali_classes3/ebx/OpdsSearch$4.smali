@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 668
+    .line 675
     iput-wide p1, p0, Lebx/OpdsSearch$4;->val$deadline:J
 
     iput-object p3, p0, Lebx/OpdsSearch$4;->val$cat:Lebx/Opds$Catalog;
@@ -65,32 +65,34 @@
 
 # virtual methods
 .method public run()V
-    .registers 6
+    .registers 5
 
-    .line 670
+    .line 677
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
     iget-wide v2, p0, Lebx/OpdsSearch$4;->val$deadline:J
 
-    cmp-long v4, v0, v2
+    cmp-long v0, v0, v2
 
-    if-lez v4, :cond_b
+    if-lez v0, :cond_b
 
     return-void
 
-    .line 671
+    .line 678
     :cond_b
     iget-object v0, p0, Lebx/OpdsSearch$4;->val$cat:Lebx/Opds$Catalog;
 
     iget-object v1, p0, Lebx/OpdsSearch$4;->val$a:Lebx/Opds$Entry;
 
+    iget-wide v2, p0, Lebx/OpdsSearch$4;->val$deadline:J
+
     invoke-static {v0, v1, v2, v3}, Lebx/OpdsSearch;->-$$Nest$smauthorBooks9(Lebx/Opds$Catalog;Lebx/Opds$Entry;J)Ljava/util/List;
 
     move-result-object v0
 
-    .line 673
+    .line 680
     iget-object v1, p0, Lebx/OpdsSearch$4;->val$pick:Ljava/util/ArrayList;
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
@@ -99,7 +101,7 @@
 
     const/4 v2, 0x3
 
-    if-le v1, v2, :cond_2e
+    if-le v1, v2, :cond_30
 
     invoke-interface {v0}, Ljava/util/List;->size()I
 
@@ -107,7 +109,7 @@
 
     const/4 v2, 0x6
 
-    if-le v1, v2, :cond_2e
+    if-le v1, v2, :cond_30
 
     new-instance v1, Ljava/util/ArrayList;
 
@@ -121,8 +123,8 @@
 
     move-object v0, v1
 
-    .line 674
-    :cond_2e
+    .line 681
+    :cond_30
     iget-object v1, p0, Lebx/OpdsSearch$4;->val$out:Ljava/util/List;
 
     iget-object v2, p0, Lebx/OpdsSearch$4;->val$seen:Ljava/util/HashSet;
@@ -131,5 +133,6 @@
 
     invoke-static {v1, v2, v0, v3}, Lebx/OpdsSearch;->-$$Nest$smemit(Ljava/util/List;Ljava/util/HashSet;Ljava/util/List;Lebx/OpdsSearch$Sink;)V
 
+    .line 682
     return-void
 .end method

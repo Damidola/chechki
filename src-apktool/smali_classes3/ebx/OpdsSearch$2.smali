@@ -44,7 +44,7 @@
         }
     .end annotation
 
-    .line 403
+    .line 404
     iput-object p1, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
 
     iput-object p2, p0, Lebx/OpdsSearch$2;->val$bookTmpls:Ljava/util/ArrayList;
@@ -71,7 +71,7 @@
 .method public run()V
     .registers 10
 
-    .line 406
+    .line 407
     :try_start_0
     iget-object v0, p0, Lebx/OpdsSearch$2;->val$cat:Lebx/Opds$Catalog;
 
@@ -93,17 +93,21 @@
     :try_end_13
     .catchall {:try_start_0 .. :try_end_13} :catchall_14
 
-    return-void
+    .line 410
+    goto :goto_1c
 
+    .line 408
     :catchall_14
     move-exception v0
 
-    .line 408
+    .line 409
     const-string v1, "Ebx"
 
     const-string v2, "opds related authors"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
+    .line 411
+    :goto_1c
     return-void
 .end method

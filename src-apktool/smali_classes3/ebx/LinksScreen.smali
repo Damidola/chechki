@@ -37,32 +37,10 @@
 .end method
 
 .method private busy(Z)V
-    .locals 2
+    .locals 0
 
-    .line 172
+    # v16: keep the Find button look stable while searching (no disable/alpha blink)
     iput-boolean p1, p0, Lebx/LinksScreen;->busy:Z
-
-    .line 173
-    iget-object v0, p0, Lebx/LinksScreen;->search:Landroid/widget/TextView;
-
-    xor-int/lit8 v1, p1, 0x1
-
-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setEnabled(Z)V
-
-    .line 174
-    iget-object v0, p0, Lebx/LinksScreen;->search:Landroid/widget/TextView;
-
-    if-eqz p1, :cond_0
-
-    const/high16 p1, 0x3f000000    # 0.5f
-
-    goto :goto_0
-
-    :cond_0
-    const/high16 p1, 0x3f800000    # 1.0f
-
-    :goto_0
-    invoke-virtual {v0, p1}, Landroid/widget/TextView;->setAlpha(F)V
 
     return-void
 .end method

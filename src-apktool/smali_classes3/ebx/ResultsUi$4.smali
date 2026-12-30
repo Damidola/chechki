@@ -3,12 +3,12 @@
 .source "ResultsUi.java"
 
 # interfaces
-.implements Landroid/view/View$OnClickListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lebx/ResultsUi;->ensureBar(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+    value = Lebx/ResultsUi;->selectChip(I)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,11 +17,30 @@
 .end annotation
 
 
-# direct methods
-.method constructor <init>()V
-    .registers 1
+# instance fields
+.field final synthetic val$a:Landroid/app/Activity;
 
-    .line 235
+.field final synthetic val$g:I
+
+.field final synthetic val$h:Lebx/OpdsSearch$AuthorHit;
+
+
+# direct methods
+.method constructor <init>(Lebx/OpdsSearch$AuthorHit;ILandroid/app/Activity;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 144
+    iput-object p1, p0, Lebx/ResultsUi$4;->val$h:Lebx/OpdsSearch$AuthorHit;
+
+    iput p2, p0, Lebx/ResultsUi$4;->val$g:I
+
+    iput-object p3, p0, Lebx/ResultsUi$4;->val$a:Landroid/app/Activity;
+
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -29,11 +48,25 @@
 
 
 # virtual methods
-.method public onClick(Landroid/view/View;)V
-    .registers 2
+.method public run()V
+    .registers 4
 
-    .line 236
-    invoke-static {}, Lebx/ResultsUi;->onNext()V
+    .line 146
+    iget-object v0, p0, Lebx/ResultsUi$4;->val$h:Lebx/OpdsSearch$AuthorHit;
 
+    invoke-static {v0}, Lebx/OpdsSearch;->booksOfAuthor(Lebx/OpdsSearch$AuthorHit;)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 147
+    sget-object v1, Lebx/Screen;->MAIN:Landroid/os/Handler;
+
+    new-instance v2, Lebx/ResultsUi$4$1;
+
+    invoke-direct {v2, p0, v0}, Lebx/ResultsUi$4$1;-><init>(Lebx/ResultsUi$4;Ljava/util/List;)V
+
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 169
     return-void
 .end method

@@ -41,7 +41,7 @@
         }
     .end annotation
 
-    .line 648
+    .line 649
     iput-object p1, p0, Lebx/OpdsSearch$3;->val$fws:Ljava/util/List;
 
     iput-object p2, p0, Lebx/OpdsSearch$3;->val$idx:Ljava/util/IdentityHashMap;
@@ -56,7 +56,7 @@
 .method public compare(Lebx/Opds$Entry;Lebx/Opds$Entry;)I
     .registers 6
 
-    .line 650
+    .line 651
     iget-object v0, p2, Lebx/Opds$Entry;->title:Ljava/lang/String;
 
     iget-object v1, p0, Lebx/OpdsSearch$3;->val$fws:Ljava/util/List;
@@ -75,11 +75,12 @@
 
     sub-int/2addr v0, v1
 
+    .line 652
     if-eqz v0, :cond_14
 
     return v0
 
-    .line 652
+    .line 653
     :cond_14
     iget-object v0, p0, Lebx/OpdsSearch$3;->val$idx:Ljava/util/IdentityHashMap;
 
@@ -113,7 +114,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 648
+    .line 649
     check-cast p1, Lebx/Opds$Entry;
 
     check-cast p2, Lebx/Opds$Entry;
