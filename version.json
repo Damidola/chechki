@@ -1,12 +1,12 @@
 {
- "version": 39,
+ "version": 40,
  "size": 41639127,
- "sha256": "bf69fa0aafcb219bb96c5ffa4d7a36e9d0b756d899777d98068ead5324bf9a97",
+ "sha256": "da3d117f58b5d63d55849409274e13a1b0ba0c840fd35ecb022c89923404c9e6",
  "parts": [
   "eBoox-plus.apk"
  ],
  "sizes": [
   41639127
  ],
- "at": "b3f31926b99810f18a64f34584dad6b81e6e8f6d"
+ "at": "2065325208dd15f92feff1e186f9c5b69a5e1551"
 }
