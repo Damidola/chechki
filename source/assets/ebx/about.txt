@@ -1,3 +1,6 @@
+# 40
+У сітці бібліотеки трохи зменшено шрифт автора й бічні відступи тексту, щоб вміщувалося більше тексту|В сетке библиотеки немного уменьшены шрифт автора и боковые отступы текста, чтобы помещалось больше текста|In the library grid, the author font and the side insets of the text are slightly smaller so more text fits
+
 # 39
 У сітці бібліотеки трохи зменшено чорні проміжки між книжками та бічні відступи назви й автора, щоб довші імена вміщувалися в один рядок|В сетке библиотеки немного уменьшены черные промежутки между книгами и боковые отступы названия и автора, чтобы более длинные имена помещались в одну строку|In the library grid the black gaps between books and the side insets of the title and author are slightly smaller, so longer names fit on one line
 
