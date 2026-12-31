@@ -21,7 +21,7 @@
 .method public constructor <init>()V
     .registers 1
 
-    .line 230
+    .line 258
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,28 +32,36 @@
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
     .registers 10
 
-    .line 235
+    .line 263
     :try_start_0
     instance-of p2, p1, Landroid/widget/TextView;
 
-    if-eqz p2, :cond_9
+    if-eqz p2, :cond_10
 
-    .line 236
-    check-cast p1, Landroid/widget/TextView;
+    .line 264
+    new-instance p2, Lebx/TileFix$Later;
 
-    invoke-static {p1}, Lebx/TileFix;->syncAuthor(Landroid/widget/TextView;)V
-    :try_end_9
-    .catchall {:try_start_0 .. :try_end_9} :catchall_a
+    move-object p3, p1
 
-    .line 239
-    :cond_9
-    goto :goto_b
+    check-cast p3, Landroid/widget/TextView;
 
-    .line 238
-    :catchall_a
+    const/4 p4, 0x0
+
+    invoke-direct {p2, p3, p4}, Lebx/TileFix$Later;-><init>(Landroid/widget/TextView;I)V
+
+    invoke-virtual {p1, p2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+    :try_end_10
+    .catchall {:try_start_0 .. :try_end_10} :catchall_11
+
+    .line 267
+    :cond_10
+    goto :goto_12
+
+    .line 266
+    :catchall_11
     move-exception p1
 
-    .line 240
-    :goto_b
+    .line 268
+    :goto_12
     return-void
 .end method

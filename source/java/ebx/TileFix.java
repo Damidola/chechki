@@ -82,6 +82,9 @@ public final class TileFix {
                 author.setMaxLines(want);
             }
         }
+        // setMaxLines during layout is dropped because View.layout() clears the layout flag.
+        // Apply again on the next loop, after this layout pass, using the real line count.
+        title.post(new Later(title, 0));
     }
 
     public static void syncAuthor(TextView title) {
@@ -95,6 +98,31 @@ public final class TileFix {
         int want = title.getLineCount() <= 1 ? 2 : 1;
         if (author.getMaxLines() != want) {
             author.setMaxLines(want);
+            author.requestLayout();
+        }
+    }
+
+    public static final class Later implements Runnable {
+        private final TextView title;
+        private final int tries;
+
+        public Later(TextView title, int tries) {
+            this.title = title;
+            this.tries = tries;
+        }
+
+        @Override
+        public void run() {
+            try {
+                if (title.getLayout() == null || title.getLineCount() <= 0) {
+                    if (tries < 5) {
+                        title.post(new Later(title, tries + 1));
+                    }
+                    return;
+                }
+                syncAuthor(title);
+            } catch (Throwable ignored) {
+            }
         }
     }
 
@@ -233,7 +261,7 @@ public final class TileFix {
                 int oldLeft, int oldTop, int oldRight, int oldBottom) {
             try {
                 if (v instanceof TextView) {
-                    syncAuthor((TextView) v);
+                    v.post(new Later((TextView) v, 0));
                 }
             } catch (Throwable ignored) {
             }
