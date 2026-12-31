@@ -26,11 +26,11 @@
     .registers 4
 
     .line 23
-    if-eqz p0, :cond_58
+    if-eqz p0, :cond_63
 
     if-nez p1, :cond_5
 
-    goto :goto_58
+    goto :goto_63
 
     .line 26
     :cond_5
@@ -39,150 +39,165 @@
 
     move-result-object v0
 
-    .line 29
-    if-eqz v0, :cond_55
+    .line 27
+    if-eqz v0, :cond_60
 
     iget v0, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
 
     if-eqz v0, :cond_10
 
-    goto :goto_55
+    goto :goto_60
 
-    .line 32
+    .line 30
     :cond_10
     invoke-virtual {p0}, Landroid/widget/ImageView;->getScaleType()Landroid/widget/ImageView$ScaleType;
 
     move-result-object v0
 
-    .line 33
+    .line 31
     sget-object v1, Landroid/widget/ImageView$ScaleType;->CENTER_CROP:Landroid/widget/ImageView$ScaleType;
 
     if-ne v0, v1, :cond_1e
 
-    .line 34
+    .line 32
     sget-object v0, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
     goto :goto_23
 
-    .line 35
+    .line 33
     :cond_1e
     sget-object p0, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
 
     if-eq v0, p0, :cond_23
 
-    .line 36
+    .line 34
     return-void
 
-    .line 38
+    .line 36
     :cond_23
     :goto_23
-    sget p0, Landroid/os/Build$VERSION;->SDK_INT:I
+    invoke-virtual {p1}, Landroid/widget/TextView;->getMaxLines()I
 
-    const/16 v0, 0x17
+    move-result p0
 
-    if-lt p0, v0, :cond_3c
+    const/4 v0, 0x2
+
+    if-ne p0, v0, :cond_2e
+
+    .line 37
+    const/4 p0, 0x3
+
+    invoke-virtual {p1, p0}, Landroid/widget/TextView;->setMaxLines(I)V
 
     .line 39
+    :cond_2e
+    sget p0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x17
+
+    if-lt p0, v1, :cond_47
+
+    .line 40
     invoke-virtual {p1}, Landroid/widget/TextView;->getBreakStrategy()I
 
     move-result p0
 
-    const/4 v0, 0x0
+    const/4 v1, 0x1
 
-    if-eqz p0, :cond_33
+    if-eq p0, v1, :cond_3e
 
-    .line 40
-    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setBreakStrategy(I)V
+    .line 41
+    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setBreakStrategy(I)V
 
-    .line 42
-    :cond_33
+    .line 43
+    :cond_3e
     invoke-virtual {p1}, Landroid/widget/TextView;->getHyphenationFrequency()I
 
     move-result p0
 
-    if-eqz p0, :cond_3c
+    if-eq p0, v0, :cond_47
 
-    .line 43
+    .line 44
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setHyphenationFrequency(I)V
 
-    .line 46
-    :cond_3c
+    .line 47
+    :cond_47
     invoke-virtual {p1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
     move-result-object p0
 
-    .line 47
-    if-nez p0, :cond_43
-
     .line 48
+    if-nez p0, :cond_4e
+
+    .line 49
     return-void
 
-    .line 50
-    :cond_43
+    .line 51
+    :cond_4e
     invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 51
+    .line 52
     invoke-static {p0}, Lebx/TileFix;->wrap(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 52
+    .line 53
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-nez p0, :cond_54
+    if-nez p0, :cond_5f
 
-    .line 53
+    .line 54
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    :try_end_54
-    .catchall {:try_start_5 .. :try_end_54} :catchall_56
-
-    .line 56
-    :cond_54
-    goto :goto_57
-
-    .line 30
-    :cond_55
-    :goto_55
-    return-void
-
-    .line 55
-    :catchall_56
-    move-exception p0
+    :try_end_5f
+    .catchall {:try_start_5 .. :try_end_5f} :catchall_61
 
     .line 57
-    :goto_57
+    :cond_5f
+    goto :goto_62
+
+    .line 28
+    :cond_60
+    :goto_60
+    return-void
+
+    .line 56
+    :catchall_61
+    move-exception p0
+
+    .line 58
+    :goto_62
     return-void
 
     .line 24
-    :cond_58
-    :goto_58
+    :cond_63
+    :goto_63
     return-void
 .end method
 
 .method public static grid(Landroid/widget/ImageView;)Z
     .registers 3
 
-    .line 60
+    .line 61
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
-    .line 61
+    .line 62
     return v0
 
-    .line 63
+    .line 64
     :cond_4
     invoke-virtual {p0}, Landroid/widget/ImageView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v1
 
-    .line 64
+    .line 65
     if-eqz v1, :cond_17
 
     iget v1, v1, Landroid/view/ViewGroup$LayoutParams;->width:I
@@ -206,7 +221,7 @@
 .method private static latin(Ljava/lang/String;)Z
     .registers 5
 
-    .line 111
+    .line 112
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -218,12 +233,12 @@
 
     if-ge v1, v2, :cond_21
 
-    .line 112
+    .line 113
     invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
 
     move-result v2
 
-    .line 113
+    .line 114
     const/16 v3, 0x61
 
     if-lt v2, v3, :cond_14
@@ -241,19 +256,19 @@
 
     if-gt v2, v3, :cond_1e
 
-    .line 114
+    .line 115
     :cond_1c
     const/4 p0, 0x1
 
     return p0
 
-    .line 111
+    .line 112
     :cond_1e
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_2
 
-    .line 117
+    .line 118
     :cond_21
     return v0
 .end method
@@ -261,7 +276,7 @@
 .method private static letter(C)Z
     .registers 1
 
-    .line 103
+    .line 104
     invoke-static {p0}, Ljava/lang/Character;->isLetter(C)Z
 
     move-result p0
@@ -272,44 +287,44 @@
 .method private static syllables(Ljava/lang/String;)Ljava/lang/String;
     .registers 9
 
-    .line 122
+    .line 123
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
 
-    .line 123
-    const/4 v1, 0x7
+    .line 124
+    const/16 v1, 0x8
 
-    if-lt v0, v1, :cond_85
+    if-lt v0, v1, :cond_87
 
     invoke-static {p0}, Lebx/TileFix;->latin(Ljava/lang/String;)Z
 
     move-result v1
 
-    if-eqz v1, :cond_f
+    if-eqz v1, :cond_10
 
-    goto/16 :goto_85
+    goto/16 :goto_87
 
-    .line 126
-    :cond_f
+    .line 127
+    :cond_10
     new-instance v1, Ljava/lang/StringBuilder;
 
     add-int/lit8 v2, v0, 0x4
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 127
+    .line 128
     nop
 
-    .line 128
+    .line 129
     const/4 v2, 0x0
 
     const/4 v3, 0x0
 
-    :goto_19
-    if-ge v2, v0, :cond_7d
+    :goto_1a
+    if-ge v2, v0, :cond_7f
 
-    .line 129
+    .line 130
     invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v4
@@ -318,20 +333,20 @@
 
     move-result v4
 
-    if-nez v4, :cond_26
+    if-nez v4, :cond_27
 
-    .line 130
-    goto :goto_7a
+    .line 131
+    goto :goto_7c
 
-    .line 132
-    :cond_26
+    .line 133
+    :cond_27
     add-int/lit8 v4, v2, 0x1
 
     move v5, v4
 
-    .line 133
-    :goto_29
-    if-ge v5, v0, :cond_38
+    .line 134
+    :goto_2a
+    if-ge v5, v0, :cond_39
 
     invoke-virtual {p0, v5}, Ljava/lang/String;->charAt(I)C
 
@@ -341,41 +356,41 @@
 
     move-result v6
 
-    if-nez v6, :cond_38
+    if-nez v6, :cond_39
 
-    .line 134
+    .line 135
     add-int/lit8 v5, v5, 0x1
 
-    goto :goto_29
-
-    .line 136
-    :cond_38
-    if-ge v5, v0, :cond_7a
-
-    if-ne v5, v4, :cond_3d
+    goto :goto_2a
 
     .line 137
-    goto :goto_7a
+    :cond_39
+    if-ge v5, v0, :cond_7c
 
-    .line 139
-    :cond_3d
-    nop
+    if-ne v5, v4, :cond_3e
+
+    .line 138
+    goto :goto_7c
 
     .line 140
+    :cond_3e
+    nop
+
+    .line 141
     add-int/lit8 v6, v2, 0x2
 
     const-string v7, "\u044c\u044a\u0439"
 
-    if-le v5, v6, :cond_5a
-
-    .line 141
-    move v4, v6
+    if-le v5, v6, :cond_5b
 
     .line 142
-    :goto_45
+    move v4, v6
+
+    .line 143
+    :goto_46
     add-int/lit8 v6, v5, -0x1
 
-    if-ge v4, v6, :cond_5a
+    if-ge v4, v6, :cond_5b
 
     invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
 
@@ -389,15 +404,15 @@
 
     move-result v6
 
-    if-ltz v6, :cond_5a
+    if-ltz v6, :cond_5b
 
-    .line 143
+    .line 144
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_45
+    goto :goto_46
 
-    .line 146
-    :cond_5a
+    .line 147
+    :cond_5b
     invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
 
     move-result v5
@@ -410,57 +425,59 @@
 
     move-result v5
 
-    if-gez v5, :cond_7a
+    if-gez v5, :cond_7c
 
     const/4 v5, 0x2
 
-    if-lt v4, v5, :cond_7a
+    if-lt v4, v5, :cond_7c
 
-    sub-int v6, v0, v4
+    sub-int v5, v0, v4
 
-    if-lt v6, v5, :cond_7a
+    const/4 v6, 0x3
 
-    if-le v4, v3, :cond_7a
+    if-lt v5, v6, :cond_7c
 
-    .line 147
-    invoke-virtual {v1, p0, v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+    if-le v4, v3, :cond_7c
 
     .line 148
+    invoke-virtual {v1, p0, v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+
+    .line 149
     const/16 v3, 0xad
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 149
+    .line 150
     move v3, v4
 
-    .line 128
-    :cond_7a
-    :goto_7a
+    .line 129
+    :cond_7c
+    :goto_7c
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_19
-
-    .line 152
-    :cond_7d
-    invoke-virtual {v1, p0, v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+    goto :goto_1a
 
     .line 153
+    :cond_7f
+    invoke-virtual {v1, p0, v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+
+    .line 154
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    .line 124
-    :cond_85
-    :goto_85
+    .line 125
+    :cond_87
+    :goto_87
     return-object p0
 .end method
 
 .method private static vowel(C)Z
     .registers 2
 
-    .line 107
+    .line 108
     const-string v0, "\u0430\u0435\u0451\u0438\u043e\u0443\u044b\u044d\u044e\u044f\u0456\u0457\u0454"
 
     invoke-static {p0}, Ljava/lang/Character;->toLowerCase(C)C
@@ -487,7 +504,7 @@
 .method public static wrap(Ljava/lang/String;)Ljava/lang/String;
     .registers 8
 
-    .line 68
+    .line 69
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -498,35 +515,35 @@
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 69
+    .line 70
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v1
 
-    .line 70
+    .line 71
     const/4 v2, 0x0
 
-    .line 71
+    .line 72
     :goto_10
     if-ge v2, v1, :cond_6b
 
-    .line 72
+    .line 73
     invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v3
 
-    .line 73
+    .line 74
     const/16 v4, 0xad
 
     if-ne v3, v4, :cond_1d
 
-    .line 74
+    .line 75
     add-int/lit8 v2, v2, 0x1
 
-    .line 75
+    .line 76
     goto :goto_10
 
-    .line 77
+    .line 78
     :cond_1d
     const/16 v5, 0x2010
 
@@ -536,11 +553,11 @@
 
     if-ne v3, v5, :cond_27
 
-    .line 78
+    .line 79
     :cond_25
     const/16 v3, 0x2d
 
-    .line 80
+    .line 81
     :cond_27
     invoke-static {v3}, Lebx/TileFix;->letter(C)Z
 
@@ -548,10 +565,10 @@
 
     if-eqz v5, :cond_65
 
-    .line 81
+    .line 82
     move v3, v2
 
-    .line 82
+    .line 83
     :goto_2e
     if-ge v3, v1, :cond_43
 
@@ -571,42 +588,42 @@
 
     if-ne v5, v4, :cond_43
 
-    .line 83
+    .line 84
     :cond_40
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_2e
 
-    .line 85
+    .line 86
     :cond_43
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 86
+    .line 87
     nop
 
     :goto_49
     if-ge v2, v3, :cond_57
 
-    .line 87
+    .line 88
     invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v6
 
-    .line 88
+    .line 89
     if-eq v6, v4, :cond_54
 
-    .line 89
+    .line 90
     invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 86
+    .line 87
     :cond_54
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_49
 
-    .line 92
+    .line 93
     :cond_57
     invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -618,25 +635,25 @@
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 93
+    .line 94
     nop
 
-    .line 94
+    .line 95
     move v2, v3
 
     goto :goto_10
 
-    .line 96
+    .line 97
     :cond_65
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 97
+    .line 98
     add-int/lit8 v2, v2, 0x1
 
-    .line 98
+    .line 99
     goto :goto_10
 
-    .line 99
+    .line 100
     :cond_6b
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

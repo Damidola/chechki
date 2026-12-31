@@ -8,7 +8,7 @@ import android.widget.TextView;
 
 /**
  * Library grid tiles (list_item_book_tile): show the whole cover (fitCenter instead of
- * centerCrop) and wrap titles only at spaces, hyphens or syllable boundaries.
+ * centerCrop) and wrap titles cleanly at spaces, hyphens or syllable boundaries with visible hyphens.
  */
 public final class TileFix {
     private static final String VOWELS = "аеёиоуыэюяіїє";
@@ -24,8 +24,6 @@ public final class TileFix {
                 return;
             }
             ViewGroup.LayoutParams lp = cover.getLayoutParams();
-            // Grid tiles stretch the cover across the card (width 0dp, ratio 2:3);
-            // list / card rows use fixed-size covers and are left untouched.
             if (lp == null || lp.width != 0) {
                 return;
             }
@@ -35,12 +33,15 @@ public final class TileFix {
             } else if (st != ImageView.ScaleType.FIT_CENTER) {
                 return;
             }
+            if (title.getMaxLines() == 2) {
+                title.setMaxLines(3);
+            }
             if (Build.VERSION.SDK_INT >= 23) {
-                if (title.getBreakStrategy() != Layout.BREAK_STRATEGY_SIMPLE) {
-                    title.setBreakStrategy(Layout.BREAK_STRATEGY_SIMPLE);
+                if (title.getBreakStrategy() != Layout.BREAK_STRATEGY_HIGH_QUALITY) {
+                    title.setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY);
                 }
-                if (title.getHyphenationFrequency() != Layout.HYPHENATION_FREQUENCY_NONE) {
-                    title.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_NONE);
+                if (title.getHyphenationFrequency() != Layout.HYPHENATION_FREQUENCY_FULL) {
+                    title.setHyphenationFrequency(Layout.HYPHENATION_FREQUENCY_FULL);
                 }
             }
             CharSequence cur = title.getText();
@@ -117,10 +118,10 @@ public final class TileFix {
         return false;
     }
 
-    /** Insert soft hyphens at Cyrillic syllable boundaries of long words. */
+    /** Insert soft hyphens at Cyrillic syllable boundaries of long words (>= 8 chars, >= 3 trailing). */
     private static String syllables(String w) {
         int len = w.length();
-        if (len < 7 || latin(w)) {
+        if (len < 8 || latin(w)) {
             return w;
         }
         StringBuilder sb = new StringBuilder(len + 4);
@@ -143,7 +144,7 @@ public final class TileFix {
                     cut++;
                 }
             }
-            if (SIGNS.indexOf(Character.toLowerCase(w.charAt(cut))) < 0 && cut >= 2 && len - cut >= 2 && cut > last) {
+            if (SIGNS.indexOf(Character.toLowerCase(w.charAt(cut))) < 0 && cut >= 2 && len - cut >= 3 && cut > last) {
                 sb.append(w, last, cut);
                 sb.append(SHY);
                 last = cut;
