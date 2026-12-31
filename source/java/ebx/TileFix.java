@@ -33,9 +33,6 @@ public final class TileFix {
             } else if (st != ImageView.ScaleType.FIT_CENTER) {
                 return;
             }
-            if (title.getMaxLines() == 2) {
-                title.setMaxLines(3);
-            }
             if (Build.VERSION.SDK_INT >= 23) {
                 if (title.getBreakStrategy() != Layout.BREAK_STRATEGY_HIGH_QUALITY) {
                     title.setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY);
