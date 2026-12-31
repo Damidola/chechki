@@ -56,7 +56,7 @@ public final class TileFix {
         }
     }
 
-    static boolean grid(ImageView cover) {
+    public static boolean grid(ImageView cover) {
         if (cover == null) {
             return false;
         }
@@ -64,7 +64,7 @@ public final class TileFix {
         return lp != null && lp.width == 0 && cover.getScaleType() == ImageView.ScaleType.FIT_CENTER;
     }
 
-    static String wrap(String in) {
+    public static String wrap(String in) {
         StringBuilder sb = new StringBuilder(in.length() + 8);
         int n = in.length();
         int i = 0;

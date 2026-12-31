@@ -165,7 +165,7 @@
     return-void
 .end method
 
-.method static grid(Landroid/widget/ImageView;)Z
+.method public static grid(Landroid/widget/ImageView;)Z
     .registers 3
 
     .line 60
@@ -484,7 +484,7 @@
     return p0
 .end method
 
-.method static wrap(Ljava/lang/String;)Ljava/lang/String;
+.method public static wrap(Ljava/lang/String;)Ljava/lang/String;
     .registers 8
 
     .line 68
