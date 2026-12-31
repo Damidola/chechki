@@ -1250,6 +1250,12 @@
 .method public static bind(Lkv;)V
     .locals 7
 
+    iget-object v0, p0, Lkv;->x:Landroid/widget/ImageView;
+
+    iget-object v1, p0, Lkv;->u:Landroid/widget/TextView;
+
+    invoke-static {v0, v1}, Lebx/TileFix;->apply(Landroid/widget/ImageView;Landroid/widget/TextView;)V
+
     .line 1001
     iget-object v0, p0, Lkv;->t:Landroid/view/View;
 

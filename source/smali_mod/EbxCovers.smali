@@ -1167,6 +1167,12 @@
 
     if-eq v5, v6, :cond_0
 
+    invoke-static {v0}, Lebx/TileFix;->grid(Landroid/widget/ImageView;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_0
+
     goto/16 :goto_2
 
     .line 75
