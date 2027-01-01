@@ -8,48 +8,73 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import ebx.Voices;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
-final class Cast {
+public final class Cast {
+    public static final int COUNT = 5;
     private static final float DEEPER = 0.92f;
     private static final float HIGHER = 1.12f;
-    private static final String[] ROLES = {"author", "man", "woman"};
-    final float pitch;
-    final Voices.One voice;
+    private static final String[] ROLES = {"author", "man", "man2", "woman", "woman2"};
+    public final float pitch;
+    public final Voices.One voice;
 
-    Cast(Voices.One one, float f) {
+    public Cast(Voices.One one, float f) {
         this.voice = one;
         this.pitch = f;
     }
 
-    static boolean on(Context context) {
+    public static boolean on(Context context) {
         return on(context, Own.book());
     }
 
-    static boolean on(Context context, String str) {
+    public static boolean on(Context context, String str) {
         return Own.get(context, str, "roles") != null;
     }
 
-    static void roles(Context context, boolean z) {
+    public static void roles(Context context, boolean z) {
         Own.set(context, "roles", z ? "1" : null);
         Voice.changedVoice();
     }
 
     private static String key(int i, String str) {
-        return "role_" + ROLES[i] + "_" + str;
+        int idx = (i >= 0 && i < ROLES.length) ? i : 0;
+        return "role_" + ROLES[idx] + "_" + str;
+    }
+
+    private static String pitchKey(int i, String str) {
+        int idx = (i >= 0 && i < ROLES.length) ? i : 0;
+        return "role_pitch_" + ROLES[idx] + "_" + str;
     }
 
     private static String own(Context context, String str, int i, String str2) {
         return Own.get(context, str, key(i, str2));
     }
 
-    static boolean together(Context context, String str, String str2) {
+    public static float customPitch(Context context, String str, int i, String str2) {
+        String val = Own.get(context, str, pitchKey(i, str2));
+        if (val == null || val.isEmpty()) return 0f;
+        try {
+            float f = Float.parseFloat(val);
+            if (f >= 0.70f && f <= 1.35f) return f;
+        } catch (NumberFormatException ignored) {
+        }
+        return 0f;
+    }
+
+    public static void setCustomPitch(Context context, int i, String str, float f) {
+        Own.set(context, pitchKey(i, str), f <= 0f ? null : String.format(Locale.US, "%.3f", f));
+        Voice.changedVoice();
+    }
+
+    public static boolean together(Context context, String str, String str2) {
         return str.equals(str2) || !heavy(str) || !heavy(str2) || room(context);
     }
 
@@ -61,105 +86,132 @@ final class Cast {
         return together(context, one.model, one2.model) && (cast == null || together(context, cast.voice.model, one2.model));
     }
 
-    static boolean room(Context context) {
+    public static boolean room(Context context) {
         ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
         ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
         return memoryInfo.totalMem > 5368709120L;
     }
 
-    static Cast of(Context context, int i, String str) {
+    public static Cast of(Context context, int i, String str) {
         return of(context, Own.book(), i, str);
     }
 
-    static Cast of(Context context, String str, int i, String str2) {
-        Cast cast;
+    public static Cast of(Context context, String str, int i, String str2) {
+        int roleIdx = (i >= 0 && i < COUNT) ? i : 0;
         Voices.One chosen = Voices.chosen(context, str, str2);
-        Voices.One one = null;
         if (chosen == null || !on(context, str)) {
-            if (chosen == null) {
-                return null;
-            }
+            if (chosen == null) return null;
             return new Cast(chosen, 1.0f);
         }
+
         List<Voices.One> usable = Voices.usable(context, str2);
-        int i2 = 0;
-        String own = own(context, str, 0, str2);
-        for (Voices.One one2 : usable) {
-            if (one2.id.equals(own)) {
-                chosen = one2;
+        String ownAuthor = own(context, str, 0, str2);
+        for (Voices.One v : usable) {
+            if (v.id.equals(ownAuthor)) {
+                chosen = v;
+                break;
             }
         }
-        if (i == 0) {
-            return new Cast(chosen, 1.0f);
+
+        float userPitch = customPitch(context, str, roleIdx, str2);
+        if (roleIdx == 0) {
+            return new Cast(chosen, userPitch > 0f ? userPitch : 1.0f);
         }
-        String own2 = own(context, str, i, str2);
-        boolean z = i == 1;
-        Cast of = z ? null : of(context, str, 1, str2);
-        for (Voices.One one3 : usable) {
-            if (one3.id.equals(own2) && fits(context, chosen, of, one3)) {
-                return new Cast(one3, 1.0f);
-            }
-        }
-        Voices.One one4 = z ? null : of.voice;
-        for (int i3 = 0; i3 < usable.size() && one == null; i3++) {
-            Voices.One one5 = usable.get(i3);
-            if (one5.model.equals("pokka") && one5.own(str2) && one5.man == z && one5 != chosen && one5 != one4 && fits(context, chosen, of, one5)) {
-                one = one5;
-            }
-        }
-        int i4 = 0;
-        while (i4 < 4 && one == null) {
-            int i5 = i4 & 1;
-            int indexOf = usable.indexOf(chosen);
-            int i6 = 1;
-            while (i6 < usable.size() && one == null) {
-                Voices.One one6 = usable.get((Math.max(indexOf, i2) + i6) % usable.size());
-                if (one6.own(str2) == (i4 < 2) && one6.man == z && one6 != chosen && one6 != one4) {
-                    boolean equals = one6.model.equals(chosen.model);
-                    if (i5 == 0) {
-                        if (!equals) {
+
+        boolean wantMan = (roleIdx == 1 || roleIdx == 2);
+        boolean isSecond = (roleIdx == 2 || roleIdx == 4);
+        Cast primary = isSecond ? of(context, str, wantMan ? 1 : 3, str2) : null;
+        Cast otherMain = (roleIdx == 3) ? of(context, str, 1, str2) : null;
+
+        // 1. If user explicitly selected a voice for this role slot, honor it (even if same as Man1/Woman1!)
+        String ownRole = own(context, str, roleIdx, str2);
+        if (ownRole != null) {
+            for (Voices.One v : usable) {
+                if (v.id.equals(ownRole) && fits(context, chosen, primary != null ? primary : otherMain, v)) {
+                    float p = userPitch;
+                    if (p <= 0f) {
+                        if (isSecond && primary != null && primary.voice.id.equals(v.id)) {
+                            // Auto-distinct pitch when user picks same voice for Man2/Woman2
+                            p = wantMan ? 0.93f : 1.07f;
+                        } else {
+                            p = 1.0f;
                         }
-                        one = one6;
-                    } else if (!equals) {
-                        if (!fits(context, chosen, of, one6)) {
-                        }
-                        one = one6;
                     }
+                    return new Cast(v, p);
                 }
-                i6++;
-                i2 = 0;
             }
-            i4++;
-            i2 = 0;
         }
-        if (one != null) {
-            cast = new Cast(one, 1.0f);
-        } else {
-            cast = new Cast(chosen, chosen.man == z ? DEEPER : z ? 0.82f : HIGHER);
+
+        // 2. Auto-pick: ONLY same-language voices (v.own(str2)) — NEVER fall back to another language!
+        Voices.One picked = null;
+        Voices.One avoid1 = chosen;
+        Voices.One avoid2 = primary != null ? primary.voice : (otherMain != null ? otherMain.voice : null);
+
+        // Pass A: Prefer pokka same-language matching gender distinct from avoid1 & avoid2
+        for (Voices.One v : usable) {
+            if (v.model.equals("pokka") && v.own(str2) && v.man == wantMan && v != avoid1 && v != avoid2
+                && fits(context, chosen, primary != null ? primary : otherMain, v)) {
+                picked = v;
+                break;
+            }
         }
-        return cast;
+        // Pass B: Any same-language matching gender distinct from avoid1 & avoid2
+        if (picked == null) {
+            int startIdx = Math.max(0, usable.indexOf(chosen));
+            for (int k = 0; k < usable.size(); k++) {
+                Voices.One v = usable.get((startIdx + k) % usable.size());
+                if (v.own(str2) && v.man == wantMan && v != avoid1 && v != avoid2
+                    && fits(context, chosen, primary != null ? primary : otherMain, v)) {
+                    picked = v;
+                    break;
+                }
+            }
+        }
+        // Pass C: If second slot (Man2/Woman2) and no 2nd distinct voice of that gender exists,
+        // reuse primary (Man1/Woman1) same-language voice with a distinct pitch offset!
+        if (picked == null && isSecond && primary != null) {
+            float autoP = wantMan ? (primary.pitch <= 0.95f ? 1.07f : 0.92f) : (primary.pitch >= 1.06f ? 0.93f : 1.08f);
+            return new Cast(primary.voice, userPitch > 0f ? userPitch : autoP);
+        }
+        // Pass D: Any same-language matching gender (even if same as chosen) with distinct pitch
+        if (picked == null) {
+            for (Voices.One v : usable) {
+                if (v.own(str2) && v.man == wantMan && fits(context, chosen, otherMain, v)) {
+                    float autoP = (v == chosen) ? (wantMan ? DEEPER : HIGHER) : 1.0f;
+                    return new Cast(v, userPitch > 0f ? userPitch : autoP);
+                }
+            }
+        }
+        // Pass E: Reuse chosen (same language!) with clear pitch distinction — never switch language
+        if (picked == null) {
+            float autoP = (chosen.man == wantMan) ? DEEPER : (wantMan ? 0.84f : HIGHER);
+            if (isSecond) {
+                autoP = wantMan ? 0.88f : 1.15f;
+            }
+            return new Cast(chosen, userPitch > 0f ? userPitch : autoP);
+        }
+
+        return new Cast(picked, userPitch > 0f ? userPitch : 1.0f);
     }
 
     private static String name(Context context, int i) {
-        String str;
-        String str2;
-        String str3;
-        if (i == 0) {
-            return L.t(context, "Автор", "Автор", "Author");
+        switch (i) {
+            case 0:
+                return L.t(context, "Автор", "Автор", "Author");
+            case 1:
+                return L.t(context, "Чоловік 1", "Мужчина 1", "Man 1");
+            case 2:
+                return L.t(context, "Чоловік 2", "Мужчина 2", "Man 2");
+            case 3:
+                return L.t(context, "Жінка 1", "Женщина 1", "Woman 1");
+            case 4:
+                return L.t(context, "Жінка 2", "Женщина 2", "Woman 2");
+            default:
+                return L.t(context, "Автор", "Автор", "Author");
         }
-        if (i == 1) {
-            str = "Мужские реплики";
-            str2 = "Men speak";
-            str3 = "Чоловічі репліки";
-        } else {
-            str = "Женские реплики";
-            str2 = "Women speak";
-            str3 = "Жіночі репліки";
-        }
-        return L.t(context, str3, str, str2);
     }
 
-    static String named(Context context, Voices.One one, String str) {
+    public static String named(Context context, Voices.One one, String str) {
         StringBuilder sb = new StringBuilder();
         sb.append(one.full(context));
         sb.append(one.own(str) ? "" : L.t(context, " (акцент)", " (акцент)", " (accent)"));
@@ -171,7 +223,7 @@ final class Cast {
         return string != null ? string : Voice.language(context);
     }
 
-    static View card(Activity activity) {
+    public static View card(Activity activity) {
         LinearLayout column = Ui.column(activity);
         column.setBackground(Ui.round(Ui.panel(activity), Ui.dp(activity, 14.0f)));
         column.setPadding(Ui.dp(activity, 14.0f), Ui.dp(activity, 8.0f), Ui.dp(activity, 14.0f), Ui.dp(activity, 10.0f));
@@ -188,10 +240,10 @@ final class Cast {
         }
     }
 
-    static Set<String> now(Context context) {
-        HashSet hashSet = new HashSet();
+    public static Set<String> now(Context context) {
+        HashSet<String> hashSet = new HashSet<>();
         String lang = on(context) ? lang(context) : Voice.language(context);
-        for (int i = 0; i < ROLES.length; i++) {
+        for (int i = 0; i < COUNT; i++) {
             Cast of = of(context, i, lang);
             if (of != null) {
                 hashSet.add(of.voice.id);
@@ -200,332 +252,334 @@ final class Cast {
         return hashSet;
     }
 
-    static void fill(final Activity activity, final LinearLayout linearLayout) {
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        String str5;
-        String str6;
+    public static void fill(final Activity activity, final LinearLayout linearLayout) {
         linearLayout.removeAllViews();
-        if (Own.book() == null) {
-            str = "Кто читает";
-            str2 = "Who reads";
-            str3 = "Хто читає";
-        } else {
-            str = "Кто читает эту книгу";
-            str2 = "Who reads this book";
-            str3 = "Хто читає цю книгу";
-        }
-        linearLayout.addView(Ui.title(activity, L.t(activity, str3, str, str2)));
+        String title = Own.book() == null
+            ? L.t(activity, "Хто читає", "Кто читает", "Who reads")
+            : L.t(activity, "Хто читає цю книгу", "Кто читает эту книгу", "Who reads this book");
+        linearLayout.addView(Ui.title(activity, title));
+
         LinearLayout row = Ui.row(activity);
-        boolean[] zArr = {true, false};
+        boolean[] modes = {true, false};
         for (int i = 0; i < 2; i++) {
-            final boolean z = zArr[i];
-            TextView button = Ui.button(activity, z ? L.t(activity, "За ролями", "По ролям", "By roles") : L.t(activity, "Один голос", "Один голос", "One voice"), z == on(activity), new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda3
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    Cast.lambda$fill$0(z, activity, linearLayout, view);
-                }
-            });
+            final boolean z = modes[i];
+            TextView button = Ui.button(activity,
+                z ? L.t(activity, "За ролями", "По ролям", "By roles") : L.t(activity, "Один голос", "Один голос", "One voice"),
+                z == on(activity), new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if (z == on(activity)) return;
+                        Voice.hush();
+                        roles(activity, z);
+                        again(activity, linearLayout);
+                    }
+                });
             button.setTag(z ? "by_roles" : "one_voice");
             row.addView(button, Ui.share(activity, z ? 0 : 8));
         }
         linearLayout.addView(row, Ui.lp(activity, -1, -2, 0, 8, 0, 6));
-        float f = 14.0f;
+
         if (!on(activity)) {
             Voice.unprepare();
             final String language = Voice.language(activity);
             final Voices.One chosen = Voices.chosen(activity, language);
-            if (chosen == null) {
-                return;
-            }
+            if (chosen == null) return;
             LinearLayout row2 = Ui.row(activity);
             row2.setMinimumHeight(Ui.dp(activity, 52.0f));
             row2.addView(Ui.label(activity, chosen.full(activity), 15.5f, Ui.accent(activity)), Ui.share(activity, 0));
             TextView label = Ui.label(activity, L.t(activity, "Налаштувати", "Настроить", "Tune"), 14.0f, Ui.accent(activity));
             label.setTag("tune_one");
             label.setPadding(Ui.dp(activity, 10.0f), Ui.dp(activity, 14.0f), Ui.dp(activity, 10.0f), Ui.dp(activity, 14.0f));
-            label.setOnClickListener(new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda4
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    Cast.lambda$fill$1(activity, chosen, view);
+            label.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Voice.hush();
+                    Voice.pause();
+                    Tune.open(activity, chosen);
                 }
             });
             row2.addView(label);
             row2.addView(Ui.label(activity, L.t(activity, "Змінити", "Изменить", "Change"), 14.0f, Ui.accent(activity)));
-            row2.setOnClickListener(new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda5
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    Cast.lambda$fill$3(activity, language, chosen, linearLayout, view);
+            row2.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    final List<Voices.One> usable = Voices.usable(activity, language);
+                    CharSequence[] names = new CharSequence[usable.size()];
+                    for (int k = 0; k < usable.size(); k++) names[k] = named(activity, usable.get(k), language);
+                    new AlertDialog.Builder(activity)
+                        .setTitle(L.t(activity, "Один голос", "Один голос", "One voice"))
+                        .setSingleChoiceItems(names, usable.indexOf(chosen), new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                Voices.choose(activity, usable.get(which), language);
+                                Voice.changedVoice();
+                                dialog.dismiss();
+                                again(activity, linearLayout);
+                            }
+                        })
+                        .setNegativeButton(R.string.cancel, null)
+                        .show();
                 }
             });
             linearLayout.addView(row2);
             return;
         }
-        linearLayout.addView(Ui.label(activity, L.t(activity, "Автора, чоловіків і жінок читають різні голоси", "Автора, мужчин и женщин читают разные голоса", "The author, men and women get different voices"), 13.0f, -7302742));
+
+        linearLayout.addView(Ui.label(activity,
+            L.t(activity,
+                "Автор + 2 чоловічих + 2 жіночих голоси (можна вибрати один голос і затюнити тембр)",
+                "Автор + 2 мужских + 2 женских голоса (можно выбрать один голос и затюнить тембр)",
+                "Author + 2 male + 2 female voices (even the same voice with independent pitch)"),
+            12.5f, -7302742));
+
         final String lang = lang(activity);
         LinearLayout row3 = Ui.row(activity);
-        String[] strArr = {"ru", "en", "uk"};
+        String[] langs = {"ru", "en", "uk"};
         for (int i2 = 0; i2 < 3; i2++) {
-            final String str7 = strArr[i2];
-            if (str7.equals("ru")) {
-                str4 = "Русский";
-                str5 = "Russian";
-                str6 = "Російська";
-            } else if (str7.equals("uk")) {
-                str4 = "Украинский";
-                str5 = "Ukrainian";
-                str6 = "Українська";
-            } else {
-                str4 = "Английский";
-                str5 = "English";
-                str6 = "Англійська";
-            }
-            TextView button2 = Ui.button(activity, L.t(activity, str6, str4, str5), str7.equals(lang), new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda6
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    Cast.lambda$fill$4(activity, str7, linearLayout, view);
+            final String code = langs[i2];
+            String lName = code.equals("ru") ? L.t(activity, "Російська", "Русский", "Russian")
+                : code.equals("uk") ? L.t(activity, "Українська", "Украинский", "Ukrainian")
+                : L.t(activity, "Англійська", "Английский", "English");
+            TextView button2 = Ui.button(activity, lName, code.equals(lang), new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Voice.prefs(activity).edit().putString("roles_lang", code).apply();
+                    again(activity, linearLayout);
                 }
             });
             button2.setTextSize(13.5f);
             button2.setPadding(0, 0, 0, 0);
             button2.setMinHeight(Ui.dp(activity, 40.0f));
-            row3.addView(button2, Ui.share(activity, str7.equals("ru") ? 0 : 6));
+            row3.addView(button2, Ui.share(activity, code.equals("ru") ? 0 : 6));
         }
         linearLayout.addView(row3, Ui.lp(activity, -1, -2, 0, 8, 0, 4));
+
         if (Voices.usable(activity, lang).isEmpty()) {
-            linearLayout.addView(Ui.label(activity, L.t(activity, "Для цієї мови ще немає завантаженого голосу", "Для этого языка ещё нет скачанного голоса", "No voice for this language is downloaded yet"), 14.0f, -7302742), Ui.lp(activity, -1, -2, 0, 8, 0, 4));
+            linearLayout.addView(Ui.label(activity,
+                L.t(activity, "Для цієї мови ще немає завантаженого голосу", "Для этого языка ещё нет скачанного голоса", "No voice for this language is downloaded yet"),
+                14.0f, -7302742), Ui.lp(activity, -1, -2, 0, 8, 0, 4));
             return;
         }
-        for (int i3 = 0; i3 < ROLES.length; i3++) {
+
+        for (int i3 = 0; i3 < COUNT; i3++) {
             linearLayout.addView(row(activity, linearLayout, i3, lang), Ui.lp(activity, -1, -2, 0, 2, 0, 0));
         }
+
         LinearLayout row4 = Ui.row(activity);
         row4.addView(Ui.label(activity, L.t(activity, "Сценка", "Сценка", "Scene"), 14.0f, -7302742), Ui.share(activity, 0));
-        int i4 = 0;
-        while (i4 < 3) {
+        for (int i4 = 0; i4 < 3; i4++) {
             final int sceneIdx = i4;
-            StringBuilder sb = new StringBuilder("");
-            int i5 = i4 + 1;
-            sb.append(i5);
-            TextView button3 = Ui.button(activity, sb.toString(), i4 == Voice.sceneNow(activity), new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda7
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    Cast.lambda$fill$5(sceneIdx, activity, linearLayout, view);
+            TextView button3 = Ui.button(activity, String.valueOf(i4 + 1), i4 == Voice.sceneNow(activity), new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (sceneIdx == Voice.sceneNow(activity)) return;
+                    Voice.hush();
+                    Voice.sceneNow(activity, sceneIdx);
+                    fill(activity, linearLayout);
                 }
             });
             button3.setTag("scene" + i4);
-            button3.setTextSize(f);
+            button3.setTextSize(14.0f);
             button3.setPadding(0, 0, 0, 0);
             button3.setMinHeight(Ui.dp(activity, 38.0f));
             row4.addView(button3, Ui.lp(activity, Ui.dp(activity, 54.0f), -2, 6, 0, 0, 0));
-            i4 = i5;
-            f = 14.0f;
         }
         linearLayout.addView(row4, Ui.lp(activity, -1, -2, 0, 8, 0, 0));
+
         final TextView button4 = Ui.button(activity, L.t(activity, "Послухати сценку", "Послушать сценку", "Listen to a scene"), true, null);
-        button4.setOnClickListener(new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda8
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                Cast.lambda$fill$8(button4, activity, lang, view);
+        button4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (button4.getTag() != null) {
+                    Voice.hush();
+                    return;
+                }
+                button4.setTag("on");
+                final CharSequence orig = button4.getText();
+                button4.setText(L.t(activity, "Готую голоси…", "Готовлю голоса…", "Preparing the voices…"));
+                Voice.pause();
+                Voice.scene(activity, lang, new Runnable() {
+                    @Override
+                    public void run() {
+                        button4.setText(L.t(activity, "Зупинити", "Остановить", "Stop"));
+                    }
+                }, new Runnable() {
+                    @Override
+                    public void run() {
+                        button4.setTag(null);
+                        button4.setText(orig);
+                    }
+                });
             }
         });
         Voice.prepare(activity, lang);
         linearLayout.addView(button4, Ui.lp(activity, -1, -2, 0, 10, 0, 2));
-        linearLayout.addView(Ui.label(activity, L.t(activity, "Хто говорить, видно зі слів «сказав» і «сказала». Де їх немає, голоси чергуються, тому інколи можлива помилка", "Кто говорит, видно по словам «сказал» и «сказала». Где их нет, голоса чередуются, поэтому иногда возможна ошибка", "Who speaks is told by \"he said\" and \"she said\". Where they are missing the voices take turns, so there may be mistakes"), 12.5f, -7302742), Ui.lp(activity, -1, -2, 0, 8, 0, 0));
-    }
 
-    static /* synthetic */ void lambda$fill$0(boolean z, Activity activity, LinearLayout linearLayout, View view) {
-        if (z == on(activity)) {
-            return;
-        }
-        Voice.hush();
-        roles(activity, z);
-        again(activity, linearLayout);
-    }
-
-    static /* synthetic */ void lambda$fill$1(Activity activity, Voices.One one, View view) {
-        Voice.hush();
-        Voice.pause();
-        Tune.open(activity, one);
-    }
-
-    static /* synthetic */ void lambda$fill$3(final Activity activity, final String str, Voices.One one, final LinearLayout linearLayout, View view) {
-        final List<Voices.One> usable = Voices.usable(activity, str);
-        int size = usable.size();
-        CharSequence[] charSequenceArr = new CharSequence[size];
-        for (int i = 0; i < size; i++) {
-            charSequenceArr[i] = named(activity, usable.get(i), str);
-        }
-        new AlertDialog.Builder(activity).setTitle(L.t(activity, "Один голос", "Один голос", "One voice")).setSingleChoiceItems(charSequenceArr, usable.indexOf(one), new DialogInterface.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda2
-            @Override // android.content.DialogInterface.OnClickListener
-            public final void onClick(DialogInterface dialogInterface, int i2) {
-                Cast.lambda$fill$2(activity, usable, str, linearLayout, dialogInterface, i2);
-            }
-        }).setNegativeButton(R.string.cancel, (DialogInterface.OnClickListener) null).show();
-    }
-
-    static /* synthetic */ void lambda$fill$2(Activity activity, List list, String str, LinearLayout linearLayout, DialogInterface dialogInterface, int i) {
-        Voices.choose(activity, (Voices.One) list.get(i), str);
-        Voice.changedVoice();
-        dialogInterface.dismiss();
-        again(activity, linearLayout);
-    }
-
-    static /* synthetic */ void lambda$fill$4(Activity activity, String str, LinearLayout linearLayout, View view) {
-        Voice.prefs(activity).edit().putString("roles_lang", str).apply();
-        again(activity, linearLayout);
-    }
-
-    static /* synthetic */ void lambda$fill$5(int i, Activity activity, LinearLayout linearLayout, View view) {
-        if (i == Voice.sceneNow(activity)) {
-            return;
-        }
-        Voice.hush();
-        Voice.sceneNow(activity, i);
-        fill(activity, linearLayout);
-    }
-
-    static /* synthetic */ void lambda$fill$8(final TextView textView, final Activity activity, String str, View view) {
-        if (textView.getTag() != null) {
-            Voice.hush();
-            return;
-        }
-        textView.setTag("on");
-        final CharSequence text = textView.getText();
-        textView.setText(L.t(activity, "Готую голоси…", "Готовлю голоса…", "Preparing the voices…"));
-        Voice.pause();
-        Voice.scene(activity, str, new Runnable() { // from class: ebx.Cast$$ExternalSyntheticLambda0
-            @Override // java.lang.Runnable
-            public final void run() {
-                textView.setText(L.t(activity, "Зупинити", "Остановить", "Stop"));
-            }
-        }, new Runnable() { // from class: ebx.Cast$$ExternalSyntheticLambda1
-            @Override // java.lang.Runnable
-            public final void run() {
-                Cast.lambda$fill$7(textView, text);
-            }
-        });
-    }
-
-    static /* synthetic */ void lambda$fill$7(TextView textView, CharSequence charSequence) {
-        textView.setTag(null);
-        textView.setText(charSequence);
+        // Embed LLM role-markup settings section right inside the Roles card
+        RoleLlm.settingsSection(activity, linearLayout);
     }
 
     private static View row(final Activity activity, final LinearLayout linearLayout, final int i, final String str) {
-        String str2;
-        String str3;
-        String str4;
-        String t;
         final Cast of = of(activity, i, str);
         LinearLayout row = Ui.row(activity);
-        row.setMinimumHeight(Ui.dp(activity, 56.0f));
+        row.setMinimumHeight(Ui.dp(activity, 54.0f));
         LinearLayout column = Ui.column(activity);
-        column.addView(Ui.label(activity, name(activity, i), 15.5f, Ui.text(activity)));
+        column.addView(Ui.label(activity, name(activity, i), 15.0f, Ui.text(activity)));
+
         String book = Own.book();
-        boolean equals = own(activity, book, i, str) != null ? of.voice.id.equals(own(activity, book, i, str)) : false;
-        float f = of.pitch;
-        if (f == 1.0f) {
-            t = "";
-        } else {
-            if (f < 1.0f) {
-                str2 = ", ниже";
-                str3 = ", deeper";
-                str4 = ", нижче";
-            } else {
-                str2 = ", выше";
-                str3 = ", higher";
-                str4 = ", вище";
-            }
-            t = L.t(activity, str4, str2, str3);
+        String ownId = own(activity, book, i, str);
+        boolean isManual = ownId != null && of.voice.id.equals(ownId);
+        float p = of.pitch;
+        String pitchStr = "";
+        if (Math.abs(p - 1.0f) >= 0.005f) {
+            int pct = Math.round((p - 1.0f) * 100f);
+            pitchStr = " (" + (pct > 0 ? "+" : "") + pct + "%)";
         }
         StringBuilder sb = new StringBuilder();
         sb.append(of.voice.full(activity));
-        sb.append(t);
-        sb.append(equals ? "" : L.t(activity, " · авто", " · авто", " · auto"));
-        column.addView(Ui.label(activity, sb.toString(), 13.5f, Ui.accent(activity)));
+        sb.append(pitchStr);
+        sb.append(isManual ? "" : L.t(activity, " · авто", " · авто", " · auto"));
+        column.addView(Ui.label(activity, sb.toString(), 13.0f, Ui.accent(activity)));
         row.addView(column, Ui.share(activity, 0));
-        TextView label = Ui.label(activity, L.t(activity, "Налаштувати", "Настроить", "Tune"), 14.0f, Ui.accent(activity));
+
+        TextView label = Ui.label(activity, L.t(activity, "Тембр", "Тембр", "Tune"), 13.5f, Ui.accent(activity));
         label.setGravity(17);
         label.setPadding(Ui.dp(activity, 10.0f), Ui.dp(activity, 12.0f), 0, Ui.dp(activity, 12.0f));
-        label.setOnClickListener(new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda10
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                Cast.lambda$row$9(activity, of, view);
+        label.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                openRoleTuneDialog(activity, linearLayout, i, str, of);
             }
         });
         row.addView(label);
         row.setTag("cast" + i);
-        row.setOnClickListener(new View.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda11
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                Cast.choose(activity, linearLayout, i, str);
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                choose(activity, linearLayout, i, str);
             }
         });
         return row;
     }
 
-    static /* synthetic */ void lambda$row$9(Activity activity, Cast cast, View view) {
+    private static void openRoleTuneDialog(final Activity activity, final LinearLayout linearLayout, final int roleIdx, final String lang, final Cast of) {
         Voice.hush();
         Voice.pause();
-        Tune.open(activity, cast.voice);
+        LinearLayout box = Ui.column(activity);
+        int pad = Ui.dp(activity, 18.0f);
+        box.setPadding(pad, Ui.dp(activity, 12.0f), pad, Ui.dp(activity, 6.0f));
+
+        final float curPitch = of.pitch;
+        final int[] curPct = { Math.max(-15, Math.min(15, Math.round((curPitch - 1.0f) * 100f))) };
+
+        final TextView valLabel = Ui.label(activity,
+            formatPitchLabel(activity, curPct[0]), 15.0f, Ui.accent(activity));
+        box.addView(valLabel, Ui.lp(activity, -1, -2, 0, 0, 0, 8));
+
+        final SeekBar seek = new SeekBar(activity);
+        seek.setMax(30); // -15% .. +15%
+        seek.setProgress(curPct[0] + 15);
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar sb, int progress, boolean fromUser) {
+                curPct[0] = progress - 15;
+                valLabel.setText(formatPitchLabel(activity, curPct[0]));
+            }
+            @Override public void onStartTrackingTouch(SeekBar sb) {}
+            @Override public void onStopTrackingTouch(SeekBar sb) {}
+        });
+        box.addView(seek, Ui.lp(activity, -1, -2, 0, 0, 0, 10));
+
+        // Quick preset buttons
+        LinearLayout presets = Ui.row(activity);
+        int[] vals = {-10, -6, 0, 6, 10};
+        for (int k = 0; k < vals.length; k++) {
+            final int v = vals[k];
+            String txt = v == 0 ? L.t(activity, "Авто", "Авто", "Auto") : ((v > 0 ? "+" : "") + v + "%");
+            TextView b = Ui.button(activity, txt, false, new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    seek.setProgress(v + 15);
+                }
+            });
+            b.setTextSize(12.0f);
+            b.setPadding(0, 0, 0, 0);
+            b.setMinHeight(Ui.dp(activity, 34.0f));
+            presets.addView(b, Ui.share(activity, k == 0 ? 0 : 4));
+        }
+        box.addView(presets, Ui.lp(activity, -1, -2, 0, 0, 0, 12));
+
+        TextView voiceTuneBtn = Ui.button(activity,
+            L.t(activity, "Загальні налаштування голосу…", "Общие настройки голоса…", "Voice settings (speed, tone)…"),
+            false, new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Tune.open(activity, of.voice);
+                }
+            });
+        voiceTuneBtn.setTextSize(13.0f);
+        box.addView(voiceTuneBtn, Ui.lp(activity, -1, -2, 0, 0, 0, 0));
+
+        new AlertDialog.Builder(activity)
+            .setTitle(name(activity, roleIdx) + " · " + of.voice.full(activity))
+            .setView(box)
+            .setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    int pct = seek.getProgress() - 15;
+                    setCustomPitch(activity, roleIdx, lang, pct == 0 ? 0f : (1.0f + pct / 100.0f));
+                    again(activity, linearLayout);
+                }
+            })
+            .setNeutralButton(L.t(activity, "Скинути", "Сбросить", "Reset"), new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    setCustomPitch(activity, roleIdx, lang, 0f);
+                    again(activity, linearLayout);
+                }
+            })
+            .setNegativeButton(R.string.cancel, null)
+            .show();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
+    private static String formatPitchLabel(Context ctx, int pct) {
+        String p = (pct > 0 ? "+" : "") + pct + "%";
+        return L.t(ctx, "Висота / тембр ролі: " + p, "Высота / тембр роли: " + p, "Role pitch: " + p);
+    }
+
     public static void choose(final Activity activity, final LinearLayout linearLayout, final int i, final String str) {
-        String str2;
-        String str3;
-        String str4;
-        final ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        Voices.One one = of(activity, 0, str).voice;
-        Iterator<Voices.One> it = Voices.usable(activity, str).iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                break;
+        final ArrayList<Voices.One> arrayList = new ArrayList<>();
+        Voices.One authorVoice = of(activity, 0, str).voice;
+        for (Voices.One next : Voices.usable(activity, str)) {
+            // Allow picking ANY compatible voice, including the same voice as Man 1 / Woman 1!
+            if (i == 0 || together(activity, authorVoice.model, next.model)) {
+                arrayList.add(next);
             }
-            Voices.One next = it.next();
-            if (i != 0) {
-                if (fits(activity, one, i != 1 ? of(activity, 1, str) : null, next)) {
-                }
-            }
-            arrayList.add(next);
         }
         CharSequence[] charSequenceArr = new CharSequence[arrayList.size() + 1];
-        if (i == 0) {
-            str2 = "Основной голос";
-            str3 = "The main voice";
-            str4 = "Основний голос";
-        } else {
-            str2 = "Пусть выберет приложение";
-            str3 = "Let the app choose";
-            str4 = "Хай вибере додаток";
-        }
-        charSequenceArr[0] = L.t(activity, str4, str2, str3);
+        charSequenceArr[0] = i == 0
+            ? L.t(activity, "Основний голос", "Основной голос", "The main voice")
+            : L.t(activity, "Хай вибере додаток", "Пусть выберет приложение", "Let the app choose");
         String own = own(activity, Own.book(), i, str);
-        int i3 = 0;
-        while (i2 < arrayList.size()) {
-            int i4 = i2 + 1;
-            charSequenceArr[i4] = named(activity, (Voices.One) arrayList.get(i2), str);
-            if (((Voices.One) arrayList.get(i2)).id.equals(own)) {
-                i3 = i4;
+        int selected = 0;
+        for (int k = 0; k < arrayList.size(); k++) {
+            charSequenceArr[k + 1] = named(activity, arrayList.get(k), str);
+            if (arrayList.get(k).id.equals(own)) {
+                selected = k + 1;
             }
-            i2 = i4;
         }
-        new AlertDialog.Builder(activity).setTitle(name(activity, i)).setSingleChoiceItems(charSequenceArr, i3, new DialogInterface.OnClickListener() { // from class: ebx.Cast$$ExternalSyntheticLambda9
-            @Override // android.content.DialogInterface.OnClickListener
-            public final void onClick(DialogInterface dialogInterface, int i5) {
-                Cast.lambda$choose$11(activity, i, str, arrayList, linearLayout, dialogInterface, i5);
-            }
-        }).setNegativeButton(R.string.cancel, (DialogInterface.OnClickListener) null).show();
-    }
-
-    static /* synthetic */ void lambda$choose$11(Activity activity, int i, String str, List list, LinearLayout linearLayout, DialogInterface dialogInterface, int i2) {
-        Own.set(activity, key(i, str), i2 == 0 ? null : ((Voices.One) list.get(i2 - 1)).id);
-        Voice.changedVoice();
-        dialogInterface.dismiss();
-        again(activity, linearLayout);
+        new AlertDialog.Builder(activity)
+            .setTitle(name(activity, i))
+            .setSingleChoiceItems(charSequenceArr, selected, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialogInterface, int which) {
+                    Own.set(activity, key(i, str), which == 0 ? null : arrayList.get(which - 1).id);
+                    Voice.changedVoice();
+                    dialogInterface.dismiss();
+                    again(activity, linearLayout);
+                }
+            })
+            .setNegativeButton(R.string.cancel, null)
+            .show();
     }
 }

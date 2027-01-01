@@ -1,1431 +1,1990 @@
-.class final Lebx/Speech;
+.class public final Lebx/Speech;
 .super Ljava/lang/Object;
 .source "Speech.java"
 
 
 # static fields
-.field static final AUTHOR:I = 0x0
+.field public static final AUTHOR:I = 0x0
 
-.field private static final LINK:Ljava/util/HashSet;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/HashSet<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private static final COMMON_FEMALE_NO_A:Ljava/lang/String; = " \u043b\u044e\u0431\u043e\u0432\u044c \u043b\u044e\u0431\u043e\u0432 \u043d\u0438\u043d\u0435\u043b\u044c \u043d\u0456\u043d\u0435\u043b\u044c \u0430\u0434\u0435\u043b\u044c \u0440\u0430\u0448\u0435\u043b\u044c \u043c\u0438\u0448\u0435\u043b\u044c \u043c\u0456\u0448\u0435\u043b\u044c \u044d\u0441\u0442\u0435\u0440 \u0435\u0441\u0442\u0435\u0440 \u0440\u0443\u0444\u044c \u044e\u0434\u0438\u0444\u044c \u0433\u0440\u0435\u0439\u0441 \u0434\u0436\u0435\u0439\u043d \u043a\u0435\u0439\u0442 \u043a\u043b\u044d\u0440 \u043a\u043b\u0435\u0440 \u044d\u043b\u0438\u0441 \u0435\u043b\u0456\u0441 \u044d\u043b\u0435\u043d \u0435\u043b\u0435\u043d \u043c\u0435\u0440\u0438 \u043c\u044d\u0440\u0438 \u043c\u0435\u0440\u0456 \u043b\u044e\u0441\u0438 \u043b\u044e\u0441\u0456 \u0431\u0435\u0442\u0442\u0438 \u0431\u0435\u0442\u0442\u0456 \u043d\u0435\u043b\u043b\u0438 \u043d\u0435\u043b\u043b\u0456 \u0441\u0430\u043b\u043b\u0438 \u0441\u0430\u043b\u043b\u0456 "
 
-.field static final MAN:I = 0x1
+.field private static final FEMALE_VERBS:Ljava/lang/String; = " \u0441\u043a\u0430\u0437\u0430\u043b\u0430 \u043e\u0442\u0432\u0435\u0442\u0438\u043b\u0430 \u0441\u043f\u0440\u043e\u0441\u0438\u043b\u0430 \u043f\u0440\u043e\u0448\u0435\u043f\u0442\u0430\u043b\u0430 \u043a\u0440\u0438\u043a\u043d\u0443\u043b\u0430 \u0432\u043e\u0441\u043a\u043b\u0438\u043a\u043d\u0443\u043b\u0430 \u043f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u043b\u0430 \u043f\u0440\u043e\u0431\u043e\u0440\u043c\u043e\u0442\u0430\u043b\u0430 \u0443\u0441\u043c\u0435\u0445\u043d\u0443\u043b\u0430\u0441\u044c \u0437\u0430\u0441\u043c\u0435\u044f\u043b\u0430\u0441\u044c \u0432\u0437\u0434\u043e\u0445\u043d\u0443\u043b\u0430 \u0434\u043e\u0431\u0430\u0432\u0438\u043b\u0430 \u0437\u0430\u043c\u0435\u0442\u0438\u043b\u0430 \u043f\u043e\u044f\u0441\u043d\u0438\u043b\u0430 \u0432\u043e\u0437\u0440\u0430\u0437\u0438\u043b\u0430 \u043a\u0438\u0432\u043d\u0443\u043b\u0430 \u043f\u0440\u043e\u0433\u043e\u0432\u043e\u0440\u0438\u043b\u0430 \u043f\u0440\u043e\u0431\u0443\u0440\u0447\u0430\u043b\u0430 \u0441\u043a\u0430\u0437\u0430\u043b\u0430 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u043b\u0430 \u0437\u0430\u043f\u0438\u0442\u0430\u043b\u0430 \u0441\u043f\u0438\u0442\u0430\u043b\u0430 \u043f\u0440\u043e\u0448\u0435\u043f\u043e\u0442\u0456\u043b\u0430 \u0432\u0438\u0433\u0443\u043a\u043d\u0443\u043b\u0430 \u043f\u0440\u043e\u043c\u043e\u0432\u0438\u043b\u0430 \u0434\u043e\u0434\u0430\u043b\u0430 \u0437\u0430\u0443\u0432\u0430\u0436\u0438\u043b\u0430 \u043f\u043e\u044f\u0441\u043d\u0438\u043b\u0430 \u0437\u0430\u043f\u0435\u0440\u0435\u0447\u0438\u043b\u0430 \u0443\u0441\u043c\u0456\u0445\u043d\u0443\u043b\u0430\u0441\u044c \u0437\u0430\u0441\u043c\u0456\u044f\u043b\u0430\u0441\u044c \u0437\u0456\u0442\u0445\u043d\u0443\u043b\u0430 "
 
-.field private static final MEN:Ljava/lang/String; = " \u043e\u043d \u0432\u0456\u043d he mr "
+.field private static final MALE_END_A_NAMES:Ljava/lang/String; = " \u043d\u0438\u043a\u0438\u0442\u0430 \u0438\u043b\u044c\u044f \u0456\u043b\u043b\u044f \u0434\u0430\u043d\u0438\u043b\u0430 \u0434\u0430\u043d\u0438\u043b\u043e \u0441\u0430\u0448\u0430 \u0436\u0435\u043d\u044f \u0432\u0430\u043d\u044f \u043a\u043e\u043b\u044f \u043f\u0435\u0442\u044f \u043c\u0438\u0448\u0430 \u043c\u0456\u0448\u0430 \u0434\u0438\u043c\u0430 \u0434\u0456\u043c\u0430 \u0444\u043e\u043c\u0430 \u0445\u043e\u043c\u0430 \u043a\u0443\u0437\u044c\u043c\u0430 \u043b\u0443\u043a\u0430 \u0441\u0430\u0432\u0432\u0430 \u0441\u0430\u0432\u0430 \u0433\u0440\u0438\u0448\u0430 \u043b\u0451\u0448\u0430 \u043b\u0435\u0448\u0430 \u043b\u0451\u043d\u044f \u043b\u0435\u043d\u044f \u0441\u0435\u0440\u0451\u0436\u0430 \u0441\u0435\u0440\u0435\u0436\u0430 \u0432\u043e\u043b\u043e\u0434\u044f \u043a\u043e\u0441\u0442\u044f \u0442\u043e\u043b\u044f \u0432\u0456\u0442\u044f \u0432\u0438\u0442\u044f \u0441\u043b\u0430\u0432\u0430 \u043f\u0430\u0448\u0430 \u0441\u0435\u043d\u044f \u0441\u0442\u0451\u043f\u0430 \u0441\u0442\u0435\u043f\u0430 \u0432\u0430\u0441\u044f \u0433\u0435\u043d\u0430 \u0433\u043e\u0448\u0430 \u0436\u043e\u0440\u0430 \u044e\u0440\u0430 \u0431\u043e\u0440\u044f \u0442\u0438\u043c\u0430 \u0434\u0438\u043c\u043a\u0430 \u0432\u0430\u043d\u044c\u043a\u0430 \u043f\u0435\u0442\u044c\u043a\u0430 \u043a\u043e\u043b\u044c\u043a\u0430 \u043c\u0438\u0448\u043a\u0430 \u0441\u0430\u0448\u043a\u0430 "
 
-.field private static final MOST:I = 0x18
+.field private static final MALE_VERBS:Ljava/lang/String; = " \u0441\u043a\u0430\u0437\u0430\u043b \u043e\u0442\u0432\u0435\u0442\u0438\u043b \u0441\u043f\u0440\u043e\u0441\u0438\u043b \u043f\u0440\u043e\u0448\u0435\u043f\u0442\u0430\u043b \u043a\u0440\u0438\u043a\u043d\u0443\u043b \u0432\u043e\u0441\u043a\u043b\u0438\u043a\u043d\u0443\u043b \u043f\u0440\u043e\u0438\u0437\u043d\u0451\u0441 \u043f\u0440\u043e\u0438\u0437\u043d\u0435\u0441 \u043f\u0440\u043e\u0431\u043e\u0440\u043c\u043e\u0442\u0430\u043b \u0443\u0441\u043c\u0435\u0445\u043d\u0443\u043b\u0441\u044f \u0437\u0430\u0441\u043c\u0435\u044f\u043b\u0441\u044f \u0432\u0437\u0434\u043e\u0445\u043d\u0443\u043b \u0434\u043e\u0431\u0430\u0432\u0438\u043b \u0437\u0430\u043c\u0435\u0442\u0438\u043b \u043f\u043e\u044f\u0441\u043d\u0438\u043b \u0432\u043e\u0437\u0440\u0430\u0437\u0438\u043b \u043a\u0438\u0432\u043d\u0443\u043b \u043f\u0440\u043e\u0433\u043e\u0432\u043e\u0440\u0438\u043b \u043f\u0440\u043e\u0431\u0443\u0440\u0447\u0430\u043b \u043a\u0440\u0438\u043a\u043d\u0443\u0432 \u0441\u043a\u0430\u0437\u0430\u0432 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0432 \u0437\u0430\u043f\u0438\u0442\u0430\u0432 \u0441\u043f\u0438\u0442\u0430\u0432 \u043f\u0440\u043e\u0448\u0435\u043f\u043e\u0442\u0456\u0432 \u0432\u0438\u0433\u0443\u043a\u043d\u0443\u0432 \u043f\u0440\u043e\u043c\u043e\u0432\u0438\u0432 \u0434\u043e\u0434\u0430\u0432 \u0437\u0430\u0443\u0432\u0430\u0436\u0438\u0432 \u043f\u043e\u044f\u0441\u043d\u0438\u0432 \u0437\u0430\u043f\u0435\u0440\u0435\u0447\u0438\u0432 \u0443\u0441\u043c\u0456\u0445\u043d\u0443\u0432\u0441\u044f \u0437\u0430\u0441\u043c\u0456\u044f\u0432\u0441\u044f \u0437\u0456\u0442\u0445\u043d\u0443\u0432 "
 
-.field private static final MOVES:[Ljava/lang/String;
+.field public static final MAN:I = 0x1
 
-.field private static final NOT:Ljava/lang/String; = " \u0441\u0442\u043e\u043b \u043f\u043e\u043b \u0443\u0433\u043e\u043b \u0441\u0438\u043b\u0430 \u0431\u044b\u043b\u0430 \u0431\u044b\u043b \u0434\u0435\u043b\u0430 \u0442\u0435\u043b\u0430 \u0437\u0430\u043b \u043f\u0430\u0432\u0435\u043b \u043c\u0438\u0445\u0430\u0438\u043b \u0434\u0430\u043d\u0438\u043b\u0430 \u0441\u043a\u0430\u043b\u0430 \u0448\u043a\u043e\u043b\u0430 \u0436\u0438\u0432 \u0443\u043b\u043e\u0432 \u0441\u043f\u0456\u0432 \u0441\u0442\u0430\u0432 \u043f\u0440\u0430\u0432 \u0433\u043e\u043b\u0456\u0432 \u0441\u043b\u0456\u0432 \u0431\u0443\u043b\u0430 \u0431\u0443\u0432 \u0441\u0438\u043b \u0441\u0442\u0443\u043b \u0432\u0443\u0437\u043e\u043b \u0447\u0438\u0441\u043b\u0430 \u043c\u0430\u0441\u043b\u0430 \u0441\u0442\u0435\u043a\u043b\u0430 \u043a\u0440\u0435\u0441\u043b\u0430 \u043c\u0435\u0442\u0430\u043b \u043a\u0430\u043d\u0430\u043b \u0436\u0443\u0440\u043d\u0430\u043b \u0433\u0435\u043d\u0435\u0440\u0430\u043b "
+.field public static final MAN1:I = 0x1
 
-.field private static final SAID:I = 0x3
+.field public static final MAN2:I = 0x2
 
-.field private static final SAY:Ljava/lang/String; = " \u0433\u043e\u0432\u043e\u0440\u0438\u0442 \u0441\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442 \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442 \u0433\u043e\u0432\u043e\u0440\u044e \u043a\u0430\u0436\u0435 \u043f\u0438\u0442\u0430\u0454 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u0454 \u0441\u043a\u0430\u0437\u0430\u043b\u0438 \u0441\u043f\u0440\u043e\u0441\u0438\u043b\u0438 \u043e\u0442\u0432\u0435\u0442\u0438\u043b\u0438 \u0441\u043a\u0430\u0437\u0430\u043b\u043e \u043f\u0440\u043e\u0437\u0432\u0443\u0447\u0430\u043b\u043e \u0441\u043a\u0430\u0437\u0430\u043b\u0438 \u0437\u0430\u043f\u0438\u0442\u0430\u043b\u0438 said asked replied answered says "
+.field private static final MEN:Ljava/lang/String; = " \u043e\u043d \u0432\u0456\u043d he mr sir \u043c\u0438\u0441\u0442\u0435\u0440 \u043c\u0456\u0441\u0442\u0435\u0440 \u043f\u0430\u043d \u0441\u044d\u0440 \u0441\u0435\u0440 "
 
-.field private static final TALK:Ljava/util/HashSet;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/HashSet<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private static final NEUTRAL_VERBS:Ljava/lang/String; = " \u0433\u043e\u0432\u043e\u0440\u0438\u0442 \u0441\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442 \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442 \u0433\u043e\u0432\u043e\u0440\u044e \u043a\u0430\u0436\u0435 \u043f\u0438\u0442\u0430\u0454 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u0454 \u0441\u043a\u0430\u0437\u0430\u043b\u0438 \u0441\u043f\u0440\u043e\u0441\u0438\u043b\u0438 \u043e\u0442\u0432\u0435\u0442\u0438\u043b\u0438 \u0441\u043a\u0430\u0437\u0430\u043b\u043e \u043f\u0440\u043e\u0437\u0432\u0443\u0447\u0430\u043b\u043e \u0437\u0430\u043f\u0438\u0442\u0430\u043b\u0438 said asked replied answered says whispered shouted murmured muttered cried exclaimed added "
 
-.field private static final THING:Ljava/util/HashSet;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/HashSet<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field private static final NOT_NAMES:Ljava/lang/String; = " \u043e\u043d \u043e\u043d\u0430 \u043e\u043d\u043e \u043e\u043d\u0438 \u043e\u043d\u0438 \u043c\u044b \u0432\u044b \u044f \u0442\u044b \u0432\u0456\u043d \u0432\u043e\u043d\u0430 \u0432\u043e\u043d\u043e \u0432\u043e\u043d\u0438 \u043c\u0438 \u0432\u0438 \u0442\u0438 \u044d\u0442\u043e \u0446\u0435 \u044d\u0442\u043e\u0442 \u044d\u0442\u0430 \u044d\u0442\u0438 \u0442\u043e\u0442 \u0442\u0430 \u0442\u0435 \u0442\u0430\u043c \u0442\u0443\u0442 \u0437\u0434\u0435\u0441\u044c \u0433\u0434\u0435 \u043a\u043e\u0433\u0434\u0430 \u0435\u0441\u043b\u0438 \u0447\u0442\u043e \u043a\u0430\u043a \u043d\u043e \u0438\u043b\u0438 \u0434\u043b\u044f \u043f\u0440\u0438 \u0431\u0435\u0437 \u043d\u0430\u0434 \u043f\u043e\u0434 \u043f\u0440\u043e \u0447\u0435\u0440\u0435\u0437 \u043f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0435\u0434 \u043c\u0435\u0436\u0434\u0443 \u0447\u0442\u043e\u0431\u044b \u0447\u0442\u043e\u0431 \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0441\u0430\u043c \u0441\u0430\u043c\u0430 \u0441\u0430\u043c\u0438 \u0432\u0435\u0441\u044c \u0432\u0441\u044f \u0432\u0441\u0435 \u043c\u043e\u0439 \u043c\u043e\u044f \u043c\u043e\u0451 \u043d\u0430\u0448 \u043d\u0430\u0448\u0430 \u0432\u0430\u0448 \u0432\u0430\u0448\u0430 \u0435\u0433\u043e \u0435\u0451 \u0438\u0445 \u0441\u0432\u043e\u0439 \u0441\u0432\u043e\u044f \u0433\u043b\u0430\u0432\u0430 \u0447\u0430\u0441\u0442\u044c \u043a\u043d\u0438\u0433\u0430 \u0440\u0430\u0441\u0441\u043a\u0430\u0437 \u043e\u043f\u043e\u0432\u0456\u0434\u0430\u043d\u043d\u044f \u0440\u043e\u0437\u0434\u0456\u043b \u0447\u0430\u0441\u0442\u0438\u043d\u0430 \u043f\u0440\u043e\u043b\u043e\u0433 \u044d\u043f\u0438\u043b\u043e\u0433 \u0435\u043f\u0456\u043b\u043e\u0433 \u0456\u043d\u0442\u0435\u0440\u043b\u044e\u0434\u0456\u044f \u0438\u043d\u0442\u0435\u0440\u043b\u044e\u0434\u0438\u044f \u0444\u0438\u043d\u0430\u043b \u0444\u0456\u043d\u0430\u043b \u043a\u043e\u043d\u0435\u0446 \u043a\u0456\u043d\u0435\u0446\u044c \u0443\u0442\u0440\u043e \u0434\u0435\u043d\u044c \u0432\u0435\u0447\u0435\u0440 \u043d\u043e\u0447\u044c \u0432\u0435\u0441\u043d\u0430 \u043b\u0435\u0442\u043e \u043e\u0441\u0435\u043d\u044c \u0437\u0438\u043c\u0430 \u0431\u043e\u0433 \u0431\u043e\u0436\u0435 \u0433\u043e\u0441\u043f\u043e\u0434\u0438 \u0447\u0435\u0440\u0442 \u0447\u043e\u0440\u0442 \u0434\u0430 \u043d\u0435\u0442 \u0442\u0430\u043a \u043d\u0456 \u0430\u0445 \u043e\u0445 \u044d\u0439 \u0433\u0435\u0439 \u043d\u0443 \u0432\u043e\u0442 \u043e\u0441\u044c \u043b\u0430\u0434\u043d\u043e \u0434\u043e\u0431\u0440\u0435 \u0441\u043f\u0430\u0441\u0438\u0431\u043e \u0434\u044f\u043a\u0443\u044e \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430 \u0431\u0443\u0434\u044c \u043f\u0440\u043e\u0448\u0443 \u043f\u0440\u0438\u0432\u0435\u0442 \u043f\u0440\u0438\u0432\u0456\u0442 \u0437\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439 \u0437\u0434\u0440\u0430\u0441\u0442\u0443\u0439 \u043f\u043e\u043a\u0430 \u0431\u0443\u0432\u0430\u0439 \u043f\u0440\u043e\u0449\u0430\u0439 \u0445\u043e\u0440\u043e\u0448\u043e \u0433\u0430\u0440\u0430\u0437\u0434 \u043a\u043e\u043d\u0435\u0447\u043d\u043e \u0437\u0432\u0456\u0441\u043d\u043e \u043f\u0440\u0430\u0432\u0434\u0430 \u0442\u043e\u0447\u043d\u043e \u0432\u0435\u0440\u043d\u043e \u0432\u0456\u0440\u043d\u043e \u043d\u0435\u0443\u0436\u0435\u043b\u0438 \u043d\u0435\u0432\u0436\u0435 \u0440\u0430\u0437\u0432\u0435 \u0445\u0456\u0431\u0430 \u043a\u043e\u043d\u0435\u0447\u043d\u043e \u0437\u0432\u0456\u0441\u043d\u043e \u043c\u043e\u0436\u0435\u0442 \u043c\u043e\u0436\u0435 \u043b\u0430\u0434\u043d\u043e \u0442\u0438\u0445\u043e \u0441\u0442\u043e\u043f \u0441\u0442\u043e\u0439 \u0441\u0442\u0456\u0439 \u043f\u043e\u0433\u043e\u0434\u0438 \u0437\u0430\u0447\u0435\u043a\u0430\u0439 \u0441\u043b\u0443\u0448\u0430\u0439 \u0441\u043b\u0443\u0445\u0430\u0439 \u0441\u043c\u043e\u0442\u0440\u0438 \u0434\u0438\u0432\u0438\u0441\u044c "
 
-.field static final WOMAN:I = 0x2
+.field public static final WOMAN:I = 0x3
 
-.field private static final WOMEN:Ljava/lang/String; = " \u043e\u043d\u0430 \u0432\u043e\u043d\u0430 she mrs miss ms "
+.field public static final WOMAN1:I = 0x3
+
+.field public static final WOMAN2:I = 0x4
+
+.field private static final WOMEN:Ljava/lang/String; = " \u043e\u043d\u0430 \u0432\u043e\u043d\u0430 she mrs miss ms \u043c\u0438\u0441\u0441\u0438\u0441 \u043c\u0456\u0441\u0456\u0441 \u043f\u0430\u043d\u0456 \u043c\u0430\u0434\u0430\u043c \u043b\u0435\u0434\u0438 \u043b\u0435\u0434\u0456 "
 
 
 # instance fields
-.field private before:I
+.field private final castMap:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/Integer;",
+            ">;"
+        }
+    .end annotation
+.end field
 
-.field private last:I
+.field private lastFemale:I
+
+.field private lastMale:I
+
+.field private lastSpeaker:I
+
+.field private nextFemaleSlot:I
+
+.field private nextMaleSlot:I
+
+.field private prevSpeaker:I
 
 .field private quiet:I
 
 
 # direct methods
-.method static constructor <clinit>()V
-    .locals 2
+.method public constructor <init>()V
+    .registers 2
 
-    .line 242
-    const-string v0, "\u044f \u043c\u0435\u043d\u044f \u043c\u043d\u0435 \u043c\u043d\u043e\u0439 \u043c\u043d\u043e\u044e \u0442\u044b \u0442\u0435\u0431\u044f \u0442\u0435\u0431\u0435 \u0442\u043e\u0431\u043e\u0439 \u0442\u043e\u0431\u043e\u044e \u043c\u044b \u043d\u0430\u0441 \u043d\u0430\u043c \u043d\u0430\u043c\u0438 \u0432\u044b \u0432\u0430\u0441 \u0432\u0430\u043c \u0432\u0430\u043c\u0438 \u043c\u043e\u0439 \u043c\u043e\u044f \u043c\u043e\u0451 \u043c\u043e\u0435 \u043c\u043e\u0438 \u043c\u043e\u0435\u0433\u043e \u043c\u043e\u0435\u0439 \u043c\u043e\u0435\u043c\u0443 \u043c\u043e\u0438\u043c \u043c\u043e\u0438\u043c\u0438 \u043c\u043e\u0438\u0445 \u043c\u043e\u044e \u043c\u043e\u0435\u043c \u043c\u043e\u0451\u043c \u0442\u0432\u043e\u0439 \u0442\u0432\u043e\u044f \u0442\u0432\u043e\u0451 \u0442\u0432\u043e\u0435 \u0442\u0432\u043e\u0438 \u0442\u0432\u043e\u0435\u0433\u043e \u0442\u0432\u043e\u0435\u0439 \u0442\u0432\u043e\u0435\u043c\u0443 \u0442\u0432\u043e\u0438\u043c \u0442\u0432\u043e\u0438\u043c\u0438 \u0442\u0432\u043e\u0438\u0445 \u0442\u0432\u043e\u044e \u0442\u0432\u043e\u0435\u043c \u0442\u0432\u043e\u0451\u043c \u043d\u0430\u0448 \u043d\u0430\u0448\u0430 \u043d\u0430\u0448\u0435 \u043d\u0430\u0448\u0438 \u043d\u0430\u0448\u0435\u0433\u043e \u043d\u0430\u0448\u0435\u0439 \u043d\u0430\u0448\u0435\u043c\u0443 \u043d\u0430\u0448\u0438\u043c \u043d\u0430\u0448\u0438\u043c\u0438 \u043d\u0430\u0448\u0438\u0445 \u043d\u0430\u0448\u0443 \u043d\u0430\u0448\u0435\u043c \u0432\u0430\u0448 \u0432\u0430\u0448\u0430 \u0432\u0430\u0448\u0435 \u0432\u0430\u0448\u0438 \u0432\u0430\u0448\u0435\u0433\u043e \u0432\u0430\u0448\u0435\u0439 \u0432\u0430\u0448\u0435\u043c\u0443 \u0432\u0430\u0448\u0438\u043c \u0432\u0430\u0448\u0438\u043c\u0438 \u0432\u0430\u0448\u0438\u0445 \u0432\u0430\u0448\u0443 \u0432\u0430\u0448\u0435\u043c \u043c\u0435\u043d\u0435 \u043c\u0435\u043d\u0456 \u0442\u0438 \u0442\u0435\u0431\u0435 \u0442\u043e\u0431\u0456 \u043c\u0438 \u0432\u0438 \u043c\u043e\u0454 \u043c\u043e\u0457 \u043c\u043e\u0457\u0439 \u043c\u043e\u0454\u0457 \u043c\u043e\u0454\u043c\u0443 \u043c\u043e\u0457\u043c \u043c\u043e\u0457\u043c\u0438 \u043c\u043e\u0457\u0445 \u043c\u043e\u0454\u044e \u0442\u0432\u043e\u0454 \u0442\u0432\u043e\u0457 \u0442\u0432\u043e\u0457\u0439 \u0442\u0432\u043e\u0454\u0457 \u0442\u0432\u043e\u0454\u043c\u0443 \u0442\u0432\u043e\u0457\u043c \u0442\u0432\u043e\u0457\u043c\u0438 \u0442\u0432\u043e\u0457\u0445 \u0442\u0432\u043e\u0454\u044e \u043d\u0430\u0448\u043e\u0457 \u043d\u0430\u0448\u0456\u0439 \u043d\u0430\u0448\u043e\u044e \u0432\u0430\u0448\u043e\u0457 \u0432\u0430\u0448\u0456\u0439 \u0432\u0430\u0448\u043e\u044e \u0435\u0441\u0442\u044c \u043d\u0443 \u043d\u0435\u0442 \u044d\u0439 \u0430\u0445 \u043e\u0445 \u0443\u0432\u044b \u043b\u0430\u0434\u043d\u043e \u0441\u043f\u0430\u0441\u0438\u0431\u043e \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430 \u0437\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439 \u043f\u0440\u043e\u0449\u0430\u0439 \u0440\u0430\u0437\u0432\u0435 \u043d\u0435\u0443\u0436\u0435\u043b\u0438 \u043f\u0443\u0441\u0442\u044c \u043f\u0443\u0441\u043a\u0430\u0439 \u0434\u0430\u0432\u0430\u0439 \u043d\u0430\u0434\u043e \u043d\u0443\u0436\u043d\u043e \u043d\u0435\u043b\u044c\u0437\u044f \u043c\u043e\u0436\u043d\u043e \u0437\u0430\u0432\u0442\u0440\u0430 \u0441\u0435\u0433\u043e\u0434\u043d\u044f \u0432\u0447\u0435\u0440\u0430 \u0441\u0435\u0439\u0447\u0430\u0441 \u043f\u043e\u0441\u043b\u0443\u0448\u0430\u0439 \u0441\u043b\u0443\u0448\u0430\u0439 \u0441\u043c\u043e\u0442\u0440\u0438 \u0437\u043d\u0430\u0439 \u0438\u0434\u0438 \u0431\u0435\u0433\u0438 \u0441\u0442\u043e\u0439 \u043f\u043e\u0434\u043e\u0436\u0434\u0438 \u0432\u043e\u0437\u044c\u043c\u0438 \u0441\u043a\u0430\u0436\u0438 \u0434\u0430\u0439 \u043f\u043e\u043c\u043d\u0438 \u043d\u0435\u043c\u0430\u0454 \u043d\u0456 \u0433\u0435\u0439 \u0434\u043e\u0431\u0440\u0435 \u0434\u044f\u043a\u0443\u044e \u043f\u0440\u043e\u0448\u0443 \u0445\u0456\u0431\u0430 \u043d\u0435\u0432\u0436\u0435 \u043d\u0435\u0445\u0430\u0439 \u0445\u0430\u0439 \u0442\u0440\u0435\u0431\u0430 \u043f\u043e\u0442\u0440\u0456\u0431\u043d\u043e \u043c\u043e\u0436\u043d\u0430 \u0441\u044c\u043e\u0433\u043e\u0434\u043d\u0456 \u0432\u0447\u043e\u0440\u0430 \u0437\u0430\u0440\u0430\u0437 \u043e\u0441\u044c \u0432\u043e\u0442 \u0441\u043b\u0443\u0445\u0430\u0439 \u0434\u0438\u0432\u0438\u0441\u044c \u0439\u0434\u0438 \u0431\u0456\u0436\u0438 \u0441\u0442\u0456\u0439 \u043f\u043e\u0447\u0435\u043a\u0430\u0439 \u0432\u0456\u0437\u044c\u043c\u0438 \u0438\u043c\u0435\u044e \u0441\u0443\u043c\u0435\u044e \u0436\u0430\u043b\u0435\u044e \u043c\u043e\u0433\u0443 \u0445\u043e\u0447\u0443 \u0431\u0443\u0434\u0443 \u0432\u0438\u0436\u0443 \u043b\u044e\u0431\u043b\u044e \u0441\u043a\u0430\u0436\u0443 \u0433\u043e\u0432\u043e\u0440\u044e \u0441\u0438\u0436\u0443 \u0438\u0434\u0443 \u0435\u0434\u0443 \u043d\u0430\u0439\u0434\u0443 \u043f\u0440\u0438\u0434\u0443 \u0445\u043e\u0447\u0435\u0448\u044c \u043c\u043e\u0436\u0435\u0448\u044c \u0431\u0443\u0434\u0435\u043c \u043c\u043e\u0436\u0435\u043c \u0445\u043e\u0442\u0438\u043c \u0437\u043d\u0430\u0435\u043c \u0438\u0434\u0435\u043c \u0438\u0434\u0451\u043c \u043f\u043e\u0435\u0434\u0435\u043c \u043f\u043e\u0439\u0434\u0451\u043c \u043f\u043e\u0439\u0434\u0435\u043c \u0441\u043c\u043e\u0433\u0443 \u0431\u043e\u044e\u0441\u044c \u043a\u043b\u044f\u043d\u0443\u0441\u044c \u043c\u043e\u0436\u0443 \u0431\u0430\u0447\u0443 \u043a\u0430\u0436\u0443 \u0439\u0434\u0443 \u043f\u0456\u0434\u0443 \u0437\u043d\u0430\u0454\u043c\u043e \u043f\u0456\u0434\u0435\u043c\u043e \u0445\u043e\u0434\u0456\u043c\u043e \u043c\u0430\u044e \u0433\u043e\u0441\u043f\u043e\u0434\u0438\u043d \u0433\u043e\u0441\u043f\u043e\u0434\u0430 \u0441\u0443\u0434\u0430\u0440\u044c \u0441\u0443\u0434\u0430\u0440\u044b\u043d\u044f \u043c\u0430\u0434\u0430\u043c \u043c\u0441\u044c\u0435 \u0441\u044d\u0440 \u043c\u0438\u043b\u043e\u0440\u0434 \u043f\u0430\u043d \u043f\u0430\u043d\u0456 \u043f\u0430\u043d\u0435"
+    .line 39
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {v0}, Lebx/Speech;->set(Ljava/lang/String;)Ljava/util/HashSet;
+    .line 28
+    const/4 v0, 0x0
+
+    iput v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    .line 29
+    iput v0, p0, Lebx/Speech;->prevSpeaker:I
+
+    .line 30
+    iput v0, p0, Lebx/Speech;->lastMale:I
+
+    .line 31
+    iput v0, p0, Lebx/Speech;->lastFemale:I
+
+    .line 32
+    iput v0, p0, Lebx/Speech;->quiet:I
+
+    .line 35
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v0, p0, Lebx/Speech;->castMap:Ljava/util/Map;
+
+    .line 36
+    const/4 v0, 0x1
+
+    iput v0, p0, Lebx/Speech;->nextMaleSlot:I
+
+    .line 37
+    const/4 v0, 0x3
+
+    iput v0, p0, Lebx/Speech;->nextFemaleSlot:I
+
+    .line 40
+    return-void
+.end method
+
+.method private assignCharacter(Ljava/lang/String;I)I
+    .registers 6
+
+    .line 366
+    iget-object v0, p0, Lebx/Speech;->castMap:Ljava/util/Map;
+
+    invoke-interface {v0, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v0
 
-    sput-object v0, Lebx/Speech;->TALK:Ljava/util/HashSet;
+    check-cast v0, Ljava/lang/Integer;
 
-    .line 251
-    const-string v0, "\u0435\u0441\u043b\u0438 \u0438\u043b\u0438 \u043c\u0430\u043b\u043e \u0434\u0435\u043b\u043e \u0442\u0435\u043b\u043e \u043d\u0430\u0447\u0430\u043b\u043e \u043e\u043a\u043e\u043b\u043e \u0434\u0435\u043b\u0430 \u0442\u0435\u043b\u0430 \u0441\u0438\u043b\u0430 \u0441\u0438\u043b\u044b \u0437\u0435\u043c\u043b\u0438 \u0441\u043e\u043b\u0438 \u043c\u044b\u043b\u0438 \u0431\u044b\u043b\u043e \u0431\u044b\u043b \u0431\u044b\u043b\u0430 \u0431\u044b\u043b\u0438 \u0431\u044b\u043b\u044c \u0441\u0442\u043e\u043b \u043f\u043e\u043b \u0443\u0433\u043e\u043b \u0437\u0430\u043b \u0441\u0442\u0443\u043b \u0443\u0437\u0435\u043b \u0432\u043e\u043a\u0437\u0430\u043b \u043f\u0430\u0441\u0442\u0438\u043b\u0430 \u043c\u043e\u0433\u0438\u043b\u0430 \u0441\u043a\u0430\u043b\u0430 \u0448\u043a\u0430\u043b\u0430 \u0437\u043b\u0430 \u043c\u0433\u043b\u0430 \u0438\u0433\u043b\u0430 \u0441\u0442\u0440\u0435\u043b\u0430 \u0442\u044b\u043b\u0430 \u043a\u0440\u044b\u043b\u0430 \u043c\u044b\u043b\u043e \u043a\u0440\u044b\u043b\u043e \u0441\u0430\u043b\u043e \u0436\u0430\u043b\u043e \u0447\u0435\u043b\u043e \u0441\u0435\u043b\u043e \u0447\u0438\u0441\u043b\u0430 \u043c\u0430\u0441\u043b\u0430 \u0434\u0430\u043b\u0438 \u0432\u0434\u0430\u043b\u0438 \u043d\u0435\u0436\u0435\u043b\u0438 \u0436\u0443\u0440\u043d\u0430\u043b \u043a\u0430\u043d\u0430\u043b \u043c\u0435\u0442\u0430\u043b\u043b \u043c\u0435\u0442\u0430\u043b\u043b \u0433\u0435\u043d\u0435\u0440\u0430\u043b \u0433\u0435\u043d\u0435\u0440\u0430\u043b\u0430 \u0430\u0434\u043c\u0438\u0440\u0430\u043b \u0430\u0434\u043c\u0438\u0440\u0430\u043b\u0430 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b \u0438\u0434\u0435\u0430\u043b \u043f\u043e\u0434\u0432\u0430\u043b \u043a\u0430\u043f\u0438\u0442\u0430\u043b \u043f\u043e\u0440\u0442\u0430\u043b \u043a\u0432\u0430\u0440\u0442\u0430\u043b \u043a\u0430\u043f\u0440\u0430\u043b \u043f\u0430\u0432\u0435\u043b \u043c\u0438\u0445\u0430\u0438\u043b \u0434\u0430\u043d\u0438\u043b\u0430 \u043a\u0438\u0440\u0438\u043b\u043b \u0441\u0430\u043c\u0443\u0438\u043b \u0433\u0430\u0432\u0440\u0438\u043b\u0430 \u0446\u0435\u043b\u0438 \u043c\u0435\u043b\u0438 \u0449\u0435\u043b\u0438 \u0435\u043b\u0438 \u043c\u0435\u0442\u0435\u043b\u0438 \u043d\u0435\u0434\u0435\u043b\u0438 \u043f\u043e\u0441\u0442\u0435\u043b\u0438 \u043c\u043e\u0434\u0435\u043b\u0438 \u0434\u0432\u0435\u0440\u0438 \u043a\u0430\u043f\u043b\u0438 \u0441\u0430\u0431\u043b\u0438 \u043a\u043e\u0440\u0430\u0431\u043b\u0438 \u043f\u0435\u0442\u043b\u0438 \u0430\u0431\u043e \u043a\u043e\u043b\u0438 \u0430\u043b\u0435 \u043f\u043e\u043b\u0438 \u0445\u0432\u0438\u043b\u0438 \u0445\u0432\u0438\u043b\u0456 \u0441\u0442\u0430\u0432 \u0440\u0443\u043a\u0430\u0432 \u0433\u043e\u043b\u0456\u0432 \u0441\u043b\u0456\u0432 \u0441\u043f\u0440\u0430\u0432 \u043f\u0440\u0430\u0432 \u0442\u0440\u0430\u0432 \u0433\u043e\u043b\u043e\u0432 \u0433\u043e\u0442\u043e\u0432 \u0437\u0434\u043e\u0440\u043e\u0432 \u043d\u0435\u0440\u0432 \u043b\u0435\u0432 \u0441\u043b\u0438\u0432\u0430 \u0433\u0440\u0438\u0432\u0430 \u0434\u0456\u043b\u0430 \u0442\u0456\u043b\u0430 \u0441\u0456\u043b\u0430 \u0441\u0435\u043b\u0430 \u0431\u0443\u043b\u043e \u0431\u0443\u0432 \u0431\u0443\u043b\u0430 \u0431\u0443\u043b\u0438 \u0457\u0432 \u043e\u0441\u0442\u0440\u0456\u0432 \u0441\u043f\u0456\u0432 \u0433\u043d\u0456\u0432 \u043d\u0430\u043f\u043b\u0438\u0432 \u0432\u043f\u043b\u0438\u0432 \u043c\u043e\u0442\u0438\u0432 \u0430\u043a\u0442\u0438\u0432 \u0430\u0440\u0445\u0456\u0432"
+    .line 367
+    if-eqz v0, :cond_f
 
-    invoke-static {v0}, Lebx/Speech;->set(Ljava/lang/String;)Ljava/util/HashSet;
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 
-    move-result-object v0
+    move-result p1
 
-    sput-object v0, Lebx/Speech;->THING:Ljava/util/HashSet;
+    return p1
 
-    .line 255
-    const-string v0, "\u043a\u0438\u0432\u043d\u0443 \u0443\u043b\u044b\u0431\u043d\u0443 \u0443\u0441\u043c\u0435\u0445\u043d\u0443 \u0443\u0445\u043c\u044b\u043b\u044c\u043d\u0443 \u0432\u0437\u0434\u043e\u0445\u043d\u0443 \u043d\u0430\u0445\u043c\u0443\u0440\u0438 \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0435 \u0432\u0437\u0433\u043b\u044f\u043d\u0443 \u043f\u043e\u0433\u043b\u044f\u0434\u0435 \u043e\u0433\u043b\u044f\u0434\u0435 \u043e\u0431\u0435\u0440\u043d\u0443\u043b \u043f\u043e\u0432\u0435\u0440\u043d\u0443 \u043e\u0442\u0432\u0435\u0440\u043d\u0443 \u043f\u043e\u0436\u0430\u043b \u043f\u043e\u043a\u0430\u0447\u0430 \u0437\u0430\u043c\u043e\u043b\u0447\u0430 \u0443\u043c\u043e\u043b\u043a \u0441\u043c\u043e\u043b\u043a \u0437\u0430\u0441\u043c\u0435\u044f \u0440\u0430\u0441\u0441\u043c\u0435\u044f \u043f\u043e\u0434\u043d\u044f \u043e\u043f\u0443\u0441\u0442\u0438 \u043f\u043e\u043a\u0440\u0430\u0441\u043d\u0435 \u043f\u043e\u0431\u043b\u0435\u0434\u043d\u0435 \u043d\u0430\u043a\u043b\u043e\u043d\u0438 \u0441\u043a\u043b\u043e\u043d\u0438 \u043f\u043e\u0434\u043e\u0448 \u043e\u0442\u043e\u0448 \u0432\u044b\u0448 \u0432\u043e\u0448 \u0448\u0430\u0433\u043d\u0443 \u043f\u0440\u043e\u0442\u044f\u043d\u0443 \u043f\u043e\u043c\u043e\u043b\u0447\u0430 \u0437\u0430\u0434\u0443\u043c\u0430 \u043f\u0440\u0438\u0449\u0443\u0440\u0438 \u043f\u043e\u043c\u043e\u0440\u0449\u0438 \u043e\u0442\u043a\u0438\u043d\u0443 \u043c\u0430\u0445\u043d\u0443 \u0445\u043b\u043e\u043f\u043d\u0443 \u0432\u0437\u0434\u0440\u043e\u0433\u043d\u0443 \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u043b \u0432\u0441\u0442\u0430\u043b \u0441\u0435\u043b \u043f\u0440\u0438\u0441\u0435\u043b \u0432\u0441\u043a\u043e\u0447\u0438 \u043f\u0440\u043e\u0448\u0435\u043f\u0442\u0430 \u043f\u0440\u043e\u0431\u043e\u0440\u043c\u043e\u0442\u0430 \u0437\u0430\u043a\u0440\u044b\u043b \u043e\u0442\u043a\u0440\u044b\u043b \u0441\u0436\u0430\u043b \u0441\u0442\u0438\u0441\u043d\u0443 \u043c\u043e\u0440\u0433\u043d\u0443 \u0441\u0433\u043b\u043e\u0442\u043d\u0443 \u043e\u0442\u043a\u0430\u0448\u043b\u044f \u0437\u0430\u043c\u0435\u0440 \u0437\u0430\u0441\u0442\u044b\u043b \u043d\u0430\u043f\u0440\u0430\u0432\u0438\u043b \u0434\u0432\u0438\u043d\u0443 \u0447\u0443\u0432\u0441\u0442\u0432\u043e\u0432\u0430 \u043f\u043e\u0447\u0443\u0432\u0441\u0442\u0432\u043e\u0432\u0430 \u0440\u0430\u0437\u0434\u0430\u043b \u043f\u043e\u0441\u043b\u044b\u0448\u0430 \u043a\u0430\u0437\u0430\u043b \u043f\u043e\u043a\u0430\u0437\u0430\u043b \u043a\u0438\u0432\u043d\u0443 \u043f\u043e\u0441\u043c\u0456\u0445\u043d\u0443 \u0443\u0441\u043c\u0456\u0445\u043d\u0443 \u0437\u0456\u0442\u0445\u043d\u0443 \u043d\u0430\u0441\u0443\u043f\u0438 \u043f\u043e\u0434\u0438\u0432\u0438 \u0433\u043b\u044f\u043d\u0443\u0432 \u0433\u043b\u044f\u043d\u0443\u043b\u0430 \u043f\u043e\u0432\u0435\u0440\u043d\u0443\u043b \u0432\u0456\u0434\u0432\u0435\u0440\u043d\u0443\u043b \u0437\u043d\u0438\u0437\u0430\u0432 \u0437\u043d\u0438\u0437\u0430\u043b\u0430 \u043f\u043e\u0445\u0438\u0442\u0430 \u0437\u0430\u043c\u043e\u0432\u043a \u0437\u0430\u0441\u043c\u0456\u044f \u043f\u0456\u0434\u043d\u044f \u043f\u043e\u0447\u0435\u0440\u0432\u043e\u043d\u0456 \u0437\u0431\u043b\u0456\u0434 \u043d\u0430\u0445\u0438\u043b\u0438 \u0441\u0445\u0438\u043b\u0438 \u043f\u0456\u0434\u0456\u0439\u0448 \u0432\u0456\u0434\u0456\u0439\u0448 \u0432\u0438\u0439\u0448 \u0443\u0432\u0456\u0439\u0448 \u0441\u0442\u0443\u043f\u0438 \u043f\u0440\u043e\u0441\u0442\u044f\u0433 \u0437\u0434\u0440\u0438\u0433\u043d\u0443 \u0437\u0443\u043f\u0438\u043d\u0438 \u0441\u0456\u043b\u0430 \u0441\u043a\u043e\u0447\u0438 \u043f\u0440\u043e\u0448\u0435\u043f\u043e\u0442\u0456 \u043f\u0440\u043e\u0431\u0443\u0440\u043c\u043e\u0442\u0456 \u0437\u0430\u0432\u043c\u0435\u0440 \u0432\u0456\u0434\u0447\u0443 \u043f\u043e\u0447\u0443"
+    .line 369
+    :cond_f
+    const/4 v0, 0x2
+
+    if-ne p2, v0, :cond_1d
+
+    .line 370
+    iget p2, p0, Lebx/Speech;->nextFemaleSlot:I
+
+    .line 371
+    iget v0, p0, Lebx/Speech;->nextFemaleSlot:I
+
+    const/4 v1, 0x3
+
+    if-ne v0, v1, :cond_1a
+
+    const/4 v1, 0x4
+
+    :cond_1a
+    iput v1, p0, Lebx/Speech;->nextFemaleSlot:I
+
+    goto :goto_28
+
+    .line 373
+    :cond_1d
+    iget p2, p0, Lebx/Speech;->nextMaleSlot:I
+
+    .line 374
+    iget v1, p0, Lebx/Speech;->nextMaleSlot:I
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_25
+
+    goto :goto_26
+
+    :cond_25
+    move v0, v2
+
+    :goto_26
+    iput v0, p0, Lebx/Speech;->nextMaleSlot:I
+
+    .line 376
+    :goto_28
+    iget-object v0, p0, Lebx/Speech;->castMap:Ljava/util/Map;
+
+    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-interface {v0, p1, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 377
+    return p2
+.end method
+
+.method private static clampRole(I)I
+    .registers 2
+
+    .line 144
+    const/4 v0, 0x1
+
+    if-lt p0, v0, :cond_7
+
+    const/4 v0, 0x4
+
+    if-gt p0, v0, :cond_7
+
+    goto :goto_8
+
+    :cond_7
+    const/4 p0, 0x0
+
+    :goto_8
+    return p0
+.end method
+
+.method private detectSpeakerFromRemarks(Ljava/lang/String;)I
+    .registers 12
+
+    .line 310
+    const/4 v0, 0x0
+
+    if-eqz p1, :cond_b4
+
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_f
+
+    goto/16 :goto_b4
+
+    .line 311
+    :cond_f
+    invoke-static {p1}, Lebx/Speech;->tokenize(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 312
+    nop
+
+    .line 313
+    nop
+
+    .line 315
+    const/4 v1, 0x0
+
+    move v2, v0
+
+    move v3, v2
+
+    :goto_18
+    array-length v4, p1
+
+    const/4 v5, 0x2
+
+    const/4 v6, 0x1
+
+    if-ge v2, v4, :cond_66
+
+    .line 316
+    aget-object v4, p1, v2
+
+    .line 317
+    sget-object v7, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v4, v7}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 318
+    new-instance v8, Ljava/lang/StringBuilder;
+
+    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v9, " "
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v8
+
+    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v8
+
+    .line 321
+    invoke-static {v7}, Lebx/Speech;->verbGender(Ljava/lang/String;)I
+
+    move-result v9
+
+    .line 322
+    if-eqz v9, :cond_45
+
+    if-nez v3, :cond_45
+
+    .line 323
+    move v3, v9
+
+    .line 326
+    :cond_45
+    if-nez v3, :cond_5a
+
+    .line 327
+    const-string v9, " \u043e\u043d\u0430 \u0432\u043e\u043d\u0430 she mrs miss ms \u043c\u0438\u0441\u0441\u0438\u0441 \u043c\u0456\u0441\u0456\u0441 \u043f\u0430\u043d\u0456 \u043c\u0430\u0434\u0430\u043c \u043b\u0435\u0434\u0438 \u043b\u0435\u0434\u0456 "
+
+    invoke-virtual {v9, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_51
+
+    move v3, v5
+
+    goto :goto_5a
+
+    .line 328
+    :cond_51
+    const-string v5, " \u043e\u043d \u0432\u0456\u043d he mr sir \u043c\u0438\u0441\u0442\u0435\u0440 \u043c\u0456\u0441\u0442\u0435\u0440 \u043f\u0430\u043d \u0441\u044d\u0440 \u0441\u0435\u0440 "
+
+    invoke-virtual {v5, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_5a
+
+    move v3, v6
+
+    .line 331
+    :cond_5a
+    :goto_5a
+    if-nez v1, :cond_63
+
+    invoke-static {v4}, Lebx/Speech;->isCapitalizedName(Ljava/lang/String;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_63
+
+    .line 332
+    move-object v1, v7
+
+    .line 315
+    :cond_63
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_18
+
+    .line 337
+    :cond_66
+    if-eqz v1, :cond_a5
+
+    .line 338
+    iget-object p1, p0, Lebx/Speech;->castMap:Ljava/util/Map;
+
+    invoke-interface {p1, v1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Integer;
+
+    .line 339
+    if-eqz p1, :cond_97
+
+    .line 341
+    if-eqz v3, :cond_92
+
+    if-ne v3, v6, :cond_82
+
+    .line 342
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    if-eq v2, v6, :cond_92
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    if-eq v2, v5, :cond_92
+
+    :cond_82
+    if-ne v3, v5, :cond_97
+
+    .line 343
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    const/4 v4, 0x3
+
+    if-eq v2, v4, :cond_92
+
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+
+    const/4 v4, 0x4
+
+    if-ne v2, v4, :cond_97
+
+    .line 344
+    :cond_92
+    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p1
+
+    return p1
+
+    .line 347
+    :cond_97
+    if-nez v3, :cond_9e
+
+    .line 348
+    invoke-static {v1}, Lebx/Speech;->guessNameGender(Ljava/lang/String;)I
+
+    move-result p1
+
+    move v3, p1
+
+    .line 350
+    :cond_9e
+    if-eqz v3, :cond_a5
+
+    .line 351
+    invoke-direct {p0, v1, v3}, Lebx/Speech;->assignCharacter(Ljava/lang/String;I)I
+
+    move-result p1
+
+    return p1
+
+    .line 356
+    :cond_a5
+    if-ne v3, v5, :cond_ac
+
+    .line 357
+    invoke-direct {p0}, Lebx/Speech;->pickFemaleSlot()I
+
+    move-result p1
+
+    return p1
+
+    .line 359
+    :cond_ac
+    if-ne v3, v6, :cond_b3
+
+    .line 360
+    invoke-direct {p0}, Lebx/Speech;->pickMaleSlot()I
+
+    move-result p1
+
+    return p1
+
+    .line 362
+    :cond_b3
+    return v0
+
+    .line 310
+    :cond_b4
+    :goto_b4
+    return v0
+.end method
+
+.method public static findDialogueSpans(Ljava/lang/String;)[I
+    .registers 12
+
+    .line 168
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    .line 169
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    .line 170
+    :goto_6
+    if-ge v2, v0, :cond_15
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
+
+    move-result v3
+
+    invoke-static {v3}, Ljava/lang/Character;->isWhitespace(C)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_15
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_6
+
+    .line 171
+    :cond_15
+    if-lt v2, v0, :cond_1a
+
+    new-array p0, v1, [I
+
+    return-object p0
+
+    .line 174
+    :cond_1a
+    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
+
+    move-result v3
+
+    invoke-static {v3}, Lebx/Speech;->isDash(C)Z
+
+    move-result v3
+
+    const/16 v4, 0x10
+
+    const/4 v5, 0x1
+
+    if-eqz v3, :cond_86
+
+    .line 175
+    new-array v3, v4, [I
+
+    .line 176
+    nop
+
+    .line 177
+    nop
+
+    .line 178
+    add-int/lit8 v6, v2, 0x1
+
+    .line 179
+    move v9, v1
+
+    move v8, v5
+
+    move v7, v6
+
+    .line 180
+    :goto_30
+    if-ge v7, v0, :cond_71
+
+    .line 182
+    invoke-virtual {p0, v7}, Ljava/lang/String;->charAt(I)C
+
+    move-result v10
+
+    invoke-static {v10}, Lebx/Speech;->isDash(C)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_6e
+
+    if-le v7, v6, :cond_6e
+
+    add-int/lit8 v10, v7, -0x1
+
+    invoke-virtual {p0, v10}, Ljava/lang/String;->charAt(I)C
+
+    move-result v10
+
+    invoke-static {v10}, Ljava/lang/Character;->isWhitespace(C)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_6e
+
+    add-int/lit8 v10, v7, 0x1
+
+    if-ge v10, v0, :cond_6e
+
+    .line 183
+    invoke-virtual {p0, v10}, Ljava/lang/String;->charAt(I)C
+
+    move-result v10
+
+    invoke-static {v10}, Ljava/lang/Character;->isWhitespace(C)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_6e
+
+    .line 184
+    if-eqz v8, :cond_68
+
+    .line 186
+    add-int/lit8 v8, v9, 0x2
+
+    if-gt v8, v4, :cond_66
+
+    .line 187
+    add-int/lit8 v8, v9, 0x1
+
+    aput v2, v3, v9
+
+    .line 188
+    add-int/lit8 v9, v8, 0x1
+
+    aput v7, v3, v8
+
+    .line 190
+    :cond_66
+    move v8, v1
+
+    goto :goto_6b
+
+    .line 193
+    :cond_68
+    nop
+
+    .line 194
+    move v8, v5
+
+    move v2, v7
+
+    .line 196
+    :goto_6b
+    add-int/lit8 v7, v7, 0x2
+
+    .line 197
+    goto :goto_30
+
+    .line 199
+    :cond_6e
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_30
+
+    .line 201
+    :cond_71
+    if-eqz v8, :cond_81
+
+    if-ge v2, v0, :cond_81
+
+    add-int/lit8 p0, v9, 0x2
+
+    if-gt p0, v4, :cond_81
+
+    .line 202
+    add-int/lit8 p0, v9, 0x1
+
+    aput v2, v3, v9
+
+    .line 203
+    add-int/lit8 v9, p0, 0x1
+
+    aput v0, v3, p0
+
+    .line 205
+    :cond_81
+    invoke-static {v3, v9}, Ljava/util/Arrays;->copyOf([II)[I
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 209
+    :cond_86
+    new-array v3, v4, [I
+
+    .line 210
+    nop
+
+    .line 211
+    nop
+
+    .line 212
+    :goto_8a
+    if-ge v2, v0, :cond_d7
+
+    .line 213
+    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
+
+    move-result v6
+
+    .line 214
+    invoke-static {v6}, Lebx/Speech;->isOpenQuote(C)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_d4
+
+    .line 215
+    const/16 v7, 0xab
+
+    const/16 v8, 0x22
+
+    const/16 v9, 0x201d
+
+    if-ne v6, v7, :cond_a1
+
+    const/16 v6, 0xbb
+
+    goto :goto_ad
+
+    :cond_a1
+    const/16 v7, 0x201c
+
+    if-eq v6, v7, :cond_ac
+
+    const/16 v7, 0x201e
+
+    if-ne v6, v7, :cond_aa
+
+    goto :goto_ac
+
+    :cond_aa
+    move v6, v8
+
+    goto :goto_ad
+
+    :cond_ac
+    :goto_ac
+    move v6, v9
+
+    .line 216
+    :goto_ad
+    add-int/lit8 v7, v2, 0x1
+
+    invoke-virtual {p0, v6, v7}, Ljava/lang/String;->indexOf(II)I
+
+    move-result v10
+
+    .line 217
+    if-gez v10, :cond_bb
+
+    if-ne v6, v9, :cond_bb
+
+    .line 218
+    invoke-virtual {p0, v8, v7}, Ljava/lang/String;->indexOf(II)I
+
+    move-result v10
+
+    .line 220
+    :cond_bb
+    if-le v10, v7, :cond_d4
+
+    .line 222
+    sub-int v6, v10, v2
+
+    sub-int/2addr v6, v5
+
+    .line 223
+    const/4 v7, 0x4
+
+    if-lt v6, v7, :cond_d1
+
+    .line 224
+    add-int/lit8 v6, v1, 0x2
+
+    if-gt v6, v4, :cond_d1
+
+    .line 225
+    add-int/lit8 v6, v1, 0x1
+
+    aput v2, v3, v1
+
+    .line 226
+    add-int/lit8 v1, v6, 0x1
+
+    add-int/lit8 v2, v10, 0x1
+
+    aput v2, v3, v6
+
+    .line 229
+    :cond_d1
+    add-int/lit8 v2, v10, 0x1
+
+    .line 230
+    goto :goto_8a
+
+    .line 233
+    :cond_d4
+    add-int/lit8 v2, v2, 0x1
+
+    .line 234
+    goto :goto_8a
+
+    .line 235
+    :cond_d7
+    invoke-static {v3, v1}, Ljava/util/Arrays;->copyOf([II)[I
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static guessNameGender(Ljava/lang/String;)I
+    .registers 4
+
+    .line 454
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
     const-string v1, " "
 
-    .line 257
-    invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    sput-object v0, Lebx/Speech;->MOVES:[Ljava/lang/String;
-
-    .line 298
-    const-string v0, "\u0430 \u0434\u0430 \u0438 \u043d\u043e \u043a\u043e\u043d\u0435\u0447\u043d\u043e \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0430\u0432\u0434\u0430 \u0437\u0430\u0442\u043e \u0433\u043e\u0432\u043e\u0440\u0438\u043b\u0438 \u0433\u043e\u0432\u043e\u0440\u044f\u0442 \u0441\u043a\u0430\u0437\u0430\u043b\u0438 \u0443\u0432\u0435\u0440\u0435\u043d \u0436\u0430\u043b\u044c \u043f\u043e\u0442\u043e\u043c\u0443 \u043f\u043e\u044d\u0442\u043e\u043c\u0443 \u0437\u043d\u0430\u0447\u0438\u0442 \u0432\u0435\u0440\u043e\u044f\u0442\u043d\u043e \u043d\u0430\u0432\u0435\u0440\u043d\u043e\u0435 \u0430\u0432\u043e\u0441\u044c \u0442\u0430 \u0439 \u0430\u043b\u0435 \u0437\u0432\u0456\u0441\u043d\u043e \u043c\u0430\u0431\u0443\u0442\u044c \u0442\u043e\u043c\u0443"
-
-    invoke-static {v0}, Lebx/Speech;->set(Ljava/lang/String;)Ljava/util/HashSet;
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    sput-object v0, Lebx/Speech;->LINK:Ljava/util/HashSet;
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    return-void
-.end method
+    move-result-object v0
 
-.method constructor <init>()V
-    .locals 0
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    .line 8
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    move-result-object v0
 
-    return-void
-.end method
+    .line 455
+    const-string v1, " \u043d\u0438\u043a\u0438\u0442\u0430 \u0438\u043b\u044c\u044f \u0456\u043b\u043b\u044f \u0434\u0430\u043d\u0438\u043b\u0430 \u0434\u0430\u043d\u0438\u043b\u043e \u0441\u0430\u0448\u0430 \u0436\u0435\u043d\u044f \u0432\u0430\u043d\u044f \u043a\u043e\u043b\u044f \u043f\u0435\u0442\u044f \u043c\u0438\u0448\u0430 \u043c\u0456\u0448\u0430 \u0434\u0438\u043c\u0430 \u0434\u0456\u043c\u0430 \u0444\u043e\u043c\u0430 \u0445\u043e\u043c\u0430 \u043a\u0443\u0437\u044c\u043c\u0430 \u043b\u0443\u043a\u0430 \u0441\u0430\u0432\u0432\u0430 \u0441\u0430\u0432\u0430 \u0433\u0440\u0438\u0448\u0430 \u043b\u0451\u0448\u0430 \u043b\u0435\u0448\u0430 \u043b\u0451\u043d\u044f \u043b\u0435\u043d\u044f \u0441\u0435\u0440\u0451\u0436\u0430 \u0441\u0435\u0440\u0435\u0436\u0430 \u0432\u043e\u043b\u043e\u0434\u044f \u043a\u043e\u0441\u0442\u044f \u0442\u043e\u043b\u044f \u0432\u0456\u0442\u044f \u0432\u0438\u0442\u044f \u0441\u043b\u0430\u0432\u0430 \u043f\u0430\u0448\u0430 \u0441\u0435\u043d\u044f \u0441\u0442\u0451\u043f\u0430 \u0441\u0442\u0435\u043f\u0430 \u0432\u0430\u0441\u044f \u0433\u0435\u043d\u0430 \u0433\u043e\u0448\u0430 \u0436\u043e\u0440\u0430 \u044e\u0440\u0430 \u0431\u043e\u0440\u044f \u0442\u0438\u043c\u0430 \u0434\u0438\u043c\u043a\u0430 \u0432\u0430\u043d\u044c\u043a\u0430 \u043f\u0435\u0442\u044c\u043a\u0430 \u043a\u043e\u043b\u044c\u043a\u0430 \u043c\u0438\u0448\u043a\u0430 \u0441\u0430\u0448\u043a\u0430 "
 
-.method private static after(Ljava/lang/String;[B)Z
-    .locals 8
+    invoke-virtual {v1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    .line 54
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
+    move-result v1
+
+    const/4 v2, 0x1
+
+    if-eqz v1, :cond_21
+
+    return v2
+
+    .line 456
+    :cond_21
+    const-string v1, " \u043b\u044e\u0431\u043e\u0432\u044c \u043b\u044e\u0431\u043e\u0432 \u043d\u0438\u043d\u0435\u043b\u044c \u043d\u0456\u043d\u0435\u043b\u044c \u0430\u0434\u0435\u043b\u044c \u0440\u0430\u0448\u0435\u043b\u044c \u043c\u0438\u0448\u0435\u043b\u044c \u043c\u0456\u0448\u0435\u043b\u044c \u044d\u0441\u0442\u0435\u0440 \u0435\u0441\u0442\u0435\u0440 \u0440\u0443\u0444\u044c \u044e\u0434\u0438\u0444\u044c \u0433\u0440\u0435\u0439\u0441 \u0434\u0436\u0435\u0439\u043d \u043a\u0435\u0439\u0442 \u043a\u043b\u044d\u0440 \u043a\u043b\u0435\u0440 \u044d\u043b\u0438\u0441 \u0435\u043b\u0456\u0441 \u044d\u043b\u0435\u043d \u0435\u043b\u0435\u043d \u043c\u0435\u0440\u0438 \u043c\u044d\u0440\u0438 \u043c\u0435\u0440\u0456 \u043b\u044e\u0441\u0438 \u043b\u044e\u0441\u0456 \u0431\u0435\u0442\u0442\u0438 \u0431\u0435\u0442\u0442\u0456 \u043d\u0435\u043b\u043b\u0438 \u043d\u0435\u043b\u043b\u0456 \u0441\u0430\u043b\u043b\u0438 \u0441\u0430\u043b\u043b\u0456 "
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
     const/4 v1, 0x2
 
-    :goto_0
-    add-int/lit8 v2, v1, 0x2
+    if-eqz v0, :cond_2b
 
-    const/4 v3, 0x0
+    return v1
 
-    if-ge v2, v0, :cond_8
+    .line 457
+    :cond_2b
+    const-string v0, "\u0430"
 
-    .line 55
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    move-result v2
+    move-result v0
 
-    .line 57
-    invoke-static {v2}, Lebx/Speech;->line(C)Z
+    if-nez v0, :cond_8c
 
-    move-result v4
+    const-string v0, "\u044f"
 
-    if-eqz v4, :cond_7
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    const/16 v4, 0x2d
+    move-result v0
 
-    if-eq v2, v4, :cond_7
+    if-eqz v0, :cond_3c
 
-    add-int/lit8 v2, v1, 0x1
+    goto :goto_8c
 
-    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
+    .line 458
+    :cond_3c
+    const-string v0, "\u043e\u0432\u043d\u0430"
 
-    move-result v4
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    invoke-static {v4}, Lebx/Speech;->space(C)Z
+    move-result v0
 
-    move-result v4
+    if-nez v0, :cond_8b
 
-    if-nez v4, :cond_0
+    const-string v0, "\u0435\u0432\u043d\u0430"
 
-    goto/16 :goto_3
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    :cond_0
-    add-int/lit8 v4, v1, -0x1
+    move-result v0
 
-    .line 58
-    invoke-static {p0, v2, v0}, Lebx/Speech;->skip(Ljava/lang/String;II)I
+    if-nez v0, :cond_8b
 
-    move-result v2
+    const-string v0, "\u0456\u0432\u043d\u0430"
 
-    :goto_1
-    if-lez v4, :cond_1
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    .line 59
-    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
+    move-result v0
 
-    move-result v5
+    if-nez v0, :cond_8b
 
-    invoke-static {v5}, Lebx/Speech;->space(C)Z
+    const-string v0, "\u0457\u0432\u043d\u0430"
 
-    move-result v5
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    if-eqz v5, :cond_1
+    move-result v0
 
-    add-int/lit8 v4, v4, -0x1
+    if-eqz v0, :cond_5d
 
-    goto :goto_1
+    goto :goto_8b
 
-    :cond_1
-    if-ge v2, v0, :cond_7
+    .line 459
+    :cond_5d
+    const-string v0, "\u043e\u0432\u0438\u0447"
 
-    .line 60
-    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    move-result v5
+    move-result v0
 
-    const/16 v6, 0x3a
+    if-nez v0, :cond_8a
 
-    if-eq v5, v6, :cond_2
+    const-string v0, "\u0435\u0432\u0438\u0447"
 
-    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    move-result v5
+    move-result v0
 
-    invoke-static {v5}, Lebx/Speech;->ends(C)Z
+    if-nez v0, :cond_8a
 
-    move-result v5
+    const-string v0, "\u0439\u043e\u0432\u0438\u0447"
 
-    if-nez v5, :cond_2
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    goto :goto_3
+    move-result v0
 
-    .line 61
-    :cond_2
-    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
+    if-eqz v0, :cond_76
 
-    move-result v5
+    goto :goto_8a
 
-    .line 62
-    invoke-static {v5}, Ljava/lang/Character;->isUpperCase(C)Z
-
-    move-result v7
-
-    if-nez v7, :cond_3
-
-    const/16 v7, 0x2026
-
-    if-eq v5, v7, :cond_3
-
-    const/16 v7, 0x2e
-
-    if-eq v5, v7, :cond_3
-
-    goto :goto_3
-
-    :cond_3
-    move v5, v2
-
-    :goto_2
-    if-ge v5, v0, :cond_5
-
-    .line 65
-    invoke-virtual {p0, v5}, Ljava/lang/String;->charAt(I)C
-
-    move-result v7
-
-    invoke-static {v7}, Lebx/Speech;->line(C)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_4
-
-    add-int/lit8 v7, v5, -0x1
-
-    invoke-virtual {p0, v7}, Ljava/lang/String;->charAt(I)C
-
-    move-result v7
-
-    invoke-static {v7}, Lebx/Speech;->space(C)Z
-
-    move-result v7
-
-    if-nez v7, :cond_5
-
-    :cond_4
-    add-int/lit8 v5, v5, 0x1
-
-    goto :goto_2
-
-    .line 66
-    :cond_5
-    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
-
-    move-result v4
-
-    if-eq v4, v6, :cond_6
-
-    invoke-static {p0, v2, v5}, Lebx/Speech;->aside(Ljava/lang/String;II)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6
-
-    goto :goto_3
-
-    .line 67
-    :cond_6
-    invoke-static {p0, p1, v1, v0, v3}, Lebx/Speech;->turns(Ljava/lang/String;[BIIZ)V
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_7
-    :goto_3
-    add-int/lit8 v1, v1, 0x1
-
-    goto/16 :goto_0
-
-    :cond_8
-    return v3
-.end method
-
-.method private static aside(Ljava/lang/String;II)Z
-    .locals 2
-
-    const/4 v0, 0x4
-
-    .line 112
-    invoke-static {p0, p1, p2, v0}, Lebx/Speech;->words(Ljava/lang/String;III)[Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 113
-    array-length p1, p0
-
-    const/4 p2, 0x0
-
-    const/4 v0, 0x0
-
-    :goto_0
-    if-ge v0, p1, :cond_1
-
-    aget-object v1, p0, v0
-
-    if-eqz v1, :cond_0
-
-    invoke-static {v1}, Lebx/Speech;->sex(Ljava/lang/String;)I
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_0
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_0
-
-    :cond_1
-    return p2
-.end method
-
-.method private static at(Ljava/lang/String;I)C
-    .locals 1
-
-    .line 186
+    .line 461
+    :cond_76
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
 
-    if-ge p1, v0, :cond_0
+    sub-int/2addr v0, v2
 
-    invoke-virtual {p0, p1}, Ljava/lang/String;->charAt(I)C
+    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
 
     move-result p0
 
-    goto :goto_0
+    .line 462
+    const-string v0, "\u0431\u0432\u0433\u0434\u0436\u0437\u0439\u043a\u043b\u043c\u043d\u043f\u0440\u0441\u0442\u0444\u0445\u0446\u0447\u0448\u0449"
 
-    :cond_0
+    invoke-virtual {v0, p0}, Ljava/lang/String;->indexOf(I)I
+
+    move-result p0
+
+    if-ltz p0, :cond_88
+
+    return v2
+
+    .line 463
+    :cond_88
     const/4 p0, 0x0
 
-    :goto_0
-    return p0
-.end method
-
-.method private static dash(Ljava/lang/String;[BII)Z
-    .locals 3
-
-    .line 44
-    invoke-static {p0, p2, p3}, Lebx/Speech;->skip(Ljava/lang/String;II)I
-
-    move-result p2
-
-    add-int/lit8 v0, p2, 0x2
-
-    const/4 v1, 0x0
-
-    if-ge v0, p3, :cond_2
-
-    .line 45
-    invoke-virtual {p0, p2}, Ljava/lang/String;->charAt(I)C
-
-    move-result v0
-
-    invoke-static {v0}, Lebx/Speech;->line(C)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    add-int/lit8 v0, p2, 0x1
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    invoke-static {v2}, Lebx/Speech;->space(C)Z
-
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    goto :goto_0
-
-    .line 46
-    :cond_0
-    invoke-static {p0, v0, p3}, Lebx/Speech;->skip(Ljava/lang/String;II)I
-
-    move-result v0
-
-    if-ge v0, p3, :cond_2
-
-    .line 47
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v0
-
-    invoke-static {v0}, Ljava/lang/Character;->isDigit(C)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    invoke-virtual {p0, p2}, Ljava/lang/String;->charAt(I)C
-
-    move-result v0
-
-    const/16 v2, 0x2d
-
-    if-ne v0, v2, :cond_1
-
-    goto :goto_0
-
-    .line 48
-    :cond_1
-    invoke-static {p0, p1, p2, p3, v1}, Lebx/Speech;->turns(Ljava/lang/String;[BIIZ)V
-
-    const/4 p0, 0x1
-
     return p0
 
-    :cond_2
-    :goto_0
+    .line 459
+    :cond_8a
+    :goto_8a
+    return v2
+
+    .line 458
+    :cond_8b
+    :goto_8b
+    return v1
+
+    .line 457
+    :cond_8c
+    :goto_8c
     return v1
 .end method
 
-.method private static ends(C)Z
-    .locals 1
+.method private static isCapitalizedName(Ljava/lang/String;)Z
+    .registers 7
 
-    const/16 v0, 0x2e
+    .line 438
+    const/4 v0, 0x0
 
-    if-eq p0, v0, :cond_1
+    if-eqz p0, :cond_61
 
-    const/16 v0, 0x21
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x3f
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x2026
-
-    if-ne p0, v0, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 p0, 0x1
-
-    :goto_1
-    return p0
-.end method
-
-.method private static line(C)Z
-    .locals 1
-
-    const/16 v0, 0x2014
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x2013
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x2015
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x2d
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x2212
-
-    if-ne p0, v0, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 p0, 0x1
-
-    :goto_1
-    return p0
-.end method
-
-.method private static now(Ljava/lang/String;)Z
-    .locals 7
-
-    .line 290
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result v0
-
-    const/4 v1, 0x4
-
-    const/4 v2, 0x0
-
-    if-lt v0, v1, :cond_5
-
-    add-int/lit8 v1, v0, -0x1
-
-    .line 291
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
-
     move-result v1
 
-    const-string v3, "\u0441\u044f"
+    const/4 v2, 0x3
 
-    const/16 v4, 0x442
+    if-ge v1, v2, :cond_b
 
-    if-eq v1, v4, :cond_0
+    goto :goto_61
 
-    invoke-virtual {p0, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    const-string v1, "\u0442\u044c"
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_0
-
-    goto/16 :goto_0
-
-    .line 292
-    :cond_0
-    invoke-virtual {p0, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    add-int/lit8 v0, v0, -0x2
-
-    :cond_1
-    add-int/lit8 v1, v0, -0x1
-
-    .line 293
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v3
-
-    const/16 v5, 0x44c
-
-    const/4 v6, 0x1
-
-    if-ne v3, v5, :cond_3
-
-    const/4 v1, 0x5
-
-    if-le v0, v1, :cond_2
-
-    add-int/lit8 v1, v0, -0x2
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    if-ne v1, v4, :cond_2
-
-    add-int/lit8 v0, v0, -0x3
-
+    .line 439
+    :cond_b
     invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
 
-    move-result p0
+    move-result v1
 
-    const/16 v0, 0x44e
+    .line 440
+    invoke-static {v1}, Ljava/lang/Character;->isUpperCase(C)Z
 
-    if-ne p0, v0, :cond_2
+    move-result v1
 
-    const/4 v2, 0x1
+    if-nez v1, :cond_16
 
-    :cond_2
-    return v2
+    return v0
 
-    .line 294
-    :cond_3
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
+    .line 442
+    :cond_16
+    nop
 
-    move-result v0
+    .line 443
+    const/4 v1, 0x1
 
-    if-ne v0, v4, :cond_5
+    move v3, v0
 
-    const-string v0, "\u0430\u0435\u0442"
+    move v2, v1
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u044f\u0435\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0443\u0435\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0435\u0435\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0451\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u044e\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0435\u0442\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0438\u0442\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0443\u0442\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u044e\u0442\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u044f\u0442\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0436\u0435\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0434\u0435\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0434\u0443\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0433\u0443\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0434\u0438\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0440\u0438\u0442"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_5
-
-    :cond_4
-    const/4 v2, 0x1
-
-    :cond_5
-    :goto_0
-    return v2
-.end method
-
-.method private static past(Ljava/lang/String;)Z
-    .locals 10
-
-    .line 263
+    :goto_1a
     invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    const/4 v1, 0x4
-
-    const/4 v2, 0x0
-
-    if-lt v0, v1, :cond_f
-
-    .line 264
-    sget-object v1, Lebx/Speech;->THING:Ljava/util/HashSet;
-
-    invoke-virtual {v1, p0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    goto/16 :goto_1
-
-    .line 265
-    :cond_0
-    const-string v1, "\u0441\u044f"
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_1
-
-    const-string v1, "\u0441\u044c"
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    :cond_1
-    add-int/lit8 v0, v0, -0x2
-
-    const/4 v1, 0x3
-
-    if-ge v0, v1, :cond_2
-
-    return v2
-
-    :cond_2
-    add-int/lit8 v1, v0, -0x1
-
-    .line 266
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    add-int/lit8 v3, v0, -0x2
-
-    invoke-virtual {p0, v3}, Ljava/lang/String;->charAt(I)C
-
-    move-result v3
-
-    const/4 v4, 0x2
-
-    if-le v0, v4, :cond_3
-
-    add-int/lit8 v4, v0, -0x3
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
 
     move-result v4
 
-    goto :goto_0
+    if-ge v2, v4, :cond_39
 
-    :cond_3
-    const/4 v4, 0x0
+    .line 444
+    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
-    :goto_0
-    const/16 v5, 0x448
+    move-result v4
 
-    const/16 v6, 0x43b
+    .line 445
+    invoke-static {v4}, Ljava/lang/Character;->isLetter(C)Z
 
-    const/16 v7, 0x43e
+    move-result v5
 
-    const/4 v8, 0x1
+    if-nez v5, :cond_2f
 
-    if-ne v1, v6, :cond_7
+    const/16 v5, 0x2d
 
-    .line 267
-    invoke-static {v3}, Lebx/Speech;->vowel(C)Z
+    if-eq v4, v5, :cond_2f
 
-    move-result p0
+    return v0
 
-    if-eqz p0, :cond_4
+    .line 446
+    :cond_2f
+    invoke-static {v4}, Ljava/lang/Character;->isLowerCase(C)Z
 
-    if-ne v3, v7, :cond_5
+    move-result v4
 
-    :cond_4
-    if-ne v3, v5, :cond_6
+    if-eqz v4, :cond_36
 
-    :cond_5
-    const/4 v2, 0x1
+    move v3, v1
 
-    :cond_6
-    return v2
+    .line 443
+    :cond_36
+    add-int/lit8 v2, v2, 0x1
 
-    :cond_7
-    const/16 v9, 0x432
+    goto :goto_1a
 
-    if-ne v1, v9, :cond_b
+    .line 448
+    :cond_39
+    if-nez v3, :cond_3c
 
-    .line 268
-    const-string v1, "\u0430\u044f\u0438\u0456\u0457\u0443"
+    return v0
 
-    invoke-virtual {v1, v3}, Ljava/lang/String;->indexOf(I)I
+    .line 449
+    :cond_3c
+    sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    move-result v1
-
-    if-ltz v1, :cond_a
-
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v1
-
-    if-lt v0, v1, :cond_9
-
-    const-string v0, "\u0456\u0432"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_8
-
-    const-string v0, "\u0457\u0432"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_9
-
-    :cond_8
-    const-string v0, "\u0434\u043f\u043e\u0432\u0456\u0432"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_9
-
-    const-string v0, "\u043c\u0456\u0432"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_9
-
-    const-string v0, "\u0434\u0456\u0432"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_9
-
-    const-string v0, "\u0442\u0456\u0432"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_a
-
-    :cond_9
-    const/4 v2, 0x1
-
-    :cond_a
-    return v2
-
-    :cond_b
-    if-ne v3, v6, :cond_f
-
-    const/16 p0, 0x430
-
-    if-eq v1, p0, :cond_c
-
-    if-eq v1, v7, :cond_c
-
-    const/16 p0, 0x438
-
-    if-ne v1, p0, :cond_f
-
-    .line 269
-    :cond_c
-    invoke-static {v4}, Lebx/Speech;->vowel(C)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_d
-
-    if-ne v4, v7, :cond_e
-
-    :cond_d
-    if-eq v4, v5, :cond_e
-
-    const/16 p0, 0x433
-
-    if-eq v4, p0, :cond_e
-
-    const/16 p0, 0x441
-
-    if-eq v4, p0, :cond_e
-
-    const/16 p0, 0x437
-
-    if-ne v4, p0, :cond_f
-
-    :cond_e
-    const/4 v2, 0x1
-
-    :cond_f
-    :goto_1
-    return v2
-.end method
-
-.method private static person(Ljava/lang/String;)Z
-    .locals 3
-
-    .line 217
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, " "
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v2, " \u043e\u043d \u0432\u0456\u043d he mr "
-
-    invoke-virtual {v2, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {p0, v0}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object p0
 
-    const-string v0, " \u043e\u043d\u0430 \u0432\u043e\u043d\u0430 she mrs miss ms "
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, " "
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 450
+    const-string v0, " \u043e\u043d \u043e\u043d\u0430 \u043e\u043d\u043e \u043e\u043d\u0438 \u043e\u043d\u0438 \u043c\u044b \u0432\u044b \u044f \u0442\u044b \u0432\u0456\u043d \u0432\u043e\u043d\u0430 \u0432\u043e\u043d\u043e \u0432\u043e\u043d\u0438 \u043c\u0438 \u0432\u0438 \u0442\u0438 \u044d\u0442\u043e \u0446\u0435 \u044d\u0442\u043e\u0442 \u044d\u0442\u0430 \u044d\u0442\u0438 \u0442\u043e\u0442 \u0442\u0430 \u0442\u0435 \u0442\u0430\u043c \u0442\u0443\u0442 \u0437\u0434\u0435\u0441\u044c \u0433\u0434\u0435 \u043a\u043e\u0433\u0434\u0430 \u0435\u0441\u043b\u0438 \u0447\u0442\u043e \u043a\u0430\u043a \u043d\u043e \u0438\u043b\u0438 \u0434\u043b\u044f \u043f\u0440\u0438 \u0431\u0435\u0437 \u043d\u0430\u0434 \u043f\u043e\u0434 \u043f\u0440\u043e \u0447\u0435\u0440\u0435\u0437 \u043f\u043e\u0441\u043b\u0435 \u043f\u0435\u0440\u0435\u0434 \u043c\u0435\u0436\u0434\u0443 \u0447\u0442\u043e\u0431\u044b \u0447\u0442\u043e\u0431 \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u043a\u043e\u0442\u043e\u0440\u0430\u044f \u043a\u043e\u0442\u043e\u0440\u044b\u0435 \u0441\u0430\u043c \u0441\u0430\u043c\u0430 \u0441\u0430\u043c\u0438 \u0432\u0435\u0441\u044c \u0432\u0441\u044f \u0432\u0441\u0435 \u043c\u043e\u0439 \u043c\u043e\u044f \u043c\u043e\u0451 \u043d\u0430\u0448 \u043d\u0430\u0448\u0430 \u0432\u0430\u0448 \u0432\u0430\u0448\u0430 \u0435\u0433\u043e \u0435\u0451 \u0438\u0445 \u0441\u0432\u043e\u0439 \u0441\u0432\u043e\u044f \u0433\u043b\u0430\u0432\u0430 \u0447\u0430\u0441\u0442\u044c \u043a\u043d\u0438\u0433\u0430 \u0440\u0430\u0441\u0441\u043a\u0430\u0437 \u043e\u043f\u043e\u0432\u0456\u0434\u0430\u043d\u043d\u044f \u0440\u043e\u0437\u0434\u0456\u043b \u0447\u0430\u0441\u0442\u0438\u043d\u0430 \u043f\u0440\u043e\u043b\u043e\u0433 \u044d\u043f\u0438\u043b\u043e\u0433 \u0435\u043f\u0456\u043b\u043e\u0433 \u0456\u043d\u0442\u0435\u0440\u043b\u044e\u0434\u0456\u044f \u0438\u043d\u0442\u0435\u0440\u043b\u044e\u0434\u0438\u044f \u0444\u0438\u043d\u0430\u043b \u0444\u0456\u043d\u0430\u043b \u043a\u043e\u043d\u0435\u0446 \u043a\u0456\u043d\u0435\u0446\u044c \u0443\u0442\u0440\u043e \u0434\u0435\u043d\u044c \u0432\u0435\u0447\u0435\u0440 \u043d\u043e\u0447\u044c \u0432\u0435\u0441\u043d\u0430 \u043b\u0435\u0442\u043e \u043e\u0441\u0435\u043d\u044c \u0437\u0438\u043c\u0430 \u0431\u043e\u0433 \u0431\u043e\u0436\u0435 \u0433\u043e\u0441\u043f\u043e\u0434\u0438 \u0447\u0435\u0440\u0442 \u0447\u043e\u0440\u0442 \u0434\u0430 \u043d\u0435\u0442 \u0442\u0430\u043a \u043d\u0456 \u0430\u0445 \u043e\u0445 \u044d\u0439 \u0433\u0435\u0439 \u043d\u0443 \u0432\u043e\u0442 \u043e\u0441\u044c \u043b\u0430\u0434\u043d\u043e \u0434\u043e\u0431\u0440\u0435 \u0441\u043f\u0430\u0441\u0438\u0431\u043e \u0434\u044f\u043a\u0443\u044e \u043f\u043e\u0436\u0430\u043b\u0443\u0439\u0441\u0442\u0430 \u0431\u0443\u0434\u044c \u043f\u0440\u043e\u0448\u0443 \u043f\u0440\u0438\u0432\u0435\u0442 \u043f\u0440\u0438\u0432\u0456\u0442 \u0437\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439 \u0437\u0434\u0440\u0430\u0441\u0442\u0443\u0439 \u043f\u043e\u043a\u0430 \u0431\u0443\u0432\u0430\u0439 \u043f\u0440\u043e\u0449\u0430\u0439 \u0445\u043e\u0440\u043e\u0448\u043e \u0433\u0430\u0440\u0430\u0437\u0434 \u043a\u043e\u043d\u0435\u0447\u043d\u043e \u0437\u0432\u0456\u0441\u043d\u043e \u043f\u0440\u0430\u0432\u0434\u0430 \u0442\u043e\u0447\u043d\u043e \u0432\u0435\u0440\u043d\u043e \u0432\u0456\u0440\u043d\u043e \u043d\u0435\u0443\u0436\u0435\u043b\u0438 \u043d\u0435\u0432\u0436\u0435 \u0440\u0430\u0437\u0432\u0435 \u0445\u0456\u0431\u0430 \u043a\u043e\u043d\u0435\u0447\u043d\u043e \u0437\u0432\u0456\u0441\u043d\u043e \u043c\u043e\u0436\u0435\u0442 \u043c\u043e\u0436\u0435 \u043b\u0430\u0434\u043d\u043e \u0442\u0438\u0445\u043e \u0441\u0442\u043e\u043f \u0441\u0442\u043e\u0439 \u0441\u0442\u0456\u0439 \u043f\u043e\u0433\u043e\u0434\u0438 \u0437\u0430\u0447\u0435\u043a\u0430\u0439 \u0441\u043b\u0443\u0448\u0430\u0439 \u0441\u043b\u0443\u0445\u0430\u0439 \u0441\u043c\u043e\u0442\u0440\u0438 \u0434\u0438\u0432\u0438\u0441\u044c "
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_0
+    xor-int/2addr p0, v1
 
-    goto :goto_0
+    return p0
 
-    :cond_0
+    .line 438
+    :cond_61
+    :goto_61
+    return v0
+.end method
+
+.method private static isCloseQuote(C)Z
+    .registers 2
+
+    .line 62
+    const/16 v0, 0xbb
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x201d
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x201c
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x22
+
+    if-ne p0, v0, :cond_11
+
+    goto :goto_13
+
+    :cond_11
     const/4 p0, 0x0
 
-    goto :goto_1
+    goto :goto_14
 
-    :cond_1
-    :goto_0
+    :cond_13
+    :goto_13
     const/4 p0, 0x1
 
-    :goto_1
+    :goto_14
     return p0
 .end method
 
-.method private static quotes(Ljava/lang/String;[B)Z
-    .locals 14
+.method private static isDash(C)Z
+    .registers 2
 
-    .line 137
+    .line 54
+    const/16 v0, 0x2014
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x2013
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x2015
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x2d
+
+    if-ne p0, v0, :cond_11
+
+    goto :goto_13
+
+    :cond_11
+    const/4 p0, 0x0
+
+    goto :goto_14
+
+    :cond_13
+    :goto_13
+    const/4 p0, 0x1
+
+    :goto_14
+    return p0
+.end method
+
+.method private static isOpenQuote(C)Z
+    .registers 2
+
+    .line 58
+    const/16 v0, 0xab
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x201c
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x201e
+
+    if-eq p0, v0, :cond_13
+
+    const/16 v0, 0x22
+
+    if-ne p0, v0, :cond_11
+
+    goto :goto_13
+
+    :cond_11
+    const/4 p0, 0x0
+
+    goto :goto_14
+
+    :cond_13
+    :goto_13
+    const/4 p0, 0x1
+
+    :goto_14
+    return p0
+.end method
+
+.method private static isSceneBreak(Ljava/lang/String;)Z
+    .registers 7
+
+    .line 66
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_4
+
+    return v0
+
+    .line 67
+    :cond_4
+    invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 68
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_f
+
+    return v0
+
+    .line 69
+    :cond_f
+    nop
+
+    .line 70
+    nop
+
+    .line 71
+    move v1, v0
+
+    move v2, v1
+
+    move v3, v2
+
+    :goto_14
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    if-ge v1, v4, :cond_46
+
+    .line 72
+    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
+
+    move-result v4
+
+    .line 73
+    invoke-static {v4}, Ljava/lang/Character;->isLetterOrDigit(C)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_27
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_43
+
+    .line 74
+    :cond_27
+    const/16 v5, 0x2a
+
+    if-eq v4, v5, :cond_41
+
+    const/16 v5, 0x23
+
+    if-eq v4, v5, :cond_41
+
+    const/16 v5, 0x7e
+
+    if-eq v4, v5, :cond_41
+
+    const/16 v5, 0x2022
+
+    if-eq v4, v5, :cond_41
+
+    const/16 v5, 0x2042
+
+    if-eq v4, v5, :cond_41
+
+    invoke-static {v4}, Lebx/Speech;->isDash(C)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_43
+
+    :cond_41
+    add-int/lit8 v3, v3, 0x1
+
+    .line 71
+    :cond_43
+    :goto_43
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_14
+
+    .line 76
+    :cond_46
+    const/4 v1, 0x1
+
+    if-nez v2, :cond_4d
+
+    const/4 v2, 0x2
+
+    if-lt v3, v2, :cond_4d
+
+    return v1
+
+    .line 77
+    :cond_4d
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    const/16 v3, 0x3c
+
+    if-gt v2, v3, :cond_ac
+
+    .line 78
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 79
+    const-string v2, "\u0433\u043b\u0430\u0432\u0430 "
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    const-string v2, "\u0440\u043e\u0437\u0434\u0456\u043b "
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    const-string v2, "chapter "
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    .line 80
+    const-string v2, "\u0440\u0430\u0441\u0441\u043a\u0430\u0437 "
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    const-string v2, "\u043e\u043f\u043e\u0432\u0456\u0434\u0430\u043d\u043d\u044f "
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    const-string v2, "\u0447\u0430\u0441\u0442\u044c "
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    .line 81
+    const-string v2, "\u0447\u0430\u0441\u0442\u0438\u043d\u0430 "
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    const-string v2, "\u043f\u0440\u043e\u043b\u043e\u0433"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    const-string v2, "\u044d\u043f\u0438\u043b\u043e\u0433"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_ab
+
+    const-string v2, "\u0435\u043f\u0456\u043b\u043e\u0433"
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_ac
+
+    .line 82
+    :cond_ab
+    return v1
+
+    .line 85
+    :cond_ac
+    return v0
+.end method
+
+.method private observeNarration(Ljava/lang/String;)V
+    .registers 7
+
+    .line 294
+    invoke-static {p1}, Lebx/Speech;->tokenize(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 295
+    const/4 v0, 0x0
+
+    move v1, v0
+
+    :goto_6
+    array-length v2, p1
+
+    if-ge v1, v2, :cond_46
+
+    .line 296
+    aget-object v2, p1, v1
+
+    .line 297
+    invoke-static {v2}, Lebx/Speech;->isCapitalizedName(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_12
+
+    goto :goto_43
+
+    .line 298
+    :cond_12
+    sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v2, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 300
+    nop
+
+    .line 301
+    add-int/lit8 v3, v1, 0x1
+
+    array-length v4, p1
+
+    if-ge v3, v4, :cond_2b
+
+    aget-object v3, p1, v3
+
+    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lebx/Speech;->verbGender(Ljava/lang/String;)I
+
+    move-result v3
+
+    goto :goto_2c
+
+    :cond_2b
+    move v3, v0
+
+    .line 302
+    :goto_2c
+    if-nez v3, :cond_3e
+
+    if-lez v1, :cond_3e
+
+    add-int/lit8 v3, v1, -0x1
+
+    aget-object v3, p1, v3
+
+    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lebx/Speech;->verbGender(Ljava/lang/String;)I
+
+    move-result v3
+
+    .line 303
+    :cond_3e
+    if-eqz v3, :cond_43
+
+    .line 304
+    invoke-direct {p0, v2, v3}, Lebx/Speech;->assignCharacter(Ljava/lang/String;I)I
+
+    .line 295
+    :cond_43
+    :goto_43
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_6
+
+    .line 307
+    :cond_46
+    return-void
+.end method
+
+.method private pickFemaleSlot()I
+    .registers 4
+
+    .line 382
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    const/4 v1, 0x4
+
+    const/4 v2, 0x3
+
+    if-ne v0, v2, :cond_7
+
+    .line 383
+    return v1
+
+    .line 385
+    :cond_7
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-ne v0, v1, :cond_c
+
+    .line 386
+    return v2
+
+    .line 388
+    :cond_c
+    iget v0, p0, Lebx/Speech;->lastFemale:I
+
+    if-eqz v0, :cond_12
+
+    iget v2, p0, Lebx/Speech;->lastFemale:I
+
+    :cond_12
+    return v2
+.end method
+
+.method private pickMaleSlot()I
+    .registers 4
+
+    .line 392
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    if-ne v0, v2, :cond_7
+
+    .line 393
+    return v1
+
+    .line 395
+    :cond_7
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-ne v0, v1, :cond_c
+
+    .line 396
+    return v2
+
+    .line 398
+    :cond_c
+    iget v0, p0, Lebx/Speech;->lastMale:I
+
+    if-eqz v0, :cond_12
+
+    iget v2, p0, Lebx/Speech;->lastMale:I
+
+    :cond_12
+    return v2
+.end method
+
+.method private pickTurnSpeaker()I
+    .registers 5
+
+    .line 403
+    iget v0, p0, Lebx/Speech;->prevSpeaker:I
+
+    if-eqz v0, :cond_d
+
+    iget v0, p0, Lebx/Speech;->prevSpeaker:I
+
+    iget v1, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-eq v0, v1, :cond_d
+
+    .line 404
+    iget v0, p0, Lebx/Speech;->prevSpeaker:I
+
+    return v0
+
+    .line 407
+    :cond_d
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    const/4 v1, 0x2
+
+    const/4 v2, 0x1
+
+    if-eq v0, v2, :cond_32
+
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-ne v0, v1, :cond_18
+
+    goto :goto_32
+
+    .line 411
+    :cond_18
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    const/4 v1, 0x4
+
+    const/4 v3, 0x3
+
+    if-eq v0, v3, :cond_24
+
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-ne v0, v1, :cond_23
+
+    goto :goto_24
+
+    .line 416
+    :cond_23
+    return v2
+
+    .line 412
+    :cond_24
+    :goto_24
+    iget v0, p0, Lebx/Speech;->lastMale:I
+
+    if-eqz v0, :cond_2b
+
+    iget v0, p0, Lebx/Speech;->lastMale:I
+
+    return v0
+
+    .line 413
+    :cond_2b
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-ne v0, v3, :cond_30
+
+    goto :goto_31
+
+    :cond_30
+    move v1, v3
+
+    :goto_31
+    return v1
+
+    .line 408
+    :cond_32
+    :goto_32
+    iget v0, p0, Lebx/Speech;->lastFemale:I
+
+    if-eqz v0, :cond_39
+
+    iget v0, p0, Lebx/Speech;->lastFemale:I
+
+    return v0
+
+    .line 409
+    :cond_39
+    iget v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-ne v0, v2, :cond_3e
+
+    goto :goto_3f
+
+    :cond_3e
+    move v1, v2
+
+    :goto_3f
+    return v1
+.end method
+
+.method private recordSpeaker(I)V
+    .registers 5
+
+    .line 148
+    const/4 v0, 0x1
+
+    if-lt p1, v0, :cond_29
+
+    const/4 v1, 0x4
+
+    if-le p1, v1, :cond_7
+
+    goto :goto_29
+
+    .line 149
+    :cond_7
+    iget v2, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-eq p1, v2, :cond_15
+
+    .line 150
+    iget v2, p0, Lebx/Speech;->lastSpeaker:I
+
+    if-eqz v2, :cond_13
+
+    .line 151
+    iget v2, p0, Lebx/Speech;->lastSpeaker:I
+
+    iput v2, p0, Lebx/Speech;->prevSpeaker:I
+
+    .line 153
+    :cond_13
+    iput p1, p0, Lebx/Speech;->lastSpeaker:I
+
+    .line 155
+    :cond_15
+    if-eq p1, v0, :cond_23
+
+    const/4 v0, 0x2
+
+    if-ne p1, v0, :cond_1b
+
+    goto :goto_23
+
+    .line 157
+    :cond_1b
+    const/4 v0, 0x3
+
+    if-eq p1, v0, :cond_20
+
+    if-ne p1, v1, :cond_25
+
+    .line 158
+    :cond_20
+    iput p1, p0, Lebx/Speech;->lastFemale:I
+
+    goto :goto_25
+
+    .line 156
+    :cond_23
+    :goto_23
+    iput p1, p0, Lebx/Speech;->lastMale:I
+
+    .line 160
+    :cond_25
+    :goto_25
+    const/4 p1, 0x0
+
+    iput p1, p0, Lebx/Speech;->quiet:I
+
+    .line 161
+    return-void
+
+    .line 148
+    :cond_29
+    :goto_29
+    return-void
+.end method
+
+.method private static tokenize(Ljava/lang/String;)[Ljava/lang/String;
+    .registers 7
+
+    .line 467
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 468
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    .line 469
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_c
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    if-ge v3, v4, :cond_3c
+
+    .line 470
+    invoke-virtual {p0, v3}, Ljava/lang/String;->charAt(I)C
+
+    move-result v4
+
+    .line 471
+    invoke-static {v4}, Ljava/lang/Character;->isLetter(C)Z
+
+    move-result v5
+
+    if-nez v5, :cond_36
+
+    const/16 v5, 0x27
+
+    if-eq v4, v5, :cond_36
+
+    const/16 v5, 0x2019
+
+    if-ne v4, v5, :cond_25
+
+    goto :goto_36
+
+    .line 473
+    :cond_25
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v4
+
+    if-lez v4, :cond_39
+
+    .line 474
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 475
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->setLength(I)V
+
+    goto :goto_39
+
+    .line 472
+    :cond_36
+    :goto_36
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 469
+    :cond_39
+    :goto_39
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_c
+
+    .line 478
+    :cond_3c
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+
+    move-result p0
+
+    if-lez p0, :cond_49
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    .line 479
+    :cond_49
+    new-array p0, v2, [Ljava/lang/String;
+
+    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, [Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method private static verbGender(Ljava/lang/String;)I
+    .registers 6
+
+    .line 420
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
 
-    const/4 v1, 0x0
+    const/4 v1, 0x3
 
     const/4 v2, 0x0
 
-    const/4 v3, 0x0
+    if-ge v0, v1, :cond_9
 
-    :goto_0
-    if-ge v2, v0, :cond_11
+    return v2
 
-    .line 139
-    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
-
-    move-result v4
-
-    const/4 v5, 0x1
-
-    if-eqz v2, :cond_1
-
-    add-int/lit8 v6, v2, -0x1
-
-    .line 140
-    invoke-virtual {p0, v6}, Ljava/lang/String;->charAt(I)C
-
-    move-result v6
-
-    invoke-static {v6}, Ljava/lang/Character;->isLetterOrDigit(C)Z
-
-    move-result v6
-
-    if-nez v6, :cond_0
-
-    goto :goto_1
-
-    :cond_0
-    const/4 v6, 0x0
-
-    goto :goto_2
-
-    :cond_1
-    :goto_1
-    const/4 v6, 0x1
-
-    :goto_2
-    const/16 v7, 0x2019
-
-    const/16 v8, 0x22
-
-    const/16 v9, 0xab
-
-    if-ne v4, v9, :cond_2
-
-    const/16 v6, 0xbb
-
-    goto :goto_4
-
-    :cond_2
-    const/16 v10, 0x201e
-
-    const/16 v11, 0x201c
-
-    if-eq v4, v11, :cond_5
-
-    if-ne v4, v10, :cond_3
-
-    goto :goto_3
-
-    :cond_3
-    if-ne v4, v8, :cond_4
-
-    if-eqz v6, :cond_4
-
-    const/16 v6, 0x22
-
-    goto :goto_4
-
-    :cond_4
-    const/16 v10, 0x2018
-
-    if-ne v4, v10, :cond_10
-
-    if-eqz v6, :cond_10
-
-    const/16 v6, 0x2019
-
-    goto :goto_4
-
-    :cond_5
-    :goto_3
-    const/16 v6, 0x201d
-
-    if-ne v4, v10, :cond_6
-
-    .line 142
-    invoke-virtual {p0, v6, v2}, Ljava/lang/String;->indexOf(II)I
-
-    move-result v10
-
-    if-gez v10, :cond_6
-
-    const/16 v6, 0x201c
-
-    :cond_6
-    :goto_4
-    add-int/lit8 v10, v2, 0x1
-
-    const/4 v11, 0x1
-
-    :goto_5
-    if-ge v10, v0, :cond_a
-
-    .line 148
-    invoke-virtual {p0, v10}, Ljava/lang/String;->charAt(I)C
-
-    move-result v12
-
-    if-ne v12, v6, :cond_8
-
-    if-ne v6, v7, :cond_7
-
-    add-int/lit8 v13, v10, 0x1
-
-    if-ge v13, v0, :cond_7
-
-    .line 149
-    invoke-virtual {p0, v13}, Ljava/lang/String;->charAt(I)C
-
-    move-result v13
-
-    invoke-static {v13}, Ljava/lang/Character;->isLetter(C)Z
-
-    move-result v13
-
-    if-nez v13, :cond_8
-
-    :cond_7
-    add-int/lit8 v11, v11, -0x1
-
-    if-nez v11, :cond_9
-
-    goto :goto_6
-
-    :cond_8
-    if-ne v12, v4, :cond_9
-
-    if-eq v4, v6, :cond_9
-
-    add-int/lit8 v11, v11, 0x1
-
+    .line 421
     :cond_9
-    add-int/lit8 v10, v10, 0x1
-
-    goto :goto_5
-
-    :cond_a
-    :goto_6
-    if-lt v10, v0, :cond_b
-
-    const/4 v11, 0x1
-
-    goto :goto_7
-
-    :cond_b
-    const/4 v11, 0x0
-
-    :goto_7
-    if-eqz v11, :cond_c
-
-    if-eq v6, v7, :cond_10
-
-    if-eq v4, v8, :cond_10
-
-    if-ne v4, v9, :cond_c
-
-    goto :goto_a
-
-    :cond_c
-    if-nez v11, :cond_d
-
-    .line 155
-    invoke-static {p0, v2, v10}, Lebx/Speech;->spoken(Ljava/lang/String;II)Z
-
-    move-result v6
-
-    if-nez v6, :cond_d
-
-    move v2, v10
-
-    goto :goto_a
-
-    :cond_d
-    add-int/lit8 v10, v10, 0x1
-
-    .line 156
-    invoke-static {v0, v10}, Ljava/lang/Math;->min(II)I
-
-    move-result v3
-
-    if-ne v4, v9, :cond_e
-
-    .line 157
-    invoke-static {p0, p1, v2, v3, v5}, Lebx/Speech;->turns(Ljava/lang/String;[BIIZ)V
-
-    goto :goto_9
-
-    :cond_e
-    :goto_8
-    if-ge v2, v3, :cond_f
-
-    const/4 v4, 0x3
-
-    .line 158
-    aput-byte v4, p1, v2
-
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_8
-
-    :cond_f
-    :goto_9
-    add-int/lit8 v2, v3, -0x1
-
-    const/4 v3, 0x1
-
-    :cond_10
-    :goto_a
-    add-int/2addr v2, v5
-
-    goto/16 :goto_0
-
-    :cond_11
-    return v3
-.end method
-
-.method private static set(Ljava/lang/String;)Ljava/util/HashSet;
-    .locals 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/lang/String;",
-            ")",
-            "Ljava/util/HashSet<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-
-    .line 239
-    new-instance v0, Ljava/util/HashSet;
-
-    const-string v1, " "
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-static {p0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
-
-    move-result-object p0
-
-    invoke-direct {v0, p0}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
-
-    return-object v0
-.end method
-
-.method static sex(Ljava/lang/String;)I
-    .locals 14
-
-    .line 225
     new-instance v0, Ljava/lang/StringBuilder;
 
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
     const-string v1, " "
 
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
 
     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    move-result-object v0
+
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
 
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 226
-    const-string v1, " \u043e\u043d\u0430 \u0432\u043e\u043d\u0430 she mrs miss ms "
+    .line 422
+    const-string v1, " \u0441\u043a\u0430\u0437\u0430\u043b\u0430 \u043e\u0442\u0432\u0435\u0442\u0438\u043b\u0430 \u0441\u043f\u0440\u043e\u0441\u0438\u043b\u0430 \u043f\u0440\u043e\u0448\u0435\u043f\u0442\u0430\u043b\u0430 \u043a\u0440\u0438\u043a\u043d\u0443\u043b\u0430 \u0432\u043e\u0441\u043a\u043b\u0438\u043a\u043d\u0443\u043b\u0430 \u043f\u0440\u043e\u0438\u0437\u043d\u0435\u0441\u043b\u0430 \u043f\u0440\u043e\u0431\u043e\u0440\u043c\u043e\u0442\u0430\u043b\u0430 \u0443\u0441\u043c\u0435\u0445\u043d\u0443\u043b\u0430\u0441\u044c \u0437\u0430\u0441\u043c\u0435\u044f\u043b\u0430\u0441\u044c \u0432\u0437\u0434\u043e\u0445\u043d\u0443\u043b\u0430 \u0434\u043e\u0431\u0430\u0432\u0438\u043b\u0430 \u0437\u0430\u043c\u0435\u0442\u0438\u043b\u0430 \u043f\u043e\u044f\u0441\u043d\u0438\u043b\u0430 \u0432\u043e\u0437\u0440\u0430\u0437\u0438\u043b\u0430 \u043a\u0438\u0432\u043d\u0443\u043b\u0430 \u043f\u0440\u043e\u0433\u043e\u0432\u043e\u0440\u0438\u043b\u0430 \u043f\u0440\u043e\u0431\u0443\u0440\u0447\u0430\u043b\u0430 \u0441\u043a\u0430\u0437\u0430\u043b\u0430 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u043b\u0430 \u0437\u0430\u043f\u0438\u0442\u0430\u043b\u0430 \u0441\u043f\u0438\u0442\u0430\u043b\u0430 \u043f\u0440\u043e\u0448\u0435\u043f\u043e\u0442\u0456\u043b\u0430 \u0432\u0438\u0433\u0443\u043a\u043d\u0443\u043b\u0430 \u043f\u0440\u043e\u043c\u043e\u0432\u0438\u043b\u0430 \u0434\u043e\u0434\u0430\u043b\u0430 \u0437\u0430\u0443\u0432\u0430\u0436\u0438\u043b\u0430 \u043f\u043e\u044f\u0441\u043d\u0438\u043b\u0430 \u0437\u0430\u043f\u0435\u0440\u0435\u0447\u0438\u043b\u0430 \u0443\u0441\u043c\u0456\u0445\u043d\u0443\u043b\u0430\u0441\u044c \u0437\u0430\u0441\u043c\u0456\u044f\u043b\u0430\u0441\u044c \u0437\u0456\u0442\u0445\u043d\u0443\u043b\u0430 "
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v1
 
-    const/4 v2, 0x2
+    const/4 v3, 0x2
 
-    if-eqz v1, :cond_0
-
-    return v2
-
-    .line 227
-    :cond_0
-    const-string v1, " \u043e\u043d \u0432\u0456\u043d he mr "
-
-    invoke-virtual {v1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v1
-
-    const/4 v3, 0x1
-
-    if-eqz v1, :cond_1
+    if-eqz v1, :cond_2a
 
     return v3
 
-    .line 228
-    :cond_1
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v1
-
-    sub-int/2addr v1, v3
-
-    invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    .line 229
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v4
-
-    const/4 v5, 0x4
-
-    const/4 v6, 0x0
-
-    if-lt v4, v5, :cond_9
-
-    const/16 v4, 0x400
-
-    if-lt v1, v4, :cond_9
-
-    const-string v1, " \u0441\u0442\u043e\u043b \u043f\u043e\u043b \u0443\u0433\u043e\u043b \u0441\u0438\u043b\u0430 \u0431\u044b\u043b\u0430 \u0431\u044b\u043b \u0434\u0435\u043b\u0430 \u0442\u0435\u043b\u0430 \u0437\u0430\u043b \u043f\u0430\u0432\u0435\u043b \u043c\u0438\u0445\u0430\u0438\u043b \u0434\u0430\u043d\u0438\u043b\u0430 \u0441\u043a\u0430\u043b\u0430 \u0448\u043a\u043e\u043b\u0430 \u0436\u0438\u0432 \u0443\u043b\u043e\u0432 \u0441\u043f\u0456\u0432 \u0441\u0442\u0430\u0432 \u043f\u0440\u0430\u0432 \u0433\u043e\u043b\u0456\u0432 \u0441\u043b\u0456\u0432 \u0431\u0443\u043b\u0430 \u0431\u0443\u0432 \u0441\u0438\u043b \u0441\u0442\u0443\u043b \u0432\u0443\u0437\u043e\u043b \u0447\u0438\u0441\u043b\u0430 \u043c\u0430\u0441\u043b\u0430 \u0441\u0442\u0435\u043a\u043b\u0430 \u043a\u0440\u0435\u0441\u043b\u0430 \u043c\u0435\u0442\u0430\u043b \u043a\u0430\u043d\u0430\u043b \u0436\u0443\u0440\u043d\u0430\u043b \u0433\u0435\u043d\u0435\u0440\u0430\u043b "
+    .line 423
+    :cond_2a
+    const-string v1, " \u0441\u043a\u0430\u0437\u0430\u043b \u043e\u0442\u0432\u0435\u0442\u0438\u043b \u0441\u043f\u0440\u043e\u0441\u0438\u043b \u043f\u0440\u043e\u0448\u0435\u043f\u0442\u0430\u043b \u043a\u0440\u0438\u043a\u043d\u0443\u043b \u0432\u043e\u0441\u043a\u043b\u0438\u043a\u043d\u0443\u043b \u043f\u0440\u043e\u0438\u0437\u043d\u0451\u0441 \u043f\u0440\u043e\u0438\u0437\u043d\u0435\u0441 \u043f\u0440\u043e\u0431\u043e\u0440\u043c\u043e\u0442\u0430\u043b \u0443\u0441\u043c\u0435\u0445\u043d\u0443\u043b\u0441\u044f \u0437\u0430\u0441\u043c\u0435\u044f\u043b\u0441\u044f \u0432\u0437\u0434\u043e\u0445\u043d\u0443\u043b \u0434\u043e\u0431\u0430\u0432\u0438\u043b \u0437\u0430\u043c\u0435\u0442\u0438\u043b \u043f\u043e\u044f\u0441\u043d\u0438\u043b \u0432\u043e\u0437\u0440\u0430\u0437\u0438\u043b \u043a\u0438\u0432\u043d\u0443\u043b \u043f\u0440\u043e\u0433\u043e\u0432\u043e\u0440\u0438\u043b \u043f\u0440\u043e\u0431\u0443\u0440\u0447\u0430\u043b \u043a\u0440\u0438\u043a\u043d\u0443\u0432 \u0441\u043a\u0430\u0437\u0430\u0432 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0432 \u0437\u0430\u043f\u0438\u0442\u0430\u0432 \u0441\u043f\u0438\u0442\u0430\u0432 \u043f\u0440\u043e\u0448\u0435\u043f\u043e\u0442\u0456\u0432 \u0432\u0438\u0433\u0443\u043a\u043d\u0443\u0432 \u043f\u0440\u043e\u043c\u043e\u0432\u0438\u0432 \u0434\u043e\u0434\u0430\u0432 \u0437\u0430\u0443\u0432\u0430\u0436\u0438\u0432 \u043f\u043e\u044f\u0441\u043d\u0438\u0432 \u0437\u0430\u043f\u0435\u0440\u0435\u0447\u0438\u0432 \u0443\u0441\u043c\u0456\u0445\u043d\u0443\u0432\u0441\u044f \u0437\u0430\u0441\u043c\u0456\u044f\u0432\u0441\u044f \u0437\u0456\u0442\u0445\u043d\u0443\u0432 "
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    const/4 v1, 0x1
 
-    goto :goto_3
+    if-eqz v0, :cond_34
 
-    .line 230
-    :cond_2
+    return v1
+
+    .line 425
+    :cond_34
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/4 v4, 0x5
+
+    if-lt v0, v4, :cond_9e
+
+    .line 426
     const-string v0, "\u043b\u0430"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_65
 
     const-string v0, "\u043b\u0430\u0441\u044c"
 
@@ -1433,7 +1992,7 @@
 
     move-result v0
 
-    if-nez v0, :cond_8
+    if-nez v0, :cond_65
 
     const-string v0, "\u043b\u0430\u0441\u044f"
 
@@ -1441,2570 +2000,536 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3
+    if-eqz v0, :cond_54
 
-    goto :goto_2
+    goto :goto_65
 
-    .line 231
-    :cond_3
-    const-string v0, "\u043b"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
+    .line 430
+    :cond_54
     const-string v0, "\u043b\u0441\u044f"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-nez v0, :cond_64
 
-    goto :goto_1
+    const-string v0, "\u0432\u0441\u044f"
 
-    .line 233
-    :cond_4
-    const-string v12, "\u0443\u0432"
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
-    const-string v13, "\u0432\u0441\u044f"
+    move-result p0
 
-    const-string v7, "\u0430\u0432"
+    if-eqz p0, :cond_9e
 
-    const-string v8, "\u044f\u0432"
+    .line 431
+    :cond_64
+    return v1
 
-    const-string v9, "\u0438\u0432"
+    .line 427
+    :cond_65
+    :goto_65
+    const-string v0, "\u0431\u044b\u043b\u0430"
 
-    const-string v10, "\u0456\u0432"
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    const-string v11, "\u0457\u0432"
+    move-result v0
 
-    filled-new-array/range {v7 .. v13}, [Ljava/lang/String;
+    if-nez v0, :cond_9e
 
-    move-result-object v0
+    const-string v0, "\u0431\u0443\u043b\u0430"
 
-    const/4 v1, 0x0
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    :goto_0
-    const/4 v2, 0x7
+    move-result v0
 
-    if-ge v1, v2, :cond_6
+    if-nez v0, :cond_9e
 
-    aget-object v2, v0, v1
+    const-string v0, "\u0441\u0438\u043b\u0430"
 
-    invoke-virtual {p0, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v2
+    move-result v0
 
-    if-eqz v2, :cond_5
+    if-nez v0, :cond_9e
 
+    const-string v0, "\u0434\u0435\u043b\u043e"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    const-string v0, "\u0442\u0435\u043b\u0430"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    const-string v0, "\u0441\u043a\u0430\u043b\u0430"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_9e
+
+    const-string v0, "\u0448\u043a\u043e\u043b\u0430"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_9e
+
+    .line 428
     return v3
 
-    :cond_5
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_0
-
-    :cond_6
-    return v6
-
-    :cond_7
-    :goto_1
-    return v3
-
-    :cond_8
-    :goto_2
+    .line 434
+    :cond_9e
     return v2
-
-    :cond_9
-    :goto_3
-    return v6
-.end method
-
-.method private static skip(Ljava/lang/String;II)I
-    .locals 1
-
-    :goto_0
-    if-ge p1, p2, :cond_0
-
-    .line 40
-    invoke-virtual {p0, p1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v0
-
-    invoke-static {v0}, Lebx/Speech;->space(C)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    add-int/lit8 p1, p1, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    return p1
-.end method
-
-.method private static space(C)Z
-    .locals 1
-
-    const/16 v0, 0x20
-
-    if-le p0, v0, :cond_1
-
-    const/16 v0, 0xa0
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x202f
-
-    if-eq p0, v0, :cond_1
-
-    const/16 v0, 0x2009
-
-    if-ne p0, v0, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    goto :goto_1
-
-    :cond_1
-    :goto_0
-    const/4 p0, 0x1
-
-    :goto_1
-    return p0
-.end method
-
-.method private static speaks(Ljava/lang/String;II)Z
-    .locals 4
-
-    const/4 v0, 0x5
-
-    .line 105
-    invoke-static {p0, p1, p2, v0}, Lebx/Speech;->words(Ljava/lang/String;III)[Ljava/lang/String;
-
-    move-result-object p0
-
-    .line 106
-    array-length p1, p0
-
-    const/4 p2, 0x0
-
-    const/4 v0, 0x0
-
-    :goto_0
-    if-ge v0, p1, :cond_2
-
-    aget-object v1, p0, v0
-
-    if-eqz v1, :cond_1
-
-    invoke-static {v1}, Lebx/Speech;->sex(Ljava/lang/String;)I
-
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    const-string v3, " "
-
-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, " \u0433\u043e\u0432\u043e\u0440\u0438\u0442 \u0441\u043f\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u0442 \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442 \u0433\u043e\u0432\u043e\u0440\u044e \u043a\u0430\u0436\u0435 \u043f\u0438\u0442\u0430\u0454 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u0430\u0454 \u0441\u043a\u0430\u0437\u0430\u043b\u0438 \u0441\u043f\u0440\u043e\u0441\u0438\u043b\u0438 \u043e\u0442\u0432\u0435\u0442\u0438\u043b\u0438 \u0441\u043a\u0430\u0437\u0430\u043b\u043e \u043f\u0440\u043e\u0437\u0432\u0443\u0447\u0430\u043b\u043e \u0441\u043a\u0430\u0437\u0430\u043b\u0438 \u0437\u0430\u043f\u0438\u0442\u0430\u043b\u0438 said asked replied answered says "
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_1
-
-    :cond_0
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_1
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_0
-
-    :cond_2
-    return p2
-.end method
-
-.method private static spoken(Ljava/lang/String;II)Z
-    .locals 9
-
-    add-int/lit8 v0, p2, -0x1
-
-    :goto_0
-    if-le v0, p1, :cond_0
-
-    .line 168
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    invoke-static {v1}, Lebx/Speech;->space(C)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_0
-
-    add-int/lit8 v0, v0, -0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 v1, 0x0
-
-    if-gt v0, p1, :cond_1
-
-    return v1
-
-    .line 170
-    :cond_1
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v0
-
-    const/16 v2, 0x2c
-
-    const/4 v3, 0x1
-
-    if-eq v0, v2, :cond_10
-
-    .line 171
-    invoke-static {v0}, Lebx/Speech;->ends(C)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    goto/16 :goto_9
-
-    :cond_2
-    add-int/lit8 v0, p1, -0x1
-
-    :goto_1
-    if-ltz v0, :cond_3
-
-    .line 173
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v4
-
-    invoke-static {v4}, Lebx/Speech;->space(C)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_3
-
-    add-int/lit8 v0, v0, -0x1
-
-    goto :goto_1
-
-    :cond_3
-    add-int/lit8 v4, p2, 0x1
-
-    .line 174
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v5
-
-    invoke-static {p0, v4, v5}, Lebx/Speech;->skip(Ljava/lang/String;II)I
-
-    move-result v4
-
-    .line 175
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v5
-
-    if-ge v4, v5, :cond_4
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    goto :goto_2
-
-    :cond_4
-    const/4 v5, 0x0
-
-    :goto_2
-    if-eq v5, v2, :cond_6
-
-    const/16 v6, 0x2e
-
-    if-ne v5, v6, :cond_5
-
-    goto :goto_3
-
-    :cond_5
-    move v4, v5
-
-    goto :goto_4
-
-    :cond_6
-    :goto_3
-    add-int/2addr v4, v3
-
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v6
-
-    invoke-static {p0, v4, v6}, Lebx/Speech;->skip(Ljava/lang/String;II)I
-
-    move-result v4
-
-    invoke-static {p0, v4}, Lebx/Speech;->at(Ljava/lang/String;I)C
-
-    move-result v4
-
-    .line 176
-    :goto_4
-    invoke-virtual {p0, p1, p2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v6
-
-    const/16 v7, 0x20
-
-    invoke-virtual {v6, v7}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v6
-
-    if-lez v6, :cond_7
-
-    const/4 v6, 0x1
-
-    goto :goto_5
-
-    :cond_7
-    const/4 v6, 0x0
-
-    :goto_5
-    if-ltz v0, :cond_a
-
-    .line 178
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v7
-
-    const/16 v8, 0x3a
-
-    if-ne v7, v8, :cond_a
-
-    add-int/lit8 v7, p1, 0x1
-
-    invoke-static {p0, v7}, Lebx/Speech;->at(Ljava/lang/String;I)C
-
-    move-result v7
-
-    invoke-static {v7}, Ljava/lang/Character;->isUpperCase(C)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_a
-
-    if-nez v6, :cond_8
-
-    invoke-static {v5}, Lebx/Speech;->ends(C)Z
-
-    move-result p0
-
-    if-nez p0, :cond_8
-
-    if-nez v5, :cond_9
-
-    :cond_8
-    const/4 v1, 0x1
-
-    :cond_9
-    return v1
-
-    :cond_a
-    if-ltz v0, :cond_c
-
-    .line 179
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v0
-
-    invoke-static {v0}, Lebx/Speech;->ends(C)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_b
-
-    goto :goto_6
-
-    :cond_b
-    const/4 v0, 0x0
-
-    goto :goto_7
-
-    :cond_c
-    :goto_6
-    const/4 v0, 0x1
-
-    :goto_7
-    if-eqz v0, :cond_e
-
-    .line 181
-    invoke-virtual {p0, p1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v6
-
-    const/16 v7, 0xab
-
-    if-ne v6, v7, :cond_e
-
-    add-int/lit8 p1, p1, 0x2
-
-    :goto_8
-    add-int/lit8 v6, p2, -0x2
-
-    if-ge p1, v6, :cond_e
-
-    .line 182
-    invoke-virtual {p0, p1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v6
-
-    invoke-static {v6}, Lebx/Speech;->line(C)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_d
-
-    add-int/lit8 v6, p1, -0x1
-
-    invoke-virtual {p0, v6}, Ljava/lang/String;->charAt(I)C
-
-    move-result v6
-
-    invoke-static {v6}, Lebx/Speech;->space(C)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_d
-
-    add-int/lit8 v6, p1, -0x2
-
-    invoke-virtual {p0, v6}, Ljava/lang/String;->charAt(I)C
-
-    move-result v6
-
-    const-string v7, ",!?\u2026"
-
-    invoke-virtual {v7, v6}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v6
-
-    if-ltz v6, :cond_d
-
-    add-int/lit8 v6, p1, 0x1
-
-    invoke-static {p0, v6, p2}, Lebx/Speech;->speaks(Ljava/lang/String;II)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_d
-
-    return v3
-
-    :cond_d
-    add-int/lit8 p1, p1, 0x1
-
-    goto :goto_8
-
-    :cond_e
-    if-eqz v0, :cond_f
-
-    if-ne v5, v2, :cond_f
-
-    .line 183
-    invoke-static {v4}, Lebx/Speech;->line(C)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_f
-
-    const/4 v1, 0x1
-
-    :cond_f
-    return v1
-
-    :cond_10
-    :goto_9
-    return v3
-.end method
-
-.method private static talks(Ljava/lang/String;)Z
-    .locals 6
-
-    .line 275
-    sget-object v0, Lebx/Speech;->TALK:Ljava/util/HashSet;
-
-    invoke-virtual {v0, p0}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-eqz v0, :cond_0
-
-    return v1
-
-    .line 276
-    :cond_0
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    const/4 v2, 0x4
-
-    const/4 v3, 0x0
-
-    if-ge v0, v2, :cond_1
-
-    return v3
-
-    :cond_1
-    add-int/lit8 v4, v0, -0x1
-
-    .line 278
-    invoke-virtual {p0, v4}, Ljava/lang/String;->charAt(I)C
-
-    move-result v4
-
-    const/16 v5, 0x44c
-
-    if-ne v4, v5, :cond_5
-
-    .line 279
-    const-string v4, "\u0435\u0448\u044c"
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_4
-
-    const-string v4, "\u0451\u0448\u044c"
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_4
-
-    const-string v4, "\u0438\u0448\u044c"
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_2
-
-    if-gt v0, v2, :cond_4
-
-    :cond_2
-    const-string v0, "\u044e\u0441\u044c"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0439\u0442\u0435\u0441\u044c"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0438\u0442\u0435\u0441\u044c"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_4
-
-    const-string v0, "\u0435\u0442\u0435\u0441\u044c"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_3
-
-    goto :goto_0
-
-    :cond_3
-    const/4 v1, 0x0
-
-    :cond_4
-    :goto_0
-    return v1
-
-    :cond_5
-    const/16 v5, 0x435
-
-    if-ne v4, v5, :cond_8
-
-    .line 280
-    const-string v0, "\u0439\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
-    const-string v0, "\u0438\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
-    const-string v0, "\u044c\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
-    const-string v0, "\u0430\u0435\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
-    const-string v0, "\u044f\u0435\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
-    const-string v0, "\u0443\u0435\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
-    const-string v0, "\u0451\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_7
-
-    const-string v0, "\u0454\u0442\u0435"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_6
-
-    goto :goto_1
-
-    :cond_6
-    const/4 v1, 0x0
-
-    :cond_7
-    :goto_1
-    return v1
-
-    :cond_8
-    const/16 v5, 0x43c
-
-    if-ne v4, v5, :cond_b
-
-    .line 281
-    const-string v0, "\u0430\u0435\u043c"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_a
-
-    const-string v0, "\u044f\u0435\u043c"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_a
-
-    const-string v0, "\u0443\u0435\u043c"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_9
-
-    goto :goto_2
-
-    :cond_9
-    const/4 v1, 0x0
-
-    :cond_a
-    :goto_2
-    return v1
-
-    :cond_b
-    const/16 v5, 0x44e
-
-    if-ne v4, v5, :cond_e
-
-    .line 282
-    const-string v0, "\u0430\u044e"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_d
-
-    const-string v0, "\u044f\u044e"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_c
-
-    goto :goto_3
-
-    :cond_c
-    const/4 v1, 0x0
-
-    :cond_d
-    :goto_3
-    return v1
-
-    :cond_e
-    const/16 v5, 0x43e
-
-    if-ne v4, v5, :cond_11
-
-    .line 283
-    const-string v2, "\u0430\u0454\u043c\u043e"
-
-    invoke-virtual {p0, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_10
-
-    const-string v2, "\u0443\u0454\u043c\u043e"
-
-    invoke-virtual {p0, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-nez v2, :cond_10
-
-    const-string v2, "\u0438\u043c\u043e"
-
-    invoke-virtual {p0, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_f
-
-    const/4 p0, 0x5
-
-    if-le v0, p0, :cond_f
-
-    goto :goto_4
-
-    :cond_f
-    const/4 v1, 0x0
-
-    :cond_10
-    :goto_4
-    return v1
-
-    :cond_11
-    const/16 v5, 0x448
-
-    if-ne v4, v5, :cond_15
-
-    .line 284
-    const-string v4, "\u0454\u0448"
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-nez v4, :cond_14
-
-    const-string v4, "\u0438\u0448"
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v4
-
-    if-eqz v4, :cond_12
-
-    if-gt v0, v2, :cond_14
-
-    :cond_12
-    const-string v4, "\u0435\u0448"
-
-    invoke-virtual {p0, v4}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_13
-
-    if-le v0, v2, :cond_13
-
-    goto :goto_5
-
-    :cond_13
-    const/4 v1, 0x0
-
-    :cond_14
-    :goto_5
-    return v1
-
-    :cond_15
-    const/16 v0, 0x44f
-
-    if-ne v4, v0, :cond_16
-
-    .line 285
-    const-string v0, "\u0435\u0448\u044c\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_17
-
-    const-string v0, "\u0438\u0448\u044c\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_17
-
-    const-string v0, "\u0454\u0448\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_17
-
-    const-string v0, "\u0438\u0448\u0441\u044f"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_16
-
-    goto :goto_6
-
-    :cond_16
-    const/4 v1, 0x0
-
-    :cond_17
-    :goto_6
-    return v1
-.end method
-
-.method private static told(Ljava/lang/String;[BIII)I
-    .locals 21
-
-    move-object/from16 v0, p0
-
-    move/from16 v1, p3
-
-    move/from16 v2, p4
-
-    const/16 v3, 0x18
-
-    .line 305
-    new-array v4, v3, [I
-
-    new-array v5, v3, [I
-
-    new-array v6, v3, [I
-
-    new-array v7, v3, [I
-
-    new-array v8, v3, [I
-
-    .line 306
-    new-array v9, v3, [Z
-
-    new-array v10, v3, [Z
-
-    move v12, v1
-
-    const/4 v13, 0x0
-
-    const/4 v14, 0x0
-
-    :goto_0
-    const/16 v11, 0xab
-
-    if-ge v12, v2, :cond_1a
-
-    :goto_1
-    if-ge v12, v2, :cond_0
-
-    .line 309
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v16
-
-    invoke-static/range {v16 .. v16}, Ljava/lang/Character;->isLetterOrDigit(C)Z
-
-    move-result v16
-
-    if-nez v16, :cond_0
-
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v15
-
-    if-eq v15, v11, :cond_0
-
-    add-int/lit8 v12, v12, 0x1
-
-    goto :goto_1
-
-    :cond_0
-    if-lt v12, v2, :cond_1
-
-    goto/16 :goto_d
-
-    :cond_1
-    if-ne v13, v3, :cond_2
-
-    return v2
-
-    .line 312
-    :cond_2
-    aput v12, v4, v13
-
-    const/4 v15, 0x1
-
-    :goto_2
-    if-ge v12, v2, :cond_18
-
-    .line 315
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v3
-
-    .line 316
-    invoke-static {v3}, Ljava/lang/Character;->isLetter(C)Z
-
-    move-result v18
-
-    if-eqz v18, :cond_d
-
-    move v3, v12
-
-    :goto_3
-    if-ge v3, v2, :cond_4
-
-    .line 318
-    invoke-virtual {v0, v3}, Ljava/lang/String;->charAt(I)C
-
-    move-result v18
-
-    invoke-static/range {v18 .. v18}, Ljava/lang/Character;->isLetter(C)Z
-
-    move-result v18
-
-    if-nez v18, :cond_3
-
-    invoke-virtual {v0, v3}, Ljava/lang/String;->charAt(I)C
-
-    move-result v11
-
-    const/16 v1, 0x27
-
-    if-eq v11, v1, :cond_3
-
-    invoke-virtual {v0, v3}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    const/16 v11, 0x2019
-
-    if-ne v1, v11, :cond_4
-
-    :cond_3
-    add-int/lit8 v3, v3, 0x1
-
-    move/from16 v1, p3
-
-    const/16 v11, 0xab
-
-    goto :goto_3
-
-    :cond_4
-    if-lez v14, :cond_5
-
-    move/from16 v1, p3
-
-    move v12, v3
-
-    goto/16 :goto_b
-
-    .line 320
-    :cond_5
-    invoke-virtual {v0, v12, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v1
-
-    sget-object v11, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {v1, v11}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 321
-    aget v11, v8, v13
-
-    const/4 v12, 0x1
-
-    add-int/2addr v11, v12
-
-    aput v11, v8, v13
-
-    if-eqz v15, :cond_7
-
-    .line 322
-    const-string v11, "\u043e\u043d"
-
-    invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-nez v11, :cond_6
-
-    const-string v11, "\u043e\u043d\u0430"
-
-    invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-nez v11, :cond_6
-
-    const-string v11, "\u043e\u043d\u0438"
-
-    invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-nez v11, :cond_6
-
-    const-string v11, "\u0432\u0456\u043d"
-
-    invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-nez v11, :cond_6
-
-    const-string v11, "\u0432\u043e\u043d\u0430"
-
-    invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-nez v11, :cond_6
-
-    const-string v11, "\u0432\u043e\u043d\u0438"
-
-    invoke-virtual {v1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_7
-
-    :cond_6
-    const/4 v11, 0x1
-
-    aput-boolean v11, v10, v13
-
-    goto :goto_4
-
-    :cond_7
-    const/4 v11, 0x1
-
-    .line 323
-    :goto_4
-    invoke-static {v1}, Lebx/Speech;->talks(Ljava/lang/String;)Z
-
-    move-result v12
-
-    if-eqz v12, :cond_9
-
-    aput-boolean v11, v9, v13
-
-    move/from16 v19, v3
-
-    :cond_8
-    const/16 v16, 0x1
-
-    goto :goto_6
-
-    .line 324
-    :cond_9
-    invoke-static {v1}, Lebx/Speech;->past(Ljava/lang/String;)Z
-
-    move-result v12
-
-    if-eqz v12, :cond_b
-
-    .line 325
-    aget v12, v5, v13
-
-    add-int/2addr v12, v11
-
-    aput v12, v5, v13
-
-    .line 326
-    sget-object v12, Lebx/Speech;->MOVES:[Ljava/lang/String;
-
-    array-length v15, v12
-
-    const/4 v11, 0x0
-
-    :goto_5
-    move/from16 v19, v3
-
-    if-ge v11, v15, :cond_8
-
-    aget-object v3, v12, v11
-
-    invoke-virtual {v1, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_a
-
-    aget v1, v6, v13
-
-    const/16 v16, 0x1
-
-    add-int/lit8 v1, v1, 0x1
-
-    aput v1, v6, v13
-
-    goto :goto_6
-
-    :cond_a
-    const/16 v16, 0x1
-
-    add-int/lit8 v11, v11, 0x1
-
-    move/from16 v3, v19
-
-    goto :goto_5
-
-    :cond_b
-    move/from16 v19, v3
-
-    const/16 v16, 0x1
-
-    .line 327
-    invoke-static {v1}, Lebx/Speech;->now(Ljava/lang/String;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_c
-
-    aget v1, v7, v13
-
-    add-int/lit8 v1, v1, 0x1
-
-    aput v1, v7, v13
-
-    :cond_c
-    :goto_6
-    move/from16 v1, p3
-
-    move/from16 v12, v19
-
-    const/16 v3, 0x18
-
-    const/16 v11, 0xab
-
-    const/4 v15, 0x0
-
-    goto/16 :goto_2
-
-    :cond_d
-    const/16 v16, 0x1
-
-    add-int/lit8 v12, v12, 0x1
-
-    const/16 v1, 0xab
-
-    if-ne v3, v1, :cond_f
-
-    add-int/lit8 v14, v14, 0x1
-
-    .line 332
-    aput-boolean v16, v9, v13
-
-    :cond_e
-    :goto_7
-    move/from16 v3, p2
-
-    goto/16 :goto_a
-
-    :cond_f
-    const/16 v1, 0xbb
-
-    if-ne v3, v1, :cond_10
-
-    if-lez v14, :cond_e
-
-    add-int/lit8 v14, v14, -0x1
-
-    goto :goto_7
-
-    :cond_10
-    if-nez v14, :cond_e
-
-    .line 334
-    invoke-static {v3}, Lebx/Speech;->ends(C)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_e
-
-    const/16 v11, 0x3f
-
-    const/16 v1, 0x21
-
-    if-eq v3, v1, :cond_11
-
-    if-ne v3, v11, :cond_12
-
-    :cond_11
-    const/16 v16, 0x1
-
-    .line 335
-    aput-boolean v16, v9, v13
-
-    :cond_12
-    :goto_8
-    if-ge v12, v2, :cond_16
-
-    .line 336
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v20
-
-    invoke-static/range {v20 .. v20}, Lebx/Speech;->ends(C)Z
-
-    move-result v20
-
-    if-nez v20, :cond_13
-
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v11
-
-    const/16 v1, 0xbb
-
-    if-eq v11, v1, :cond_13
-
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v11
-
-    const/16 v1, 0x22
-
-    if-ne v11, v1, :cond_16
-
-    :cond_13
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    const/16 v11, 0x21
-
-    if-eq v1, v11, :cond_14
-
-    invoke-virtual {v0, v12}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    const/16 v11, 0x3f
-
-    if-ne v1, v11, :cond_15
-
-    goto :goto_9
-
-    :cond_14
-    const/16 v11, 0x3f
-
-    :goto_9
-    const/4 v1, 0x1
-
-    aput-boolean v1, v9, v13
-
-    :cond_15
-    add-int/lit8 v12, v12, 0x1
-
-    const/16 v1, 0x21
-
-    goto :goto_8
-
-    .line 337
-    :cond_16
-    invoke-static {v0, v12, v2}, Lebx/Speech;->skip(Ljava/lang/String;II)I
-
-    move-result v1
-
-    if-ge v1, v2, :cond_18
-
-    if-le v1, v12, :cond_e
-
-    .line 338
-    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Character;->isLowerCase(C)Z
-
-    move-result v1
-
-    if-nez v1, :cond_e
-
-    const/16 v1, 0x2e
-
-    if-ne v3, v1, :cond_18
-
-    add-int/lit8 v1, v12, -0x3
-
-    move/from16 v3, p2
-
-    if-lt v1, v3, :cond_19
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v1
-
-    invoke-static {v1}, Ljava/lang/Character;->isLetter(C)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_17
-
-    goto :goto_c
-
-    :cond_17
-    :goto_a
-    move/from16 v1, p3
-
-    :goto_b
-    const/16 v3, 0x18
-
-    const/16 v11, 0xab
-
-    goto/16 :goto_2
-
-    :cond_18
-    move/from16 v3, p2
-
-    :cond_19
-    :goto_c
-    add-int/lit8 v13, v13, 0x1
-
-    move/from16 v1, p3
-
-    const/16 v3, 0x18
-
-    goto/16 :goto_0
-
-    :cond_1a
-    :goto_d
-    const/4 v1, 0x2
-
-    if-ge v13, v1, :cond_1b
-
-    return v2
-
-    :cond_1b
-    move v3, v13
-
-    :goto_e
-    const/4 v11, 0x1
-
-    if-le v3, v11, :cond_1d
-
-    add-int/lit8 v11, v3, -0x1
-
-    .line 345
-    aget-boolean v12, v9, v11
-
-    if-nez v12, :cond_1d
-
-    aget v12, v5, v11
-
-    if-gtz v12, :cond_1c
-
-    aget v11, v7, v11
-
-    if-nez v11, :cond_1d
-
-    :cond_1c
-    add-int/lit8 v3, v3, -0x1
-
-    goto :goto_e
-
-    :cond_1d
-    :goto_f
-    if-ge v3, v13, :cond_1e
-
-    .line 346
-    aget v11, v5, v3
-
-    if-nez v11, :cond_1e
-
-    add-int/lit8 v3, v3, 0x1
-
-    goto :goto_f
-
-    :cond_1e
-    if-lt v3, v13, :cond_1f
-
-    return v2
-
-    :cond_1f
-    move v11, v3
-
-    const/4 v12, 0x0
-
-    const/4 v14, 0x0
-
-    const/4 v15, 0x0
-
-    :goto_10
-    if-ge v11, v13, :cond_22
-
-    .line 350
-    aget v17, v5, v11
-
-    if-lez v17, :cond_20
-
-    add-int/lit8 v12, v12, 0x1
-
-    :cond_20
-    aget v17, v6, v11
-
-    if-lez v17, :cond_21
-
-    add-int/lit8 v14, v14, 0x1
-
-    :cond_21
-    aget v17, v8, v11
-
-    add-int v15, v15, v17
-
-    add-int/lit8 v11, v11, 0x1
-
-    goto :goto_10
-
-    :cond_22
-    const/4 v11, 0x0
-
-    const/16 v17, 0x0
-
-    const/16 v19, 0x0
-
-    :goto_11
-    const/4 v1, 0x3
-
-    if-ge v11, v3, :cond_25
-
-    .line 351
-    aget v20, v8, v11
-
-    add-int v17, v17, v20
-
-    aget v20, v5, v11
-
-    if-lez v20, :cond_24
-
-    aget-boolean v20, v9, v11
-
-    if-eqz v20, :cond_23
-
-    const/4 v1, 0x1
-
-    :cond_23
-    add-int v19, v19, v1
-
-    :cond_24
-    add-int/lit8 v11, v11, 0x1
-
-    goto :goto_11
-
-    :cond_25
-    const/4 v11, 0x2
-
-    mul-int/lit8 v14, v14, 0x2
-
-    .line 352
-    div-int/lit8 v15, v15, 0x8
-
-    invoke-static {v1, v15}, Ljava/lang/Math;->min(II)I
-
-    move-result v8
-
-    add-int/2addr v14, v8
-
-    const/4 v8, 0x1
-
-    if-le v12, v8, :cond_26
-
-    const/4 v12, 0x1
-
-    goto :goto_12
-
-    :cond_26
-    const/4 v12, 0x0
-
-    :goto_12
-    add-int/2addr v14, v12
-
-    add-int/lit8 v8, v3, -0x1
-
-    aget-boolean v8, v9, v8
-
-    if-eqz v8, :cond_27
-
-    const/4 v11, 0x2
-
-    goto :goto_13
-
-    :cond_27
-    const/4 v11, 0x0
-
-    :goto_13
-    add-int/2addr v14, v11
-
-    sub-int v14, v14, v19
-
-    div-int/lit8 v17, v17, 0xf
-
-    sub-int v14, v14, v17
-
-    .line 353
-    aget v8, v4, v3
-
-    add-int/lit8 v9, v8, -0x1
-
-    move/from16 v11, p3
-
-    :goto_14
-    if-le v9, v11, :cond_29
-
-    .line 354
-    invoke-virtual {v0, v9}, Ljava/lang/String;->charAt(I)C
-
-    move-result v12
-
-    invoke-static {v12}, Lebx/Speech;->space(C)Z
-
-    move-result v12
-
-    if-nez v12, :cond_28
-
-    invoke-virtual {v0, v9}, Ljava/lang/String;->charAt(I)C
-
-    move-result v12
-
-    const/16 v15, 0xab
-
-    if-ne v12, v15, :cond_29
-
-    goto :goto_15
-
-    :cond_28
-    const/16 v15, 0xab
-
-    :goto_15
-    add-int/lit8 v9, v9, -0x1
-
-    goto :goto_14
-
-    :cond_29
-    if-le v9, v11, :cond_2a
-
-    .line 356
-    invoke-virtual {v0, v9}, Ljava/lang/String;->charAt(I)C
-
-    move-result v11
-
-    invoke-static {v11}, Lebx/Speech;->line(C)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_2a
-
-    invoke-virtual {v0, v8}, Ljava/lang/String;->charAt(I)C
-
-    move-result v11
-
-    invoke-static {v11}, Ljava/lang/Character;->isLowerCase(C)Z
-
-    move-result v11
-
-    if-nez v11, :cond_2b
-
-    :cond_2a
-    invoke-virtual {v0, v9}, Ljava/lang/String;->charAt(I)C
-
-    move-result v9
-
-    const/16 v11, 0x28
-
-    if-ne v9, v11, :cond_2c
-
-    :cond_2b
-    add-int/lit8 v14, v14, 0x4
-
-    .line 357
-    :cond_2c
-    invoke-static {v0, v8, v2, v1}, Lebx/Speech;->words(Ljava/lang/String;III)[Ljava/lang/String;
-
-    move-result-object v9
-
-    const/4 v11, 0x0
-
-    .line 359
-    aget-object v11, v9, v11
-
-    if-eqz v11, :cond_2d
-
-    sget-object v12, Lebx/Speech;->LINK:Ljava/util/HashSet;
-
-    invoke-virtual {v12, v11}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_2d
-
-    add-int/lit8 v14, v14, -0x3
-
-    .line 360
-    :cond_2d
-    aget-boolean v10, v10, v3
-
-    if-eqz v10, :cond_2e
-
-    aget v6, v6, v3
-
-    if-nez v6, :cond_2e
-
-    add-int/lit8 v14, v14, -0x2
-
-    :cond_2e
-    const/4 v12, 0x1
-
-    .line 362
-    aget-object v6, v9, v12
-
-    if-eqz v6, :cond_30
-
-    if-nez v10, :cond_30
-
-    invoke-virtual {v0, v8}, Ljava/lang/String;->charAt(I)C
-
-    move-result v6
-
-    invoke-static {v6}, Ljava/lang/Character;->isUpperCase(C)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_30
-
-    aget-object v6, v9, v12
-
-    invoke-static {v6}, Lebx/Speech;->past(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_2f
-
-    const/4 v6, 0x2
-
-    aget-object v6, v9, v6
-
-    if-eqz v6, :cond_30
-
-    invoke-static {v6}, Lebx/Speech;->past(Ljava/lang/String;)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_30
-
-    const/16 v6, 0x20
-
-    invoke-virtual {v0, v6, v8}, Ljava/lang/String;->indexOf(II)I
-
-    move-result v6
-
-    add-int/2addr v6, v12
-
-    invoke-static {v0, v6}, Lebx/Speech;->at(Ljava/lang/String;I)C
-
-    move-result v6
-
-    invoke-static {v6}, Ljava/lang/Character;->isUpperCase(C)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_30
-
-    :cond_2f
-    add-int/lit8 v14, v14, 0x1
-
-    :cond_30
-    move v6, v3
-
-    :goto_16
-    if-ge v6, v13, :cond_33
-
-    .line 363
-    aget v9, v7, v6
-
-    if-lez v9, :cond_32
-
-    aget v9, v5, v6
-
-    if-lez v9, :cond_31
-
-    const/4 v9, 0x1
-
-    goto :goto_17
-
-    :cond_31
-    const/4 v9, 0x3
-
-    :goto_17
-    sub-int/2addr v14, v9
-
-    :cond_32
-    add-int/lit8 v6, v6, 0x1
-
-    goto :goto_16
-
-    :cond_33
-    add-int/lit8 v1, v2, -0x1
-
-    :goto_18
-    if-le v1, v8, :cond_36
-
-    .line 364
-    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    invoke-static {v5}, Ljava/lang/Character;->isLetter(C)Z
-
-    move-result v5
-
-    if-nez v5, :cond_36
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    const/16 v6, 0x2026
-
-    if-eq v5, v6, :cond_35
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    const/16 v6, 0x2e
-
-    if-ne v5, v6, :cond_34
-
-    add-int/lit8 v5, v1, -0x1
-
-    invoke-virtual {v0, v5}, Ljava/lang/String;->charAt(I)C
-
-    move-result v5
-
-    if-ne v5, v6, :cond_34
-
-    goto :goto_19
-
-    :cond_34
-    add-int/lit8 v1, v1, -0x1
-
-    goto :goto_18
-
-    :cond_35
-    :goto_19
-    add-int/lit8 v14, v14, -0x3
-
-    :cond_36
-    const/4 v0, 0x5
-
-    if-lt v14, v0, :cond_37
-
-    .line 365
-    aget v0, v4, v3
-
-    goto :goto_1a
-
-    :cond_37
-    move v0, v2
-
-    :goto_1a
-    return v0
-.end method
-
-.method private static turns(Ljava/lang/String;[BIIZ)V
-    .locals 10
-
-    move v0, p2
-
-    :goto_0
-    const/4 v1, 0x3
-
-    if-ge v0, p3, :cond_1
-
-    .line 78
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    invoke-static {v2}, Lebx/Speech;->space(C)Z
-
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    invoke-static {v2}, Lebx/Speech;->line(C)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1
-
-    :cond_0
-    add-int/lit8 v2, v0, 0x1
-
-    aput-byte v1, p1, v0
-
-    move v0, v2
-
-    goto :goto_0
-
-    :cond_1
-    const/4 v2, 0x1
-
-    move v4, p2
-
-    const/4 v3, 0x1
-
-    :goto_1
-    const/4 v5, 0x0
-
-    if-ge v0, p3, :cond_7
-
-    .line 80
-    invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
-
-    move-result v6
-
-    .line 81
-    invoke-static {v6}, Lebx/Speech;->line(C)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_5
-
-    add-int/lit8 v6, v0, 0x1
-
-    if-ge v6, p3, :cond_5
-
-    invoke-virtual {p0, v6}, Ljava/lang/String;->charAt(I)C
-
-    move-result v7
-
-    invoke-static {v7}, Lebx/Speech;->space(C)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_5
-
-    if-le v0, p2, :cond_5
-
-    add-int/lit8 v7, v0, -0x1
-
-    :goto_2
-    if-le v7, p2, :cond_2
-
-    .line 83
-    invoke-virtual {p0, v7}, Ljava/lang/String;->charAt(I)C
-
-    move-result v8
-
-    invoke-static {v8}, Lebx/Speech;->space(C)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_2
-
-    add-int/lit8 v7, v7, -0x1
-
-    goto :goto_2
-
-    .line 84
-    :cond_2
-    invoke-static {p0, v6, p3}, Lebx/Speech;->skip(Ljava/lang/String;II)I
-
-    move-result v6
-
-    if-ge v6, p3, :cond_5
-
-    .line 85
-    const-string v8, ",.!?\u2026:;\u00bb\u201d\""
-
-    invoke-virtual {p0, v7}, Ljava/lang/String;->charAt(I)C
-
-    move-result v9
-
-    invoke-virtual {v8, v9}, Ljava/lang/String;->indexOf(I)I
-
-    move-result v8
-
-    if-ltz v8, :cond_5
-
-    .line 86
-    invoke-virtual {p0, v6}, Ljava/lang/String;->charAt(I)C
-
-    move-result v8
-
-    invoke-static {v8}, Ljava/lang/Character;->isLowerCase(C)Z
-
-    move-result v8
-
-    if-eqz v3, :cond_4
-
-    if-eqz v8, :cond_3
-
-    .line 88
-    invoke-static {p0, v6, p3}, Lebx/Speech;->speaks(Ljava/lang/String;II)Z
-
-    move-result v9
-
-    if-nez v9, :cond_4
-
-    :cond_3
-    if-nez v8, :cond_5
-
-    if-nez p4, :cond_5
-
-    invoke-virtual {p0, v7}, Ljava/lang/String;->charAt(I)C
-
-    move-result v7
-
-    invoke-static {v7}, Lebx/Speech;->ends(C)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_5
-
-    invoke-static {p0, v6, p3}, Lebx/Speech;->aside(Ljava/lang/String;II)Z
-
-    move-result v7
-
-    if-eqz v7, :cond_5
-
-    :cond_4
-    xor-int/lit8 v3, v3, 0x1
-
-    move v4, v6
-
-    :cond_5
-    if-eqz v3, :cond_6
-
-    const/4 v5, 0x3
-
-    :cond_6
-    int-to-byte v5, v5
-
-    .line 91
-    aput-byte v5, p1, v0
-
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_1
-
-    :cond_7
-    if-eqz v3, :cond_b
-
-    if-nez p4, :cond_b
-
-    .line 94
-    invoke-static {p0, p1, p2, v4, p3}, Lebx/Speech;->told(Ljava/lang/String;[BIII)I
-
-    move-result p2
-
-    if-ge p2, p3, :cond_8
-
-    add-int/lit8 p4, p2, -0x1
-
-    .line 95
-    invoke-virtual {p0, p4}, Ljava/lang/String;->charAt(I)C
-
-    move-result p4
-
-    const/16 v0, 0x28
-
-    if-ne p4, v0, :cond_8
-
-    const/16 p4, 0x29
-
-    invoke-virtual {p0, p4, p2}, Ljava/lang/String;->indexOf(II)I
-
-    move-result p0
-
-    add-int/2addr p0, v2
-
-    goto :goto_3
-
-    :cond_8
-    const/4 p0, 0x0
-
-    :goto_3
-    if-lez p0, :cond_a
-
-    if-le p0, p3, :cond_9
-
-    goto :goto_4
-
-    :cond_9
-    move p3, p0
-
-    :cond_a
-    :goto_4
-    if-ge p2, p3, :cond_b
-
-    .line 97
-    aput-byte v5, p1, p2
-
-    add-int/lit8 p2, p2, 0x1
-
-    goto :goto_4
-
-    :cond_b
-    return-void
-.end method
-
-.method private static vowel(C)Z
-    .locals 1
-
-    .line 259
-    const-string v0, "\u0430\u044f\u0438\u044b\u0435\u0451\u0443\u043e\u0456\u0457\u0454"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->indexOf(I)I
-
-    move-result p0
-
-    if-ltz p0, :cond_0
-
-    const/4 p0, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    :goto_0
-    return p0
-.end method
-
-.method private static who(Ljava/lang/String;[B)I
-    .locals 9
-
-    .line 192
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x0
-
-    :goto_0
-    const/4 v3, 0x3
-
-    if-ge v2, v0, :cond_0
-
-    .line 193
-    aget-byte v4, p1, v2
-
-    if-eq v4, v3, :cond_0
-
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_0
-
-    :cond_0
-    move v4, v2
-
-    :goto_1
-    if-ge v4, v0, :cond_7
-
-    :goto_2
-    if-ge v4, v0, :cond_1
-
-    .line 196
-    aget-byte v5, p1, v4
-
-    if-ne v5, v3, :cond_1
-
-    add-int/lit8 v4, v4, 0x1
-
-    goto :goto_2
-
-    :cond_1
-    if-lt v4, v0, :cond_2
-
-    goto :goto_6
-
-    :cond_2
-    move v5, v4
-
-    :goto_3
-    if-ge v5, v0, :cond_3
-
-    .line 199
-    aget-byte v6, p1, v5
-
-    if-eq v6, v3, :cond_3
-
-    add-int/lit8 v5, v5, 0x1
-
-    goto :goto_3
-
-    :cond_3
-    const/4 v6, 0x6
-
-    .line 200
-    invoke-static {p0, v4, v5, v6}, Lebx/Speech;->words(Ljava/lang/String;III)[Ljava/lang/String;
-
-    move-result-object v4
-
-    array-length v6, v4
-
-    const/4 v7, 0x0
-
-    :goto_4
-    if-ge v7, v6, :cond_6
-
-    aget-object v8, v4, v7
-
-    if-nez v8, :cond_4
-
-    const/4 v8, 0x0
-
-    goto :goto_5
-
-    .line 201
-    :cond_4
-    invoke-static {v8}, Lebx/Speech;->sex(Ljava/lang/String;)I
-
-    move-result v8
-
-    :goto_5
-    if-eqz v8, :cond_5
-
-    return v8
-
-    :cond_5
-    add-int/lit8 v7, v7, 0x1
-
-    goto :goto_4
-
-    :cond_6
-    move v4, v5
-
-    goto :goto_1
-
-    :cond_7
-    :goto_6
-    if-lez v2, :cond_c
-
-    add-int/lit8 p1, v2, -0x5a
-
-    .line 207
-    invoke-static {v1, p1}, Ljava/lang/Math;->max(II)I
-
-    move-result p1
-
-    .line 208
-    invoke-virtual {p0, p1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object p0
-
-    const/16 v0, 0x2e
-
-    const/16 v3, 0x2c
-
-    invoke-virtual {p0, v0, v3}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
-
-    move-result-object p0
-
-    const/16 v0, 0x21
-
-    invoke-virtual {p0, v0, v3}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
-
-    move-result-object p0
-
-    const/16 v0, 0x3f
-
-    invoke-virtual {p0, v0, v3}, Ljava/lang/String;->replace(CC)Ljava/lang/String;
-
-    move-result-object p0
-
-    sub-int/2addr v2, p1
-
-    const/16 p1, 0x14
-
-    invoke-static {p0, v1, v2, p1}, Lebx/Speech;->words(Ljava/lang/String;III)[Ljava/lang/String;
-
-    move-result-object p0
-
-    array-length p1, p0
-
-    const/4 v0, 0x0
-
-    const/4 v2, 0x0
-
-    :goto_7
-    if-ge v0, p1, :cond_b
-
-    aget-object v3, p0, v0
-
-    if-nez v3, :cond_8
-
-    const/4 v4, 0x0
-
-    goto :goto_8
-
-    .line 209
-    :cond_8
-    invoke-static {v3}, Lebx/Speech;->sex(Ljava/lang/String;)I
-
-    move-result v4
-
-    :goto_8
-    if-eqz v4, :cond_a
-
-    .line 210
-    invoke-static {v3}, Lebx/Speech;->person(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_9
-
-    move v2, v4
-
-    goto :goto_9
-
-    :cond_9
-    move v2, v4
-
-    :cond_a
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_7
-
-    :cond_b
-    :goto_9
-    return v2
-
-    :cond_c
-    return v1
-.end method
-
-.method private static words(Ljava/lang/String;III)[Ljava/lang/String;
-    .locals 5
-
-    .line 122
-    new-array v0, p3, [Ljava/lang/String;
-
-    const/4 v1, 0x0
-
-    :goto_0
-    if-ge p1, p2, :cond_5
-
-    if-ge v1, p3, :cond_5
-
-    :goto_1
-    if-ge p1, p2, :cond_1
-
-    .line 125
-    invoke-virtual {p0, p1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    invoke-static {v2}, Ljava/lang/Character;->isLetter(C)Z
-
-    move-result v2
-
-    if-nez v2, :cond_1
-
-    if-lez v1, :cond_0
-
-    invoke-virtual {p0, p1}, Ljava/lang/String;->charAt(I)C
-
-    move-result v2
-
-    invoke-static {v2}, Lebx/Speech;->ends(C)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_0
-
-    return-object v0
-
-    :cond_0
-    add-int/lit8 p1, p1, 0x1
-
-    goto :goto_1
-
-    :cond_1
-    move v2, p1
-
-    :goto_2
-    if-ge v2, p2, :cond_3
-
-    .line 127
-    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
-
-    move-result v3
-
-    invoke-static {v3}, Ljava/lang/Character;->isLetter(C)Z
-
-    move-result v3
-
-    if-nez v3, :cond_2
-
-    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
-
-    move-result v3
-
-    const/16 v4, 0x27
-
-    if-eq v3, v4, :cond_2
-
-    invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
-
-    move-result v3
-
-    const/16 v4, 0x2019
-
-    if-ne v3, v4, :cond_3
-
-    :cond_2
-    add-int/lit8 v2, v2, 0x1
-
-    goto :goto_2
-
-    :cond_3
-    if-le v2, p1, :cond_4
-
-    add-int/lit8 v3, v1, 0x1
-
-    .line 128
-    invoke-virtual {p0, p1, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object p1
-
-    sget-object v4, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
-
-    invoke-virtual {p1, v4}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
-
-    move-result-object p1
-
-    aput-object p1, v0, v1
-
-    move v1, v3
-
-    :cond_4
-    move p1, v2
-
-    goto :goto_0
-
-    :cond_5
-    return-object v0
 .end method
 
 
 # virtual methods
-.method of(Ljava/lang/String;)[B
-    .locals 5
+.method public applyLlmRoles(Ljava/lang/String;[I)[B
+    .registers 13
 
-    .line 17
-    invoke-virtual {p1}, Ljava/lang/String;->length()I
-
-    move-result v0
-
-    new-array v1, v0, [B
-
-    .line 18
-    invoke-virtual {p1}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    invoke-static {p1, v1, v3, v2}, Lebx/Speech;->dash(Ljava/lang/String;[BII)Z
-
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    .line 19
-    invoke-static {p1, v1}, Lebx/Speech;->quotes(Ljava/lang/String;[B)Z
-
-    move-result v2
-
-    :cond_0
-    if-nez v2, :cond_1
-
-    .line 20
-    invoke-static {p1, v1}, Lebx/Speech;->after(Ljava/lang/String;[B)Z
-
-    move-result v2
-
-    :cond_1
-    const/4 v4, 0x1
-
-    if-nez v2, :cond_3
-
-    .line 23
-    iget p1, p0, Lebx/Speech;->quiet:I
-
-    add-int/2addr p1, v4
-
-    iput p1, p0, Lebx/Speech;->quiet:I
-
-    if-le p1, v4, :cond_2
-
-    iput v3, p0, Lebx/Speech;->before:I
-
-    iput v3, p0, Lebx/Speech;->last:I
-
-    :cond_2
-    const/4 p1, 0x0
-
-    return-object p1
-
-    .line 26
-    :cond_3
-    iput v3, p0, Lebx/Speech;->quiet:I
-
-    .line 27
-    invoke-static {p1, v1}, Lebx/Speech;->who(Ljava/lang/String;[B)I
-
-    move-result p1
+    .line 95
+    const/4 v0, 0x0
 
     if-nez p1, :cond_5
 
-    .line 29
-    iget p1, p0, Lebx/Speech;->before:I
+    move v1, v0
 
-    if-eqz p1, :cond_4
+    goto :goto_9
 
-    move v4, p1
-
-    :cond_4
-    move p1, v4
-
-    .line 30
     :cond_5
-    iget v2, p0, Lebx/Speech;->last:I
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
 
-    iput v2, p0, Lebx/Speech;->before:I
+    move-result v1
 
-    .line 31
-    iput p1, p0, Lebx/Speech;->last:I
+    .line 96
+    :goto_9
+    new-array v2, v1, [B
 
-    :goto_0
-    if-ge v3, v0, :cond_7
+    .line 97
+    if-eqz v1, :cond_83
 
-    .line 32
-    aget-byte v2, v1, v3
+    if-eqz p2, :cond_83
 
-    const/4 v4, 0x3
+    array-length v1, p2
 
-    if-ne v2, v4, :cond_6
+    if-nez v1, :cond_14
 
-    int-to-byte v2, p1
+    goto/16 :goto_83
 
-    aput-byte v2, v1, v3
+    .line 100
+    :cond_14
+    invoke-static {p1}, Lebx/Speech;->isSceneBreak(Ljava/lang/String;)Z
 
-    :cond_6
+    move-result v1
+
+    if-eqz v1, :cond_1e
+
+    .line 101
+    invoke-virtual {p0}, Lebx/Speech;->resetStory()V
+
+    .line 102
+    return-object v2
+
+    .line 104
+    :cond_1e
+    nop
+
+    .line 105
+    array-length v1, p2
+
+    move v3, v0
+
+    :goto_21
+    const/4 v4, 0x4
+
+    const/4 v5, 0x1
+
+    if-ge v3, v1, :cond_31
+
+    aget v6, p2, v3
+
+    .line 106
+    if-lt v6, v5, :cond_2e
+
+    if-gt v6, v4, :cond_2e
+
+    .line 107
+    nop
+
+    .line 108
+    move v1, v5
+
+    goto :goto_32
+
+    .line 105
+    :cond_2e
     add-int/lit8 v3, v3, 0x1
 
-    goto :goto_0
+    goto :goto_21
 
-    :cond_7
-    return-object v1
+    :cond_31
+    move v1, v0
+
+    .line 111
+    :goto_32
+    if-nez v1, :cond_44
+
+    .line 112
+    iget p1, p0, Lebx/Speech;->quiet:I
+
+    add-int/2addr p1, v5
+
+    iput p1, p0, Lebx/Speech;->quiet:I
+
+    .line 113
+    iget p1, p0, Lebx/Speech;->quiet:I
+
+    const/16 p2, 0x8
+
+    if-le p1, p2, :cond_43
+
+    .line 114
+    iput v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    .line 115
+    iput v0, p0, Lebx/Speech;->prevSpeaker:I
+
+    .line 117
+    :cond_43
+    return-object v2
+
+    .line 120
+    :cond_44
+    invoke-static {p1}, Lebx/Speech;->findDialogueSpans(Ljava/lang/String;)[I
+
+    move-result-object p1
+
+    .line 121
+    array-length v1, p1
+
+    if-nez v1, :cond_59
+
+    .line 123
+    aget p1, p2, v0
+
+    invoke-static {p1}, Lebx/Speech;->clampRole(I)I
+
+    move-result p1
+
+    int-to-byte p1, p1
+
+    .line 124
+    invoke-static {v2, p1}, Ljava/util/Arrays;->fill([BB)V
+
+    .line 125
+    invoke-direct {p0, p1}, Lebx/Speech;->recordSpeaker(I)V
+
+    .line 126
+    return-object v2
+
+    .line 129
+    :cond_59
+    array-length v1, p1
+
+    div-int/lit8 v1, v1, 0x2
+
+    .line 130
+    move v3, v0
+
+    :goto_5d
+    if-ge v3, v1, :cond_82
+
+    .line 131
+    mul-int/lit8 v6, v3, 0x2
+
+    aget v7, p1, v6
+
+    .line 132
+    add-int/2addr v6, v5
+
+    aget v6, p1, v6
+
+    .line 133
+    array-length v8, p2
+
+    sub-int/2addr v8, v5
+
+    invoke-static {v3, v8}, Ljava/lang/Math;->min(II)I
+
+    move-result v8
+
+    aget v8, p2, v8
+
+    .line 134
+    if-lt v8, v5, :cond_72
+
+    if-le v8, v4, :cond_78
+
+    .line 135
+    :cond_72
+    aget v8, p2, v0
+
+    invoke-static {v8}, Lebx/Speech;->clampRole(I)I
+
+    move-result v8
+
+    .line 137
+    :cond_78
+    int-to-byte v9, v8
+
+    invoke-static {v2, v7, v6, v9}, Ljava/util/Arrays;->fill([BIIB)V
+
+    .line 138
+    invoke-direct {p0, v8}, Lebx/Speech;->recordSpeaker(I)V
+
+    .line 130
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_5d
+
+    .line 140
+    :cond_82
+    return-object v2
+
+    .line 98
+    :cond_83
+    :goto_83
+    return-object v2
+.end method
+
+.method public of(Ljava/lang/String;)[B
+    .registers 11
+
+    .line 243
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_5
+
+    move v1, v0
+
+    goto :goto_9
+
+    :cond_5
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    .line 244
+    :goto_9
+    new-array v2, v1, [B
+
+    .line 245
+    if-nez v1, :cond_e
+
+    return-object v2
+
+    .line 247
+    :cond_e
+    invoke-static {p1}, Lebx/Speech;->isSceneBreak(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_18
+
+    .line 248
+    invoke-virtual {p0}, Lebx/Speech;->resetStory()V
+
+    .line 249
+    return-object v2
+
+    .line 252
+    :cond_18
+    invoke-static {p1}, Lebx/Speech;->findDialogueSpans(Ljava/lang/String;)[I
+
+    move-result-object v3
+
+    .line 253
+    array-length v4, v3
+
+    if-nez v4, :cond_33
+
+    .line 255
+    invoke-direct {p0, p1}, Lebx/Speech;->observeNarration(Ljava/lang/String;)V
+
+    .line 256
+    iget p1, p0, Lebx/Speech;->quiet:I
+
+    add-int/lit8 p1, p1, 0x1
+
+    iput p1, p0, Lebx/Speech;->quiet:I
+
+    .line 257
+    iget p1, p0, Lebx/Speech;->quiet:I
+
+    const/16 v1, 0x8
+
+    if-le p1, v1, :cond_32
+
+    .line 258
+    iput v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    .line 259
+    iput v0, p0, Lebx/Speech;->prevSpeaker:I
+
+    .line 261
+    :cond_32
+    return-object v2
+
+    .line 265
+    :cond_33
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 266
+    nop
+
+    .line 267
+    move v5, v0
+
+    move v6, v5
+
+    :goto_3b
+    array-length v7, v3
+
+    const/16 v8, 0x20
+
+    if-ge v5, v7, :cond_54
+
+    .line 268
+    aget v7, v3, v5
+
+    if-le v7, v6, :cond_4d
+
+    .line 269
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    aget v8, v3, v5
+
+    invoke-virtual {v7, p1, v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+
+    .line 271
+    :cond_4d
+    add-int/lit8 v6, v5, 0x1
+
+    aget v6, v3, v6
+
+    .line 267
+    add-int/lit8 v5, v5, 0x2
+
+    goto :goto_3b
+
+    .line 273
+    :cond_54
+    if-ge v6, v1, :cond_5d
+
+    .line 274
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v5
+
+    invoke-virtual {v5, p1, v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/CharSequence;II)Ljava/lang/StringBuilder;
+
+    .line 276
+    :cond_5d
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 279
+    invoke-direct {p0, p1}, Lebx/Speech;->detectSpeakerFromRemarks(Ljava/lang/String;)I
+
+    move-result p1
+
+    .line 280
+    if-nez p1, :cond_6b
+
+    .line 282
+    invoke-direct {p0}, Lebx/Speech;->pickTurnSpeaker()I
+
+    move-result p1
+
+    .line 285
+    :cond_6b
+    nop
+
+    :goto_6c
+    array-length v1, v3
+
+    if-ge v0, v1, :cond_7c
+
+    .line 286
+    aget v1, v3, v0
+
+    add-int/lit8 v4, v0, 0x1
+
+    aget v4, v3, v4
+
+    int-to-byte v5, p1
+
+    invoke-static {v2, v1, v4, v5}, Ljava/util/Arrays;->fill([BIIB)V
+
+    .line 285
+    add-int/lit8 v0, v0, 0x2
+
+    goto :goto_6c
+
+    .line 288
+    :cond_7c
+    invoke-direct {p0, p1}, Lebx/Speech;->recordSpeaker(I)V
+
+    .line 289
+    return-object v2
+.end method
+
+.method public resetStory()V
+    .registers 2
+
+    .line 43
+    const/4 v0, 0x0
+
+    iput v0, p0, Lebx/Speech;->lastSpeaker:I
+
+    .line 44
+    iput v0, p0, Lebx/Speech;->prevSpeaker:I
+
+    .line 45
+    iput v0, p0, Lebx/Speech;->lastMale:I
+
+    .line 46
+    iput v0, p0, Lebx/Speech;->lastFemale:I
+
+    .line 47
+    iput v0, p0, Lebx/Speech;->quiet:I
+
+    .line 48
+    iget-object v0, p0, Lebx/Speech;->castMap:Ljava/util/Map;
+
+    invoke-interface {v0}, Ljava/util/Map;->clear()V
+
+    .line 49
+    const/4 v0, 0x1
+
+    iput v0, p0, Lebx/Speech;->nextMaleSlot:I
+
+    .line 50
+    const/4 v0, 0x3
+
+    iput v0, p0, Lebx/Speech;->nextFemaleSlot:I
+
+    .line 51
+    return-void
 .end method

@@ -1773,7 +1773,7 @@
     const/4 v4, 0x0
 
     :goto_0
-    const/4 v5, 0x3
+    const/4 v5, 0x5
 
     if-ge v4, v5, :cond_2
 

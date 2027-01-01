@@ -234,7 +234,7 @@
 
     if-eqz v12, :cond_1
 
-    const/4 v12, 0x3
+    const/4 v12, 0x5
 
     goto :goto_3
 

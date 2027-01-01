@@ -190,7 +190,7 @@
 
     sput-object v1, Lebx/Voice;->sceneKey:Ljava/lang/String;
 
-    const/4 v1, 0x2
+    const/4 v1, 0x3
 
     .line 675
     filled-new-array {v0, v1, v0, v4, v0}, [I
@@ -898,7 +898,7 @@
         }
     .end annotation
 
-    const/4 v0, 0x2
+    const/4 v0, 0x4
 
     :goto_0
     if-ltz v0, :cond_2
@@ -4552,6 +4552,16 @@
 
     move-result-object p1
 
+    move p2, v7
+
+    move-object v7, p1
+
+    invoke-static/range {v1 .. v7}, Lebx/RoleLlm;->guardAudio(Lebx/Sound;Lebx/Voices$One;Ljava/lang/String;Ljava/lang/String;FI[F)[F
+
+    move-result-object p1
+
+    move v7, p2
+
     const/4 p2, 0x0
 
     if-eqz p1, :cond_9
@@ -5803,7 +5813,7 @@
 
     new-array v6, v0, [Lebx/Voice$Piece;
 
-    const/4 v0, 0x3
+    const/4 v0, 0x5
 
     .line 742
     new-array v7, v0, [Lebx/Cast;
@@ -5834,7 +5844,7 @@
 
     invoke-direct {v0}, Ljava/util/LinkedHashSet;-><init>()V
 
-    const/4 v9, 0x2
+    const/4 v9, 0x4
 
     :goto_1
     if-ltz v9, :cond_3
@@ -6125,7 +6135,7 @@
     const/4 v1, 0x0
 
     :goto_0
-    const/4 v2, 0x3
+    const/4 v2, 0x5
 
     if-ge v1, v2, :cond_1
 

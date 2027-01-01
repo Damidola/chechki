@@ -6,13 +6,21 @@ import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-final class Own {
-    private static final String[] KEYS = {"roles", "voice", "voice_ru", "voice_uk", "voice_en", "role_author_ru", "role_man_ru", "role_woman_ru", "role_author_uk", "role_man_uk", "role_woman_uk", "role_author_en", "role_man_en", "role_woman_en"};
+public final class Own {
+    private static final String[] KEYS = {
+        "roles", "voice", "voice_ru", "voice_uk", "voice_en",
+        "role_author_ru", "role_man_ru", "role_man2_ru", "role_woman_ru", "role_woman2_ru",
+        "role_author_uk", "role_man_uk", "role_man2_uk", "role_woman_uk", "role_woman2_uk",
+        "role_author_en", "role_man_en", "role_man2_en", "role_woman_en", "role_woman2_en",
+        "role_pitch_author_ru", "role_pitch_man_ru", "role_pitch_man2_ru", "role_pitch_woman_ru", "role_pitch_woman2_ru",
+        "role_pitch_author_uk", "role_pitch_man_uk", "role_pitch_man2_uk", "role_pitch_woman_uk", "role_pitch_woman2_uk",
+        "role_pitch_author_en", "role_pitch_man_en", "role_pitch_man2_en", "role_pitch_woman_en", "role_pitch_woman2_en"
+    };
 
     private Own() {
     }
 
-    static String book() {
+    public static String book() {
         String reads = Voice.state == 0 ? null : Voice.reads();
         if (reads != null && !reads.isEmpty()) {
             return reads;
@@ -42,13 +50,14 @@ final class Own {
         }
     }
 
-    static String get(Context context, String str, String str2) {
+    public static String get(Context context, String str, String str2) {
         JSONObject of = of(context, str);
         if (of != null) {
             if (of.has(str2)) {
-                return of.optString(str2);
+                String val = of.optString(str2, null);
+                return (val == null || val.isEmpty() || "null".equals(val)) ? null : val;
             }
-            return null;
+            return usual(Voice.prefs(context), str2);
         }
         return usual(Voice.prefs(context), str2);
     }
@@ -63,7 +72,7 @@ final class Own {
         return sharedPreferences.getString(str, null);
     }
 
-    static void set(Context context, String... strArr) {
+    public static void set(Context context, String... strArr) {
         SharedPreferences prefs = Voice.prefs(context);
         SharedPreferences.Editor edit = prefs.edit();
         String book = book();
@@ -88,15 +97,23 @@ final class Own {
             if (of == null) {
                 of = new JSONObject();
                 for (String str2 : KEYS) {
-                    of.put(str2, usual(prefs, str2));
+                    String u = usual(prefs, str2);
+                    if (u != null) {
+                        of.put(str2, u);
+                    }
                 }
             }
             for (int i2 = 0; i2 < strArr.length; i2 += 2) {
-                of.put(strArr[i2], strArr[i2 + 1]);
+                String str3 = strArr[i2 + 1];
+                if (str3 == null) {
+                    of.remove(strArr[i2]);
+                } else {
+                    of.put(strArr[i2], str3);
+                }
             }
             edit.putString("own " + book, of.toString()).apply();
         } catch (JSONException e) {
-            Log.w("Ebx", "voice of a book", e);
+            Log.w("Ebx", "own", e);
         }
     }
 }

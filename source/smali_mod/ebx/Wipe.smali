@@ -32,6 +32,8 @@
     .line 29
     invoke-static {p0, p1, p2, p3, p4}, Lebx/AudioBox;->button(Landroid/view/View;JLjava/lang/String;Ljava/lang/String;)V
 
+    invoke-static {p0, p3, p4}, Lebx/RoleLlm;->aboutButton(Landroid/view/View;Ljava/lang/String;Ljava/lang/String;)V
+
     .line 30
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 

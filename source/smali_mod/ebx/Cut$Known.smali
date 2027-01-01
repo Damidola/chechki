@@ -1,4 +1,4 @@
-.class interface abstract Lebx/Cut$Known;
+.class public interface abstract Lebx/Cut$Known;
 .super Ljava/lang/Object;
 .source "Cut.java"
 
@@ -9,7 +9,7 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x608
+    accessFlags = 0x609
     name = "Known"
 .end annotation
 

@@ -1,4 +1,4 @@
-.class final Lebx/Cut$Bit;
+.class public final Lebx/Cut$Bit;
 .super Ljava/lang/Object;
 .source "Cut.java"
 
@@ -9,29 +9,30 @@
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x18
+    accessFlags = 0x19
     name = "Bit"
 .end annotation
 
 
 # instance fields
-.field from:I
+.field public from:I
 
-.field pause:F
+.field public pause:F
 
-.field role:I
+.field public role:I
 
-.field text:Ljava/lang/String;
+.field public text:Ljava/lang/String;
 
-.field to:I
+.field public to:I
 
 
 # direct methods
-.method constructor <init>()V
-    .locals 0
+.method public constructor <init>()V
+    .registers 1
 
-    .line 15
+    .line 39
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    .line 40
     return-void
 .end method

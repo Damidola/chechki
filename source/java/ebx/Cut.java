@@ -3,10 +3,10 @@ package ebx;
 import java.util.Locale;
 import java.util.Objects;
 
-final class Cut {
+public final class Cut {
     private static final String LINKS = " and or but that which who when where while because if as for with to in on at of from by into than и а но что или как чтобы когда если в на с к по из от для за до і й та але що щоб або як коли якщо з у від до ";
     private static final int LONG = 170;
-    static final int[] RAMP = {45, 80, 120};
+    public static final int[] RAMP = {45, 80, 120};
     private static final int SHORT = 25;
     private int at;
     private int following;
@@ -18,55 +18,63 @@ final class Cut {
     private final Speech speech;
     private String text = "";
     private byte[] who;
+    private String lastChapter = "";
+    private final String bookPath;
 
-    interface Known {
+    public interface Known {
         boolean has(String str, int i);
     }
 
-    interface Text {
+    public interface Text {
         Object[] paragraph(int i);
     }
 
-    static final class Bit {
-        int from;
-        float pause;
-        int role;
-        String text;
-        int to;
+    public static final class Bit {
+        public int from;
+        public float pause;
+        public int role;
+        public String text;
+        public int to;
 
-        Bit() {
+        public Bit() {
         }
     }
 
-    Cut(Text text, int i, boolean z) {
+    public Cut(Text text, int i, boolean z) {
         this.source = text;
         this.speech = z ? new Speech() : null;
         this.next = i;
         this.limit = -1;
         this.not = -1;
+        this.bookPath = Own.book();
     }
 
-    Cut(int i, boolean z) {
+    public Cut(int i, boolean z) {
         final Bridge bridge = Bridge.IMPL[0];
         Objects.requireNonNull(bridge);
-        this.source = new Text() { // from class: ebx.Cut$$ExternalSyntheticLambda0
-            @Override // ebx.Cut.Text
-            public final Object[] paragraph(int i2) {
+        this.source = new Text() {
+            @Override
+            public Object[] paragraph(int i2) {
                 return bridge.paragraph(i2);
             }
         };
-        this.speech = Voice.roles() ? new Speech() : null;
+        boolean rolesOn = Voice.roles();
+        this.speech = rolesOn ? new Speech() : null;
         this.next = i;
         this.not = z ? i : -1;
         int[] shown = z ? Bridge.IMPL[0].shown() : null;
         this.limit = shown != null ? shown[1] : -1;
+        this.bookPath = Own.book();
+        if (rolesOn && Winter.app != null && this.bookPath != null) {
+            RoleLlm.ensureChapterAsync(Winter.app, this.bookPath, i);
+        }
     }
 
-    Bit next() {
+    public Bit next() {
         return next(RAMP.length, null);
     }
 
-    Bit next(int i, Known known) {
+    public Bit next(int i, Known known) {
         Object[] paragraph;
         int i2;
         while (true) {
@@ -80,8 +88,34 @@ final class Cut {
                 this.places = (int[]) paragraph[1];
                 this.following = ((Integer) paragraph[2]).intValue();
                 this.at = 0;
-                Speech speech = this.speech;
-                this.who = speech != null ? speech.of(this.text) : null;
+
+                if (this.speech != null) {
+                    // Detect chapter changes -> reset story cast (essential for short-story collections!)
+                    Bridge br = Bridge.IMPL[0];
+                    if (br != null) {
+                        String ch = br.chapter(i3);
+                        if (ch != null && !ch.equals(this.lastChapter)) {
+                            if (!this.lastChapter.isEmpty()) {
+                                this.speech.resetStory();
+                            }
+                            this.lastChapter = ch;
+                            if (Winter.app != null && this.bookPath != null) {
+                                RoleLlm.ensureChapterAsync(Winter.app, this.bookPath, i3);
+                            }
+                        }
+                    }
+                    int[] llmRoles = (Winter.app != null && this.bookPath != null)
+                        ? RoleLlm.lookup(Winter.app, this.bookPath, this.text)
+                        : null;
+                    if (llmRoles != null) {
+                        this.who = this.speech.applyLlmRoles(this.text, llmRoles);
+                    } else {
+                        this.who = this.speech.of(this.text);
+                    }
+                } else {
+                    this.who = null;
+                }
+
                 while (this.at < this.text.length()) {
                     int[] iArr = this.places;
                     int i4 = this.at;
@@ -227,11 +261,11 @@ final class Cut {
         return (i5 < 0 || (i2 = this.limit) < 0 || i5 > i2) ? i : this.text.length();
     }
 
-    static int end(String str, int i) {
+    public static int end(String str, int i) {
         return Sentences.end(str, i);
     }
 
-    static int skip(String str, int i, int i2) {
+    public static int skip(String str, int i, int i2) {
         while (i < i2 && (str.charAt(i) <= ' ' || str.charAt(i) == 160)) {
             i++;
         }
@@ -272,11 +306,31 @@ final class Cut {
         return i5 > 0 ? i5 : (i3 <= 300 || i6 <= 0) ? i2 : i6;
     }
 
-    static String clean(String str) {
-        return str.replaceAll("\\[\\d{1,4}\\]|\\*+", " ").replace((char) 160, ' ').replaceAll("\\s+", " ").trim();
+    /**
+     * Thorough text sanitization before neural TTS synthesis to prevent attention loops,
+     * word repetition, and garbled hallucination syllables.
+     */
+    public static String clean(String str) {
+        if (str == null) return "";
+        // Strip soft hyphens and zero-width characters
+        String s = str.replace("\u00AD", "")
+            .replace("\u200B", "")
+            .replace("\u200C", "")
+            .replace("\u200D", "")
+            .replace("\uFEFF", "")
+            .replace("\u2060", "")
+            .replaceAll("\\[\\d{1,4}\\]|\\*+", " ")
+            .replace((char) 160, ' ')
+            .replaceAll("[-\u2013\u2014]{2,}", "\u2014")
+            .replaceAll("\\.{3,}|\u2026+", "\u2026")
+            .replaceAll("!{2,}", "!")
+            .replaceAll("\\?{2,}", "?")
+            .replaceAll("\\s+", " ")
+            .trim();
+        return s;
     }
 
-    static String language(String str) {
+    public static String language(String str) {
         int i = 0;
         int i2 = 0;
         for (int i3 = 0; i3 < str.length(); i3++) {
