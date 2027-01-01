@@ -59,19 +59,27 @@
 .method public onClick(Landroid/view/View;)V
     .registers 6
 
-    .line 451
+    invoke-static {}, Lebx/Voice;->hush()V
+
+    invoke-static {}, Lebx/Voice;->pause()V
+
     iget-object p1, p0, Lebx/Cast$7;->val$activity:Landroid/app/Activity;
 
-    iget-object v0, p0, Lebx/Cast$7;->val$linearLayout:Landroid/widget/LinearLayout;
+    iget v0, p0, Lebx/Cast$7;->val$i:I
 
-    iget v1, p0, Lebx/Cast$7;->val$i:I
+    invoke-static {p1, v0}, Lebx/Cast;->roleLabel(Landroid/content/Context;I)Ljava/lang/String;
+
+    move-result-object v1
 
     iget-object v2, p0, Lebx/Cast$7;->val$str:Ljava/lang/String;
 
-    iget-object v3, p0, Lebx/Cast$7;->val$of:Lebx/Cast;
+    invoke-static {v0, v2, v1}, Lebx/RoleTune;->bindNamed(ILjava/lang/String;Ljava/lang/String;)V
 
-    invoke-static {p1, v0, v1, v2, v3}, Lebx/Cast;->-$$Nest$smopenRoleTuneDialog(Landroid/app/Activity;Landroid/widget/LinearLayout;ILjava/lang/String;Lebx/Cast;)V
+    iget-object v0, p0, Lebx/Cast$7;->val$of:Lebx/Cast;
 
-    .line 452
+    iget-object v0, v0, Lebx/Cast;->voice:Lebx/Voices$One;
+
+    invoke-static {p1, v0}, Lebx/Tune;->open(Landroid/app/Activity;Lebx/Voices$One;)V
+
     return-void
 .end method

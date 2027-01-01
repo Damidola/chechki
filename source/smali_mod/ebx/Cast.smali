@@ -56,6 +56,16 @@
     return-void
 .end method
 
+.method public static roleLabel(Landroid/content/Context;I)Ljava/lang/String;
+    .locals 0
+
+    invoke-static {p0, p1}, Lebx/Cast;->name(Landroid/content/Context;I)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static constructor <clinit>()V
     .registers 5
 

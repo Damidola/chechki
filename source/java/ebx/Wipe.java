@@ -43,6 +43,7 @@ public final class Wipe {
         Library.touched = j;
         Covers.button(view, j, str);
         AudioBox.button(view, j, str, str2);
+        RoleLlm.aboutButton(view, str, str2);
         View findViewWithTag = ((View) view.getParent()).findViewWithTag("ebx_share");
         if (findViewWithTag != null) {
             findViewWithTag.setContentDescription(L.t(view.getContext(), "Надіслати", "Отправить", "Send"));

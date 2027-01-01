@@ -312,6 +312,10 @@
 
     move-result-object v2
 
+    invoke-static {v2}, Lebx/RoleTune;->withRole(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
     invoke-static {v8, v2}, Lebx/Ui;->title(Landroid/content/Context;Ljava/lang/CharSequence;)Landroid/widget/TextView;
 
     move-result-object v2
@@ -967,20 +971,19 @@
 .end method
 
 .method static get(Landroid/content/Context;Lebx/Voices$One;Lebx/Tune$Of;)F
-    .locals 0
+    .locals 2
 
-    .line 42
     invoke-static {p0}, Lebx/Voice;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
-    move-result-object p0
+    move-result-object v0
 
     invoke-virtual {p2, p1}, Lebx/Tune$Of;->key(Lebx/Voices$One;)Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v1
 
-    iget p2, p2, Lebx/Tune$Of;->usual:F
+    iget p0, p2, Lebx/Tune$Of;->usual:F
 
-    invoke-interface {p0, p1, p2}, Landroid/content/SharedPreferences;->getFloat(Ljava/lang/String;F)F
+    invoke-static {v0, v1, p0}, Lebx/RoleTune;->read(Landroid/content/SharedPreferences;Ljava/lang/String;F)F
 
     move-result p0
 
@@ -1165,7 +1168,7 @@
 
     move-result-object v3
 
-    invoke-interface {p4, v3}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-static {p4, v3}, Lebx/RoleTune;->clear(Landroid/content/SharedPreferences$Editor;Ljava/lang/String;)V
 
     add-int/lit8 v2, v2, 0x1
 
@@ -1220,9 +1223,7 @@
 
     move-result-object p1
 
-    invoke-interface {p0, p1, p3}, Landroid/content/SharedPreferences$Editor;->putFloat(Ljava/lang/String;F)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object p0
+    invoke-static {p0, p1, p3}, Lebx/RoleTune;->write(Landroid/content/SharedPreferences$Editor;Ljava/lang/String;F)V
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
@@ -1288,6 +1289,8 @@
 
     invoke-direct {p6, p0, p1, p5}, Lebx/Tune$$ExternalSyntheticLambda8;-><init>([Z[Landroid/widget/TextView;Ljava/lang/String;)V
 
+    invoke-static {}, Lebx/RoleTune;->armListen()V
+
     invoke-static {p2, p3, p4, p6}, Lebx/Voice;->sample(Landroid/content/Context;Lebx/Voices$One;Ljava/lang/String;Ljava/lang/Runnable;)V
 
     return-void
@@ -1307,6 +1310,8 @@
 
     .line 113
     invoke-static {}, Lebx/Voice;->hush()V
+
+    invoke-static {}, Lebx/RoleTune;->unbindUi()V
 
     return-void
 .end method

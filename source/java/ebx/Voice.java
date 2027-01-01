@@ -76,7 +76,7 @@ final class Voice {
     };
     private static final Object SCENE = new Object();
     private static String sceneKey = "";
-    private static final int[] PARTS = {0, 2, 0, 1, 0};
+    private static final int[] PARTS = {0, 3, 0, 1, 2, 4, 0};
 
     /* JADX INFO: Access modifiers changed from: private */
     interface Alive {
@@ -1079,9 +1079,21 @@ final class Voice {
     private static String[] lines(String str, int i) {
         String[][] strArr;
         if (str.equals("en")) {
-            strArr = new String[][]{new String[]{"It was getting dark.", "Where have you been?", "she asked quietly.", "I was at the river,", "he answered."}, new String[]{"It had been raining all night.", "Can you hear it on the roof?", "she asked and closed her book.", "I can, and it helps me sleep,", "he said and poured her some tea."}, new String[]{"The train was leaving in five minutes.", "Will you write to me?", "she asked, trying to smile.", "Every single day, I promise!", "he shouted from the steps."}};
+            strArr = new String[][]{
+                new String[]{"It was getting dark.", "Where have you been?", "she asked quietly.", "I was at the river,", "and I waited by the door,", "we have been waiting!", "they answered together."},
+                new String[]{"It had been raining all night.", "Can you hear it on the roof?", "she asked and closed her book.", "I can, and it helps me sleep,", "I cannot sleep at all,", "then pour me some tea too!", "he said and moved her cup."},
+                new String[]{"The train was leaving in five minutes.", "Will you write to me?", "she asked, trying to smile.", "Every single day, I promise!", "I will write as well,", "and we will wait for you!", "he shouted from the steps."}
+            };
         } else {
-            strArr = str.equals("uk") ? new String[][]{new String[]{"Надворі вже темніло.", "Де ти був увесь день?", "тихо запитала вона.", "Я ходив до річки,", "відповів він і сів біля вікна."}, new String[]{"За вікном усю ніч шумів дощ.", "Ти чуєш, як він стукає по даху?", "запитала вона і закрила книжку.", "Чую, і мені від цього добре спиться,", "сказав він і налив їй чаю."}, new String[]{"До відходу поїзда лишалося п’ять хвилин.", "Ти мені писатимеш?", "запитала вона, намагаючись усміхнутися.", "Щодня, обіцяю!", "гукнув він зі сходинок."}} : new String[][]{new String[]{"На улице уже темнело.", "Где ты был весь день?", "тихо спросила она.", "Я ходил к реке,", "ответил он и сел у окна."}, new String[]{"За окном всю ночь шумел дождь.", "Ты слышишь, как он стучит по крыше?", "спросила она и закрыла книгу.", "Слышу, и мне от этого хорошо спится,", "сказал он и налил ей чаю."}, new String[]{"До отхода поезда оставалось пять минут.", "Ты будешь мне писать?", "спросила она, пытаясь улыбнуться.", "Каждый день, обещаю!", "крикнул он со ступенек."}};
+            strArr = str.equals("uk") ? new String[][]{
+                new String[]{"Надворі вже темніло.", "Де ти був увесь день?", "тихо запитала вона.", "Я ходив до річки,", "а я чекав біля дверей,", "ми вже всі зачекалися!", "відповіли вони разом."},
+                new String[]{"За вікном усю ніч шумів дощ.", "Ти чуєш, як він стукає по даху?", "запитала вона і закрила книжку.", "Чую, і мені від цього добре спиться,", "а мені зовсім не спиться,", "тоді налий і мені чаю!", "сказав він і підсунув їй чашку."},
+                new String[]{"До відходу поїзда лишалося п’ять хвилин.", "Ти мені писатимеш?", "запитала вона, намагаючись усміхнутися.", "Щодня, обіцяю!", "Я теж писатиму,", "і ми будемо тебе чекати!", "гукнув він зі сходинок."}
+            } : new String[][]{
+                new String[]{"На улице уже темнело.", "Где ты был весь день?", "тихо спросила она.", "Я ходил к реке,", "а я ждал у двери,", "мы уже все заждались!", "ответили они вместе."},
+                new String[]{"За окном всю ночь шумел дождь.", "Ты слышишь, как он стучит по крыше?", "спросила она и закрыла книгу.", "Слышу, и мне от этого хорошо спится,", "а мне совсем не спится,", "тогда налей и мне чаю!", "сказал он и подвинул ей чашку."},
+                new String[]{"До отхода поезда оставалось пять минут.", "Ты будешь мне писать?", "спросила она, пытаясь улыбнуться.", "Каждый день, обещаю!", "Я тоже буду писать,", "и мы будем ждать тебя!", "крикнул он со ступенек."}
+            };
         }
         return strArr[i];
     }
@@ -1091,7 +1103,7 @@ final class Voice {
         sb.append(sceneNow(app));
         sb.append(Say.key(app));
         sb.append(calm(app));
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < Cast.COUNT; i++) {
             Cast of = Cast.of(app, i, str);
             if (of == null) {
                 return null;
@@ -1100,8 +1112,13 @@ final class Voice {
             sb.append(of.voice.id);
             sb.append(of.pitch);
             sb.append(' ');
-            sb.append(speed(app, of.voice));
-            sb.append(Tune.key(app, of.voice));
+            RoleTune.bindRole(i, str, true);
+            try {
+                sb.append(speed(app, of.voice));
+                sb.append(Tune.key(app, of.voice));
+            } finally {
+                RoleTune.unbind();
+            }
         }
         return sb.toString();
     }
@@ -1152,12 +1169,15 @@ final class Voice {
             }
             String[] lines = lines(str, sceneNow(app));
             Piece[] pieceArr = new Piece[lines.length];
-            Cast[] castArr = new Cast[3];
-            for (int i = 0; i < 3; i++) {
+            Cast[] castArr = new Cast[Cast.COUNT];
+            for (int i = 0; i < Cast.COUNT; i++) {
                 castArr[i] = Cast.of(app, i, str);
+                if (castArr[i] == null) {
+                    return null;
+                }
             }
             LinkedHashSet linkedHashSet = new LinkedHashSet();
-            for (int i2 = 2; i2 >= 0; i2--) {
+            for (int i2 = Cast.COUNT - 1; i2 >= 0; i2--) {
                 linkedHashSet.add(castArr[i2].voice.model);
             }
             Iterator it = linkedHashSet.iterator();
@@ -1171,6 +1191,7 @@ final class Voice {
                                 return null;
                             }
                             try {
+                                RoleTune.bindRole(PARTS[i3], str, true);
                                 pieceArr[i3] = line(cast.voice, lines[i3], str, i3);
                             } catch (Throwable th) {
                                 Log.w("Ebx", "voice", th);
@@ -1180,6 +1201,7 @@ final class Voice {
                                     return null;
                                 }
                                 try {
+                                    RoleTune.bindRole(PARTS[i3], str, true);
                                     pieceArr[i3] = line(cast.voice, lines[i3], str, i3);
                                 } catch (Throwable th2) {
                                     throw new Mute(cast.voice, th2);
@@ -1187,6 +1209,7 @@ final class Voice {
                             }
                         }
                         pieceArr[i3].pitch *= cast.pitch;
+                        RoleTune.unbind();
                     }
                 }
             }

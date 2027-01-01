@@ -800,22 +800,44 @@ public final class RoleLlm {
     public static void aboutButton(View wipeView, final String title, final String path) {
         if (wipeView == null || path == null || path.isEmpty()) return;
         if (path.toLowerCase(Locale.ROOT).endsWith(".pdf")) return;
-        ViewGroup parent = (wipeView.getParent() instanceof ViewGroup) ? (ViewGroup) wipeView.getParent() : null;
-        if (parent == null) return;
+        if (!(wipeView.getParent() instanceof View)) return;
+        View root = (View) wipeView.getParent();
+        View repair = root.findViewWithTag("ebx_repair");
+        if (repair == null || !(repair.getParent() instanceof ViewGroup)) return;
+        ViewGroup fixes = (repair.getParent().getParent() instanceof ViewGroup)
+            ? (ViewGroup) repair.getParent().getParent() : null;
+        if (fixes == null) return;
 
         final Context ctx = wipeView.getContext();
-        TextView btn = (TextView) parent.findViewWithTag("ebx_roles_ai");
+        TextView btn = (TextView) root.findViewWithTag("ebx_roles_ai");
+        if (btn != null) {
+            android.view.ViewParent parent = btn.getParent();
+            boolean placed = parent == fixes
+                || (parent instanceof View && ((View) parent).getParent() == fixes);
+            if (!placed && parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(btn);
+                btn = null;
+            }
+        }
         if (btn == null) {
             btn = Ui.button(ctx, "", false, null);
             btn.setTag("ebx_roles_ai");
-            btn.setTextSize(14.0f);
-            LinearLayout.LayoutParams lp = Ui.lp(ctx, -1, -2, 0, 8, 0, 6);
-            int wipeIdx = parent.indexOfChild(wipeView);
-            if (wipeIdx >= 0) {
-                parent.addView(btn, wipeIdx, lp);
-            } else {
-                parent.addView(btn, lp);
-            }
+            btn.setTextSize(13.5f);
+            btn.setSingleLine(true);
+            btn.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            btn.setMinHeight(Ui.dp(ctx, 40.0f));
+            LinearLayout line = new LinearLayout(ctx);
+            line.setOrientation(LinearLayout.HORIZONTAL);
+            int side = Ui.dp(ctx, 12.0f);
+            int top = Ui.dp(ctx, 2.0f);
+            int bottom = Ui.dp(ctx, 4.0f);
+            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
+            blp.setMargins(side, top, side, bottom);
+            line.addView(btn, blp);
+            int at = 1;
+            if (at > fixes.getChildCount()) at = fixes.getChildCount();
+            fixes.addView(line, at, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         }
         updateAboutButtonLabel(ctx, btn, path);
         final TextView finalBtn = btn;

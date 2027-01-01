@@ -448,7 +448,10 @@ public final class Cast {
         label.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                openRoleTuneDialog(activity, linearLayout, i, str, of);
+                Voice.hush();
+                Voice.pause();
+                RoleTune.bindNamed(i, str, name(activity, i));
+                Tune.open(activity, of.voice);
             }
         });
         row.addView(label);
