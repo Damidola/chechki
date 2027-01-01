@@ -3642,6 +3642,10 @@
 
     invoke-direct {p0, v0, v1, v2}, Lebx/VoicesScreen;->row(Ljava/lang/CharSequence;ZLebx/VoicesScreen$Turned;)V
 
+    iget-object v0, p0, Lebx/VoicesScreen;->list:Landroid/widget/LinearLayout;
+
+    invoke-static {p0, v0}, Lebx/VoiceQuick;->addSetting(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+
     return-void
 .end method
 

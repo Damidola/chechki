@@ -1076,6 +1076,10 @@
 .method private place()V
     .locals 10
 
+    iget-object v0, p0, Lebx/VoiceBar;->a:Landroid/app/Activity;
+
+    invoke-static {v0}, Lebx/VoiceQuick;->sync(Landroid/app/Activity;)V
+
     .line 226
     iget-object v0, p0, Lebx/VoiceBar;->cover:Landroid/view/View;
 
