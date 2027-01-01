@@ -1076,10 +1076,6 @@
 .method private place()V
     .locals 10
 
-    iget-object v0, p0, Lebx/VoiceBar;->a:Landroid/app/Activity;
-
-    invoke-static {v0}, Lebx/VoiceQuick;->sync(Landroid/app/Activity;)V
-
     .line 226
     iget-object v0, p0, Lebx/VoiceBar;->cover:Landroid/view/View;
 
@@ -1652,6 +1648,10 @@
     .line 215
     :cond_0
     iput-boolean p1, p0, Lebx/VoiceBar;->shown:Z
+
+    iget-object v0, p0, Lebx/VoiceBar;->a:Landroid/app/Activity;
+
+    invoke-static {v0, p1}, Lebx/VoiceQuick;->sync(Landroid/app/Activity;Z)V
 
     .line 216
     iget-object v0, p0, Lebx/VoiceBar;->bar:Landroid/widget/LinearLayout;
@@ -2647,6 +2647,12 @@
 
     .line 266
     invoke-direct {p0}, Lebx/VoiceBar;->place()V
+
+    iget-object v0, p0, Lebx/VoiceBar;->a:Landroid/app/Activity;
+
+    iget-boolean v1, p0, Lebx/VoiceBar;->shown:Z
+
+    invoke-static {v0, v1}, Lebx/VoiceQuick;->sync(Landroid/app/Activity;Z)V
 
     return-void
 .end method

@@ -15,65 +15,45 @@
 
 
 # instance fields
-.field final at:[I
+.field public btn:Landroid/widget/ImageView;
 
-.field below:[Landroid/view/View;
+.field public cover:Landroid/view/View;
 
-.field belowInit:Z
+.field public lastBottom:I
 
-.field btn:Landroid/widget/ImageView;
+.field public lastColor:I
 
-.field btnH:I
+.field public lastIcon:I
 
-.field btnW:I
+.field public lastRight:I
 
-.field cover:Landroid/view/View;
+.field public lastVisible:Z
 
-.field final from:[I
+.field public pageInfo:Landroid/view/View;
 
-.field lastColor:I
+.field public pageText:Landroid/widget/TextView;
 
-.field lastPaused:I
+.field public posted:Z
 
-.field pageInfo:Landroid/view/View;
+.field public root:Landroid/widget/FrameLayout;
 
-.field final root:Landroid/widget/FrameLayout;
-
-.field top:Landroid/view/View;
+.field public viewsResolved:Z
 
 
 # direct methods
-.method public constructor <init>(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
-    .registers 4
+.method public constructor <init>()V
+    .registers 2
 
-    .line 302
+    .line 29
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 292
-    const/4 p1, -0x1
+    .line 39
+    const/4 v0, -0x1
 
-    iput p1, p0, Lebx/VoiceQuick$Holder;->lastPaused:I
+    iput v0, p0, Lebx/VoiceQuick$Holder;->lastRight:I
 
-    .line 293
-    const/4 p1, 0x0
+    .line 40
+    iput v0, p0, Lebx/VoiceQuick$Holder;->lastBottom:I
 
-    iput p1, p0, Lebx/VoiceQuick$Holder;->lastColor:I
-
-    .line 299
-    const/4 p1, 0x2
-
-    new-array v0, p1, [I
-
-    iput-object v0, p0, Lebx/VoiceQuick$Holder;->from:[I
-
-    .line 300
-    new-array p1, p1, [I
-
-    iput-object p1, p0, Lebx/VoiceQuick$Holder;->at:[I
-
-    .line 303
-    iput-object p2, p0, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
-
-    .line 304
     return-void
 .end method

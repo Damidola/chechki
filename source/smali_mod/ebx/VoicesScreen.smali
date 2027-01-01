@@ -3644,7 +3644,7 @@
 
     iget-object v0, p0, Lebx/VoicesScreen;->list:Landroid/widget/LinearLayout;
 
-    invoke-static {p0, v0}, Lebx/VoiceQuick;->addSetting(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
+    invoke-static {p0, v0}, Lebx/VoiceQuick;->addSetting(Landroid/content/Context;Landroid/widget/LinearLayout;)V
 
     return-void
 .end method

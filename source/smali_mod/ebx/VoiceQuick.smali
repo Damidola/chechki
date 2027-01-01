@@ -6,19 +6,15 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lebx/VoiceQuick$ToggleListener;,
-        Lebx/VoiceQuick$RowClickListener;,
-        Lebx/VoiceQuick$SyncRunnable;,
-        Lebx/VoiceQuick$Holder;,
-        Lebx/VoiceQuick$ClickListener;
+        Lebx/VoiceQuick$Holder;
     }
 .end annotation
 
 
 # static fields
-.field private static final FALLBACK_COLOR:I = -0x67635b
+.field private static final KEY:Ljava/lang/String; = "quick_pause"
 
-.field private static final HOLDERS:Ljava/util/WeakHashMap;
+.field private static final MAP:Ljava/util/WeakHashMap;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/WeakHashMap<",
@@ -29,403 +25,393 @@
     .end annotation
 .end field
 
-.field private static final KEY:Ljava/lang/String; = "quick_pause"
+.field private static volatile cachedOn:Ljava/lang/Boolean;
 
-.field private static final MAIN:Landroid/os/Handler;
+.field private static idCover:I
+
+.field private static idPageInfo:I
+
+.field private static idPageText:I
+
+.field private static idPause:I
+
+.field private static idPlay:I
 
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 2
+    .registers 1
 
-    .line 29
+    .line 20
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
-    sput-object v0, Lebx/VoiceQuick;->HOLDERS:Ljava/util/WeakHashMap;
+    sput-object v0, Lebx/VoiceQuick;->MAP:Ljava/util/WeakHashMap;
 
-    .line 30
-    new-instance v0, Landroid/os/Handler;
+    .line 23
+    const/4 v0, -0x1
 
-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+    sput v0, Lebx/VoiceQuick;->idPageInfo:I
 
-    move-result-object v1
+    .line 24
+    sput v0, Lebx/VoiceQuick;->idPageText:I
 
-    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+    .line 25
+    sput v0, Lebx/VoiceQuick;->idCover:I
 
-    sput-object v0, Lebx/VoiceQuick;->MAIN:Landroid/os/Handler;
+    .line 26
+    sput v0, Lebx/VoiceQuick;->idPause:I
+
+    .line 27
+    sput v0, Lebx/VoiceQuick;->idPlay:I
 
     return-void
 .end method
 
-.method private constructor <init>()V
+.method public constructor <init>()V
     .registers 1
 
-    .line 32
+    .line 18
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 33
     return-void
 .end method
 
-.method public static addSetting(Landroid/app/Activity;Landroid/widget/LinearLayout;)V
-    .registers 11
+.method public static addSetting(Landroid/content/Context;Landroid/widget/LinearLayout;)V
+    .registers 10
 
-    .line 53
-    if-eqz p0, :cond_5e
+    .line 259
+    if-eqz p0, :cond_a5
 
-    if-nez p1, :cond_5
+    if-nez p1, :cond_6
 
-    goto :goto_5e
+    goto/16 :goto_a5
 
-    .line 56
-    :cond_5
-    :try_start_5
+    .line 261
+    :cond_6
+    :try_start_6
     const-string v0, "\u041a\u043d\u043e\u043f\u043a\u0430 \u043f\u0430\u0443\u0437\u0438 \u043e\u0437\u0432\u0443\u0447\u0435\u043d\u043d\u044f \u0431\u0456\u043b\u044f \u0441\u0442\u043e\u0440\u0456\u043d\u043e\u043a"
 
     const-string v1, "\u041a\u043d\u043e\u043f\u043a\u0430 \u043f\u0430\u0443\u0437\u044b \u043e\u0437\u0432\u0443\u0447\u043a\u0438 \u0443 \u0441\u0442\u0440\u0430\u043d\u0438\u0446"
 
-    const-string v2, "Quick TTS pause button next to page numbers"
+    const-string v2, "Quick pause button near page numbers"
 
     invoke-static {p0, v0, v1, v2}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 62
-    invoke-static {p0}, Lebx/Ui;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    .line 267
+    invoke-static {p0}, Lebx/Ui;->dark(Landroid/content/Context;)Z
 
-    move-result-object v1
+    move-result v1
 
-    .line 63
-    invoke-static {p0}, Lebx/Ui;->text(Landroid/content/Context;)I
+    .line 268
+    new-instance v2, Landroid/widget/LinearLayout;
 
-    move-result v2
+    invoke-direct {v2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    const/high16 v3, 0x41700000    # 15.0f
+    .line 269
+    const/4 v3, 0x0
 
-    invoke-static {p0, v0, v3, v2}, Lebx/Ui;->label(Landroid/content/Context;Ljava/lang/CharSequence;FI)Landroid/widget/TextView;
+    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    move-result-object v0
+    .line 270
+    const/16 v4, 0x10
 
-    const/4 v2, 0x0
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    invoke-static {p0, v2}, Lebx/Ui;->share(Landroid/content/Context;I)Landroid/widget/LinearLayout$LayoutParams;
+    .line 271
+    invoke-static {p0, v4}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
 
-    move-result-object v2
+    move-result v4
 
-    invoke-virtual {v1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 272
+    const/16 v5, 0xe
 
-    .line 64
+    invoke-static {p0, v5}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v6
+
+    .line 273
+    invoke-virtual {v2, v4, v6, v4, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
+
+    .line 274
+    new-instance v4, Landroid/graphics/drawable/GradientDrawable;
+
+    invoke-direct {v4}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
+
+    .line 275
+    const/4 v6, -0x1
+
+    if-eqz v1, :cond_3b
+
+    const v7, -0xe0dcd7
+
+    goto :goto_3c
+
+    :cond_3b
+    const/4 v7, -0x1
+
+    :goto_3c
+    invoke-virtual {v4, v7}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
+
+    .line 276
+    invoke-static {p0, v5}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v5
+
+    int-to-float v5, v5
+
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
+
+    .line 277
+    invoke-virtual {v2, v4}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
+
+    .line 278
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v5, -0x2
+
+    invoke-direct {v4, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    .line 282
+    const/16 v7, 0x8
+
+    invoke-static {p0, v7}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v7
+
+    iput v7, v4, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
+
+    .line 284
+    new-instance v7, Landroid/widget/TextView;
+
+    invoke-direct {v7, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
+
+    .line 285
+    invoke-virtual {v7, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 286
+    const/high16 v0, 0x41700000    # 15.0f
+
+    invoke-virtual {v7, v0}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 287
+    if-eqz v1, :cond_68
+
+    goto :goto_6b
+
+    :cond_68
+    const v6, -0xe5e3e2
+
+    :goto_6b
+    invoke-virtual {v7, v6}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 288
+    new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v1, 0x3f800000    # 1.0f
+
+    invoke-direct {v0, v3, v5, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 293
+    const/16 v1, 0xc
+
+    invoke-static {p0, v1}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v1
+
+    iput v1, v0, Landroid/widget/LinearLayout$LayoutParams;->rightMargin:I
+
+    .line 294
+    invoke-virtual {v2, v7, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 296
     new-instance v0, Landroid/widget/Switch;
 
     invoke-direct {v0, p0}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
 
-    .line 65
-    invoke-static {p0}, Lebx/VoiceQuick;->on(Landroid/content/Context;)Z
-
-    move-result v2
-
-    invoke-virtual {v0, v2}, Landroid/widget/Switch;->setChecked(Z)V
-
-    .line 66
-    new-instance v2, Lebx/VoiceQuick$ToggleListener;
-
-    invoke-direct {v2, p0}, Lebx/VoiceQuick$ToggleListener;-><init>(Landroid/app/Activity;)V
-
-    invoke-virtual {v0, v2}, Landroid/widget/Switch;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
-
-    .line 67
-    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 68
-    new-instance v2, Lebx/VoiceQuick$RowClickListener;
-
-    invoke-direct {v2, v0}, Lebx/VoiceQuick$RowClickListener;-><init>(Landroid/widget/Switch;)V
-
-    invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 69
-    const/high16 v0, 0x42500000    # 52.0f
-
-    invoke-static {p0, v0}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result v0
-
-    invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
-
-    .line 70
-    const/4 v7, 0x0
-
-    const/4 v8, 0x0
-
-    const/4 v3, -0x1
-
-    const/4 v4, -0x2
-
-    const/4 v5, 0x0
-
-    const/4 v6, 0x0
-
-    move-object v2, p0
-
-    invoke-static/range {v2 .. v8}, Lebx/Ui;->lp(Landroid/content/Context;IIIIII)Landroid/widget/LinearLayout$LayoutParams;
-
-    move-result-object p0
-
-    invoke-virtual {p1, v1, p0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-    :try_end_5b
-    .catchall {:try_start_5 .. :try_end_5b} :catchall_5c
-
-    .line 72
-    goto :goto_5d
-
-    .line 71
-    :catchall_5c
-    move-exception v0
-
-    .line 73
-    :goto_5d
-    return-void
-
-    .line 54
-    :cond_5e
-    :goto_5e
-    return-void
-.end method
-
-.method private static ensureButton(Landroid/app/Activity;Lebx/VoiceQuick$Holder;)Landroid/widget/ImageView;
-    .registers 10
-
-    .line 234
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    if-eqz v0, :cond_11
-
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    invoke-virtual {v0}, Landroid/widget/ImageView;->getParent()Landroid/view/ViewParent;
-
-    move-result-object v0
-
-    iget-object v1, p1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
-
-    if-ne v0, v1, :cond_11
-
-    .line 235
-    iget-object p0, p1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    return-object p0
-
-    .line 237
-    :cond_11
-    const/high16 v0, 0x42200000    # 40.0f
-
-    invoke-static {p0, v0}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result v0
-
-    .line 238
-    const/high16 v1, 0x42100000    # 36.0f
-
-    invoke-static {p0, v1}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    .line 297
+    invoke-static {p0}, Lebx/VoiceQuick;->isOn(Landroid/content/Context;)Z
 
     move-result v1
 
-    .line 239
-    const/high16 v2, 0x41300000    # 11.0f
+    invoke-virtual {v0, v1}, Landroid/widget/Switch;->setChecked(Z)V
 
-    invoke-static {p0, v2}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    .line 298
+    new-instance v1, Lebx/VoiceQuick$3;
 
-    move-result v2
+    invoke-direct {v1, p0, v0}, Lebx/VoiceQuick$3;-><init>(Landroid/content/Context;Landroid/widget/Switch;)V
 
-    .line 240
-    const/high16 v3, 0x41100000    # 9.0f
+    invoke-virtual {v0, v1}, Landroid/widget/Switch;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {p0, v3}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    .line 304
+    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    move-result v3
+    .line 306
+    new-instance v1, Lebx/VoiceQuick$4;
 
-    .line 242
-    new-instance v4, Landroid/widget/ImageView;
+    invoke-direct {v1, v0, p0}, Lebx/VoiceQuick$4;-><init>(Landroid/widget/Switch;Landroid/content/Context;)V
 
-    invoke-direct {v4, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v2, v1}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 243
-    sget-object v5, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+    .line 314
+    invoke-virtual {p1, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    :try_end_a2
+    .catchall {:try_start_6 .. :try_end_a2} :catchall_a3
 
-    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+    .line 316
+    goto :goto_a4
 
-    .line 244
-    invoke-virtual {v4, v2, v3, v2, v3}, Landroid/widget/ImageView;->setPadding(IIII)V
+    .line 315
+    :catchall_a3
+    move-exception p0
 
-    .line 245
-    const/4 v2, 0x1
+    .line 317
+    :goto_a4
+    return-void
 
-    invoke-virtual {v4, v2}, Landroid/widget/ImageView;->setClickable(Z)V
+    .line 259
+    :cond_a5
+    :goto_a5
+    return-void
+.end method
 
-    .line 246
-    const/4 v3, 0x0
+.method private static dp(Landroid/content/Context;I)I
+    .registers 2
 
-    invoke-virtual {v4, v3}, Landroid/widget/ImageView;->setFocusable(Z)V
+    .line 255
+    int-to-float p1, p1
 
-    .line 247
-    const/high16 v5, 0x40000000    # 2.0f
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
-    invoke-static {p0, v5}, Lebx/Ui;->dp(Landroid/content/Context;F)I
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    iget p0, p0, Landroid/util/DisplayMetrics;->density:F
+
+    mul-float p1, p1, p0
+
+    invoke-static {p1}, Ljava/lang/Math;->round(F)I
 
     move-result p0
 
-    int-to-float p0, p0
-
-    invoke-virtual {v4, p0}, Landroid/widget/ImageView;->setElevation(F)V
-
-    .line 248
-    const/16 p0, 0x8
-
-    invoke-virtual {v4, p0}, Landroid/widget/ImageView;->setVisibility(I)V
-
-    .line 250
-    new-instance p0, Landroid/graphics/drawable/GradientDrawable;
-
-    invoke-direct {p0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
-
-    .line 251
-    invoke-virtual {p0, v2}, Landroid/graphics/drawable/GradientDrawable;->setShape(I)V
-
-    .line 252
-    const/4 v2, -0x1
-
-    invoke-virtual {p0, v2}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
-
-    .line 253
-    new-instance v5, Landroid/graphics/drawable/RippleDrawable;
-
-    const v6, 0x33888888
-
-    invoke-static {v6}, Landroid/content/res/ColorStateList;->valueOf(I)Landroid/content/res/ColorStateList;
-
-    move-result-object v6
-
-    const/4 v7, 0x0
-
-    invoke-direct {v5, v6, v7, p0}, Landroid/graphics/drawable/RippleDrawable;-><init>(Landroid/content/res/ColorStateList;Landroid/graphics/drawable/Drawable;Landroid/graphics/drawable/Drawable;)V
-
-    invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 254
-    new-instance p0, Lebx/VoiceQuick$ClickListener;
-
-    invoke-direct {p0}, Lebx/VoiceQuick$ClickListener;-><init>()V
-
-    invoke-virtual {v4, p0}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 256
-    new-instance p0, Landroid/widget/FrameLayout$LayoutParams;
-
-    const/16 v5, 0x33
-
-    invoke-direct {p0, v0, v1, v5}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
-
-    .line 257
-    iget-object v5, p1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
-
-    invoke-virtual {v5, v4, p0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 258
-    iput-object v4, p1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    .line 259
-    iput v0, p1, Lebx/VoiceQuick$Holder;->btnW:I
-
-    .line 260
-    iput v1, p1, Lebx/VoiceQuick$Holder;->btnH:I
-
-    .line 261
-    iput v2, p1, Lebx/VoiceQuick$Holder;->lastPaused:I
-
-    .line 262
-    iput v3, p1, Lebx/VoiceQuick$Holder;->lastColor:I
-
-    .line 263
-    return-object v4
+    return p0
 .end method
 
-.method private static find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-    .registers 5
+.method private static findPageText(Landroid/view/View;)Landroid/widget/TextView;
+    .registers 4
 
-    .line 278
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    .line 225
+    const/4 v0, 0x0
 
-    move-result-object v0
+    if-nez p0, :cond_4
 
-    const-string v1, "id"
+    return-object v0
 
-    invoke-static {p0}, Lebx/Slider;->pack(Landroid/content/Context;)Ljava/lang/String;
+    .line 226
+    :cond_4
+    sget v1, Lebx/VoiceQuick;->idPageText:I
+
+    if-lez v1, :cond_15
+
+    .line 227
+    sget v1, Lebx/VoiceQuick;->idPageText:I
+
+    invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    .line 228
+    instance-of v2, v1, Landroid/widget/TextView;
+
+    if-eqz v2, :cond_15
+
+    check-cast v1, Landroid/widget/TextView;
+
+    return-object v1
+
+    .line 230
+    :cond_15
+    instance-of v1, p0, Landroid/widget/TextView;
+
+    if-eqz v1, :cond_1c
+
+    check-cast p0, Landroid/widget/TextView;
+
+    return-object p0
+
+    .line 231
+    :cond_1c
+    instance-of v1, p0, Landroid/view/ViewGroup;
+
+    if-eqz v1, :cond_37
+
+    .line 232
+    check-cast p0, Landroid/view/ViewGroup;
+
+    .line 233
+    const/4 v1, 0x0
+
+    :goto_23
+    invoke-virtual {p0}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result v2
+
+    if-ge v1, v2, :cond_37
+
+    .line 234
+    invoke-virtual {p0, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v2
 
-    invoke-virtual {v0, p1, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
-
-    move-result p1
-
-    .line 279
-    if-nez p1, :cond_12
-
-    const/4 p0, 0x0
-
-    goto :goto_16
-
-    :cond_12
-    invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-
-    move-result-object p0
-
-    :goto_16
-    return-object p0
-.end method
-
-.method private static icon(Landroid/app/Activity;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
-    .registers 5
-
-    .line 283
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
-
-    move-result-object v0
-
-    const-string v1, "drawable"
-
-    invoke-static {p0}, Lebx/Slider;->pack(Landroid/content/Context;)Ljava/lang/String;
+    invoke-static {v2}, Lebx/VoiceQuick;->findPageText(Landroid/view/View;)Landroid/widget/TextView;
 
     move-result-object v2
 
-    invoke-virtual {v0, p1, v1, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    .line 235
+    if-eqz v2, :cond_34
 
-    move-result p1
+    return-object v2
 
-    .line 284
-    if-nez p1, :cond_12
+    .line 233
+    :cond_34
+    add-int/lit8 v1, v1, 0x1
 
-    const/4 p0, 0x0
+    goto :goto_23
 
-    goto :goto_16
-
-    :cond_12
-    invoke-virtual {p0, p1}, Landroid/app/Activity;->getDrawable(I)Landroid/graphics/drawable/Drawable;
-
-    move-result-object p0
-
-    :goto_16
-    return-object p0
+    .line 238
+    :cond_37
+    return-object v0
 .end method
 
-.method public static on(Landroid/content/Context;)Z
+.method public static isOn(Landroid/content/Context;)Z
     .registers 3
 
-    .line 37
+    .line 45
+    sget-object v0, Lebx/VoiceQuick;->cachedOn:Ljava/lang/Boolean;
+
+    .line 46
+    if-eqz v0, :cond_9
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p0
+
+    return p0
+
+    .line 47
+    :cond_9
+    nop
+
+    .line 49
     const/4 v0, 0x1
 
-    :try_start_1
+    :try_start_b
     invoke-static {p0}, Lebx/Voice;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -434,74 +420,471 @@
 
     invoke-interface {p0, v1, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
 
-    move-result p0
-    :try_end_b
-    .catchall {:try_start_1 .. :try_end_b} :catchall_c
+    move-result v0
+    :try_end_15
+    .catchall {:try_start_b .. :try_end_15} :catchall_16
 
-    return p0
+    .line 51
+    goto :goto_17
 
-    .line 38
-    :catchall_c
+    .line 50
+    :catchall_16
     move-exception p0
 
-    .line 39
+    .line 52
+    :goto_17
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p0
+
+    sput-object p0, Lebx/VoiceQuick;->cachedOn:Ljava/lang/Boolean;
+
+    .line 53
     return v0
 .end method
 
-.method private static pageTextColor(Landroid/app/Activity;Landroid/view/View;)I
-    .registers 5
+.method public static position(Landroid/app/Activity;Lebx/VoiceQuick$Holder;)V
+    .registers 19
 
-    .line 267
-    invoke-virtual {p0}, Landroid/app/Activity;->getResources()Landroid/content/res/Resources;
+    .line 159
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    iget-object v2, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    if-eqz v2, :cond_c0
+
+    iget-object v2, v1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
+
+    if-nez v2, :cond_e
+
+    goto/16 :goto_c0
+
+    .line 160
+    :cond_e
+    iget-object v2, v1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    .line 161
+    if-eqz v2, :cond_bf
+
+    invoke-virtual {v2}, Landroid/view/View;->isShown()Z
+
+    move-result v3
+
+    if-nez v3, :cond_1a
+
+    goto/16 :goto_bf
+
+    .line 162
+    :cond_1a
+    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
+
+    move-result v3
+
+    .line 163
+    iget-object v4, v1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v4}, Landroid/widget/FrameLayout;->getWidth()I
+
+    move-result v4
+
+    .line 164
+    iget-object v5, v1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v5}, Landroid/widget/FrameLayout;->getHeight()I
+
+    move-result v5
+
+    .line 165
+    const/4 v6, 0x1
+
+    if-lez v3, :cond_b0
+
+    if-lez v4, :cond_b0
+
+    if-gtz v5, :cond_33
+
+    goto/16 :goto_b0
+
+    .line 181
+    :cond_33
+    const/4 v7, 0x2
+
+    new-array v8, v7, [I
+
+    .line 182
+    new-array v9, v7, [I
+
+    .line 183
+    iget-object v10, v1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v10, v8}, Landroid/widget/FrameLayout;->getLocationOnScreen([I)V
+
+    .line 184
+    invoke-virtual {v2, v9}, Landroid/view/View;->getLocationOnScreen([I)V
+
+    .line 186
+    const/16 v10, 0x24
+
+    invoke-static {v0, v10}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v10
+
+    .line 187
+    const/16 v11, 0x20
+
+    invoke-static {v0, v11}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v11
+
+    .line 188
+    const/16 v12, 0x8
+
+    invoke-static {v0, v12}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v13
+
+    .line 190
+    const/4 v14, 0x0
+
+    aget v15, v9, v14
+
+    aget v16, v8, v14
+
+    sub-int v15, v15, v16
+
+    add-int/2addr v15, v3
+
+    .line 191
+    invoke-static {v0, v12}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v0
+
+    add-int/2addr v15, v0
+
+    .line 192
+    sub-int v0, v4, v15
+
+    sub-int/2addr v0, v10
+
+    .line 193
+    sub-int/2addr v4, v10
+
+    sub-int/2addr v4, v13
+
+    invoke-static {v13, v4}, Ljava/lang/Math;->max(II)I
+
+    move-result v3
+
+    .line 194
+    if-ge v0, v13, :cond_6b
+
+    goto :goto_6c
+
+    :cond_6b
+    move v13, v0
+
+    .line 195
+    :goto_6c
+    if-le v13, v3, :cond_6f
+
+    goto :goto_70
+
+    :cond_6f
+    move v3, v13
+
+    .line 197
+    :goto_70
+    aget v0, v9, v6
+
+    aget v4, v8, v6
+
+    sub-int/2addr v0, v4
+
+    invoke-virtual {v2}, Landroid/view/View;->getHeight()I
+
+    move-result v2
+
+    div-int/2addr v2, v7
+
+    add-int/2addr v0, v2
+
+    .line 198
+    div-int/lit8 v2, v11, 0x2
+
+    add-int/2addr v0, v2
+
+    sub-int v0, v5, v0
+
+    .line 199
+    sub-int/2addr v5, v11
+
+    invoke-static {v14, v5}, Ljava/lang/Math;->max(II)I
+
+    move-result v2
+
+    .line 200
+    if-gez v0, :cond_88
+
+    goto :goto_89
+
+    :cond_88
+    move v14, v0
+
+    .line 201
+    :goto_89
+    if-le v14, v2, :cond_8c
+
+    goto :goto_8d
+
+    :cond_8c
+    move v2, v14
+
+    .line 203
+    :goto_8d
+    iget v0, v1, Lebx/VoiceQuick$Holder;->lastRight:I
+
+    if-ne v3, v0, :cond_95
+
+    iget v0, v1, Lebx/VoiceQuick$Holder;->lastBottom:I
+
+    if-eq v2, v0, :cond_af
+
+    .line 204
+    :cond_95
+    iget-object v0, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
-    const-string v1, "id"
+    check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
 
-    invoke-static {p0}, Lebx/Slider;->pack(Landroid/content/Context;)Ljava/lang/String;
+    .line 205
+    const v4, 0x800055
 
-    move-result-object p0
+    iput v4, v0, Landroid/widget/FrameLayout$LayoutParams;->gravity:I
 
-    const-string v2, "pageNumberText"
+    .line 206
+    iput v3, v0, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    invoke-virtual {v0, v2, v1, p0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    .line 207
+    iput v2, v0, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
 
-    move-result p0
+    .line 208
+    iget-object v4, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
 
-    .line 268
-    if-eqz p0, :cond_21
+    invoke-virtual {v4, v0}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 269
-    invoke-virtual {p1, p0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    .line 209
+    iput v3, v1, Lebx/VoiceQuick$Holder;->lastRight:I
 
-    move-result-object p0
+    .line 210
+    iput v2, v1, Lebx/VoiceQuick$Holder;->lastBottom:I
 
-    .line 270
-    instance-of p1, p0, Landroid/widget/TextView;
+    .line 212
+    :cond_af
+    return-void
 
-    if-eqz p1, :cond_21
+    .line 166
+    :cond_b0
+    :goto_b0
+    iget-boolean v3, v1, Lebx/VoiceQuick$Holder;->posted:Z
 
-    .line 271
-    check-cast p0, Landroid/widget/TextView;
+    if-nez v3, :cond_be
+
+    .line 167
+    iput-boolean v6, v1, Lebx/VoiceQuick$Holder;->posted:Z
+
+    .line 168
+    new-instance v3, Lebx/VoiceQuick$2;
+
+    invoke-direct {v3, v1, v0}, Lebx/VoiceQuick$2;-><init>(Lebx/VoiceQuick$Holder;Landroid/app/Activity;)V
+
+    invoke-virtual {v2, v3}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
+    .line 178
+    :cond_be
+    return-void
+
+    .line 161
+    :cond_bf
+    :goto_bf
+    return-void
+
+    .line 159
+    :cond_c0
+    :goto_c0
+    return-void
+.end method
+
+.method private static resolveColor(Lebx/VoiceQuick$Holder;)I
+    .registers 3
+
+    .line 242
+    iget-object v0, p0, Lebx/VoiceQuick$Holder;->pageText:Landroid/widget/TextView;
+
+    if-nez v0, :cond_10
+
+    iget-object v0, p0, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    if-eqz v0, :cond_10
+
+    .line 243
+    iget-object v0, p0, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    invoke-static {v0}, Lebx/VoiceQuick;->findPageText(Landroid/view/View;)Landroid/widget/TextView;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lebx/VoiceQuick$Holder;->pageText:Landroid/widget/TextView;
+
+    .line 245
+    :cond_10
+    iget-object v0, p0, Lebx/VoiceQuick$Holder;->pageText:Landroid/widget/TextView;
+
+    if-eqz v0, :cond_2c
+
+    .line 246
+    iget-object p0, p0, Lebx/VoiceQuick$Holder;->pageText:Landroid/widget/TextView;
 
     invoke-virtual {p0}, Landroid/widget/TextView;->getCurrentTextColor()I
 
     move-result p0
 
+    .line 247
+    ushr-int/lit8 v0, p0, 0x18
+
+    and-int/lit16 v0, v0, 0xff
+
+    .line 248
+    const/16 v1, 0xcc
+
+    if-ge v0, v1, :cond_24
+
+    const/16 v0, 0xcc
+
+    .line 249
+    :cond_24
+    const v1, 0xffffff
+
+    and-int/2addr p0, v1
+
+    shl-int/lit8 v0, v0, 0x18
+
+    or-int/2addr p0, v0
+
     return p0
 
-    .line 274
-    :cond_21
-    const p0, -0x67635b
+    .line 251
+    :cond_2c
+    const p0, -0x33aaaaab    # -5.5924052E7f
 
     return p0
+.end method
+
+.method private static resolveIds(Landroid/content/Context;)V
+    .registers 5
+
+    .line 215
+    sget v0, Lebx/VoiceQuick;->idPageInfo:I
+
+    if-ltz v0, :cond_5
+
+    return-void
+
+    .line 216
+    :cond_5
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 217
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "tvPageInfo"
+
+    const-string v3, "id"
+
+    invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    sput v1, Lebx/VoiceQuick;->idPageInfo:I
+
+    .line 218
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "pageNumberText"
+
+    invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    sput v1, Lebx/VoiceQuick;->idPageText:I
+
+    .line 219
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "viewFullScreenContents"
+
+    invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    sput v1, Lebx/VoiceQuick;->idCover:I
+
+    .line 220
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "ic_ebx_pause"
+
+    const-string v3, "drawable"
+
+    invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v1
+
+    sput v1, Lebx/VoiceQuick;->idPause:I
+
+    .line 221
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    const-string v1, "ic_ebx_play"
+
+    invoke-virtual {p0, v1, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p0
+
+    sput p0, Lebx/VoiceQuick;->idPlay:I
+
+    .line 222
+    return-void
 .end method
 
 .method public static setOn(Landroid/content/Context;Z)V
     .registers 3
 
-    .line 45
-    :try_start_0
+    .line 57
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    sput-object v0, Lebx/VoiceQuick;->cachedOn:Ljava/lang/Boolean;
+
+    .line 59
+    :try_start_6
     invoke-static {p0}, Lebx/Voice;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -517,871 +900,456 @@
     move-result-object p0
 
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    :try_end_17
+    .catchall {:try_start_6 .. :try_end_17} :catchall_18
 
-    .line 46
-    invoke-static {}, Lebx/VoiceBar;->refresh()V
-    :try_end_14
-    .catchall {:try_start_0 .. :try_end_14} :catchall_15
+    .line 61
+    goto :goto_19
 
-    .line 48
-    goto :goto_16
-
-    .line 47
-    :catchall_15
+    .line 60
+    :catchall_18
     move-exception p0
 
-    .line 49
-    :goto_16
+    .line 63
+    :goto_19
+    :try_start_19
+    invoke-static {}, Lebx/VoiceBar;->refresh()V
+    :try_end_1c
+    .catchall {:try_start_19 .. :try_end_1c} :catchall_1d
+
+    .line 65
+    goto :goto_1e
+
+    .line 64
+    :catchall_1d
+    move-exception p0
+
+    .line 66
+    :goto_1e
     return-void
 .end method
 
-.method private static shouldShow(Landroid/app/Activity;Lebx/VoiceQuick$Holder;)Z
-    .registers 7
+.method public static sync(Landroid/app/Activity;Z)V
+    .registers 10
 
-    .line 197
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->cover:Landroid/view/View;
+    .line 69
+    if-nez p0, :cond_3
 
-    if-nez v0, :cond_c
+    return-void
 
-    .line 198
-    const-string v0, "viewFullScreenContents"
+    .line 71
+    :cond_3
+    :try_start_3
+    sget v0, Lebx/Voice;->state:I
 
-    invoke-static {p0, v0}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
+    .line 72
+    sget-object v1, Lebx/VoiceQuick;->MAP:Ljava/util/WeakHashMap;
 
-    move-result-object v0
-
-    iput-object v0, p1, Lebx/VoiceQuick$Holder;->cover:Landroid/view/View;
-
-    .line 200
-    :cond_c
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->cover:Landroid/view/View;
-
-    instance-of v0, v0, Landroid/view/ViewGroup;
-
-    const/4 v1, 0x0
-
-    if-eqz v0, :cond_1e
-
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->cover:Landroid/view/View;
-
-    check-cast v0, Landroid/view/ViewGroup;
-
-    invoke-virtual {v0}, Landroid/view/ViewGroup;->getChildCount()I
-
-    move-result v0
-
-    if-lez v0, :cond_1e
-
-    .line 201
-    return v1
-
-    .line 203
-    :cond_1e
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->top:Landroid/view/View;
-
-    if-nez v0, :cond_2a
-
-    .line 204
-    const-string v0, "readerActionBar"
-
-    invoke-static {p0, v0}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v0
-
-    iput-object v0, p1, Lebx/VoiceQuick$Holder;->top:Landroid/view/View;
-
-    .line 206
-    :cond_2a
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->top:Landroid/view/View;
-
-    if-eqz v0, :cond_37
-
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->top:Landroid/view/View;
-
-    invoke-virtual {v0}, Landroid/view/View;->isShown()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_37
-
-    .line 207
-    return v1
-
-    .line 209
-    :cond_37
-    iget-boolean v0, p1, Lebx/VoiceQuick$Holder;->belowInit:Z
-
-    const/4 v2, 0x1
-
-    if-nez v0, :cond_6e
-
-    .line 210
-    iput-boolean v2, p1, Lebx/VoiceQuick$Holder;->belowInit:Z
-
-    .line 211
-    const/4 v0, 0x5
-
-    new-array v0, v0, [Landroid/view/View;
-
-    .line 212
-    const-string v3, "rootBottomSettings"
-
-    invoke-static {p0, v3}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v3
-
-    aput-object v3, v0, v1
-
-    .line 213
-    const-string v3, "bottomPanelBackground"
-
-    invoke-static {p0, v3}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v3
-
-    aput-object v3, v0, v2
-
-    .line 214
-    const-string v3, "readProgressBackgroundCard"
-
-    invoke-static {p0, v3}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v3
-
-    const/4 v4, 0x2
-
-    aput-object v3, v0, v4
-
-    .line 215
-    const-string v3, "searchResultNavigationPanel"
-
-    invoke-static {p0, v3}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v3
-
-    const/4 v4, 0x3
-
-    aput-object v3, v0, v4
-
-    .line 216
-    const-string v3, "lCommentPanel"
-
-    invoke-static {p0, v3}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object v3
-
-    const/4 v4, 0x4
-
-    aput-object v3, v0, v4
-
-    iput-object v0, p1, Lebx/VoiceQuick$Holder;->below:[Landroid/view/View;
-
-    .line 219
-    :cond_6e
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->below:[Landroid/view/View;
-
-    if-eqz v0, :cond_97
-
-    .line 220
-    const/4 v0, 0x0
-
-    :goto_73
-    iget-object v3, p1, Lebx/VoiceQuick$Holder;->below:[Landroid/view/View;
-
-    array-length v3, v3
-
-    if-ge v0, v3, :cond_97
-
-    .line 221
-    iget-object v3, p1, Lebx/VoiceQuick$Holder;->below:[Landroid/view/View;
-
-    aget-object v3, v3, v0
-
-    .line 222
-    if-eqz v3, :cond_94
-
-    invoke-virtual {v3}, Landroid/view/View;->isShown()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_94
-
-    invoke-virtual {v3}, Landroid/view/View;->getHeight()I
-
-    move-result v4
-
-    if-lez v4, :cond_94
-
-    invoke-virtual {v3}, Landroid/view/View;->getAlpha()F
-
-    move-result v3
-
-    const/4 v4, 0x0
-
-    cmpl-float v3, v3, v4
-
-    if-lez v3, :cond_94
-
-    .line 223
-    return v1
-
-    .line 220
-    :cond_94
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_73
-
-    .line 227
-    :cond_97
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
-
-    if-eqz v0, :cond_a3
-
-    iget-object v0, p1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
-
-    invoke-virtual {v0}, Landroid/view/View;->isAttachedToWindow()Z
-
-    move-result v0
-
-    if-nez v0, :cond_ab
-
-    .line 228
-    :cond_a3
-    const-string v0, "tvPageInfo"
-
-    invoke-static {p0, v0}, Lebx/VoiceQuick;->find(Landroid/app/Activity;Ljava/lang/String;)Landroid/view/View;
-
-    move-result-object p0
-
-    iput-object p0, p1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
-
-    .line 230
-    :cond_ab
-    iget-object p0, p1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
-
-    if-eqz p0, :cond_b0
-
-    const/4 v1, 0x1
-
-    :cond_b0
-    return v1
-.end method
-
-.method public static sync(Landroid/app/Activity;)V
-    .registers 3
-
-    .line 77
-    if-eqz p0, :cond_2a
-
-    :try_start_2
-    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
-
-    move-result v0
-
-    if-nez v0, :cond_2a
-
-    invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_f
-
-    goto :goto_2a
-
-    .line 80
-    :cond_f
-    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
-
-    move-result-object v0
-
-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+    invoke-virtual {v1, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    if-eq v0, v1, :cond_24
+    check-cast v1, Lebx/VoiceQuick$Holder;
 
-    .line 81
-    sget-object v0, Lebx/VoiceQuick;->MAIN:Landroid/os/Handler;
+    .line 74
+    const/16 v2, 0x8
 
-    new-instance v1, Lebx/VoiceQuick$SyncRunnable;
+    const/4 v3, 0x0
 
-    invoke-direct {v1, p0}, Lebx/VoiceQuick$SyncRunnable;-><init>(Landroid/app/Activity;)V
+    if-eqz v0, :cond_139
 
-    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    if-nez p1, :cond_139
+
+    invoke-static {p0}, Lebx/VoiceQuick;->isOn(Landroid/content/Context;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_1c
+
+    goto/16 :goto_139
 
     .line 82
-    return-void
+    :cond_1c
+    if-nez v1, :cond_28
+
+    .line 83
+    new-instance v1, Lebx/VoiceQuick$Holder;
+
+    invoke-direct {v1}, Lebx/VoiceQuick$Holder;-><init>()V
 
     .line 84
-    :cond_24
-    invoke-static {p0}, Lebx/VoiceQuick;->syncMain(Landroid/app/Activity;)V
-    :try_end_27
-    .catchall {:try_start_2 .. :try_end_27} :catchall_28
+    sget-object p1, Lebx/VoiceQuick;->MAP:Ljava/util/WeakHashMap;
 
-    .line 86
-    goto :goto_29
-
-    .line 85
-    :catchall_28
-    move-exception p0
+    invoke-virtual {p1, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     .line 87
-    :goto_29
-    return-void
+    :cond_28
+    invoke-static {p0}, Lebx/VoiceQuick;->resolveIds(Landroid/content/Context;)V
 
-    .line 78
-    :cond_2a
-    :goto_2a
-    return-void
-.end method
+    .line 88
+    iget-boolean p1, v1, Lebx/VoiceQuick$Holder;->viewsResolved:Z
 
-.method public static syncMain(Landroid/app/Activity;)V
-    .registers 13
+    const/4 v4, 0x1
 
-    .line 91
-    const-string v0, "\u041f\u0430\u0443\u0437\u0430"
+    if-eqz p1, :cond_53
 
-    if-eqz p0, :cond_191
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
 
-    :try_start_4
-    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+    if-nez p1, :cond_35
 
-    move-result v1
-
-    if-nez v1, :cond_191
-
-    invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_12
-
-    goto/16 :goto_191
-
-    .line 94
-    :cond_12
-    sget v1, Lebx/Voice;->state:I
-
-    .line 95
-    sget-object v2, Lebx/VoiceQuick;->HOLDERS:Ljava/util/WeakHashMap;
-
-    invoke-virtual {v2, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lebx/VoiceQuick$Holder;
+    goto :goto_53
 
     .line 96
-    const/16 v3, 0x8
+    :cond_35
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
 
-    if-eqz v1, :cond_17b
+    if-nez p1, :cond_52
 
-    invoke-static {p0}, Lebx/VoiceQuick;->on(Landroid/content/Context;)Z
+    sget p1, Lebx/VoiceQuick;->idPageInfo:I
 
-    move-result v4
+    if-lez p1, :cond_52
 
-    if-nez v4, :cond_28
+    .line 97
+    sget p1, Lebx/VoiceQuick;->idPageInfo:I
 
-    goto/16 :goto_17b
+    invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object p1
+
+    iput-object p1, v1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    .line 98
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    if-eqz p1, :cond_86
+
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    invoke-static {p1}, Lebx/VoiceQuick;->findPageText(Landroid/view/View;)Landroid/widget/TextView;
+
+    move-result-object p1
+
+    iput-object p1, v1, Lebx/VoiceQuick$Holder;->pageText:Landroid/widget/TextView;
+
+    goto :goto_86
+
+    .line 96
+    :cond_52
+    :goto_52
+    goto :goto_86
+
+    .line 89
+    :cond_53
+    :goto_53
+    const p1, 0x1020002
+
+    invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object p1
+
+    .line 90
+    instance-of v5, p1, Landroid/widget/FrameLayout;
+
+    if-nez v5, :cond_5f
+
+    return-void
+
+    .line 91
+    :cond_5f
+    check-cast p1, Landroid/widget/FrameLayout;
+
+    iput-object p1, v1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
+
+    .line 92
+    sget p1, Lebx/VoiceQuick;->idPageInfo:I
+
+    if-lez p1, :cond_6f
+
+    sget p1, Lebx/VoiceQuick;->idPageInfo:I
+
+    invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object p1
+
+    iput-object p1, v1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    .line 93
+    :cond_6f
+    sget p1, Lebx/VoiceQuick;->idCover:I
+
+    if-lez p1, :cond_7b
+
+    sget p1, Lebx/VoiceQuick;->idCover:I
+
+    invoke-virtual {p0, p1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object p1
+
+    iput-object p1, v1, Lebx/VoiceQuick$Holder;->cover:Landroid/view/View;
+
+    .line 94
+    :cond_7b
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
+
+    invoke-static {p1}, Lebx/VoiceQuick;->findPageText(Landroid/view/View;)Landroid/widget/TextView;
+
+    move-result-object p1
+
+    iput-object p1, v1, Lebx/VoiceQuick$Holder;->pageText:Landroid/widget/TextView;
+
+    .line 95
+    iput-boolean v4, v1, Lebx/VoiceQuick$Holder;->viewsResolved:Z
+
+    goto :goto_52
+
+    .line 101
+    :cond_86
+    :goto_86
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->cover:Landroid/view/View;
+
+    instance-of p1, p1, Landroid/view/ViewGroup;
+
+    if-eqz p1, :cond_a6
+
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->cover:Landroid/view/View;
+
+    check-cast p1, Landroid/view/ViewGroup;
+
+    invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
+
+    move-result p1
+
+    if-lez p1, :cond_a6
+
+    .line 102
+    iget-object p0, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    if-eqz p0, :cond_a5
+
+    iget-boolean p0, v1, Lebx/VoiceQuick$Holder;->lastVisible:Z
+
+    if-eqz p0, :cond_a5
 
     .line 103
-    :cond_28
-    if-nez v2, :cond_43
+    iget-object p0, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    invoke-virtual {p0, v2}, Landroid/widget/ImageView;->setVisibility(I)V
 
     .line 104
-    const v2, 0x1020002
-
-    invoke-virtual {p0, v2}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
-
-    move-result-object v2
-
-    .line 105
-    instance-of v4, v2, Landroid/widget/FrameLayout;
-
-    if-nez v4, :cond_36
+    iput-boolean v3, v1, Lebx/VoiceQuick$Holder;->lastVisible:Z
 
     .line 106
+    :cond_a5
     return-void
-
-    .line 108
-    :cond_36
-    new-instance v4, Lebx/VoiceQuick$Holder;
-
-    check-cast v2, Landroid/widget/FrameLayout;
-
-    invoke-direct {v4, p0, v2}, Lebx/VoiceQuick$Holder;-><init>(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
 
     .line 109
-    sget-object v2, Lebx/VoiceQuick;->HOLDERS:Ljava/util/WeakHashMap;
+    :cond_a6
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
 
-    invoke-virtual {v2, p0, v4}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    if-nez p1, :cond_ff
 
-    move-object v2, v4
+    .line 110
+    new-instance p1, Landroid/widget/ImageView;
+
+    invoke-direct {p1, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 111
+    sget-object v2, Landroid/widget/ImageView$ScaleType;->CENTER_INSIDE:Landroid/widget/ImageView$ScaleType;
+
+    invoke-virtual {p1, v2}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
 
     .line 112
-    :cond_43
-    invoke-static {p0, v2}, Lebx/VoiceQuick;->shouldShow(Landroid/app/Activity;Lebx/VoiceQuick$Holder;)Z
+    const/4 v2, 0x6
 
-    move-result v4
-
-    if-nez v4, :cond_5b
-
-    .line 113
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    if-eqz p0, :cond_5a
-
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getVisibility()I
-
-    move-result p0
-
-    if-eq p0, v3, :cond_5a
-
-    .line 114
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    invoke-virtual {p0, v3}, Landroid/widget/ImageView;->setVisibility(I)V
-
-    .line 116
-    :cond_5a
-    return-void
-
-    .line 119
-    :cond_5b
-    iget-object v4, v2, Lebx/VoiceQuick$Holder;->pageInfo:Landroid/view/View;
-
-    .line 120
-    if-eqz v4, :cond_169
-
-    invoke-virtual {v4}, Landroid/view/View;->isShown()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_169
-
-    invoke-virtual {v4}, Landroid/view/View;->getWidth()I
-
-    move-result v5
-
-    if-lez v5, :cond_169
-
-    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
-
-    move-result v5
-
-    if-gtz v5, :cond_73
-
-    goto/16 :goto_169
-
-    .line 127
-    :cond_73
-    invoke-static {p0, v2}, Lebx/VoiceQuick;->ensureButton(Landroid/app/Activity;Lebx/VoiceQuick$Holder;)Landroid/widget/ImageView;
-
-    move-result-object v3
-
-    .line 128
-    if-nez v3, :cond_7a
-
-    .line 129
-    return-void
-
-    .line 132
-    :cond_7a
-    const/4 v5, 0x3
-
-    const/4 v6, 0x1
-
-    const/4 v7, 0x0
-
-    if-ne v1, v5, :cond_81
-
-    const/4 v5, 0x1
-
-    goto :goto_82
-
-    :cond_81
-    const/4 v5, 0x0
-
-    .line 133
-    :goto_82
-    iget v8, v2, Lebx/VoiceQuick$Holder;->lastPaused:I
-
-    if-eq v8, v5, :cond_b3
-
-    .line 134
-    if-eqz v5, :cond_8a
-
-    const/4 v8, 0x1
-
-    goto :goto_8b
-
-    :cond_8a
-    const/4 v8, 0x0
-
-    :goto_8b
-    iput v8, v2, Lebx/VoiceQuick$Holder;->lastPaused:I
-
-    .line 135
-    if-eqz v5, :cond_92
-
-    const-string v8, "ic_ebx_play"
-
-    goto :goto_94
-
-    :cond_92
-    const-string v8, "ic_ebx_pause"
-
-    :goto_94
-    invoke-static {p0, v8}, Lebx/VoiceQuick;->icon(Landroid/app/Activity;Ljava/lang/String;)Landroid/graphics/drawable/Drawable;
-
-    move-result-object v8
-
-    .line 136
-    if-eqz v8, :cond_9d
-
-    .line 137
-    invoke-virtual {v3, v8}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
-
-    .line 139
-    :cond_9d
-    if-eqz v5, :cond_aa
-
-    .line 140
-    const-string v0, "\u041f\u0440\u043e\u0434\u043e\u0432\u0436\u0438\u0442\u0438"
-
-    const-string v5, "\u041f\u0440\u043e\u0434\u043e\u043b\u0436\u0438\u0442\u044c"
-
-    const-string v8, "Continue"
-
-    invoke-static {p0, v0, v5, v8}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    goto :goto_b0
-
-    .line 141
-    :cond_aa
-    const-string v5, "Pause"
-
-    invoke-static {p0, v0, v0, v5}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 139
-    :goto_b0
-    invoke-virtual {v3, v0}, Landroid/widget/ImageView;->setContentDescription(Ljava/lang/CharSequence;)V
-
-    .line 144
-    :cond_b3
-    invoke-static {p0, v4}, Lebx/VoiceQuick;->pageTextColor(Landroid/app/Activity;Landroid/view/View;)I
-
-    move-result v0
-
-    .line 145
-    iget v5, v2, Lebx/VoiceQuick$Holder;->lastColor:I
-
-    if-eq v5, v0, :cond_c0
-
-    .line 146
-    iput v0, v2, Lebx/VoiceQuick$Holder;->lastColor:I
-
-    .line 147
-    invoke-virtual {v3, v0}, Landroid/widget/ImageView;->setColorFilter(I)V
-
-    .line 150
-    :cond_c0
-    if-ne v1, v6, :cond_c6
-
-    const v0, 0x3ee66666    # 0.45f
-
-    goto :goto_c9
-
-    :cond_c6
-    const v0, 0x3f59999a    # 0.85f
-
-    .line 151
-    :goto_c9
-    invoke-virtual {v3}, Landroid/widget/ImageView;->getAlpha()F
-
-    move-result v1
-
-    cmpl-float v1, v1, v0
-
-    if-eqz v1, :cond_d4
-
-    .line 152
-    invoke-virtual {v3, v0}, Landroid/widget/ImageView;->setAlpha(F)V
-
-    .line 155
-    :cond_d4
-    iget-object v0, v2, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
-
-    iget-object v1, v2, Lebx/VoiceQuick$Holder;->from:[I
-
-    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->getLocationOnScreen([I)V
-
-    .line 156
-    iget-object v0, v2, Lebx/VoiceQuick$Holder;->at:[I
-
-    invoke-virtual {v4, v0}, Landroid/view/View;->getLocationOnScreen([I)V
-
-    .line 157
-    iget v0, v2, Lebx/VoiceQuick$Holder;->btnW:I
-
-    .line 158
-    iget v1, v2, Lebx/VoiceQuick$Holder;->btnH:I
-
-    .line 159
-    iget-object v5, v2, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
-
-    invoke-virtual {v5}, Landroid/widget/FrameLayout;->getWidth()I
-
-    move-result v5
-
-    .line 160
-    iget-object v8, v2, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
-
-    invoke-virtual {v8}, Landroid/widget/FrameLayout;->getHeight()I
-
-    move-result v8
-
-    .line 161
-    if-lez v5, :cond_168
-
-    if-gtz v8, :cond_f6
-
-    goto/16 :goto_168
-
-    .line 165
-    :cond_f6
-    iget-object v9, v2, Lebx/VoiceQuick$Holder;->at:[I
-
-    aget v9, v9, v7
-
-    iget-object v10, v2, Lebx/VoiceQuick$Holder;->from:[I
-
-    aget v10, v10, v7
-
-    sub-int/2addr v9, v10
-
-    invoke-virtual {v4}, Landroid/view/View;->getWidth()I
-
-    move-result v10
-
-    add-int/2addr v9, v10
-
-    const/high16 v10, 0x40800000    # 4.0f
-
-    invoke-static {p0, v10}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result v11
-
-    add-int/2addr v9, v11
-
-    int-to-float v9, v9
-
-    .line 166
-    sub-int/2addr v5, v0
-
-    invoke-static {p0, v10}, Lebx/Ui;->dp(Landroid/content/Context;F)I
-
-    move-result p0
-
-    sub-int/2addr v5, p0
-
-    int-to-float p0, v5
-
-    const/4 v0, 0x0
-
-    invoke-static {v0, p0}, Ljava/lang/Math;->max(FF)F
-
-    move-result p0
-
-    .line 167
-    cmpl-float v5, v9, p0
-
-    if-lez v5, :cond_11d
-
-    .line 168
-    move v9, p0
-
-    .line 170
-    :cond_11d
-    cmpg-float p0, v9, v0
-
-    if-gez p0, :cond_122
-
-    .line 171
-    const/4 v9, 0x0
-
-    .line 174
-    :cond_122
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->at:[I
-
-    aget p0, p0, v6
-
-    iget-object v2, v2, Lebx/VoiceQuick$Holder;->from:[I
-
-    aget v2, v2, v6
-
-    sub-int/2addr p0, v2
-
-    int-to-float p0, p0
-
-    invoke-virtual {v4}, Landroid/view/View;->getHeight()I
+    invoke-static {p0, v2}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
 
     move-result v2
 
-    sub-int/2addr v2, v1
+    .line 113
+    const/4 v5, 0x5
 
-    int-to-float v2, v2
+    invoke-static {p0, v5}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
 
-    const/high16 v4, 0x3f000000    # 0.5f
+    move-result v5
 
-    mul-float v2, v2, v4
+    .line 114
+    invoke-virtual {p1, v2, v5, v2, v5}, Landroid/widget/ImageView;->setPadding(IIII)V
 
-    add-float/2addr p0, v2
+    .line 115
+    invoke-virtual {p1, v4}, Landroid/widget/ImageView;->setClickable(Z)V
 
-    .line 175
-    sub-int/2addr v8, v1
+    .line 116
+    invoke-virtual {p1, v3}, Landroid/widget/ImageView;->setFocusable(Z)V
 
-    int-to-float v1, v8
+    .line 117
+    invoke-virtual {p1, v3}, Landroid/widget/ImageView;->setBackgroundColor(I)V
 
-    invoke-static {v0, v1}, Ljava/lang/Math;->max(FF)F
+    .line 118
+    new-instance v2, Lebx/VoiceQuick$1;
 
-    move-result v1
+    invoke-direct {v2}, Lebx/VoiceQuick$1;-><init>()V
 
-    .line 176
-    cmpl-float v2, p0, v1
-
-    if-lez v2, :cond_142
-
-    .line 177
-    move p0, v1
-
-    .line 179
-    :cond_142
-    cmpg-float v1, p0, v0
-
-    if-gez v1, :cond_147
-
-    .line 180
-    goto :goto_148
-
-    .line 179
-    :cond_147
-    move v0, p0
-
-    .line 183
-    :goto_148
-    invoke-virtual {v3}, Landroid/widget/ImageView;->getTranslationX()F
-
-    move-result p0
-
-    cmpl-float p0, p0, v9
-
-    if-eqz p0, :cond_153
-
-    .line 184
-    invoke-virtual {v3, v9}, Landroid/widget/ImageView;->setTranslationX(F)V
-
-    .line 186
-    :cond_153
-    invoke-virtual {v3}, Landroid/widget/ImageView;->getTranslationY()F
-
-    move-result p0
-
-    cmpl-float p0, p0, v0
-
-    if-eqz p0, :cond_15e
-
-    .line 187
-    invoke-virtual {v3, v0}, Landroid/widget/ImageView;->setTranslationY(F)V
-
-    .line 189
-    :cond_15e
-    invoke-virtual {v3}, Landroid/widget/ImageView;->getVisibility()I
-
-    move-result p0
-
-    if-eqz p0, :cond_167
-
-    .line 190
-    invoke-virtual {v3, v7}, Landroid/widget/ImageView;->setVisibility(I)V
-
-    .line 193
-    :cond_167
-    goto :goto_190
-
-    .line 162
-    :cond_168
-    :goto_168
-    return-void
-
-    .line 121
-    :cond_169
-    :goto_169
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    if-eqz p0, :cond_17a
-
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getVisibility()I
-
-    move-result p0
-
-    if-eq p0, v3, :cond_17a
-
-    .line 122
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    invoke-virtual {p0, v3}, Landroid/widget/ImageView;->setVisibility(I)V
+    invoke-virtual {p1, v2}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     .line 124
-    :cond_17a
+    const/16 v2, 0x24
+
+    invoke-static {p0, v2}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v2
+
+    .line 125
+    const/16 v5, 0x20
+
+    invoke-static {p0, v5}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v5
+
+    .line 126
+    new-instance v6, Landroid/widget/FrameLayout$LayoutParams;
+
+    const v7, 0x800055
+
+    invoke-direct {v6, v2, v5, v7}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
+
+    .line 127
+    const/16 v2, 0x10
+
+    invoke-static {p0, v2}, Lebx/VoiceQuick;->dp(Landroid/content/Context;I)I
+
+    move-result v2
+
+    iput v2, v6, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    .line 128
+    iput v3, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    .line 129
+    iget v2, v6, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
+
+    iput v2, v1, Lebx/VoiceQuick$Holder;->lastRight:I
+
+    .line 130
+    iget v2, v6, Landroid/widget/FrameLayout$LayoutParams;->bottomMargin:I
+
+    iput v2, v1, Lebx/VoiceQuick$Holder;->lastBottom:I
+
+    .line 131
+    iget-object v2, v1, Lebx/VoiceQuick$Holder;->root:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v2, p1, v6}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 132
+    iput-object p1, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    .line 135
+    :cond_ff
+    const/4 p1, 0x3
+
+    if-ne v0, p1, :cond_105
+
+    sget p1, Lebx/VoiceQuick;->idPlay:I
+
+    goto :goto_107
+
+    :cond_105
+    sget p1, Lebx/VoiceQuick;->idPause:I
+
+    .line 136
+    :goto_107
+    if-lez p1, :cond_114
+
+    iget v0, v1, Lebx/VoiceQuick$Holder;->lastIcon:I
+
+    if-eq p1, v0, :cond_114
+
+    .line 137
+    iget-object v0, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    invoke-virtual {v0, p1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    .line 138
+    iput p1, v1, Lebx/VoiceQuick$Holder;->lastIcon:I
+
+    .line 141
+    :cond_114
+    invoke-static {v1}, Lebx/VoiceQuick;->resolveColor(Lebx/VoiceQuick$Holder;)I
+
+    move-result p1
+
+    .line 142
+    iget v0, v1, Lebx/VoiceQuick$Holder;->lastColor:I
+
+    if-eq p1, v0, :cond_125
+
+    .line 143
+    iget-object v0, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    sget-object v2, Landroid/graphics/PorterDuff$Mode;->SRC_IN:Landroid/graphics/PorterDuff$Mode;
+
+    invoke-virtual {v0, p1, v2}, Landroid/widget/ImageView;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V
+
+    .line 144
+    iput p1, v1, Lebx/VoiceQuick$Holder;->lastColor:I
+
+    .line 147
+    :cond_125
+    iget-boolean p1, v1, Lebx/VoiceQuick$Holder;->lastVisible:Z
+
+    if-nez p1, :cond_135
+
+    .line 148
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    invoke-virtual {p1, v3}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    .line 149
+    iget-object p1, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    invoke-virtual {p1}, Landroid/widget/ImageView;->bringToFront()V
+
+    .line 150
+    iput-boolean v4, v1, Lebx/VoiceQuick$Holder;->lastVisible:Z
+
+    .line 153
+    :cond_135
+    invoke-static {p0, v1}, Lebx/VoiceQuick;->position(Landroid/app/Activity;Lebx/VoiceQuick$Holder;)V
+
+    .line 155
+    goto :goto_14c
+
+    .line 75
+    :cond_139
+    :goto_139
+    if-eqz v1, :cond_14a
+
+    iget-object p0, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    if-eqz p0, :cond_14a
+
+    iget-boolean p0, v1, Lebx/VoiceQuick$Holder;->lastVisible:Z
+
+    if-eqz p0, :cond_14a
+
+    .line 76
+    iget-object p0, v1, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
+
+    invoke-virtual {p0, v2}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    .line 77
+    iput-boolean v3, v1, Lebx/VoiceQuick$Holder;->lastVisible:Z
+    :try_end_14a
+    .catchall {:try_start_3 .. :try_end_14a} :catchall_14b
+
+    .line 79
+    :cond_14a
     return-void
 
-    .line 97
-    :cond_17b
-    :goto_17b
-    if-eqz v2, :cond_18e
-
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    if-eqz p0, :cond_18e
-
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    invoke-virtual {p0}, Landroid/widget/ImageView;->getVisibility()I
-
-    move-result p0
-
-    if-eq p0, v3, :cond_18e
-
-    .line 98
-    iget-object p0, v2, Lebx/VoiceQuick$Holder;->btn:Landroid/widget/ImageView;
-
-    invoke-virtual {p0, v3}, Landroid/widget/ImageView;->setVisibility(I)V
-    :try_end_18e
-    .catchall {:try_start_4 .. :try_end_18e} :catchall_18f
-
-    .line 100
-    :cond_18e
-    return-void
-
-    .line 192
-    :catchall_18f
+    .line 154
+    :catchall_14b
     move-exception p0
 
-    .line 194
-    :goto_190
-    return-void
-
-    .line 92
-    :cond_191
-    :goto_191
+    .line 156
+    :goto_14c
     return-void
 .end method
