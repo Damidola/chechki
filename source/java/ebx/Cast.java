@@ -51,7 +51,7 @@ public final class Cast {
 
     private static String pitchKey(int i, String str) {
         int idx = (i >= 0 && i < ROLES.length) ? i : 0;
-        return "role_pitch_" + ROLES[idx] + "_" + str;
+        return "role_pitch2_" + ROLES[idx] + "_" + str;
     }
 
     private static String own(Context context, String str, int i, String str2) {
@@ -429,15 +429,8 @@ public final class Cast {
         String book = Own.book();
         String ownId = own(activity, book, i, str);
         boolean isManual = ownId != null && of.voice.id.equals(ownId);
-        float p = of.pitch;
-        String pitchStr = "";
-        if (Math.abs(p - 1.0f) >= 0.005f) {
-            int pct = Math.round((p - 1.0f) * 100f);
-            pitchStr = " (" + (pct > 0 ? "+" : "") + pct + "%)";
-        }
         StringBuilder sb = new StringBuilder();
         sb.append(of.voice.full(activity));
-        sb.append(pitchStr);
         sb.append(isManual ? "" : L.t(activity, " · авто", " · авто", " · auto"));
         column.addView(Ui.label(activity, sb.toString(), 13.0f, Ui.accent(activity)));
         row.addView(column, Ui.share(activity, 0));

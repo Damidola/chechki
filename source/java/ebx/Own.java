@@ -12,9 +12,9 @@ public final class Own {
         "role_author_ru", "role_man_ru", "role_man2_ru", "role_woman_ru", "role_woman2_ru",
         "role_author_uk", "role_man_uk", "role_man2_uk", "role_woman_uk", "role_woman2_uk",
         "role_author_en", "role_man_en", "role_man2_en", "role_woman_en", "role_woman2_en",
-        "role_pitch_author_ru", "role_pitch_man_ru", "role_pitch_man2_ru", "role_pitch_woman_ru", "role_pitch_woman2_ru",
-        "role_pitch_author_uk", "role_pitch_man_uk", "role_pitch_man2_uk", "role_pitch_woman_uk", "role_pitch_woman2_uk",
-        "role_pitch_author_en", "role_pitch_man_en", "role_pitch_man2_en", "role_pitch_woman_en", "role_pitch_woman2_en"
+        "role_pitch2_author_ru", "role_pitch2_man_ru", "role_pitch2_man2_ru", "role_pitch2_woman_ru", "role_pitch2_woman2_ru",
+        "role_pitch2_author_uk", "role_pitch2_man_uk", "role_pitch2_man2_uk", "role_pitch2_woman_uk", "role_pitch2_woman2_uk",
+        "role_pitch2_author_en", "role_pitch2_man_en", "role_pitch2_man2_en", "role_pitch2_woman_en", "role_pitch2_woman2_en"
     };
 
     private Own() {

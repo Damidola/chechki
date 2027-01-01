@@ -365,19 +365,19 @@ public final class RoleLlm {
     }
 
     private static String buildSystemPrompt() {
-        return "You are a literary dialogue role tagger for audiobook TTS with 5 voice slots:\n"
-            + "0 = Author/Narrator (pure narration, no direct speech)\n"
-            + "1 = Man 1 (primary/first male speaker in current story)\n"
-            + "2 = Man 2 (second male speaker in current story)\n"
-            + "3 = Woman 1 (primary/first female speaker in current story)\n"
-            + "4 = Woman 2 (second female speaker in current story)\n"
-            + "RULES:\n"
-            + "- Maintain STRICT character-to-slot consistency across the story (e.g. if Anna is 3, she stays 3; if Elena is 4, she stays 4; never switch a female character to male 1/2!).\n"
-            + "- If a paragraph has dialogue + author remark (e.g. '— Привет, — сказала Анна.'), assign the speaker's slot (3); the app automatically reads the author remark with slot 0.\n"
-            + "- If a single paragraph has 2+ distinct speakers, use array \"s\":[r1,r2]. Otherwise use single integer \"r\":0..4.\n"
-            + "- SHORT STORY COLLECTIONS (сборник рассказов): if the chapter title or text begins a NEW independent story with new characters, set \"new_story\":true and assign slots 1..4 fresh for the new story.\n"
-            + "- Output ONLY compact valid JSON (no markdown, no explanation): "
-            + "{\"new_story\":false,\"cast\":\"Иван=1,Петр=2,Анна=3\",\"p\":[{\"i\":0,\"r\":0},{\"i\":1,\"r\":3},{\"i\":2,\"s\":[1,3]}]}";
+        return "You tag audiobook paragraphs for TTS voices. Slots: "
+            + "0 narrator, 1 the ONE main male hero of THIS story, 2 every other man, "
+            + "3 the main woman, 4 every other woman.\n"
+            + "Rules:\n"
+            + "- Slot 1 is ONLY the protagonist. A side man, bartender or passer-by is slot 2, never 1. "
+            + "If the story has one hero, he stays slot 1 the whole story.\n"
+            + "- Attribution is NOT speech. In «— Пожар? — спросил Хейг.» the words Пожар are the speaker "
+            + "and «спросил Хейг» is narrator 0. Never mark the whole paragraph as one voice.\n"
+            + "- Narration between dashes (Радио грянуло джазом) is 0.\n"
+            + "- Do NOT give every paragraph the same slot. Ordinary prose is 0. Only spoken lines are 1-4.\n"
+            + "- One character keeps one slot. A new story title resets the cast: set new_story true.\n"
+            + "- Two speakers in one paragraph: use s:[first,second]. Otherwise r.\n"
+            + "Output ONLY JSON: {\"new_story\":false,\"cast\":\"Хейг=1,Анна=3\",\"p\":[{\"i\":0,\"r\":0},{\"i\":1,\"r\":1}]}";
     }
 
     private static String buildUserPrompt(String chapterTitle, String castSummary, List<String> paragraphs, int startIdx) {
@@ -491,21 +491,46 @@ public final class RoleLlm {
         String apiKey = getApiKey(ctx);
         String sysPrompt = buildSystemPrompt();
         String userPrompt = buildUserPrompt(chapterTitle, castSummary, paragraphs, startIdx);
+        ChunkResult kept = null;
 
         for (Preset p : chain) {
             try {
                 String keyToUse = p.needsKey ? apiKey : "";
                 String content = postChatCompletion(p.url, p.model, keyToUse, sysPrompt, userPrompt);
                 ChunkResult parsed = parseRolesJson(content);
-                if (parsed != null) {
-                    parsed.usedProvider = p.id;
-                    return parsed;
+                if (parsed == null) {
+                    continue;
                 }
+                parsed.usedProvider = p.id;
+                if (kept == null) {
+                    if (!flatSpeech(parsed)) {
+                        return parsed;
+                    }
+                    kept = parsed;
+                    continue;
+                }
+                return flatSpeech(parsed) ? kept : parsed;
             } catch (Exception e) {
                 Log.w("Ebx", "RoleLlm provider " + p.id + " failed: " + e.getMessage());
             }
         }
-        return null;
+        return kept;
+    }
+
+    private static boolean flatSpeech(ChunkResult res) {
+        if (res == null || res.roles == null) return false;
+        int seen = 0;
+        int count = 0;
+        for (int[] arr : res.roles.values()) {
+            if (arr == null) continue;
+            for (int v : arr) {
+                if (v < 1 || v > 4) continue;
+                if (seen == 0) seen = v;
+                else if (seen != v) return false;
+                count++;
+            }
+        }
+        return count >= 2;
     }
 
     private static String postChatCompletion(String endpointUrl, String model, String apiKey, String sysPrompt, String userPrompt) throws IOException, JSONException {
@@ -820,12 +845,12 @@ public final class RoleLlm {
             }
         }
         if (btn == null) {
-            btn = Ui.button(ctx, "", false, null);
+            btn = Ui.button(ctx, "", true, null);
             btn.setTag("ebx_roles_ai");
             btn.setTextSize(13.5f);
-            btn.setSingleLine(true);
+            btn.setMaxLines(2);
             btn.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            btn.setMinHeight(Ui.dp(ctx, 40.0f));
+            btn.setMinHeight(Ui.dp(ctx, 52.0f));
             LinearLayout line = new LinearLayout(ctx);
             line.setOrientation(LinearLayout.HORIZONTAL);
             int side = Ui.dp(ctx, 12.0f);
@@ -834,9 +859,7 @@ public final class RoleLlm {
             LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
             blp.setMargins(side, top, side, bottom);
             line.addView(btn, blp);
-            int at = 1;
-            if (at > fixes.getChildCount()) at = fixes.getChildCount();
-            fixes.addView(line, at, new LinearLayout.LayoutParams(
+            fixes.addView(line, fixes.getChildCount(), new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         }
         updateAboutButtonLabel(ctx, btn, path);
@@ -871,9 +894,9 @@ public final class RoleLlm {
                 "AI Roles: " + paras + " cached");
         } else {
             label = L.t(ctx,
-                "Розмітити книгу за ролями (ІІ)",
-                "Разметить книгу по ролям (ИИ)",
-                "Tag whole book by roles (AI)");
+                "Розмітити всю книгу за ролями (ІІ)",
+                "Разметить всю книгу по ролям (ИИ)",
+                "Tag the whole book by roles (AI)");
         }
         btn.setText(label);
     }

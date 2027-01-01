@@ -12,9 +12,9 @@
     .registers 36
 
     .line 10
-    const-string v34, "role_pitch_woman_en"
+    const-string v34, "role_pitch2_woman_en"
 
-    const-string v35, "role_pitch_woman2_en"
+    const-string v35, "role_pitch2_woman2_en"
 
     const-string v1, "roles"
 
@@ -56,31 +56,31 @@
 
     const-string v20, "role_woman2_en"
 
-    const-string v21, "role_pitch_author_ru"
+    const-string v21, "role_pitch2_author_ru"
 
-    const-string v22, "role_pitch_man_ru"
+    const-string v22, "role_pitch2_man_ru"
 
-    const-string v23, "role_pitch_man2_ru"
+    const-string v23, "role_pitch2_man2_ru"
 
-    const-string v24, "role_pitch_woman_ru"
+    const-string v24, "role_pitch2_woman_ru"
 
-    const-string v25, "role_pitch_woman2_ru"
+    const-string v25, "role_pitch2_woman2_ru"
 
-    const-string v26, "role_pitch_author_uk"
+    const-string v26, "role_pitch2_author_uk"
 
-    const-string v27, "role_pitch_man_uk"
+    const-string v27, "role_pitch2_man_uk"
 
-    const-string v28, "role_pitch_man2_uk"
+    const-string v28, "role_pitch2_man2_uk"
 
-    const-string v29, "role_pitch_woman_uk"
+    const-string v29, "role_pitch2_woman_uk"
 
-    const-string v30, "role_pitch_woman2_uk"
+    const-string v30, "role_pitch2_woman2_uk"
 
-    const-string v31, "role_pitch_author_en"
+    const-string v31, "role_pitch2_author_en"
 
-    const-string v32, "role_pitch_man_en"
+    const-string v32, "role_pitch2_man_en"
 
-    const-string v33, "role_pitch_man2_en"
+    const-string v33, "role_pitch2_man2_en"
 
     filled-new-array/range {v1 .. v35}, [Ljava/lang/String;
 

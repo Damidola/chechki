@@ -3032,7 +3032,7 @@
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v1, "role_pitch_"
+    const-string v1, "role_pitch2_"
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -3225,7 +3225,7 @@
 
     const-string v7, ""
 
-    if-ltz v4, :cond_7c
+    goto :cond_7c
 
     .line 435
     const/high16 v4, 0x42c80000    # 100.0f

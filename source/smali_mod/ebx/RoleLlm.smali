@@ -451,7 +451,7 @@
 
     move-result v0
 
-    if-eqz v0, :ret
+    if-nez v0, :ret
 
     sget-object v0, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
@@ -465,7 +465,7 @@
 
     move-result v0
 
-    if-eqz v0, :ret
+    if-nez v0, :ret
 
     invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
 
@@ -556,7 +556,7 @@
 
     const-string v6, ""
 
-    const/4 v7, 0x0
+    const/4 v7, 0x1
 
     const/4 v8, 0x0
 
@@ -570,15 +570,15 @@
 
     invoke-virtual {v5, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    const/4 v4, 0x1
+    const/4 v4, 0x2
 
-    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setSingleLine(Z)V
+    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setMaxLines(I)V
 
     sget-object v4, Landroid/text/TextUtils$TruncateAt;->END:Landroid/text/TextUtils$TruncateAt;
 
     invoke-virtual {v5, v4}, Landroid/widget/TextView;->setEllipsize(Landroid/text/TextUtils$TruncateAt;)V
 
-    const/high16 v4, 0x42200000    # 40.0f
+    const/high16 v4, 0x42500000    # 52.0f
 
     invoke-static {v3, v4}, Lebx/Ui;->dp(Landroid/content/Context;F)I
 
@@ -638,14 +638,7 @@
 
     move-result v7
 
-    const/4 v8, 0x1
-
-    if-le v8, v7, :at
-
-    move v8, v7
-
-    :at
-    invoke-virtual {v2, v4, v8, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v2, v4, v7, v6}, Landroid/view/ViewGroup;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     :update
     invoke-static {v3, v5, p2}, Lebx/RoleLlm;->updateAboutButtonLabel(Landroid/content/Context;Landroid/widget/TextView;Ljava/lang/String;)V
@@ -837,7 +830,7 @@
     .registers 1
 
     .line 368
-    const-string v0, "You are a literary dialogue role tagger for audiobook TTS with 5 voice slots:\n0 = Author/Narrator (pure narration, no direct speech)\n1 = Man 1 (primary/first male speaker in current story)\n2 = Man 2 (second male speaker in current story)\n3 = Woman 1 (primary/first female speaker in current story)\n4 = Woman 2 (second female speaker in current story)\nRULES:\n- Maintain STRICT character-to-slot consistency across the story (e.g. if Anna is 3, she stays 3; if Elena is 4, she stays 4; never switch a female character to male 1/2!).\n- If a paragraph has dialogue + author remark (e.g. \'\u2014 \u041f\u0440\u0438\u0432\u0435\u0442, \u2014 \u0441\u043a\u0430\u0437\u0430\u043b\u0430 \u0410\u043d\u043d\u0430.\'), assign the speaker\'s slot (3); the app automatically reads the author remark with slot 0.\n- If a single paragraph has 2+ distinct speakers, use array \"s\":[r1,r2]. Otherwise use single integer \"r\":0..4.\n- SHORT STORY COLLECTIONS (\u0441\u0431\u043e\u0440\u043d\u0438\u043a \u0440\u0430\u0441\u0441\u043a\u0430\u0437\u043e\u0432): if the chapter title or text begins a NEW independent story with new characters, set \"new_story\":true and assign slots 1..4 fresh for the new story.\n- Output ONLY compact valid JSON (no markdown, no explanation): {\"new_story\":false,\"cast\":\"\u0418\u0432\u0430\u043d=1,\u041f\u0435\u0442\u0440=2,\u0410\u043d\u043d\u0430=3\",\"p\":[{\"i\":0,\"r\":0},{\"i\":1,\"r\":3},{\"i\":2,\"s\":[1,3]}]}"
+    const-string v0, "You tag audiobook paragraphs for TTS voices. Slots: 0 narrator, 1 the ONE main male hero of THIS story, 2 every other man, 3 the main woman, 4 every other woman.\nRules:\n- Slot 1 is ONLY the protagonist. A side man, bartender or passer-by is slot 2, never 1. If the story has one hero, he stays slot 1 the whole story.\n- Attribution is NOT speech. In «— Пожар? — спросил Хейг.» the words Пожар are the speaker and «спросил Хейг» is narrator 0. Never mark the whole paragraph as one voice.\n- Narration between dashes (Радио грянуло джазом) is 0.\n- Do NOT give every paragraph the same slot. Ordinary prose is 0. Only spoken lines are 1-4.\n- One character keeps one slot. A new story title resets the cast: set new_story true.\n- Two speakers in one paragraph: use s:[first,second]. Otherwise r.\nOutput ONLY JSON: {\"new_story\":false,\"cast\":\"Хейг=1,Анна=3\",\"p\":[{\"i\":0,\"r\":0},{\"i\":1,\"r\":1}]}"
 
     return-object v0
 .end method
@@ -1057,7 +1050,7 @@
 .end method
 
 .method public static callWithFallback(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;I)Lebx/RoleLlm$ChunkResult;
-    .registers 8
+    .registers 9
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -1072,6 +1065,8 @@
     .end annotation
 
     .line 490
+    const/4 v3, 0x0
+
     invoke-static {p0}, Lebx/RoleLlm;->buildFallbackChain(Landroid/content/Context;)Ljava/util/List;
 
     move-result-object v0
@@ -1147,8 +1142,28 @@
     :try_end_3a
     .catch Ljava/lang/Exception; {:try_start_20 .. :try_end_3a} :catch_3c
 
-    .line 502
+    invoke-static {p4}, Lebx/RoleLlm;->flatSpeech(Lebx/RoleLlm$ChunkResult;)Z
+
+    move-result v0
+
+    if-nez v3, :second_ok
+
+    if-nez v0, :stash_flat
+
     return-object p4
+
+    :stash_flat
+    move-object v3, p4
+
+    goto :goto_65
+
+    :second_ok
+    if-nez v0, :keep_first
+
+    return-object p4
+
+    :keep_first
+    return-object v3
 
     .line 506
     :cond_3b
@@ -1203,9 +1218,97 @@
 
     .line 508
     :cond_66
-    const/4 p0, 0x0
+    return-object v3
+.end method
 
-    return-object p0
+.method private static flatSpeech(Lebx/RoleLlm$ChunkResult;)Z
+    .registers 9
+
+    if-eqz p0, :flat_no
+
+    iget-object v0, p0, Lebx/RoleLlm$ChunkResult;->roles:Ljava/util/Map;
+
+    if-eqz v0, :flat_no
+
+    invoke-interface {v0}, Ljava/util/Map;->values()Ljava/util/Collection;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x0
+
+    :flat_loop
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :flat_done
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, [I
+
+    if-eqz v3, :flat_loop
+
+    array-length v4, v3
+
+    const/4 v5, 0x0
+
+    :flat_inner
+    if-ge v5, v4, :flat_loop
+
+    aget v6, v3, v5
+
+    const/4 v7, 0x1
+
+    if-lt v6, v7, :flat_skip
+
+    const/4 v7, 0x4
+
+    if-gt v6, v7, :flat_skip
+
+    if-nez v1, :flat_cmp
+
+    move v1, v6
+
+    goto :flat_count
+
+    :flat_cmp
+    if-eq v1, v6, :flat_count
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :flat_count
+    add-int/lit8 v2, v2, 0x1
+
+    :flat_skip
+    add-int/lit8 v5, v5, 0x1
+
+    goto :flat_inner
+
+    :flat_done
+    const/4 v0, 0x2
+
+    if-ge v2, v0, :flat_yes
+
+    :flat_no
+    const/4 v0, 0x0
+
+    return v0
+
+    :flat_yes
+    const/4 v0, 0x1
+
+    return v0
 .end method
 
 .method private static clampRoleInt(I)I
@@ -6859,11 +6962,11 @@
 
     .line 851
     :cond_e1
-    const-string p2, "\u0420\u0430\u0437\u043c\u0435\u0442\u0438\u0442\u044c \u043a\u043d\u0438\u0433\u0443 \u043f\u043e \u0440\u043e\u043b\u044f\u043c (\u0418\u0418)"
+    const-string p2, "\u0420\u0430\u0437\u043c\u0435\u0442\u0438\u0442\u044c \u0432\u0441\u044e \u043a\u043d\u0438\u0433\u0443 \u043f\u043e \u0440\u043e\u043b\u044f\u043c (\u0418\u0418)"
 
-    const-string v0, "Tag whole book by roles (AI)"
+    const-string v0, "Tag the whole book by roles (AI)"
 
-    const-string v1, "\u0420\u043e\u0437\u043c\u0456\u0442\u0438\u0442\u0438 \u043a\u043d\u0438\u0433\u0443 \u0437\u0430 \u0440\u043e\u043b\u044f\u043c\u0438 (\u0406\u0406)"
+    const-string v1, "\u0420\u043e\u0437\u043c\u0456\u0442\u0438\u0442\u0438 \u0432\u0441\u044e \u043a\u043d\u0438\u0433\u0443 \u0437\u0430 \u0440\u043e\u043b\u044f\u043c\u0438 (\u0406\u0406)"
 
     invoke-static {p0, v1, p2, v0}, Lebx/L;->t(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
